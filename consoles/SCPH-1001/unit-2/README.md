@@ -17,3 +17,5 @@
 | [2026-11-25-spuregdump](2026-11-25-spuregdump/) | 3 | 0 |
 | [2026-11-25-spuwqread](2026-11-25-spuwqread/) | 3 | 0 |
 | [2026-11-25-spuwqread2](2026-11-25-spuwqread2/) | 6 | 0 |
+| [2026-11-28-discid](2026-11-28-discid/) | 3 | 0 |
+| [2026-11-28-spinpeek-r1](2026-11-28-spinpeek-r1/) | 4 | 0 |

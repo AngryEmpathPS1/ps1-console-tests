@@ -164,3 +164,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-25-spuwqread2](2026-11-25-spuwqread2/) | 6 | 0 |
 | [2026-11-25-wqland](2026-11-25-wqland/) | 3 | 0 |
 | [2026-11-25-wqland-a](2026-11-25-wqland-a/) | 3 | 0 |
+| [2026-11-26-sprmix6](2026-11-26-sprmix6/) | 3 | 0 |
+| [2026-11-28-sprmix7](2026-11-28-sprmix7/) | 3 | 0 |

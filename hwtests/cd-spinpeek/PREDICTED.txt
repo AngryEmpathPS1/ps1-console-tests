@@ -1,0 +1,134 @@
+cd-spinpeek PREDICTED (the Fable CD session, 2026-11-28). The model: v0.377.387 as the SCPH-1001 on the drive program SC430916
+(PSX_MODEL=SCPH-1001 PSX_CD_FIRMWARE=CDROM-firmware/SC430916.S19 node hwtests/run.js cd-spinpeek [--disc=xfiles] --frames=7500 --quiet=7000).
+Under the peeks a command's second response does not reach the test in the model; INT5 11 20 in a Reset row is a peek the
+resetting drive refused. Read the Reset row: the whole power-on spin-up.
+
+=== A DISC THAT READS (The X-Files) ===
+cdrom/cd-spinpeek
+The drive program's focus and spindle state ($6C), FOK, GFS and focus losses through Init, Stop, MotorOn, ReadTOC.
+Getstat: INT3 52
+Test 20h: INT3 95 07 24 C1
+as found: $6C 0A $6D 20 $40 98 $9D 00 $4A 04 balance 3 gain 4
+Init: first INT3 02 ; watched 3006 ms, 1878 peeks, 0 unanswered
+  $6C: 4=0A
+  $73: 5=20
+  $41: 7=05 23=01 27=05 129=00 133=01 141=05 258=00 262=05 508=00 516=05 636=01 645=05 761=01 765=05 1011=00 1019=05 1136=00 1139=01 1148=05 1264=00 1268=05 1514=00 1522=05 1643=01 1651=05 1767=01 1771=05 1896=01 1900=05 2017=00 2025=05 2142=00 2145=01 2154=05 2270=00 2274=05 2520=00 2528=05 2649=01 2657=05 2773=01 2777=05 2902=01 2906=05
+  $9D: 10=00
+  $40: 17=80
+  $6D: 19=20 121=0C
+  FOK debounce in states 06-0F: least 20 ; GFS high in 407 of 418 peeks of $41
+  at the end: $6C 0A $6D 0C $40 98 $9D 00 $4A 04 balance 3 gain 4
+  raw Q: 41 01 00 00 00 01 00 00 01 73 ; Q kept: 41 01 00 00 00 09 00 00 01 65
+Stop: first INT3 02 ; watched 3460 ms, 2960 peeks, 0 unanswered
+  $6C: 3=10 15=11 316=12 459=00
+  $73: 4=20 321=10 402=00
+  $41: 5=05 30=04 462=00
+  $9D: 8=00 406=01 1246=00
+  $40: 12=80 469=81 505=80
+  $6D: 13=02
+  FOK debounce in states 06-0F: not seen there ; GFS high in 4 of 658 peeks of $41
+  at the end: $6C 00 $6D 02 $40 88 $9D 00 $4A 04 balance 3 gain 4
+  raw Q: 41 01 00 00 00 05 00 00 01 69 ; Q kept: 41 01 00 00 00 05 00 00 01 69
+MotorOn: first INT3 00 ; watched 3544 ms, 2331 peeks, 0 unanswered
+  $6C: 3=01 239=02 325=06 530=07 543=0A
+  $73: 4=00 330=20
+  $41: 6=00 861=01 869=00 879=05 918=04 928=05 997=04 1007=05 1016=04 1026=05 1329=00 1337=05 1454=00 1458=05 1583=01 1587=05 1832=00 1840=05 1957=00 1961=01 1969=05 2086=01 2090=05 2335=00 2343=05 2464=01 2472=05 2589=01 2593=05 2839=00 2847=05 2963=00 2967=01 2975=05 3092=01 3096=05 3342=00 3349=05 3470=01 3478=05
+  $9D: 8=00
+  $40: 11=80
+  $6D: 13=20 1188=0C
+  FOK debounce in states 06-0F: least 20 ; GFS high in 358 of 518 peeks of $41
+  at the end: $6C 0A $6D 0C $40 98 $9D 00 $4A 04 balance 3 gain 4
+  raw Q: 41 01 00 00 00 03 00 00 01 71 ; Q kept: 41 01 00 00 00 02 00 00 01 73
+ReadTOC: first INT3 02 ; watched 3004 ms, 1873 peeks, 0 unanswered
+  $6C: 3=0A
+  $73: 5=20
+  $41: 6=05 14=04 25=05 557=00 565=05 597=01 601=05 722=00 730=05 847=00 851=05 1226=01 1234=05 1351=01 1355=05 1601=00 1609=05 1726=00 1730=01 1738=05 1855=01 1859=05 2105=00 2113=05 2230=00 2234=05 2609=01 2617=05 2734=01 2738=05 2863=01 2867=05 2984=00 2992=05
+  $9D: 8=00
+  $40: 17=80
+  $6D: 18=20 710=0C
+  FOK debounce in states 06-0F: least 20 ; GFS high in 407 of 416 peeks of $41
+  at the end: $6C 0A $6D 0C $40 98 $9D 00 $4A 04 balance 3 gain 4
+  raw Q: 41 01 00 00 00 07 00 00 01 68 ; Q kept: 41 01 00 00 00 06 00 00 01 69
+Reset: first INT3 02 ; watched 4491 ms, 2135 peeks, 9 unanswered
+  other response at 201 ms: INT5 11 20
+  other response at 786 ms: INT5 11 20
+  other response at 1057 ms: INT5 11 20
+  other response at 1359 ms: INT5 11 20
+  $6C: 301=01 361=02 444=06 651=08 1416=09 1491=0A
+  $73: 310=00 449=20
+  $41: 304=00 1494=01 1505=05 2230=04 2236=05 2248=04 2254=05 2279=04 2285=05 2303=00 2312=05 2328=00 2332=05 2348=00 2356=05 2598=00 2606=05 2723=00 2726=01 2734=05 2851=01 2856=05 3102=00 3109=05 3227=00 3231=05 3606=01 3614=05 3731=01 3734=05 3859=01 3864=05 3981=00 3989=05 4106=00 4110=01 4118=05 4234=01 4239=05 4484=00
+  $9D: 302=00
+  $40: 306=00 2019=80
+  $6D: 307=02 2020=20 2455=0C
+  FOK debounce in states 06-0F: least 20 ; GFS high in 390 of 473 peeks of $41
+  at the end: $6C 0A $6D 0C $40 98 $9D 00 $4A 04 balance 3 gain 4
+  raw Q: 41 01 00 00 00 07 00 00 01 67 ; Q kept: 41 01 00 00 00 06 00 00 01 68
+Getstat: INT3 12
+GetTN: INT3 02 01 01
+GetID: INT3 02 ; second INT2 02 00 20 00 53 43 45 41
+GetlocP: INT3 01 00 00 00 01 00 01 73
+cdrom/cd-spinpeek: Done.
+
+=== NO DISC (the same rows a drive with no reflection gives: no focus on either try) ===
+cdrom/cd-spinpeek
+The drive program's focus and spindle state ($6C), FOK, GFS and focus losses through Init, Stop, MotorOn, ReadTOC.
+Getstat: INT3 10
+Test 20h: INT3 95 07 24 C1
+as found: $6C 04 $6D 02 $40 08 $9D 00 $4A 00 balance 0 gain 0
+Init: first INT3 00 ; watched 5272 ms, 4401 peeks, 0 unanswered
+  $6C: 3=04 1489=05 2271=00
+  $73: 4=00
+  $41: 6=00
+  $9D: 8=00
+  $40: 12=00 2279=40
+  $6D: 14=20 2281=02
+  FOK debounce in states 06-0F: not seen there ; GFS high in 0 of 978 peeks of $41
+  at the end: $6C 00 $6D 02 $40 48 $9D 00 $4A 00 balance 0 gain 0
+  raw Q: 00 00 00 00 00 00 00 00 00 00 ; Q kept: 00 FF 01 00 00 00 00 00 00 00
+Stop: first INT5 01 80 ; watched 3002 ms, 2615 peeks, 0 unanswered
+  $6C: 1=00
+  $73: 3=00
+  $41: 4=00
+  $9D: 6=00
+  $40: 9=40
+  $6D: 11=02
+  FOK debounce in states 06-0F: not seen there ; GFS high in 0 of 581 peeks of $41
+  at the end: $6C 00 $6D 02 $40 48 $9D 00 $4A 00 balance 0 gain 0
+  raw Q: 00 00 00 00 00 00 00 00 00 00 ; Q kept: 00 FF 01 00 00 00 00 00 00 00
+MotorOn: first INT5 01 80 ; watched 3004 ms, 2617 peeks, 0 unanswered
+  $6C: 3=00
+  $73: 4=00
+  $41: 5=00
+  $9D: 8=00
+  $40: 11=40
+  $6D: 12=02
+  FOK debounce in states 06-0F: not seen there ; GFS high in 0 of 582 peeks of $41
+  at the end: $6C 00 $6D 02 $40 48 $9D 00 $4A 00 balance 0 gain 0
+  raw Q: 00 00 00 00 00 00 00 00 00 00 ; Q kept: 00 FF 01 00 00 00 00 00 00 00
+ReadTOC: first INT3 00 ; watched 3003 ms, 2619 peeks, 0 unanswered
+  other response at 2 ms: INT2 00
+  $6C: 3=00
+  $73: 4=00
+  $41: 5=00
+  $9D: 7=00
+  $40: 11=40
+  $6D: 12=02
+  FOK debounce in states 06-0F: not seen there ; GFS high in 0 of 582 peeks of $41
+  at the end: $6C 00 $6D 02 $40 48 $9D 00 $4A 00 balance 0 gain 0
+  raw Q: 00 00 00 00 00 00 00 00 00 00 ; Q kept: 00 FF 01 00 00 00 00 00 00 00
+Reset: first INT3 00 ; watched 7995 ms, 6306 peeks, 3 unanswered
+  other response at 202 ms: INT5 11 20
+  $6C: 301=01 309=02 1871=03 2651=04 4210=05 4995=00
+  $73: 310=00
+  $41: 304=00
+  $9D: 302=00
+  $40: 306=00 4993=40
+  $6D: 308=02
+  FOK debounce in states 06-0F: not seen there ; GFS high in 0 of 1401 peeks of $41
+  at the end: $6C 00 $6D 02 $40 48 $9D 00 $4A 00 balance 0 gain 0
+  raw Q: 00 00 00 00 00 00 00 00 00 00 ; Q kept: 00 00 00 00 00 00 00 00 00 00
+Getstat: INT3 10
+GetTN: INT5 01 80
+GetID: INT3 00 ; second INT5 08 40 00 00 00 00 00 00
+GetlocP: INT5 01 80
+cdrom/cd-spinpeek: Done.

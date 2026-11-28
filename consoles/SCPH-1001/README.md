@@ -332,3 +332,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-25-spuwqread2](2026-11-25-spuwqread2/) | 6 | 0 |
 | [2026-11-25-wqland](2026-11-25-wqland/) | 3 | 0 |
 | [2026-11-25-wqland-a](2026-11-25-wqland-a/) | 3 | 0 |
+| [2026-11-28-doomclean-r3](2026-11-28-doomclean-r3/) | 5 | 0 |
+| [2026-11-28-spindown-doom-r1](2026-11-28-spindown-doom-r1/) | 4 | 0 |
+| [2026-11-28-spinpeek-r1](2026-11-28-spinpeek-r1/) | 4 | 0 |
