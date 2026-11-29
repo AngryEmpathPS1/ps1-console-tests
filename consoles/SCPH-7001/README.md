@@ -183,5 +183,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-28-sprmix7](2026-11-28-sprmix7/) | 3 | 0 |
 | [2026-11-29-sprmix10](2026-11-29-sprmix10/) | 3 | 0 |
 | [2026-11-29-sprmix10b](2026-11-29-sprmix10b/) | 3 | 0 |
+| [2026-11-29-sprmix11](2026-11-29-sprmix11/) | 3 | 0 |
 | [2026-11-29-sprmix8](2026-11-29-sprmix8/) | 3 | 0 |
 | [2026-11-29-sprmix9](2026-11-29-sprmix9/) | 3 | 0 |
