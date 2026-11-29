@@ -1,0 +1,29 @@
+gpu-spr-mix13 on this emulator (2026-11-29): scratch/gpureach/c386-win7 = v0.377.386 + the GPU session's six landers + land_sprwin2, SCPH-5501 BIOS, --lock=0 --raw. (The run before any console had it was on land_sprwin2 without "a semi sprite that draws nothing is the opaque one": its semi clear rows ~100 over.)
+
+gpu/gpu-spr-mix13
+A sprite W x H at 4, 8 and 15 bits (64h clear, 64h drawn, 66h drawn), its four words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 8 start points 269 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display on (320 x 240); shown rows ~37 lines after VBlank's IRQ, blank rows ~9.
+Texels cold in every row (GP0(01h)); the CLUT warm or cold. No assertions.
+
+lock    0 : 50 20 21 20
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 4 3 4 3
+row                              D at phase 0, 269, .. 1883
+4 64 warm 320x8  none x1         : 2710 2746 2734 2733 2737 2780 2784 2710
+4 64 warm 320x8  none x2         : 5179 5157 5182 5171 5246 5221 5225 5149
+4 64 warm 320x8  none x3         : 7617 7609 7620 7679 7687 7671 7707 7629
+4 64 warm 320x8  all x1          : 3071 3091 3107 3094 3145 3126 3112 3084
+4 64 warm 320x8  all x2          : 5823 5927 5895 5830 5868 5875 5885 5806
+4 64 warm 320x8  all x3          : 8603 8647 8575 8598 8622 8589 8602 8641
+15 64 -  64x16 none x1           : 2743 2774 2773 2777 2774 2827 2825 2741
+15 64 -  64x16 none x2           : 5508 5537 5621 5594 5589 5558 5588 5506
+15 64 -  64x16 none x3           : 8358 8352 8353 8326 8352 8324 8352 8272
+0 60 - 320x8  all x1             : 1365 1365 1439 1416 1416 1394 1416 1343
+0 60 - 320x8  all x2             : 2747 2769 2770 2769 2769 2819 2820 2747
+0 60 - 320x8  all x3             : 4160 4173 4174 4173 4180 4150 4173 4100
+
+gpu/gpu-spr-mix13: Done.

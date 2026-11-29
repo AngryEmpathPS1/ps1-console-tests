@@ -1,0 +1,26 @@
+
+gpu/gpu-spr-mix12
+A sprite W x H at 4, 8 and 15 bits (64h clear, 64h drawn, 66h drawn), its four words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 8 start points 269 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display on (320 x 240); shown rows ~37 lines after VBlank's IRQ, blank rows ~9.
+Texels cold in every row (GP0(01h)); the CLUT warm or cold. No assertions.
+
+lock    0 : 56 25 21 20
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 4 3 4 3
+row                              D at phase 0, 269, .. 1883
+4 64 warm 256x40 none shown      : 10936 10940 10958 10931 10934 10941 11010 10933
+4 64 warm 320x32 none shown      : 10935 10940 10958 10929 10933 10932 11010 10933
+4 66 warm 320x32 none shown      : 10936 10940 10958 10930 10933 10932 11010 10933
+4 64 warm@0 320x32 none shown    : 10935 10940 10958 10929 10933 10932 11010 10933
+4 64 warm  64x160 none shown     : 11056 11047 11082 11063 11083 11074 11140 11066
+8 64 warm 256x26 none shown      : 10739 10747 10743 10737 10741 10744 10739 10740
+15 64 -  64x64 none shown        : 11072 11066 11102 11073 11100 11070 11149 11071
+15 66 -  64x64 none shown        : 11072 11066 11101 11074 11099 11071 11149 11071
+4 64 warm 320x28 all shown       : 10770 10787 10783 10782 10784 10776 10783 10785
+4 64 warm 320x32 none blank      : 10369 10371 10376 10380 10368 10372 10376 10347
+
+gpu/gpu-spr-mix12: Done.
