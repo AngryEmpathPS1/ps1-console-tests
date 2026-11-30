@@ -1,0 +1,17 @@
+
+cpu/at-romloop
+a store and a load at chosen spacings, 64 turns, from the cart's flash (EXPANSION 1), uncached RAM and cached RAM; Timer 2 cycles, fastest of 8.
+There are no assertions - compare against your emulator.
+
+NOCART (blob.h's words not found in 1F000000h-1F07FFFFh)
+found EXP1 delay 0013243F, COM_DELAY 00031125; each row runs at 0013243Fh and 00031125h (the kernel's)
+fn     cart  uncRAM  cached
+N         0    3524     584
+U1        0    3924     712
+U2        0    3921     968
+U3        0    3803     968
+LL        0    4118    1032
+SB2       0    4017     600
+CP1       0    4258     977
+CP2       0    4256     974
+Done.

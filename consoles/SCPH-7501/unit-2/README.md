@@ -50,3 +50,4 @@
 | [2026-11-25-spuwqread](2026-11-25-spuwqread/) | 3 | 0 |
 | [2026-11-25-spuwqread2](2026-11-25-spuwqread2/) | 6 | 0 |
 | [2026-11-25-wqland](2026-11-25-wqland/) | 3 | 0 |
+| [2026-11-30-exp1trains-r1](2026-11-30-exp1trains-r1/) | 2 | 0 |

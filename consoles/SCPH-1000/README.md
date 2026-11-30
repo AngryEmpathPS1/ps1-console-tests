@@ -84,3 +84,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-25-warm](2026-11-25-warm/) | 4 | 0 |
 | [2026-11-25-wqland](2026-11-25-wqland/) | 3 | 0 |
 | [2026-11-25-wqland-a](2026-11-25-wqland-a/) | 3 | 0 |
+| [2026-11-30-at-romloop-r1](2026-11-30-at-romloop-r1/) | 3 | 0 |
+| [2026-11-30-at-romloop-r2](2026-11-30-at-romloop-r2/) | 3 | 0 |
+| [2026-11-30-at-romloop2-r1](2026-11-30-at-romloop2-r1/) | 3 | 0 |
+| [2026-11-30-at-romloop2-r2](2026-11-30-at-romloop2-r2/) | 3 | 0 |
+| [2026-11-30-at-romloop3-r1](2026-11-30-at-romloop3-r1/) | 3 | 0 |
+| [2026-11-30-at-romloop3-r2](2026-11-30-at-romloop3-r2/) | 3 | 0 |
+| [2026-11-30-exp1trains-r1](2026-11-30-exp1trains-r1/) | 2 | 0 |
+| [2026-11-30-exp1trains-r2](2026-11-30-exp1trains-r2/) | 2 | 0 |
