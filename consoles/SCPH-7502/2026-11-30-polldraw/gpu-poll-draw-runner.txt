@@ -1,0 +1,32 @@
+
+gpu/gpu-poll-draw
+A drawing timed by Timer 2 from before its first word to the first GPUSTAT read with bit 26 set, the CPU until ~1,500
+cycles before the end idle, reading I_STAT, reading GPUSTAT, or idle behind a GP1(04h) = 0; then GPUSTAT back to back.
+E: the first D with bit 26 set by one read D cycles behind the words. The start locked to Timer 0; 320 x 240.
+No assertions.
+
+lock    0 : 29 1 0 1
+lock  500 : 500 501 501 500
+lock 1001 : 1002 1001 1001 1002
+lock 1502 : 1522 1522 1502 1502
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 2156 2156 2156 2156
+2,000 turns of the loop, cycles: idle 6011, reading I_STAT 14008, reading GPUSTAT 14022
+row                              E, then the time by Timer 2 (and the back-to-back reads at the end)
+4 64 320x240 none x1 shown       : E 81540
+  idle    : 81569 (182) 81569 (182) 81578 (183) 81561 (181)
+  istat   : 81553 (170) 81574 (175) 81574 (175) 81574 (175)
+  gpustat : 81570 (180) 81580 (184) 81562 (182) 81580 (184)
+  idle+gp1: 81585 (183) 81580 (186) 81562 (184) 81580 (186)
+4 64 320x32  none x1 shown       : E 10892
+  idle    : 10931 (169) 10931 (169) 10931 (169) 10927 (168)
+  istat   : 10909 (168) 10929 (171) 10920 (170) 10920 (170)
+  gpustat : 10923 (168) 10915 (170) 10915 (170) 10915 (170)
+  idle+gp1: 10924 (171) 10915 (170) 10915 (170) 10915 (170)
+0 60 320x240 all x1 shown        : E 41082
+  idle    : 41138 (177) 41138 (177) 41138 (177) 41138 (177)
+  istat   : 41122 (172) 41106 (171) 41106 (171) 41106 (171)
+  gpustat : 41119 (174) 41102 (175) 41102 (175) 41102 (175)
+  idle+gp1: 41104 (176) 41104 (176) 41104 (176) 41104 (176)
+
+gpu/gpu-poll-draw: Done.

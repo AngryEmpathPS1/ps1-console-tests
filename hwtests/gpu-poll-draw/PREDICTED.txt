@@ -1,0 +1,33 @@
+gpu-poll-draw on this emulator (2026-11-30): scratch/_cores/v0.377.388, SCPH-5501 BIOS, --lock=0 --raw. The run was made before the consoles ran it.
+
+gpu/gpu-poll-draw
+A drawing timed by Timer 2 from before its first word to the first GPUSTAT read with bit 26 set, the CPU until ~1,500
+cycles before the end idle, reading I_STAT, reading GPUSTAT, or idle behind a GP1(04h) = 0; then GPUSTAT back to back.
+E: the first D with bit 26 set by one read D cycles behind the words. The start locked to Timer 0; 320 x 240.
+No assertions.
+
+lock    0 : 49 21 20 21
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 3 4 3 4
+2,000 turns of the loop, cycles: idle 6011, reading I_STAT 14008, reading GPUSTAT 14020
+row                              E, then the time by Timer 2 (and the back-to-back reads at the end)
+4 64 320x240 none x1 shown       : E 81983
+  idle    : 82023 (183) 82014 (182) 82026 (183) 82014 (182)
+  istat   : 82018 (172) 82004 (173) 82004 (173) 82004 (173)
+  gpustat : 82020 (180) 82006 (181) 82006 (181) 82006 (181)
+  idle+gp1: 82027 (183) 82003 (184) 82003 (184) 82003 (184)
+4 64 320x32  none x1 shown       : E 10934
+  idle    : 10968 (168) 10968 (168) 10968 (168) 10968 (168)
+  istat   : 10971 (170) 10953 (169) 10953 (169) 10953 (169)
+  gpustat : 10978 (170) 10955 (170) 10955 (170) 10955 (170)
+  idle+gp1: 10957 (170) 10957 (170) 10957 (170) 10957 (170)
+0 60 320x240 all x1 shown        : E 41139
+  idle    : 41182 (175) 41181 (175) 41181 (175) 41181 (175)
+  istat   : 41171 (171) 41162 (171) 41162 (171) 41162 (171)
+  gpustat : 41177 (174) 41163 (175) 41163 (175) 41163 (175)
+  idle+gp1: 41161 (176) 41161 (176) 41161 (176) 41161 (176)
+
+gpu/gpu-poll-draw: Done.

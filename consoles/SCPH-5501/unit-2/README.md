@@ -519,3 +519,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-29-sprmix13](2026-11-29-sprmix13/) | 3 | 0 |
 | [2026-11-29-sprmix8](2026-11-29-sprmix8/) | 3 | 0 |
 | [2026-11-29-sprmix9](2026-11-29-sprmix9/) | 3 | 0 |
+| [2026-11-30-bwrow](2026-11-30-bwrow/) | 3 | 0 |
+| [2026-11-30-polldraw](2026-11-30-polldraw/) | 3 | 0 |
+| [2026-11-30-polldraw2](2026-11-30-polldraw2/) | 3 | 0 |
+| [2026-11-30-sprframe](2026-11-30-sprframe/) | 3 | 0 |
+| [2026-11-30-sprmix14](2026-11-30-sprmix14/) | 3 | 0 |
+| [2026-11-30-sprx1](2026-11-30-sprx1/) | 3 | 0 |
+| [2026-11-30-stat28](2026-11-30-stat28/) | 3 | 0 |

@@ -1,0 +1,26 @@
+gpu-spr-x1 on this emulator (2026-11-30): scratch/_cores/v0.377.388, SCPH-5501 BIOS, --lock=0 --raw. The run was made before the consoles ran it.
+
+gpu/gpu-spr-x1
+A sprite W x H at 4, 8 and 15 bits (64h clear, 64h drawn, 66h drawn), its four words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 4 start points 538 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display 320 x 240 from X1 (GP1(06h)); the texture page the tests' or (640,0) + dither.
+Texels cold in every row (GP0(01h)); the CLUT warm or cold. No assertions.
+
+lock    0 : 57 20 21 20
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 4 3 4 3
+row                              D at phase 0, 538, 1076, 1614
+4 64 320x240 X1 576 page 512,256 : 81782 81787 81796 81788
+4 64 320x240 X1 592 page 512,256 : 81978 82013 81988 82052
+4 64 320x240 X1 600 page 512,256 : 81705 81700 81699 81705
+4 64 320x240 X1 608 page 512,256 : 81984 82008 81982 82058
+4 64 320x240 X1 616 page 512,256 : 81979 82014 81989 82052
+4 64 320x240 X1 624 page 512,256 : 81942 81992 81948 81969
+4 64 320x240 X1 600 page 640,0 d : 81705 81700 81699 81705
+4 64 320x240 X1 608 page 640,0 d : 81984 82008 81982 82058
+4 64 320x32  X1 600 page 512,256 : 10902 10932 10908 10913
+
+gpu/gpu-spr-x1: Done.

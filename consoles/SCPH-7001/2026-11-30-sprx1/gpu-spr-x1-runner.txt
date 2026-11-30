@@ -1,0 +1,25 @@
+
+gpu/gpu-spr-x1
+A sprite W x H at 4, 8 and 15 bits (64h clear, 64h drawn, 66h drawn), its four words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 4 start points 538 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display 320 x 240 from X1 (GP1(06h)); the texture page the tests' or (640,0) + dither.
+Texels cold in every row (GP0(01h)); the CLUT warm or cold. No assertions.
+
+lock    0 : 57 25 26 20
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 4 3 4 3
+row                              D at phase 0, 538, 1076, 1614
+4 64 320x240 X1 576 page 512,256 : 81888 82001 81937 81919
+4 64 320x240 X1 592 page 512,256 : 81978 82014 81989 82052
+4 64 320x240 X1 600 page 512,256 : 81893 81943 81892 81898
+4 64 320x240 X1 608 page 512,256 : 81985 82007 81982 82059
+4 64 320x240 X1 616 page 512,256 : 81979 82033 81993 82054
+4 64 320x240 X1 624 page 512,256 : 81974 82008 81980 82044
+4 64 320x240 X1 600 page 640,0 d : 81893 81943 81892 81898
+4 64 320x240 X1 608 page 640,0 d : 81985 82007 81982 82059
+4 64 320x32  X1 600 page 512,256 : 10925 10961 10931 10956
+
+gpu/gpu-spr-x1: Done.

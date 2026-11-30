@@ -1,0 +1,18 @@
+
+gpu/gpu-spr-frame
+A sprite W x H at 4, 8 and 15 bits (64h clear, 64h drawn, 66h drawn), its four words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 8 start points 269 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display on (320 x 240). One primitive started W cycles behind VBlank's IRQ.
+Texels cold in every row (GP0(01h)); the CLUT warm or cold. No assertions.
+
+lock    0 : 56 46 46 46
+lock  500 : 546 550 546 546
+lock 1001 : 1047 1047 1047 1051
+lock 1502 : 1548 1548 1548 1549
+lock 2003 : 2049 2055 2049 2049
+lock 2136 : 31 29 29 29
+D for W = 2000, 18500 .. 546500 cycles behind VBlank's IRQ (16,500 apart)
+4 64 320x240 sprite : 79432 80361 81286 81985 81985 81986 81986 81986 81985 81985 81985 81986 81985 81986 81986 81986 81985 81985 81985 81985 81986 81985 81986 81985 81986 81985 81985 81985 81985 81985 81240 80341 79442 79199
+0 60 320x240 flat   : 39044 39557 40402 41027 41027 41027 41027 41027 41027 41027 41027 41027 41027 41027 41027 41028 41027 41027 41027 41027 41027 41028 41027 41027 41027 41027 41027 41027 41027 41027 41027 41027 40646 39918
+
+gpu/gpu-spr-frame: Done.

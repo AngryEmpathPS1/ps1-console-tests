@@ -1,0 +1,33 @@
+gpu-poll-draw2 on this emulator (2026-11-30): scratch/_cores/v0.377.388, SCPH-5501 BIOS, --lock=0 --raw. The run was made before the consoles ran it.
+
+gpu/gpu-poll-draw2
+A drawing timed by Timer 2 from before its first word to the first GPUSTAT read with bit 26 set, the CPU until ~1,500
+cycles before the end idle, reading I_STAT, reading GPUSTAT, or idle behind a GP1(04h) = 0; then GPUSTAT back to back.
+E: the first D with bit 26 set by one read D cycles behind the words. The start locked to Timer 0; 320 x 240.
+No assertions.
+
+lock    0 : 56 21 20 21
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 3 4 3 4
+2,000 turns of the loop, cycles: idle 6018, reading I_STAT 14021, reading GPUSTAT 14012
+row (m1 the pause and GP1(04h), m2 GP1(04h), m3 neither)   E, then each primitive's time in the stream
+4 64 320x240 none x1 pause+gp1   : E 81983
+  bit 28 first at 37; A 81995, B 81994, C 81985, D 82029
+  bit 28 first at 37; A 81995, B 81994, C 81985, D 82029
+4 64 320x240 none x2 gp1         : E 81983
+  bit 28 first at 39; A 82006, B 81991, C 81982, D 82041
+  bit 28 first at 37; A 81992, B 81993, C 81982, D 82041
+4 64 320x240 none x3 plain       : E 81983
+  bit 28 first at 37; A 82000, B 81989, C 81978, D 82041
+  bit 28 first at 37; A 82000, B 81987, C 81990, D 82029
+0 60 320x240 all x1 pause+gp1    : E 41139
+  bit 28 first at 37; A 66069, B 40618, C 41137, D 16757
+  bit 28 first at 37; A 66063, B 40630, C 41125, D 16769
+4 64 320x32  none x1 pause+gp1   : E 10935
+  bit 28 first at 37; A 10943, B 9832, C 9829, D 9837
+  bit 28 first at 39; A 10957, B 9828, C 9841, D 9828
+
+gpu/gpu-poll-draw2: Done.

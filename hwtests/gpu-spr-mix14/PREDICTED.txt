@@ -1,0 +1,24 @@
+gpu-spr-mix14 on this emulator (2026-11-30): scratch/_cores/v0.377.388, SCPH-5501 BIOS, --lock=0 --raw. The run was made before the consoles ran it.
+
+gpu/gpu-spr-mix14
+A sprite W x H at 4, 8 and 15 bits (64h clear, 64h drawn, 66h drawn), its four words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 8 start points 269 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display on (320 x 240); shown rows ~37 lines after VBlank's IRQ, late rows ~232.
+Texels cold in every row (GP0(01h)); the CLUT warm or cold. No assertions.
+
+lock    0 : 56 21 20 21
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 3 4 3 4
+row                              D at phase 0, 269, .. 1883
+4 64 320x240 none x1 shown       : 81983 81988 82007 81979 81982 81981 82057 81980
+4 64 320x240 none x2 shown       : 163967 164003 163990 163962 163993 163965 164040 163964
+4 64 320x240 none x3 shown       : 245950 245986 245974 245973 245977 246020 246024 245947
+4 64 320x240 none x1 late        : 81011 81015 81133 81105 81109 81081 81085 81008
+4 64 320x120 none x1 shown       : 40990 40994 40981 40985 40989 40987 40991 40987
+0 60 320x240 all x1 shown        : 41139 41139 41161 41139 41161 41139 41213 41139
+0 60 320x240 all x2 shown        : 82266 82288 82288 82288 82288 82340 82340 82266
+
+gpu/gpu-spr-mix14: Done.

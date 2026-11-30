@@ -1,0 +1,39 @@
+
+gpu/gpu-stat28
+A sprite, a flat rectangle or a fill, its words stored back to back with GP1(04h) = 0, D cycles, one GPUSTAT read -
+E: the first D with bit 26 set; then bits 28 27 26 25 (one hex digit) at D = 8, 16 .. 32768 below E and from E - 756 to
+E + 36 in steps of 12. The start locked to Timer 0, ~37 lines after VBlank's IRQ; the display on (320 x 240).
+x2: stored twice, also around the first one's end. No assertions.
+
+lock    0 : 49 26 21 20
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 4 4 4 4
+row                              E (bit 26 set), then bits 28 27 26 25 as a hex digit
+4 64 320x240 none x1 shown       : E 81986
+  D 8..32768: 8 8 8 8 8 8 8 8 8 8 8 8 8
+  near E (E-756 .. E+36 by 12): 888888888888888888888888888888888888888888888888888888888888888aaaa
+4 64 320x32  none x1 shown       : E 10936
+  D 8..32768: 8 8 8 8 8 8 8 8 8 8 8 - -
+  near E (E-756 .. E+36 by 12): 888888888888888888888888888888888888888888888888888888888888888aaaa
+0 60 320x240 all x1 shown        : E 41027
+  D 8..32768: 0 8 8 8 8 8 8 8 8 8 8 8 8
+  near E (E-756 .. E+36 by 12): 888888888888888888888888888888888888888888888888888888888888888aaaa
+0 60 320x8   all x1 shown        : E 1364
+  D 8..32768: 0 8 8 8 8 8 8 8 - - - - -
+  near E (E-756 .. E+36 by 12): 888888888888888888888888888888888888888888888888888888888888888aaaa
+0 02 320x240 all x1 shown        : E 6546
+  D 8..32768: 0 8 8 8 8 8 8 8 8 8 - - -
+  near E (E-756 .. E+36 by 12): 888888888888888888888888888888888888888888888888888888888888888aaaa
+4 64 320x240 none x2 shown       : E 163984
+  D 8..32768: 0 0 0 0 0 0 0 0 0 0 0 0 0
+  near E (E-756 .. E+36 by 12): 8888888888888888888888888888888888888888888888888888888888888888aaa
+  near E/2 (the first one's end):   0000000000000000000000000000000000000000000000000000000000000008888
+0 60 320x240 all x2 shown        : E 82027
+  D 8..32768: 0 0 0 0 0 0 0 0 0 0 0 0 0
+  near E (E-756 .. E+36 by 12): 888888888888888888888888888888888888888888888888888888888888888aaaa
+  near E/2 (the first one's end):   0000000000000000000000000000000000000000000000000000000000000000888
+
+gpu/gpu-stat28: Done.
