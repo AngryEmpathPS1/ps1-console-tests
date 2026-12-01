@@ -7,13 +7,13 @@ Every log, by console. A session folder is a date and, where a day had several s
 | [SCPH-1000](SCPH-1000/README.md) | "(no version string at BFC7FF32h)" | 94/09/19 version C0 | no answer | 76 | 808 |
 | [SCPH-1001](SCPH-1001/README.md) | "System ROM Version 2.1 07/17/95 A" | 95/07/24 version C1 | no answer | 321 | 2537 |
 | [SCPH-1001/unit-2](SCPH-1001/unit-2/README.md) |  |  |  | 15 | 53 |
-| [SCPH-101](SCPH-101/README.md) | "System ROM Version 4.5 05/25/00 A" | a1/03/06 version C3 | 2 | 277 | 1571 |
+| [SCPH-101](SCPH-101/README.md) | "System ROM Version 4.5 05/25/00 A" | a1/03/06 version C3 | 2 | 280 | 1580 |
 | [SCPH-5000](SCPH-5000/README.md) | "System ROM Version 2.2 12/04/95 J" | 95/07/24 version C1 | no answer | 29 | 1748 |
 | [SCPH-5501](SCPH-5501/README.md) | "System ROM Version 3.0 11/18/96 A" | 97/01/10 version C2 | 2 | 176 | 2495 |
-| [SCPH-5501/unit-2](SCPH-5501/unit-2/README.md) | "System ROM Version 3.0 11/18/96 A" | 97/01/10 version C2 | 2 | 516 | 3602 |
-| [SCPH-7001](SCPH-7001/README.md) | "System ROM Version 4.1 12/16/97 A" | 97/08/14 version C2 | 2 | 184 | 2443 |
+| [SCPH-5501/unit-2](SCPH-5501/unit-2/README.md) | "System ROM Version 3.0 11/18/96 A" | 97/01/10 version C2 | 2 | 519 | 3611 |
+| [SCPH-7001](SCPH-7001/README.md) | "System ROM Version 4.1 12/16/97 A" | 97/08/14 version C2 | 2 | 187 | 2452 |
 | [SCPH-7501](SCPH-7501/README.md) | "System ROM Version 4.1 12/16/97 A" | 98/06/10 version C3 | 2 | 179 | 3437 |
 | [SCPH-7501/unit-2](SCPH-7501/unit-2/README.md) |  |  |  | 47 | 638 |
-| [SCPH-7502](SCPH-7502/README.md) | "System ROM Version 4.1 12/16/97 E" | 98/06/10 version C3 | 2 | 220 | 1686 |
-| [SCPH-9001](SCPH-9001/README.md) | "System ROM Version 4.1 12/16/97 A" | 99/02/01 version C3 | 2 | 170 | 2040 |
+| [SCPH-7502](SCPH-7502/README.md) | "System ROM Version 4.1 12/16/97 E" | 98/06/10 version C3 | 2 | 224 | 1698 |
+| [SCPH-9001](SCPH-9001/README.md) | "System ROM Version 4.1 12/16/97 A" | 99/02/01 version C3 | 2 | 173 | 2049 |
 | [SCPH-9001/borrowed-1](SCPH-9001/borrowed-1/README.md) | "System ROM Version 4.1 12/16/97 A" | 99/02/01 version C3 | 2 | 1 | 389 |

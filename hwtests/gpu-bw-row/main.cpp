@@ -24,6 +24,11 @@
 #include <common.h>
 #include <psxapi.h>
 #include <io.h>
+/* hwtests/gpu-bw-fill is this file with BW_FILL: its first shape, and so its two rows with interrupts off and on, is the fill
+ * 320 x 240 (02h), three words as the flat rectangle's. */
+#ifndef TEST_NAME
+#define TEST_NAME "gpu/gpu-bw-row"
+#endif
 #define T0_COUNT 0x1F801100u
 #define T0_MODE  0x1F801104u
 #define T2_COUNT 0x1F801120u
@@ -402,7 +407,11 @@ static void spr(uint32_t c, int depth, int w, int h, int drawn, int warm, int re
 }
 static void three(int depth, int w, int h, int warm, int blank) { spr(0x64, depth, w, h, 0, warm, blank); spr(0x64, depth, w, h, 1, warm, blank); spr(0x66, depth, w, h, 1, warm, blank); }
 static void defs() {
+#ifdef BW_FILL
+    spr(0x02, 3, 320, 240, 1, 0, 1); S[0].wd[1] = 0x02000000u;
+#else
     spr(0x64, 0, 320, 240, 0, 1, 1, 1);
+#endif
     spr(0x60, 3, 320, 240, 1, 0, 1);
 }
 
@@ -512,7 +521,7 @@ static uint32_t rv[MAXS][NJ];
 static uint16_t lk[6][4];
 static uint32_t per[3];
 int main() {
-    printf("\ngpu/gpu-bw-row\n");
+    printf("\n" TEST_NAME "\n");
     printf("A drawing timed by Timer 2 from before its first word to the first GPUSTAT read with bit 26 set, the CPU until ~1,500\n");
     printf("cycles before the end idle, reading I_STAT, reading GPUSTAT, or idle behind a GP1(04h) = 0; then GPUSTAT back to back.\n");
     printf("E: the first D with bit 26 set by one read D cycles behind the words. The start locked to Timer 0; 320 x 240.\n");
@@ -562,16 +571,24 @@ int main() {
     for (int p = 0; p < 6; p++) printf("lock %4u : %u %u %u %u\n", (unsigned)LP[p], (unsigned)lk[p][0], (unsigned)lk[p][1], (unsigned)lk[p][2], (unsigned)lk[p][3]);
     printf("2,000 turns of the loop, cycles: idle %u, reading I_STAT %u, reading GPUSTAT %u\n", (unsigned)per[0], (unsigned)per[1], (unsigned)per[2]);
     printf("the marks: Timer 2 between two returns of bit 28, 16 bits (a sprite's less 65,536; a flat rectangle's whole)\n");
+#ifdef BW_FILL
+    static const char* RN[3] = { "fill,   interrupts off", "fill,   interrupts on ", "flat,   interrupts off" };
+#else
     static const char* RN[3] = { "sprite, interrupts off", "sprite, interrupts on ", "flat,   interrupts off" };
+#endif
     printf("E (one alone, ~30 lines into the frame): sprite %u, flat %u\n", (unsigned)rv[0][0], (unsigned)rv[1][0]);
     for (int r = 0; r < 3; r++) {
         uint32_t sum = 0, lo = 0xFFFFFFFFu, hi = 0;
+#ifdef BW_FILL
+        const uint32_t add = 0u;
+#else
         const uint32_t add = r == 2 ? 0u : 65536u;
+#endif
         for (int j = 0; j < KS; j++) { const uint32_t v = (uint32_t)pd[r][j] + add; if (j < KS - 1) { sum += v; if (v < lo) lo = v; if (v > hi) hi = v; } }
         printf("%s : hblanks %u, I_MASK %04x, 399 periods' sum %u (%u .. %u)\n", RN[r], (unsigned)hbl[r], (unsigned)imk[r], (unsigned)sum, (unsigned)lo, (unsigned)hi);
         for (int j = 0; j <= KS; j++) { printf(" %u", (unsigned)pd[r][j]); if (j % 20 == 19) printf("\n"); }
         printf("\n");
     }
-    printf("\ngpu/gpu-bw-row: Done.\n");
+    printf("\n" TEST_NAME ": Done.\n");
     for (;;) VSync(0);
 }

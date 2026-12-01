@@ -19,6 +19,13 @@
 #include <common.h>
 #include <psxapi.h>
 #include <io.h>
+/* the lock wraps at the line in CPU cycles: 2,153 on the NTSC crystal. hwtests/gpu-rect-mix2p is this file with 2,172, the PAL
+ * crystal's line in this (NTSC) video mode - on the SCPH-7502 a wrap at 2,153 starts 19 cycles early and one probe in ~120 spins
+ * 127 seconds (STATUS "Two instrument faults of mine", 2026-11-30). */
+#ifndef LOCK_LINE_S
+#define LOCK_LINE_S "2153"
+#define TEST_NAME "gpu/gpu-rect-mix2"
+#endif
 #include <string.h>
 #define T0_COUNT 0x1F801100u
 #define T0_MODE  0x1F801104u
@@ -45,7 +52,7 @@ static uint32_t clutOf(int depth) { return (uint32_t)(480 + depth) << 6; }      
         "nop\n" \
         "subu $t3, %[phi], $t3\n" \
         "sra $t4, $t3, 31\n" \
-        "andi $t4, $t4, 2153\n" \
+        "andi $t4, $t4, " LOCK_LINE_S "\n" \
         "addu $t3, $t3, $t4\n" \
         "andi $t5, $t3, 3\n" \
         "srl $t3, $t3, 2\n" \
@@ -187,7 +194,7 @@ static uint32_t search(const Shape& s, uint32_t phi, uint32_t base) {
 static uint16_t rv[NV];
 static uint16_t lk[6][4];
 int main() {
-    printf("\ngpu/gpu-rect-mix2\n");
+    printf("\n" TEST_NAME "\n");
     printf("A flat rectangle (60h; a semi one 62h, a fill 02h), its words stored back to back, D cycles, one GPUSTAT read: the first D\n");
     printf("with bit 26 set, at start points 1 or 2 cycles apart - the start locked to Timer 0 (the system clock, reset by hblank) -\n");
     printf("across one refill of a shown line, and across the line's start. The display on (320 x 240, X1 608). No assertions.\n\n");
@@ -229,6 +236,6 @@ int main() {
         for (int j = 0; j < S[i].n; j++) printf(" %u", (unsigned)rv[S[i].at + j]);
         printf("\n");
     }
-    printf("\ngpu/gpu-rect-mix2: Done.\n");
+    printf("\n" TEST_NAME ": Done.\n");
     for (;;) VSync(0);
 }
