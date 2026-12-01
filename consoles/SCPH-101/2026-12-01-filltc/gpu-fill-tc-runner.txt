@@ -1,0 +1,46 @@
+
+gpu/gpu-fill-tc
+A drawing that fetches nothing (flat rectangles, fills, flat polygons), its words stored back to back, D cycles, one
+GPUSTAT read: the first D with bit 26 set, at 90 start points 24 cycles apart across a line - the start locked to Timer 0
+(the system clock, reset by hblank). The display on (320 x 240, X1 608); shown rows ~37 lines after VBlank's IRQ, blank rows ~9.
+No assertions.
+
+lock    0 : 48 39 38 39
+lock  500 : 538 538 538 538
+lock 1001 : 1039 1039 1039 1043
+lock 1502 : 1540 1540 1540 1540
+lock 2003 : 2041 2041 2045 2041
+lock 2136 : 21 22 21 22
+row                              D at phase 100, 800, 1500
+02 tc  0  64x64                  : 592 592 614
+02 tc  1  64x64                  : 593 593 615
+02 tc  2  64x64                  : 594 594 616
+02 tc  3  64x64                  : 595 595 617
+02 tc  4  64x64                  : 659 659 659
+02 tc  5  64x64                  : 723 723 723
+02 tc  6  64x64                  : 787 787 787
+02 tc  7  64x64                  : 851 851 851
+02 tc  8  64x64                  : 915 915 915
+02 tc  9  64x64                  : 979 979 979
+02 tc 10  64x64                  : 1043 1043 1043
+02 tc 11  64x64                  : 1107 1107 1107
+02 tc 12  64x64                  : 1171 1171 1171
+02 tc 13  64x64                  : 1235 1235 1235
+02 tc 14  64x64                  : 1299 1299 1299
+02 tc 15  64x64                  : 1363 1363 1363
+02 tc  0 256x32                  : 688 688 715
+02 tc  2 256x32                  : 690 690 717
+02 tc  4 256x32                  : 723 723 723
+02 tc  5 256x32                  : 755 755 755
+02 tc  8 256x32                  : 851 851 851
+02 tc 12 256x32                  : 979 989 979
+02 tc 15 256x32                  : 1075 1075 1075
+02 tc  0  16x128                 : 784 784 806
+02 tc  2  16x128                 : 786 786 808
+02 tc  4  16x128                 : 915 915 915
+02 tc  5  16x128                 : 1043 1043 1043
+02 tc  8  16x128                 : 1427 1427 1427
+02 tc 12  16x128                 : 1939 1939 1939
+02 tc 15  16x128                 : 2323 2323 2323
+
+gpu/gpu-fill-tc: Done.
