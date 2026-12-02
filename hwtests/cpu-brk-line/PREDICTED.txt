@@ -1,0 +1,17 @@
+cpu-brk-line - PREDICTED, written 2026-12-02 before any console run (the clock-map session; experiments/clockmap/gamehook/FINDINGS.md)
+
+THE EMULATOR (v0.377.393's src, tools/hwrunner.js --emu --lock=0): every case fires 3 of 3, with the EPC on the armed word
+(block at 80010470h, a line's word 0). It compares every executed PC with BPC, cached or not.
+
+WHAT EACH IDEA PREDICTS ON A CONSOLE
+ A. "THE BREAK SEES EVERY EXECUTED INSTRUCTION" (the emulator's model): all rows 3 of 3, as the emulator. Then the Ridge Racer hook on the
+    5501-u2 didn't fire for another reason: most likely the game didn't boot or get as far as T.
+ B. "THE BREAK SEES ONLY THE ADDRESS A FETCH SENDS TO MEMORY": uncached all 3 of 3 (every fetch goes out); cold w 0 3 of 3 (the line's
+    fill starts at the word called); cold2 w 2 3 of 3 (its fill starts there); hot every w 0 of 3 (nothing goes out). Cold w 1-3 and cold2
+    w 3 depend on whether each word of a fill's burst is matched: 3 of 3 if it is, 0 if only the fill's first address is. That
+    explains the 5501-u2's miss if the line holding 8002E14Ch (word 3) came from the cache, or was filled from an earlier word.
+ C. Anything else (some rows between 0 and 3, or another EPC): written down as seen, and no idea is called shown.
+
+THE RUNS: one job each on the 7501-u2 (3385, GameShark), the 5501-u2 (3395, Power Replay) and the 9001 (3335, no cart), through the
+console queue, plain runner jobs, interrupts off. The 16 bytes at 80000040h (the cart's stub on cart consoles) are saved and put back.
+One run each, so a row that varies from run to run isn't modelled from these.

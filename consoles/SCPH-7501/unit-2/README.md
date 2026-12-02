@@ -51,3 +51,5 @@
 | [2026-11-25-spuwqread2](2026-11-25-spuwqread2/) | 6 | 0 |
 | [2026-11-25-wqland](2026-11-25-wqland/) | 3 | 0 |
 | [2026-11-30-exp1trains-r1](2026-11-30-exp1trains-r1/) | 2 | 0 |
+| [2026-12-02-cpu-brk-line](2026-12-02-cpu-brk-line/) | 3 | 0 |
+| [2026-12-02-gamehook](2026-12-02-gamehook/) | 2 | 0 |

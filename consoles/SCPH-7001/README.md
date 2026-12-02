@@ -203,3 +203,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-01-rectmix4](2026-12-01-rectmix4/) | 3 | 0 |
 | [2026-12-01-rectmix5](2026-12-01-rectmix5/) | 3 | 0 |
 | [2026-12-01-rectmix6](2026-12-01-rectmix6/) | 3 | 0 |
+| [2026-12-02-tqpair1-r1t1](2026-12-02-tqpair1-r1t1/) | 7 | 0 |
+| [2026-12-02-tqpair1-r2t1](2026-12-02-tqpair1-r2t1/) | 7 | 0 |
