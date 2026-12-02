@@ -176,7 +176,13 @@ static const char* const PNAME[8] = { "none", "same", "texl", "clut", "page", "f
 #define GAPF 677
 #endif
 struct Shape { char name[48]; uint8_t pk, blank, dma, warm, hb, both; uint16_t gap; uint32_t p[9], t[9], pre[9]; };
+#ifdef WIN
+#define MAXS 8
+#elif defined(ONE)
+#define MAXS 72
+#else
 #define MAXS 64
+#endif
 #ifndef NJ
 #define NJ 36
 #define STEP 60u
@@ -216,6 +222,118 @@ static void spaced(int depth, int w, int h, int blank) {
     for (int i = 0; i < 9; i++) s.t[i] = s.pre[i] = 0;
     sprintf(s.name, "S%s %2dx%-2d spaced %s", DN(depth), w, h, blank ? "blank" : "shown");
 }
+static void after(int depth, int w, int h, int kind, int blank) {
+    row(depth, w, h, 0, w, PN, blank, 0, 1);
+    Shape& s = S[NS - 1];
+    tq(s.pre, depth, 192, 16, w, h, 0, 0, 0, w, kind == 1, kind == 2 ? 2 : 0);
+    sprintf(s.name, "T%s %2dx%-2d none %s %s", DN(depth), w, h, kind == 1 ? "pg" : "cl", blank ? "blank" : "shown");
+}
+#ifdef WIN
+/* WIN (hwtests/gpu-tex-win1, 2026-12-02): THE SMALLEST QUADS, STARTED EVERY 2 CYCLES ACROSS THE WHOLE LINE (NJ 1077, STEP 2), on shown
+ * lines - where in the line a single texel fetch is held by the display and where it runs on:
+ *   one fetch, the CLUT already in (4-bit 8 x 1 behind its twin from another page); no fetch at all (the same quad warm: the
+ *   control); one fetch and no CLUT (15-bit 4 x 1 behind its twin from another page); the CLUT's load and a fetch (the 4-bit
+ *   8 x 1 after GP0(01h)). No row is held back: it is a map, and the rule written from it is judged on gpu-tex-shown1's hb rows. */
+#ifdef WIN5
+/* WIN5 (hwtests/gpu-tex-win5): SINGLE WARM TEXTURED TRIANGLES (24h; two GP0 NOP words first, so the nine-word probe carries its seven):
+ * a quad is two triangles with a wait between them, which hides the rows of the first half; a triangle's rows lie one after
+ * another to its end. 32 x 16, 8 x 8, 64 x 8 and 16 x 32, the right angle at the top left, each behind its twin (every texel
+ * cached). */
+static void tw(uint32_t* d, int x, int y, int w, int h) {
+    d[0] = 0; d[1] = 0; d[2] = 0x24808080u;
+    d[3] = xy(x, y);     d[4] = (clutOf(0) << 16);
+    d[5] = xy(x + w, y); d[6] = (tpageOf(0, 0) << 16) | (uint32_t)w;
+    d[7] = xy(x, y + h); d[8] = ((uint32_t)h << 8);
+}
+static void trow(int w, int h) {
+    row(0, w, h, 0, w, PN, 0, 0, 1);
+    Shape& s = S[NS - 1];
+    tw(s.t, 192, 128, w, h); tw(s.pre, 192, 16, w, h);
+    sprintf(s.name, "R 4 %2dx%-2d tri warm shown", w, h);
+}
+static void defs() {
+    trow(32, 16);
+    trow(8, 8);
+    trow(64, 8);
+    trow(16, 32);
+}
+#elif defined(WIN4)
+/* WIN4 (hwtests/gpu-tex-win4): WHEN DOES A CACHED DRAW START TO PAY THE DISPLAY? win1's one-row quad pays nothing at any start,
+ * win2's 32 x 16 a whole window where one meets its end. Four warm 4-bit quads between them: 8 x 2, 8 x 8, 32 x 2, 32 x 6. */
+static void defs() {
+    row(0, 8, 2, 0, 8, PN, 0, 0, 1);
+    row(0, 8, 8, 0, 8, PN, 0, 0, 1);
+    row(0, 32, 2, 0, 32, PN, 0, 0, 1);
+    row(0, 32, 6, 0, 32, PN, 0, 0, 1);
+}
+#elif defined(WIN3)
+/* WIN3 (hwtests/gpu-tex-win3): the map for an 8-BIT CLUT's load - the 8-bit 8 x 1 after GP0(01h), and the 4-bit one beside it
+ * (win1's own row) for the place. C1 held an 8-bit load a start late on gpu-tex-shown1 and C2 (sixteen reads) far too often. */
+static void defs() {
+    row(1, 8, 1, 0, 8, PN, 0);
+    row(0, 8, 1, 0, 8, PN, 0);
+}
+#elif defined(WIN2)
+/* WIN2 (hwtests/gpu-tex-win2): the same map for LONGER draws, the CLUT already in on every row (win1: the display holds the CLUT's
+ * load and not a one-row quad) - a warm 4-bit 32 x 16 (writes only), the same behind its twin from another page (fills), a warm
+ * 4-bit 128 x 4 (wide rows, writes only), a 15-bit 32 x 16 behind another page (a fill every four pixels). */
+static void defs() {
+    row(0, 32, 16, 0, 32, PN, 0, 0, 1);
+    after(0, 32, 16, 1, 0);
+    row(0, 128, 4, 0, 128, PN, 0, 0, 1);
+    after(2, 32, 16, 1, 0);
+}
+#else
+static void defs() {
+    after(0, 8, 1, 1, 0);
+    row(0, 8, 1, 0, 8, PN, 0, 0, 1);
+    after(2, 4, 1, 1, 0);
+    row(0, 8, 1, 0, 8, PN, 0);
+}
+#endif
+#elif defined(SHOWN)
+/* SHOWN (hwtests/gpu-tex-shown1, 2026-12-02): single quads ON SHOWN LINES ONLY, their shapes drawn from a fixed seed - 40 textured
+ * (4 / 8 / 15 bits; 8 .. 128 wide; 1 .. 64 rows; cold after GP0(01h), warm, or behind its twin from another page; one in five
+ * minified) and 16 flat (8 .. 160 wide, 1 .. 96 rows, their words a load apart). The same seed marks about half of them hb: the
+ * check rows, split here in the source before any console value exists. */
+/* SHOWN2 (hwtests/gpu-tex-shown2, 2026-12-02): another seed, and ONLY palettised quads after GP0(01h) - the rows a rule for the CLUT's
+ * load can move (C2) - 32 of them, 4 and 8 bits, about half marked hb by the seed; no flat rows. */
+#ifdef SHOWN2
+#define SH_SEED 0x5EED0C02u
+#define SH_NT 32
+#define SH_NF 32
+#else
+#define SH_SEED 0x2C0DE5EDu
+#define SH_NT 40
+#define SH_NF 56
+#endif
+static uint32_t sd = SH_SEED;
+static uint32_t rnd() { sd = sd * 1664525u + 1013904223u; return sd >> 8; }
+static int dup() { for (int i = 0; i < NS - 1; i++) { const char* a = S[i].name; const char* b = S[NS - 1].name; int j = 0; while (a[j] && a[j] == b[j]) j++; if (!a[j] && !b[j]) return 1; } return 0; }
+static void defs() {
+    while (NS < SH_NT) {
+#ifdef SHOWN2
+        const int depth = (int)(rnd() % 2), w = 8 + 8 * (int)(rnd() % 16), h = 1 + (int)(rnd() % 64), k = 0, mn = (rnd() % 5) == 0, hb = (int)(rnd() & 1);
+#else
+        const int depth = (int)(rnd() % 3), w = 8 + 8 * (int)(rnd() % 16), h = 1 + (int)(rnd() % 64), k = (int)(rnd() % 10), mn = (rnd() % 5) == 0, hb = (int)(rnd() & 1);
+#endif
+        if (k < 5) row(depth, w, h, 0, mn ? 2 * w : w, PN, 0, 0, 0, 0, 0);
+        else if (k < 7) row(depth, w, h, 0, mn ? 2 * w : w, PN, 0, 0, 1, 0, 0);
+        else after(depth, w, h, 1, 0);
+        Shape& s = S[NS - 1];
+        if (hb) { s.hb = 1; int j = 0; while (s.name[j]) j++; s.name[j] = ' '; s.name[j + 1] = 'h'; s.name[j + 2] = 'b'; s.name[j + 3] = 0; }
+        if (dup()) NS--;
+    }
+    while (NS < SH_NF) {
+        const int w = 8 + 8 * (int)(rnd() % 20), h = 1 + (int)(rnd() % 96), hb = (int)(rnd() & 1);
+        Shape& s = S[NS++]; s.pk = (uint8_t)PALONEF; s.blank = 0; s.dma = 0; s.warm = 0; s.hb = (uint8_t)hb; s.gap = 0; s.both = 1;
+        fq(s.p, 16, 16, w, h);
+        for (int i = 0; i < 9; i++) s.t[i] = s.pre[i] = 0;
+        sprintf(s.name, "F %3dx%-2d flat shown%s", w, h, hb ? " hb" : "");
+        if (dup()) NS--;
+    }
+}
+#else
 static void defs() {
     for (int b = 1; b >= 0; b--) {
         /* rows: one, and the first few */
@@ -229,6 +347,10 @@ static void defs() {
         row(0, 32, 16, 0, 64, PN, b); row(2, 32, 16, 0, 64, PN, b);
         /* warm: the same quad drawn first, above */
         row(0, 32, 16, 0, 32, PN, b, 0, 1); row(2, 32, 16, 0, 32, PN, b, 0, 1); row(0, 32, 64, 0, 32, PN, b, 0, 1);
+        /* behind a quad from ANOTHER PAGE (pg: the page above, the same CLUT) or with ANOTHER CLUT (cl: the same page), no GP0(01h)
+         * between: where the games are (experiments/gpureach/polycold.js: a textured polygon whose page differs from the one
+         * before is 27% of them and 21% of GPU busy time; first after GP0(01h) 0.3% and 0.5%) */
+        after(0, 32, 16, 1, b); after(0, 32, 16, 2, b); after(2, 32, 16, 1, b); after(0, 32, 64, 1, b);
         /* the words a load apart */
         spaced(0, 32, 16, b); spaced(0, 32, 48, b); spaced(2, 32, 48, b);
         /* the flat quad, for the CPU side */
@@ -237,6 +359,7 @@ static void defs() {
         row(1, 48, 24, 0, 48, PN, b, 0, 0, 0, 1); row(2, 16, 48, 0, 16, PN, b, 0, 0, 0, 1); row(0, 24, 40, 6, 24, PN, b, 0, 0, 0, 1); row(1, 40, 12, 0, 80, PN, b, 0, 1, 0, 1);
     }
 }
+#endif
 #else
 static void defs() {
     for (int b = 1; b >= 0; b--) {
