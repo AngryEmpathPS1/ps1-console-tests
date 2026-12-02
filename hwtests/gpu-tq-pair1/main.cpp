@@ -51,9 +51,33 @@
 #define D2_CHCR 0x1F8010A8u
 #define DPCR    0x1F8010F0u
 
+/* PACK (hwtests/gpu-tq-pair2*, 2026-12-02): pair1's exe is 36 KB against the 4 KB instruction cache, and its cal and probe functions
+ * shared cache lines with waitReady / prime - P's stores came 11 and 16 cycles apart in the P-alone rows, lines refilling inside the
+ * timed sequence (STATUS "gpu-tq-pair1's cal rows"). The twelve timed functions come to 4 KB by themselves, so with PACK:
+ *   - each timed function (TIMEDF) starts on a 4 KB boundary - cache position 000h, under 200h long;
+ *   - everything else that runs from a row's warm-up call to its last read (TIMED: prime / sync / waitReady / now, the search, the
+ *     dispatch and the row loop) is one section that starts 200h past a 4 KB boundary and ends before the next: positions
+ *     200h-FFFh, never a timed function's;
+ *   - a row's probe and cal functions do share positions, so each is called (and thrown away) before it is used: the cal once
+ *     before its three reads, the probe twice after them;
+ *   - the I/O accesses are inline (libcommon's read32 / write32 are calls to code outside all this).
+ * The layout is checked on the built ELF (nm), and the program prints the helpers' start and the timed functions' positions. */
+#ifdef PACK
+__asm__(".section .text.timed,\"ax\",@progbits\n.balign 4096\n.space 0x200\n.globl tq_timed_start\ntq_timed_start:\n.text\n");
+extern "C" { extern const char tq_timed_start[]; }
+#define TIMED __attribute__((section(".text.timed"), noinline))
+#define TIMEDF __attribute__((section(".text.tq"), noinline, aligned(4096)))
+#define read32(a) (*(volatile uint32_t*)(a))
+#define read16(a) (*(volatile uint16_t*)(a))
+#define write32(a, v) (*(volatile uint32_t*)(a) = (v))
+#define write16(a, v) (*(volatile uint16_t*)(a) = (v))
+#else
+#define TIMED
+#define TIMEDF
+#endif
 static uint32_t clk; static uint16_t lastT;
-static uint32_t now() { const uint16_t t = read16(T2_COUNT); clk += (uint16_t)(t - lastT); lastT = t; return clk; }
-static void waitReady() { const uint32_t t0 = now(); while ((read32(GP1) & 0x14000000u) != 0x14000000u && now() - t0 < 4000000u) {} }
+static TIMED uint32_t now() { const uint16_t t = read16(T2_COUNT); clk += (uint16_t)(t - lastT); lastT = t; return clk; }
+static TIMED void waitReady() { const uint32_t t0 = now(); while ((read32(GP1) & 0x14000000u) != 0x14000000u && now() - t0 < 4000000u) {} }
 static uint32_t xy(int x, int y) { return ((uint32_t)(y & 0xFFFF) << 16) | (uint32_t)(x & 0xFFFF); }
 
 /* THE LOCK (gpu-rect-mix6's): Timer 0 read once; d = phase - count, a line more if negative; then d cycles to the cycle. */
@@ -101,7 +125,7 @@ static uint32_t xy(int x, int y) { return ((uint32_t)(y & 0xFFFF) << 16) | (uint
 #define END_D  "beqz %[n], 3f\n" "nop\n" "4:\n" "addiu %[n], %[n], -1\n" "bnez %[n], 4b\n" "nop\n" "3:\n" "jr $t1\n" "nop\n" "nop\n" "nop\n" "nop\n" "2:\n" "lw %[st], 0x1814($t0)\n" "nop\n"
 #define END_C  "lhu %[st], 0x1100($t0)\n" "nop\n" "2:\n"
 #define DEFPROBE(name, PST, TST, END) \
-static uint32_t name(const uint32_t* p, const uint32_t* w, uint32_t phi, uint32_t n, uint32_t k, uint32_t g) { \
+static TIMEDF uint32_t name(const uint32_t* p, const uint32_t* w, uint32_t phi, uint32_t n, uint32_t k, uint32_t g) { \
     uint32_t st; \
     __asm__ volatile( \
         ".set noreorder\n" "la $t1, 2f\n" "sll $t2, %[k], 2\n" "subu $t1, $t1, $t2\n" \
@@ -118,7 +142,7 @@ DEFPROBE(pr5T,  P_FIVE, T_NINE, END_D) DEFPROBE(ca5T,  P_FIVE, T_NINE, END_C)
 DEFPROBE(pr9,   P_NINE, T_NONE, END_D) DEFPROBE(ca9,   P_NINE, T_NONE, END_C)
 DEFPROBE(pr5,   P_FIVE, T_NONE, END_D) DEFPROBE(ca5,   P_FIVE, T_NONE, END_C)
 DEFPROBE(prDma, P_DMA,  T_NONE, END_D) DEFPROBE(caDma, P_DMA,  T_NONE, END_C)
-static uint32_t lockRead(uint32_t phi) {
+static TIMED uint32_t lockRead(uint32_t phi) {
     uint32_t c;
     __asm__ volatile(LOCK "lhu %[c], 0x1100($t0)\n" "nop\n" ".set reorder\n" : [c] "=&r"(c) : [phi] "r"(phi) : "t0", "t3", "t4", "t5", "t6", "memory");
     return c;
@@ -202,11 +226,11 @@ static void defs() {
 }
 /* the DMA2 list of a dma row: two packets of nine words */
 static uint32_t LIST[20];
-static void listOf(const Shape& s) {
+static TIMED void listOf(const Shape& s) {
     LIST[0] = 0x09000000u | ((uint32_t)&LIST[10] & 0x00FFFFFFu); for (int i = 0; i < 9; i++) LIST[1 + i] = s.p[i];
     LIST[10] = 0x09FFFFFFu; for (int i = 0; i < 9; i++) LIST[11 + i] = s.t[i];
 }
-static uint32_t probe(const Shape& s, uint32_t phi, uint32_t n, uint32_t k) {
+static TIMED uint32_t probe(const Shape& s, uint32_t phi, uint32_t n, uint32_t k) {
     if (s.dma) return prDma(s.p, s.t, phi, n, k, 0);
     switch (s.pk) {
         case PN: return prT(s.p, s.t, phi, n, k, 0);
@@ -216,7 +240,7 @@ static uint32_t probe(const Shape& s, uint32_t phi, uint32_t n, uint32_t k) {
         default: return pr9T(s.p, s.t, phi, n, k, s.gap);
     }
 }
-static uint32_t cal(const Shape& s) {
+static TIMED uint32_t cal(const Shape& s) {
     if (s.dma) return caDma(s.p, s.t, 500, 0, 0, 0);          /* at start 500: start 0 sits on the lock's wrap */
     switch (s.pk) {
         case PN: return caT(s.p, s.t, 500, 0, 0, 0);
@@ -227,21 +251,21 @@ static uint32_t cal(const Shape& s) {
     }
 }
 /* before a probe: GP0(01h) - the texel cache and the CLUT empty - then, warm rows, T's twin above it, done before the probe */
-static void prime(const Shape& s) {
+static TIMED void prime(const Shape& s) {
     waitReady();
     write32(GP0, 0x01000000u);
     waitReady();
     if (s.warm) { for (int i = 0; i < 9; i++) write32(GP0, s.pre[i]); waitReady(); }
     if (s.dma) { write32(D2_MADR, (uint32_t)&LIST[0] & 0x00FFFFFFu); write32(D2_BCR, 0); }
 }
-static void sync(int blank) {
+static TIMED void sync(int blank) {
     waitReady();
     write32(I_STAT, ~1u);
     { const uint32_t t0 = now(); while (!(read32(I_STAT) & 1u) && now() - t0 < 2000000u) {} }
     { const uint32_t t0 = now(); const uint32_t w = blank ? 20000u : 80000u; while (now() - t0 < w) {} }
 }
 static const uint32_t MAXD = 32767;
-static uint32_t searchIn(const Shape& s, uint32_t phi, uint32_t lo, uint32_t hi, uint32_t mask) {
+static TIMED uint32_t searchIn(const Shape& s, uint32_t phi, uint32_t lo, uint32_t hi, uint32_t mask) {
     while (lo < hi) {
         const uint32_t mid = (lo + hi) / 2, n = mid / 3, k = mid - 3 * n;
         prime(s);
@@ -253,7 +277,7 @@ static uint32_t searchIn(const Shape& s, uint32_t phi, uint32_t lo, uint32_t hi,
 }
 /* about the row's first value when there is one (512 cycles: 9 probes), the whole range when the answer is at that bracket's edge.
  * A dma row is searched from 48: before the list's first word is in, the GPU reads idle. */
-static uint32_t search(const Shape& s, uint32_t phi, uint32_t base, uint32_t mask) {
+static TIMED uint32_t search(const Shape& s, uint32_t phi, uint32_t base, uint32_t mask) {
     const uint32_t floor = s.dma ? 48 : 0;
     if (base) {
         const uint32_t lo = base > 200 + floor ? base - 200 : floor, hi = lo + 512;
@@ -267,12 +291,32 @@ static uint16_t rv[MAXS][NJ];
 static uint16_t rb[MAXS][4];
 static uint16_t cv[MAXS][3];
 static uint16_t lk[6][4];
+#ifdef PACK
+/* the row loop inside the block too: main's own loop would sit between a warm-up call and the timed one, outside it */
+static TIMED void rowRun(int i) {
+    if (S[i].dma) listOf(S[i]);
+    prime(S[i]); sync(S[i].blank); probe(S[i], 0, 3000, 0); waitReady(); prime(S[i]); sync(S[i].blank); probe(S[i], 0, 3000, 0); waitReady();   /* the code warm */
+    cal(S[i]); waitReady();                                                                                                        /* and the cal's */
+    for (int t = 0; t < 3; t++) { prime(S[i]); sync(S[i].blank); cv[i][t] = (uint16_t)cal(S[i]); waitReady(); }
+    prime(S[i]); sync(S[i].blank); probe(S[i], 0, 3000, 0); waitReady(); prime(S[i]); sync(S[i].blank); probe(S[i], 0, 3000, 0); waitReady();   /* the probe's lines back */
+    uint32_t base = 0;
+    for (int j = 0; j < NJ; j++) { const uint32_t x = search(S[i], STEP * (uint32_t)j, base, 0x04000000u); rv[i][j] = (uint16_t)x; if (!base || x < base) base = x; }
+    if (S[i].both) { base = 0; for (int j = 0; j < 4; j++) { const uint32_t x = search(S[i], STEP * (uint32_t)(j * (NJ / 4)), base, 0x10000000u); rb[i][j] = (uint16_t)x; if (!base || x < base) base = x; } }
+}
+static TIMED void rowsRun() { for (int i = 0; i < NS; i++) rowRun(i); }
+static uint32_t tqPos() {      /* the twelve timed functions' cache positions, ORed: 0 when every one starts a 4 KB page */
+    return ((uint32_t)&prT | (uint32_t)&caT | (uint32_t)&pr9T | (uint32_t)&ca9T | (uint32_t)&pr5T | (uint32_t)&ca5T | (uint32_t)&pr9 | (uint32_t)&ca9 | (uint32_t)&pr5 | (uint32_t)&ca5 | (uint32_t)&prDma | (uint32_t)&caDma) & 0xFFFu;
+}
+#endif
 int main() {
     printf("\n" TEST_NAME "\n");
     printf("HRES %d (GP1(08h): 1 = 320, 2 = 512) x 240; the lock wraps at " LOCK_LINE_S "; G %d / %d / %d / %d turns (4, 8, 15 bits, flat).\n", HRES, GAP4, GAP8, GAP15, GAPF);
     printf("After GP0(01h): the polygon before (P), G turns of a 3-cycle loop, the quad T (2Ch) back to back, D cycles, one GPUSTAT\n");
     printf("read: the first D behind the last word with bit 26 set, at %d start points %u cycles apart - the start locked to Timer 0.\n", NJ, (unsigned)STEP);
     printf("No assertions.\n\n");
+#ifdef PACK
+    printf("PACK: the helpers from %08x (cache position 200h on); the twelve timed functions' positions ORed: %03xh (000h = each starts a 4 KB page).\n", (unsigned)(uint32_t)tq_timed_start, (unsigned)tqPos());
+#endif
     defs();
     EnterCriticalSection();
     const uint16_t m2 = read16(T2_MODE), m0 = read16(T0_MODE);
@@ -303,7 +347,12 @@ int main() {
     write32(GP1, 0x04000002u);                                                                            /* DMA direction 2, as games leave it */
     static const uint16_t LP[6] = { 0, 500, 1001, 1502, 2003, 2136 };
     for (int p = 0; p < 6; p++) { sync(0); lockRead(LP[p]); sync(0); lockRead(LP[p]); for (int t = 0; t < 4; t++) { sync(0); lk[p][t] = (uint16_t)lockRead(LP[p]); } }
+#ifdef PACK
+    rowsRun();
+    for (int i = 0; i < 0; i++) {
+#else
     for (int i = 0; i < NS; i++) {
+#endif
         if (S[i].dma) listOf(S[i]);
         prime(S[i]); sync(S[i].blank); probe(S[i], 0, 3000, 0); waitReady(); prime(S[i]); sync(S[i].blank); probe(S[i], 0, 3000, 0); waitReady();   /* the code warm */
         for (int t = 0; t < 3; t++) { prime(S[i]); sync(S[i].blank); cv[i][t] = (uint16_t)cal(S[i]); waitReady(); }

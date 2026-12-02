@@ -1,0 +1,58 @@
+
+io/io-wq-read1
+The start locked to Timer 0 at count 500 (the lock alone reads 520), then jr / nop, the last N of nine stores a cycle
+apart and a Timer 0 read: A at once, B behind jr / nop and K more nops. Targets: GP0 with a NOP word, GP0 with a textured
+quad's nine words (after GP0(01h)), Timer 1's target register. No assertions.
+PACK: the timed section starts at 80011000 (a 4 KB boundary; nm on the ELF: it ends before the next).
+
+lock  500 : 525 520 520
+lock 1001 : 1021 1021 1021
+lock 1502 : 1522 1522 1522
+lock 2003 : 2023 2023 2023
+A gp0 nop   N 0 : 522 522 522
+A gp0 nop   N 1 : 524 524 524
+A gp0 nop   N 2 : 525 525 525
+A gp0 nop   N 3 : 526 526 526
+A gp0 nop   N 4 : 527 527 527
+A gp0 nop   N 5 : 528 528 528
+A gp0 nop   N 6 : 529 529 529
+A gp0 nop   N 7 : 530 530 530
+A gp0 nop   N 8 : 531 531 531
+A gp0 nop   N 9 : 532 532 532
+A gp0 nop   N 9 at 1001 : 1033 1033 1033
+A gp0 nop   N 9 at 1502 : 1534 1534 1534
+A gp0 quad  N 9 : 532 532 532
+A gp0 quad  N 9 at 1001 : 1033 1033 1033
+A gp0 quad  N 9 at 1502 : 1534 1534 1534
+A t1 target N 0 : 522 522 522
+A t1 target N 1 : 524 524 524
+A t1 target N 2 : 525 525 525
+A t1 target N 3 : 526 526 526
+A t1 target N 4 : 527 527 527
+A t1 target N 5 : 529 529 529
+A t1 target N 6 : 531 531 531
+A t1 target N 7 : 533 533 533
+A t1 target N 8 : 535 535 535
+A t1 target N 9 : 537 537 537
+A t1 target N 9 at 1001 : 1038 1038 1038
+A t1 target N 9 at 1502 : 1539 1539 1539
+B gp0 nop   N 1 K 0..8 : 525 526 527 528 529 530 531 532 533 ; second reads that differ 0
+B gp0 nop   N 1 again    : 525 526 527 528 529 530 531 532 533
+B gp0 nop   N 2 K 0..8 : 526 527 528 529 530 531 532 533 534 ; second reads that differ 0
+B gp0 nop   N 2 again    : 526 527 528 529 530 531 532 533 534
+B gp0 nop   N 4 K 0..8 : 528 529 530 531 532 533 534 535 536 ; second reads that differ 0
+B gp0 nop   N 4 again    : 528 529 530 531 532 533 534 535 536
+B gp0 nop   N 9 K 0..8 : 533 534 535 536 537 538 539 540 541 ; second reads that differ 0
+B gp0 nop   N 9 again    : 533 534 535 536 537 538 539 540 541
+B gp0 quad  N 9 K 0..8 : 533 534 535 536 537 538 539 540 541 ; second reads that differ 0
+B gp0 quad  N 9 again    : 533 534 535 536 537 538 539 540 541
+B t1 target N 1 K 0..8 : 525 526 527 528 529 530 531 532 533 ; second reads that differ 0
+B t1 target N 1 again    : 525 526 527 528 529 530 531 532 533
+B t1 target N 2 K 0..8 : 526 527 528 529 530 531 532 533 534 ; second reads that differ 0
+B t1 target N 2 again    : 526 527 528 529 530 531 532 533 534
+B t1 target N 4 K 0..8 : 528 529 530 531 532 533 534 535 536 ; second reads that differ 0
+B t1 target N 4 again    : 528 529 530 531 532 533 534 535 536
+B t1 target N 9 K 0..8 : 537 537 537 538 539 540 541 542 543 ; second reads that differ 0
+B t1 target N 9 again    : 537 537 537 538 539 540 541 542 543
+
+io/io-wq-read1: Done.

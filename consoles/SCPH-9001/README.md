@@ -197,6 +197,14 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-02-cold-iowritewait11randp2551r2try1](2026-12-02-cold-iowritewait11randp2551r2try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait11randp631r1try1](2026-12-02-cold-iowritewait11randp631r1try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait11randp631r2try1](2026-12-02-cold-iowritewait11randp631r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp1271r1try1](2026-12-02-cold-iowritewait12randp1271r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp1271r2try1](2026-12-02-cold-iowritewait12randp1271r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp1911r1try1](2026-12-02-cold-iowritewait12randp1911r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp1911r2try1](2026-12-02-cold-iowritewait12randp1911r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp2551r1try1](2026-12-02-cold-iowritewait12randp2551r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp2551r2try1](2026-12-02-cold-iowritewait12randp2551r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp631r1try1](2026-12-02-cold-iowritewait12randp631r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait12randp631r2try1](2026-12-02-cold-iowritewait12randp631r2try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait8p1271r1try1](2026-12-02-cold-iowritewait8p1271r1try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait8p1271r2try1](2026-12-02-cold-iowritewait8p1271r2try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait8p1272r1try1](2026-12-02-cold-iowritewait8p1272r1try1/) | 3 | 0 |
