@@ -536,6 +536,14 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-01-rectmix5](2026-12-01-rectmix5/) | 3 | 0 |
 | [2026-12-01-rectmix6](2026-12-01-rectmix6/) | 3 | 0 |
 | [2026-12-02-cold-iobit6andtherefreshprobesonthe5501-u2oneprogrammainscheck](2026-12-02-cold-iobit6andtherefreshprobesonthe5501-u2oneprogrammainscheck/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp1271r1try1](2026-12-02-cold-iowritewait11randp1271r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp1271r2try1](2026-12-02-cold-iowritewait11randp1271r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp1911r1try1](2026-12-02-cold-iowritewait11randp1911r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp1911r2try1](2026-12-02-cold-iowritewait11randp1911r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp2551r1try1](2026-12-02-cold-iowritewait11randp2551r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp2551r2try1](2026-12-02-cold-iowritewait11randp2551r2try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp631r1try1](2026-12-02-cold-iowritewait11randp631r1try1/) | 3 | 0 |
+| [2026-12-02-cold-iowritewait11randp631r2try1](2026-12-02-cold-iowritewait11randp631r2try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait8p1271r1try1](2026-12-02-cold-iowritewait8p1271r1try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait8p1271r2try1](2026-12-02-cold-iowritewait8p1271r2try1/) | 3 | 0 |
 | [2026-12-02-cold-iowritewait8p1272r1try1](2026-12-02-cold-iowritewait8p1272r1try1/) | 3 | 0 |
