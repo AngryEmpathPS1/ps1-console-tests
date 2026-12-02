@@ -205,6 +205,39 @@ static void palone(int depth, int blank) {      /* P itself, timed: the textured
     for (int i = 0; i < 9; i++) s.t[i] = s.pre[i] = 0;
     sprintf(s.name, "P alone %s %s", depth < 0 ? "flat 64x96" : depth == 2 ? "15 32x48" : depth ? " 8 32x48" : " 4 32x48", blank ? "blank" : "shown");
 }
+#ifdef ONE
+/* ONE (hwtests/gpu-tex-one1, 2026-12-02): ONE textured quad after GP0(01h), a factor at a time from the base 4-bit 32 x 16 - rows,
+ * width, depth, minified, warm (its twin drawn first), and its words a load apart instead of back to back ("spaced": pair1's
+ * P-alone form). No pair, no gap. The rows marked hb are held back for the model that comes after. */
+static void spaced(int depth, int w, int h, int blank) {
+    if (NS >= MAXS) return;
+    Shape& s = S[NS++]; s.pk = (uint8_t)PALONE; s.blank = (uint8_t)blank; s.dma = 0; s.warm = 0; s.hb = 0; s.gap = 0; s.both = 1;
+    tq(s.p, depth, 16, 16, w, h, 0, 128, 128, w, 0, 0);
+    for (int i = 0; i < 9; i++) s.t[i] = s.pre[i] = 0;
+    sprintf(s.name, "S%s %2dx%-2d spaced %s", DN(depth), w, h, blank ? "blank" : "shown");
+}
+static void defs() {
+    for (int b = 1; b >= 0; b--) {
+        /* rows: one, and the first few */
+        row(0, 32, 1, 0, 32, PN, b); row(0, 32, 2, 0, 32, PN, b); row(0, 32, 3, 0, 32, PN, b); row(0, 32, 4, 0, 32, PN, b);
+        row(0, 32, 8, 0, 32, PN, b); row(0, 32, 16, 0, 32, PN, b); row(0, 32, 32, 0, 32, PN, b); row(0, 32, 64, 0, 32, PN, b);
+        /* width */
+        row(0, 8, 16, 0, 8, PN, b); row(0, 16, 16, 0, 16, PN, b); row(0, 64, 16, 0, 64, PN, b); row(0, 128, 16, 0, 128, PN, b);
+        /* depth */
+        row(1, 32, 16, 0, 32, PN, b); row(2, 32, 16, 0, 32, PN, b); row(1, 32, 64, 0, 32, PN, b); row(2, 32, 64, 0, 32, PN, b);
+        /* minified: a texel every two pixels' worth */
+        row(0, 32, 16, 0, 64, PN, b); row(2, 32, 16, 0, 64, PN, b);
+        /* warm: the same quad drawn first, above */
+        row(0, 32, 16, 0, 32, PN, b, 0, 1); row(2, 32, 16, 0, 32, PN, b, 0, 1); row(0, 32, 64, 0, 32, PN, b, 0, 1);
+        /* the words a load apart */
+        spaced(0, 32, 16, b); spaced(0, 32, 48, b); spaced(2, 32, 48, b);
+        /* the flat quad, for the CPU side */
+        palone(-1, b);
+        /* held back */
+        row(1, 48, 24, 0, 48, PN, b, 0, 0, 0, 1); row(2, 16, 48, 0, 16, PN, b, 0, 0, 0, 1); row(0, 24, 40, 6, 24, PN, b, 0, 0, 0, 1); row(1, 40, 12, 0, 80, PN, b, 0, 1, 0, 1);
+    }
+}
+#else
 static void defs() {
     for (int b = 1; b >= 0; b--) {
         /* A: the polygon before, T = 4-bit 32 x 16 */
@@ -224,6 +257,7 @@ static void defs() {
         row(0, 32, 16, 0, 32, PSAME, b, 0, 0, 1); row(0, 32, 16, 0, 32, PTEXL, b, 0, 0, 1);
     }
 }
+#endif
 /* the DMA2 list of a dma row: two packets of nine words */
 static uint32_t LIST[20];
 static TIMED void listOf(const Shape& s) {

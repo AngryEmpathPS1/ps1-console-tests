@@ -48,8 +48,21 @@
   on <Port + 2> alone (kept, up to 1 MB, until one connects: in STIM mode the Pico sends nothing of the console's), that client's
   bytes go to the Pico, and the data client's bytes are dropped (they would read as STIM commands) - so a test running on the
   console keeps its data client and only sees silence for the window. Outside STIM mode <Port + 2> takes nothing.
+
+  WHO CONNECTED (2026-12-02, the enforced-reservation plan, main's (a)-(c): admission by PROCESS, LOG mode for a day first): with
+  -Admit log every connection to <Port> (and the fan-out's, <Port + 1>'s rate word and <Port + 2>'s STIM channel) is looked up in
+  Windows' TCP table (GetExtendedTcpTable: the row whose local port is the client's), and the client's process is followed up its
+  parents (NtQueryInformationProcess: the parent, the command line; a parent created after its child is a reused number and ends
+  the walk). One JSON line a connection goes to <lines dir>/<Port>-clients.jsonl: when, the channel, the pid, the chain (pid, exe,
+  command line, up to 8), the verdict ENFORCE would give - "queue" (a parent is `consolequeue.js watch`), "hold" (console-queue/
+  HOLD-<Port> exists, its text kept), "open" (console-queue/grants/OPEN exists) or "would-refuse" - and the look-up's own ms.
+  Nothing is refused in log mode: the connection is served exactly as before, the look-up done after the accept. THE MODE comes
+  from console-queue/grants/MODE ("log"; absent or anything else = off), read at each connection, so the running bridges change
+  mode without a restart - their loops' command lines never change (tools/bridges.ps1); -Admit log / off overrides the file (tests).
+  tools/bridgeclients.js reads the files (the day's would-refuse list by tool). -LinesDir moves the lines folder (tests:
+  experiments/bridgeadmittest.js).
 #>
-param([string]$Com = 'COM3', [int]$Baud = 115200, [int]$Port = 3335, [switch]$FanOut)
+param([string]$Com = 'COM3', [int]$Baud = 115200, [int]$Port = 3335, [switch]$FanOut, [ValidateSet('auto', 'off', 'log')][string]$Admit = 'auto', [string]$LinesDir = '')
 
 $src = @"
 using System;
@@ -58,6 +71,93 @@ using System.IO.Ports;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
+
+public static class Who {   // WHO CONNECTED (header)
+  [System.Runtime.InteropServices.DllImport("iphlpapi.dll")] static extern uint GetExtendedTcpTable(IntPtr t, ref int len, bool sort, int af, int cls, uint r);
+  [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
+  [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+  [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern bool GetProcessTimes(IntPtr h, out long c, out long e, out long k, out long u);
+  [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr h, int f, System.Text.StringBuilder s, ref int n);
+  [System.Runtime.InteropServices.DllImport("ntdll.dll")] static extern int NtQueryInformationProcess(IntPtr h, int cls, IntPtr buf, int len, out int ret);
+  const uint QUERY_LIMITED = 0x1000;
+  static int Net16(uint v) { return (int)(((v & 0xFF) << 8) | ((v >> 8) & 0xFF)); }
+  /* the pid that owns the 127.0.0.1 connection whose local port is the client's ephemeral port and whose remote port is ours */
+  public static int PidOf(int clientPort, int ourPort) {
+    int len = 0; GetExtendedTcpTable(IntPtr.Zero, ref len, false, 2, 5, 0);
+    for (int tries = 0; tries < 3; tries++) {
+      len += 4096; IntPtr buf = System.Runtime.InteropServices.Marshal.AllocHGlobal(len);
+      try {
+        if (GetExtendedTcpTable(buf, ref len, false, 2, 5, 0) != 0) continue;
+        int n = System.Runtime.InteropServices.Marshal.ReadInt32(buf);
+        for (int i = 0; i < n; i++) {
+          IntPtr row = IntPtr.Add(buf, 4 + i * 24);
+          int lp = Net16((uint)System.Runtime.InteropServices.Marshal.ReadInt32(row, 8)), rp = Net16((uint)System.Runtime.InteropServices.Marshal.ReadInt32(row, 16));
+          if (lp == clientPort && rp == ourPort) return System.Runtime.InteropServices.Marshal.ReadInt32(row, 20);
+        }
+        return -1;
+      } finally { System.Runtime.InteropServices.Marshal.FreeHGlobal(buf); }
+    }
+    return -1;
+  }
+  static string CmdLine(IntPtr h) {
+    int need; IntPtr b = System.Runtime.InteropServices.Marshal.AllocHGlobal(16);
+    try { NtQueryInformationProcess(h, 60, b, 16, out need); } finally { System.Runtime.InteropServices.Marshal.FreeHGlobal(b); }
+    if (need <= 0 || need > (1 << 20)) return null;
+    b = System.Runtime.InteropServices.Marshal.AllocHGlobal(need);
+    try {
+      if (NtQueryInformationProcess(h, 60, b, need, out need) != 0) return null;
+      int l = System.Runtime.InteropServices.Marshal.ReadInt16(b) & 0xFFFF; IntPtr p = System.Runtime.InteropServices.Marshal.ReadIntPtr(b, IntPtr.Size);
+      return System.Runtime.InteropServices.Marshal.PtrToStringUni(p, l / 2);
+    } finally { System.Runtime.InteropServices.Marshal.FreeHGlobal(b); }
+  }
+  /* pid, exe, command line, then its parent's ... up to 8; a parent created after its child is another program on a reused number */
+  public static System.Collections.Generic.List<string[]> Chain(int pid) {
+    var list = new System.Collections.Generic.List<string[]>(); long childMade = long.MaxValue;
+    for (int depth = 0; depth < 8 && pid > 4; depth++) {
+      IntPtr h = OpenProcess(QUERY_LIMITED, false, pid);
+      if (h == IntPtr.Zero) { list.Add(new string[] { pid.ToString(), "?", null }); break; }
+      try {
+        long made, e, k, u; GetProcessTimes(h, out made, out e, out k, out u);
+        if (made > childMade) break;
+        var sb = new System.Text.StringBuilder(1024); int sz = sb.Capacity; string exe = QueryFullProcessImageName(h, 0, sb, ref sz) ? Path.GetFileName(sb.ToString()) : "?";
+        list.Add(new string[] { pid.ToString(), exe, CmdLine(h) });
+        IntPtr pbi = System.Runtime.InteropServices.Marshal.AllocHGlobal(6 * IntPtr.Size); int got;
+        try { if (NtQueryInformationProcess(h, 0, pbi, 6 * IntPtr.Size, out got) != 0) break; pid = (int)System.Runtime.InteropServices.Marshal.ReadIntPtr(pbi, 5 * IntPtr.Size).ToInt64(); }
+        finally { System.Runtime.InteropServices.Marshal.FreeHGlobal(pbi); }
+        childMade = made;
+      } finally { CloseHandle(h); }
+    }
+    return list;
+  }
+  public static string Esc(string s) {
+    if (s == null) return "null";
+    var b = new System.Text.StringBuilder("\""); foreach (char ch in s) { if (ch == '"' || ch == '\\') b.Append('\\').Append(ch); else if (ch < ' ') b.Append("\\u").Append(((int)ch).ToString("x4")); else b.Append(ch); }
+    return b.Append('"').ToString();
+  }
+  public static string mode = "off", dir = null, qdir = null; static readonly object fileGate = new object();
+  /* one connection, looked up and written (log mode: served whatever it says) */
+  public static void Seen(TcpClient c, int port, string ch) {
+    if (dir == null) return;
+    var sw = System.Diagnostics.Stopwatch.StartNew(); string line;
+    string m = mode;
+    if (m == "auto") { try { m = File.ReadAllText(Path.Combine(Path.Combine(qdir, "grants"), "MODE")).Trim(); } catch { m = "off"; } }   // THE MODE (header)
+    if (m != "log") return;
+    try {
+      int cport = ((IPEndPoint)c.Client.RemoteEndPoint).Port, pid = PidOf(cport, ((IPEndPoint)c.Client.LocalEndPoint).Port);
+      var chain = pid > 0 ? Chain(pid) : new System.Collections.Generic.List<string[]>();
+      string verdict = "would-refuse", hold = null;
+      foreach (var p in chain) if (p[2] != null && System.Text.RegularExpressions.Regex.IsMatch(p[2], "consolequeue\\.js\"?\\s+watch")) verdict = "queue";
+      string hf = Path.Combine(qdir, "HOLD-" + port);
+      if (verdict != "queue" && File.Exists(hf)) { verdict = "hold"; try { hold = File.ReadAllText(hf); if (hold.Length > 300) hold = hold.Substring(0, 300); } catch { } }
+      if (verdict == "would-refuse" && File.Exists(Path.Combine(Path.Combine(qdir, "grants"), "OPEN"))) verdict = "open";
+      var cs = new System.Text.StringBuilder("[");
+      for (int i = 0; i < chain.Count; i++) cs.Append(i > 0 ? ", " : "").Append("{\"pid\": " + chain[i][0] + ", \"exe\": " + Esc(chain[i][1]) + ", \"cmd\": " + Esc(chain[i][2]) + "}");
+      line = "{\"t\": \"" + DateTime.UtcNow.ToString("o") + "\", \"port\": " + port + ", \"ch\": \"" + ch + "\", \"pid\": " + pid + ", \"verdict\": \"" + verdict + "\""
+        + (hold != null ? ", \"hold\": " + Esc(hold) : "") + ", \"chain\": " + cs.Append("]") + ", \"ms\": " + sw.Elapsed.TotalMilliseconds.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + "}\n";
+    } catch (Exception e) { line = "{\"t\": \"" + DateTime.UtcNow.ToString("o") + "\", \"port\": " + port + ", \"ch\": \"" + ch + "\", \"error\": " + Esc(e.Message) + "}\n"; }
+    lock (fileGate) { try { File.AppendAllText(Path.Combine(dir, port + "-clients.jsonl"), line); } catch { } }
+  }
+}
 
 public static class PsxSerialBridge {
   static readonly object gate = new object();
@@ -178,6 +278,7 @@ public static class PsxSerialBridge {
       var trater = new Thread(() => {
         while (true) {
           using (var c = trates.AcceptTcpClient()) {
+            Who.Seen(c, port, "rate");
             var ns = c.GetStream(); var b = new byte[16]; int n = ns.Read(b, 0, b.Length);
             try { RateWord(int.Parse(System.Text.Encoding.ASCII.GetString(b, 0, n))); ns.WriteByte(1); } catch { ns.WriteByte(0); }
           }
@@ -200,6 +301,7 @@ public static class PsxSerialBridge {
       var rater = new Thread(() => {
         while (true) {
           using (var c = rates.AcceptTcpClient()) {
+            Who.Seen(c, port, "rate");
             var ns = c.GetStream();
             var b = new byte[16];
             int n = ns.Read(b, 0, b.Length);
@@ -233,6 +335,7 @@ public static class PsxSerialBridge {
       var st = new Thread(() => {
         while (true) {
           var c = sl.AcceptTcpClient(); c.NoDelay = true; var ns = c.GetStream();
+          Who.Seen(c, port, "stim");
           lock (gate) { if (stimBacklog.Length > 0) { try { ns.Write(stimBacklog.GetBuffer(), 0, (int)stimBacklog.Length); } catch { } stimBacklog.SetLength(0); } stimClient = ns; }
           var sb = new byte[65536];
           try { int n; while ((n = ns.Read(sb, 0, sb.Length)) > 0) { if (!stimMode) continue; lock (devGate) { dev.Write(sb, 0, n); } Interlocked.Add(ref outBytes, n); Interlocked.Exchange(ref lastOutTicks, DateTime.UtcNow.Ticks); } } catch { }
@@ -276,6 +379,7 @@ public static class PsxSerialBridge {
       var fc = listener.AcceptTcpClient();
       fc.NoDelay = true;
       var fns = fc.GetStream();
+      Who.Seen(fc, port, "fan");
       lock (gate) {
         if (clients.Count == 0 && backlog.Length > 0) { try { fns.Write(backlog.GetBuffer(), 0, (int)backlog.Length); } catch { } backlog.SetLength(0); }
         clients.Add(fns);
@@ -299,6 +403,7 @@ public static class PsxSerialBridge {
       var c = listener.AcceptTcpClient();
       c.NoDelay = true;
       var ns = c.GetStream();
+      Who.Seen(c, port, "data");
       lock (gate) {
         if (backlog.Length > 0) { try { ns.Write(backlog.GetBuffer(), 0, (int)backlog.Length); } catch { } backlog.SetLength(0); }
         client = ns;
@@ -320,4 +425,7 @@ public static class PsxSerialBridge {
 "@
 
 Add-Type -TypeDefinition $src -ReferencedAssemblies System
-[PsxSerialBridge]::Run($Com, $Baud, $Port, (Join-Path (Split-Path -Parent $PSScriptRoot) 'console-queue\lines'), $FanOut.IsPresent)
+$lines = if ($LinesDir) { $LinesDir } else { Join-Path (Split-Path -Parent $PSScriptRoot) 'console-queue\lines' }
+[Who]::mode = $Admit; [Who]::dir = $lines; [Who]::qdir = Split-Path -Parent $lines
+if ($Admit -eq 'log') { Write-Host "serialbridge: -Admit log - each client's process to $lines\$Port-clients.jsonl" }
+[PsxSerialBridge]::Run($Com, $Baud, $Port, $lines, $FanOut.IsPresent)
