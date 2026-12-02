@@ -1,3 +1,5 @@
+PREDICTED before any console run (2026-12-02): hwtests/io-wq-read1 in the emulator as the SCPH-5501 (scph5501.bin, --lock=0 --raw) on v0.377.393 (scratch/_cores/chain-3e86a1136b), two runs the same byte for byte. The reading rule and what each outcome would mean: experiments/gpureach/wq-forecast/README.md.
+
 
 io/io-wq-read1
 The start locked to Timer 0 at count 500 (the lock alone reads 520), then jr / nop, the last N of nine stores a cycle
@@ -5,7 +7,8 @@ apart and a Timer 0 read: A at once, B behind jr / nop and K more nops. Targets:
 quad's nine words (after GP0(01h)), Timer 1's target register. No assertions.
 PACK: the timed section starts at 80011000 (a 4 KB boundary; nm on the ELF: it ends before the next).
 
-lock  500 : 525 520 520
+lock    0 : 21 20 21
+lock  500 : 520 520 520
 lock 1001 : 1021 1021 1021
 lock 1502 : 1522 1522 1522
 lock 2003 : 2023 2023 2023
