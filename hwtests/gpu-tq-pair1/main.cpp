@@ -298,7 +298,16 @@ static void defs() {
  * check rows, split here in the source before any console value exists. */
 /* SHOWN2 (hwtests/gpu-tex-shown2, 2026-12-02): another seed, and ONLY palettised quads after GP0(01h) - the rows a rule for the CLUT's
  * load can move (C2) - 32 of them, 4 and 8 bits, about half marked hb by the seed; no flat rows. */
-#ifdef SHOWN2
+/* SHOWN4 (hwtests/gpu-tex-shown4, 2026-12-03): SHOWN3 from a fourth seed - fresh rows for tq8models.js W7. */
+#ifdef SHOWN4
+#define SH_SEED 0x5EED0C04u
+#define SH_NT 40
+#define SH_NF 40
+#elif defined(SHOWN3)
+#define SH_SEED 0x5EED0C03u
+#define SH_NT 40
+#define SH_NF 40
+#elif defined(SHOWN2)
 #define SH_SEED 0x5EED0C02u
 #define SH_NT 32
 #define SH_NF 32
@@ -311,6 +320,23 @@ static uint32_t sd = SH_SEED;
 static uint32_t rnd() { sd = sd * 1664525u + 1013904223u; return sd >> 8; }
 static int dup() { for (int i = 0; i < NS - 1; i++) { const char* a = S[i].name; const char* b = S[NS - 1].name; int j = 0; while (a[j] && a[j] == b[j]) j++; if (!a[j] && !b[j]) return 1; } return 0; }
 static void defs() {
+#ifdef SHOWN3
+    /* SHOWN3 (hwtests/gpu-tex-shown3, 2026-12-03): 40 WARM 4-bit shapes on shown lines, every texel cached (behind its twin; 8-64 wide,
+     * 1-32 rows, so no texel line is used twice) - about half quads, half single triangles (GP0(24h), two NOP words first) -
+     * and about half marked hb by the seed. The rows the write walk (tq7models.js W5) can move. */
+    while (NS < SH_NT) {
+        const int w = 8 + 8 * (int)(rnd() % 8), h = 1 + (int)(rnd() % 32), tr = (int)(rnd() & 1), hb = (int)(rnd() & 1);
+        row(0, w, h, 0, w, PN, 0, 0, 1, 0, 0);
+        Shape& s = S[NS - 1];
+        if (tr) {
+            for (int z = 0; z < 2; z++) { uint32_t* d = z ? s.pre : s.t; const int x = 192, y = z ? 16 : 128;
+                d[0] = 0; d[1] = 0; d[2] = 0x24808080u; d[3] = xy(x, y); d[4] = (clutOf(0) << 16); d[5] = xy(x + w, y); d[6] = (tpageOf(0, 0) << 16) | (uint32_t)w; d[7] = xy(x, y + h); d[8] = ((uint32_t)h << 8); }
+            sprintf(s.name, "R 4 %2dx%-2d tri warm shown", w, h);
+        }
+        if (hb) { s.hb = 1; int j = 0; while (s.name[j]) j++; s.name[j] = ' '; s.name[j + 1] = 'h'; s.name[j + 2] = 'b'; s.name[j + 3] = 0; }
+        if (dup()) NS--;
+    }
+#endif
     while (NS < SH_NT) {
 #ifdef SHOWN2
         const int depth = (int)(rnd() % 2), w = 8 + 8 * (int)(rnd() % 16), h = 1 + (int)(rnd() % 64), k = 0, mn = (rnd() % 5) == 0, hb = (int)(rnd() & 1);
