@@ -1,0 +1,11 @@
+gpu-over-clut1 on this emulator BEFORE any console ran it (2026-12-03): scratch/_cores/v0.377.395 as the SCPH-7001, --lock=0 --raw. This core models no CPU-fed overrun: the triangle draws with CLUT A at every k.
+
+
+gpu/gpu-over-clut1
+A 4-bit textured triangle (G 0: 24h-class raw, 7 words; G 1: gouraud-textured 34h, 9 words) stored by the CPU, GP0 NOPs to
+fill the ring, k cycles, then words on slots 0-2 pointing its CLUT at zeros: the pixel in its middle (7fff: CLUT A read first).
+
+G 0 : 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff
+G 1 : 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff 7fff
+
+gpu/gpu-over-clut1: Done.

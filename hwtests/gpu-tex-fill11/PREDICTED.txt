@@ -1,0 +1,61 @@
+gpu-tex-fill11 on this emulator BEFORE any console ran it (2026-12-03): scratch/_cores/v0.377.395, SCPH-5501 BIOS, --lock=0 --raw.
+
+
+gpu/gpu-tex-fill11
+A 15-bit triangle clipped to W x 32 from x 128, v 1:1, u 4, 2 or 4/3 texels a pixel (a fill every 1, 2 or 3 pixels) or u span 0 (base):
+its last four words stored back to back, D cycles, one GPUSTAT read: the first D with bit 26 set, fastest..slowest
+over eight start points in the blanking, the display one line tall. No assertions.
+
+variant          bit 26's D
+W 28 base         1088..1088 
+W 29 base         1120..1120 
+W 30 base         1152..1152 
+W 31 base         1184..1184 
+W 32 base         1216..1216 
+W 33 base         1248..1248 
+W 34 base         1280..1280 
+W 35 base         1312..1315 
+W 36 base         1344..1344 
+W 60 base         2115..2129 
+W 61 base         2147..2147 
+W 62 base         2179..2179 
+W 63 base         2211..2211 
+W 64 base         2243..2243 
+W 65 base         2275..2275 
+W 66 base         2307..2307 
+W 67 base         2339..2339 
+W 68 base         2371..2372 
+W 28 every 1      8538..8556 
+W 29 every 1      8826..8827 
+W 30 every 1      9145..9145 
+W 31 every 1      9433..9433 
+W 32 every 1      9721..9721 
+W 33 every 1     10009..10009
+W 34 every 1     10434..10449
+W 35 every 1     10722..10722
+W 36 every 1     11010..11010
+W 28 every 2      4380..4380 
+W 29 every 2      4924..4924 
+W 30 every 2      4987..4987 
+W 31 every 2      5531..5531 
+W 32 every 2      5563..5563 
+W 33 every 2      5857..5858 
+W 34 every 2      5883..5891 
+W 35 every 2      6280..6280 
+W 36 every 2      6312..6312 
+W 60 every 2     10388..10389
+W 61 every 2     10680..10681
+W 62 every 2     10743..10743
+W 63 every 2     11035..11035
+W 64 every 2     11067..11067
+W 65 every 2     11361..11361
+W 66 every 2     11388..11388
+W 67 every 2     11784..11791
+W 68 every 2     11816..11816
+W 30 every 3      2429..2429 
+W 31 every 3      2973..2973 
+W 32 every 3      3005..3005 
+W 33 every 3      3070..3070 
+W 34 every 3      3618..3618 
+
+gpu/gpu-tex-fill11: Done.

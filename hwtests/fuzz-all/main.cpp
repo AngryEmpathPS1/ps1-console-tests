@@ -546,6 +546,32 @@ int main() {
      * 44 noisy cold times split {1001, 5501-u2} / the rest, experiments/fuzz-all/oddone.js). Both are put back as found at the end. */
     DPCR = 0x08009899u | 0x08080888u;          /* channels 0, 1, 2, 4 and 6 on, at the Unirom consoles' priorities */
     CTX[112] = DPCR; CTX[113] = 0x00840000u;
+    /* THE DISPLAY AS ONE STATE WHATEVER BOOTED THIS ONE (2026-12-03, main's pick (c); the console fuzzer). The SCPH-7001 scoreboard's
+     * r1: case 900000-56 shrank to one GPUSTAT read, and GPUSTAT & 7FFFDFFFh read 40800012h on the 7001 booted through its GameShark
+     * (display off, 256 wide: the cart breaks at the shell's entry before any mode is set) against 40040012h on the emulator booted
+     * through Unirom (display on, 512 wide). batch-24602's GPUSTAT-reading cases split the same way: the Unirom 9001 / 7001 against
+     * the cart consoles and the emulator (experiments/fuzz-all/scoreboard/r1). So the cases start with the display off (GP1(03h) 1: no
+     * scan-out, so no display range or area can matter) and GP1(08h) at 256 x 240, no interlace - which also fixes Timer 0's dot clock
+     * - keeping only the PAL bit as found (the 7502). The GPU session's variants of 900003-62 parted the same with the display matched
+     * this way (scoreboard/r1, try-1796323048435). What was found is printed (DISP) and put back at the end. */
+    const uint32_t disp0 = GPUSTAT;
+    if (flags & 0x40000000u) {
+        /* DISPLAY ON, at one fixed mode (flags bit 30; main, 2026-12-03: games always run with the display on, and scan-out contention
+         * is what the GPU's display-window landers model, so about half of each scoreboard round's seeds run this way): 320 x 240,
+         * no interlace, the display area at (0, 0), the standard ranges (x 260h-C60h: 320 dots at the /8 clock; y 10h-100h NTSC,
+         * 23h-113h PAL), the PAL bit as found. Still independent of the boot path. The area and ranges cannot be read back, so they
+         * are not put back at the end; the runner restores the GPU before the next test (hwtests/runner restoreKernel). */
+        const uint32_t pal = (disp0 >> 20) & 1u;
+        GP1 = 0x05000000u;
+        GP1 = 0x06000000u | (0xC60u << 12) | 0x260u;
+        GP1 = pal ? (0x07000000u | (0x113u << 10) | 0x23u) : (0x07000000u | (0x100u << 10) | 0x10u);
+        GP1 = 0x08000001u | (pal << 3);
+        GP1 = 0x03000000u;
+    } else {
+        GP1 = 0x03000001u;
+        GP1 = 0x08000000u | (((disp0 >> 20) & 1u) << 3);
+    }
+    hout("DISP %x%s\n", disp0, (flags & 0x40000000u) ? " on 320x240" : " off");
     SPU(0x180) = 0; SPU(0x182) = 0;            /* main volume 0: nothing out of the jack */
     SPU(0x184) = 0; SPU(0x186) = 0; SPU(0x1B0) = 0; SPU(0x1B2) = 0; SPU(0x1B4) = 0; SPU(0x1B6) = 0;
     SPU(0x1AC) = 0x0004;
@@ -622,6 +648,10 @@ int main() {
      * wrap.s writes GP0(03h) 0 before every case too; here for whatever the last case left. Then the timers as found. */
     gpuWait(26);
     GP0 = 0x03000000u;
+    /* the display mode and enable as found (DISP above): GPUSTAT bits 16-22 and 14 back into GP1(08h), bit 23 into GP1(03h) */
+    GP1 = 0x08000000u | ((disp0 >> 17) & 3u) | (((disp0 >> 19) & 1u) << 2) | (((disp0 >> 20) & 1u) << 3) | (((disp0 >> 21) & 1u) << 4)
+        | (((disp0 >> 22) & 1u) << 5) | (((disp0 >> 16) & 1u) << 6) | (((disp0 >> 14) & 1u) << 7);
+    GP1 = 0x03000000u | ((disp0 >> 23) & 1u);
     for (int i = 0; i < 3; i++) { R16(0x1F801108u + i * 16) = ttgt[i]; R16(0x1F801104u + i * 16) = tmode[i]; }
     SPU(0x18C) = 0xFFFF; SPU(0x18E) = 0x00FF;
     for (int i = 0; i < 256; i++) R32(0x1F800000u + i * 4) = SCRSAVE[i];

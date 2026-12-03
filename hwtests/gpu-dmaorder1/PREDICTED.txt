@@ -1,0 +1,93 @@
+gpu-dmaorder1 on this emulator BEFORE any console ran it (2026-12-03): scratch/_cores/v0.377.395 as the SCPH-7001, --lock=0 --raw. The DMA block reaches the GPU first at every n and K: x 16 green (B last), A and B both drawn.
+
+
+gpu/gpu-dmaorder1
+A SyncMode 1 DMA2 block A (ending in a red rectangle) and the CPU's own GP0 stores of B (a green one) n cycles after CHCR2's
+store: the pixels at x 4 (A only), 16 (both), 28 (B only) of row 301. K 0: A 3 words; K 1: A 15 words; K 2: B's stores
+with a GPUSTAT read between them, no nops. No assertions.
+
+0  0 : 001f 03e0 03e0
+0  1 : 001f 03e0 03e0
+0  2 : 001f 03e0 03e0
+0  3 : 001f 03e0 03e0
+0  4 : 001f 03e0 03e0
+0  5 : 001f 03e0 03e0
+0  6 : 001f 03e0 03e0
+0  7 : 001f 03e0 03e0
+0  8 : 001f 03e0 03e0
+0  9 : 001f 03e0 03e0
+0 10 : 001f 03e0 03e0
+0 11 : 001f 03e0 03e0
+0 12 : 001f 03e0 03e0
+0 13 : 001f 03e0 03e0
+0 14 : 001f 03e0 03e0
+0 15 : 001f 03e0 03e0
+0 16 : 001f 03e0 03e0
+0 17 : 001f 03e0 03e0
+0 18 : 001f 03e0 03e0
+0 19 : 001f 03e0 03e0
+0 20 : 001f 03e0 03e0
+0 21 : 001f 03e0 03e0
+0 22 : 001f 03e0 03e0
+0 23 : 001f 03e0 03e0
+0 24 : 001f 03e0 03e0
+0 25 : 001f 03e0 03e0
+0 26 : 001f 03e0 03e0
+0 27 : 001f 03e0 03e0
+0 28 : 001f 03e0 03e0
+0 29 : 001f 03e0 03e0
+0 30 : 001f 03e0 03e0
+0 31 : 001f 03e0 03e0
+0 32 : 001f 03e0 03e0
+0 33 : 001f 03e0 03e0
+0 34 : 001f 03e0 03e0
+0 35 : 001f 03e0 03e0
+0 36 : 001f 03e0 03e0
+0 37 : 001f 03e0 03e0
+0 38 : 001f 03e0 03e0
+0 39 : 001f 03e0 03e0
+0 40 : 001f 03e0 03e0
+1  0 : 001f 03e0 03e0
+1  1 : 001f 03e0 03e0
+1  2 : 001f 03e0 03e0
+1  3 : 001f 03e0 03e0
+1  4 : 001f 03e0 03e0
+1  5 : 001f 03e0 03e0
+1  6 : 001f 03e0 03e0
+1  7 : 001f 03e0 03e0
+1  8 : 001f 03e0 03e0
+1  9 : 001f 03e0 03e0
+1 10 : 001f 03e0 03e0
+1 11 : 001f 03e0 03e0
+1 12 : 001f 03e0 03e0
+1 13 : 001f 03e0 03e0
+1 14 : 001f 03e0 03e0
+1 15 : 001f 03e0 03e0
+1 16 : 001f 03e0 03e0
+1 17 : 001f 03e0 03e0
+1 18 : 001f 03e0 03e0
+1 19 : 001f 03e0 03e0
+1 20 : 001f 03e0 03e0
+1 21 : 001f 03e0 03e0
+1 22 : 001f 03e0 03e0
+1 23 : 001f 03e0 03e0
+1 24 : 001f 03e0 03e0
+1 25 : 001f 03e0 03e0
+1 26 : 001f 03e0 03e0
+1 27 : 001f 03e0 03e0
+1 28 : 001f 03e0 03e0
+1 29 : 001f 03e0 03e0
+1 30 : 001f 03e0 03e0
+1 31 : 001f 03e0 03e0
+1 32 : 001f 03e0 03e0
+1 33 : 001f 03e0 03e0
+1 34 : 001f 03e0 03e0
+1 35 : 001f 03e0 03e0
+1 36 : 001f 03e0 03e0
+1 37 : 001f 03e0 03e0
+1 38 : 001f 03e0 03e0
+1 39 : 001f 03e0 03e0
+1 40 : 001f 03e0 03e0
+2  0 : 001f 03e0 03e0
+
+gpu/gpu-dmaorder1: Done.

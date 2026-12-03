@@ -1,0 +1,33 @@
+gpu-old-offscr1 on this emulator BEFORE any console ran it (2026-12-03): scratch/_cores/v0.377.395 as the SCPH-1001 and as the SCPH-5501, --lock=0 --raw.
+
+== SCPH-1001
+
+gpu/gpu-old-offscr1
+A lone polygon or line's last words stored back to back, D cycles, one GPUSTAT read: the first D with bit 26 set
+and with bit 28 set, fastest..slowest over eight start points in the blanking. No assertions.
+
+shape                  bit 26        bit 28
+quad 320x16 d0         2904..2945    1513..1534 
+quad 320x16 d40        2622..2663    1236..1255 
+quad 320x16 d80        2299..2299     955..955  
+quad 320x16 d160       1612..1653     502..514  
+quad 320x16 d240        966..1007     226..234  
+tri 320x16 d0          1489..1530      32..32   
+tri 320x16 d80          936..977       32..32   
+tri 320x16 d160         499..540       32..32   
+quad 320x64 d0        11236..11277   5708..5728 
+quad 320x64 d160       6126..6167    1798..1809 
+
+gpu/gpu-old-offscr1: Done.
+
+== SCPH-5501
+quad 320x16 d0         2833..2838    1435..1437 
+quad 320x16 d40        2531..2537    1142..1144 
+quad 320x16 d80        2230..2230     889..889  
+quad 320x16 d160       1619..1628     503..504  
+quad 320x16 d240       1013..1035     278..284  
+tri 320x16 d0          1439..1444      32..32   
+tri 320x16 d80          894..899       32..32   
+tri 320x16 d160         509..527       32..32   
+quad 320x64 d0        10725..10742   5362..5363 
+quad 320x64 d160       5638..5643    1528..1530 

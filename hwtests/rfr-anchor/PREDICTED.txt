@@ -1,0 +1,15 @@
+rfr-anchor - THE EMULATOR'S ANSWER, committed before any console run (2026-12-03, the clock-map session)
+Core: scratch/_cores/chain-0c091743ce (next 0c091743ce, v0.377.395 + 1), as SCPH-7001 and as SCPH-5501, hwrunner --emu --lock=0
+--video=24000 --line=2152.5504 (the console's vernier line). Both models print the same rows.
+
+S's length mod 256 (refR0 after S0 less after S, the four repeats; X = the refresh phase the trial starts at):
+  X   0: S1 228   S2 88   S3 6   S4 100     (repeat 0's S0 read 218, the other three 243: the first trial, a warm-up - not used)
+  X  64: S1 246   S2 88   S3 6   S4 100
+  X 128: S1 228   S2 88   S3 6   S4 100
+  X 192: S1 228   S2 88   S3 6   S4 100
+S4 (100 cached nops) reads 100 at every X: the instrument measures a segment's length to the cycle, mod 256.
+
+WHAT DECIDES IT. The fuzz host's anchor reads RFR 36 on every console and 32 here (the same vernier line): 4 cycles. A console row that
+differs from these in S1 says crt0's byte-store loop is mis-timed (and by how much at each X); in S2, main's reads; in S3, the runner's
+timer writes. If every row agrees, the 4 cycles are in neither, and the next suspects are the runner's own path from its landing to its
+jump and the probe itself.

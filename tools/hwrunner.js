@@ -433,9 +433,14 @@ if (require.main === module) {
     const lockArg = argv.find((a) => a === '--lock' || a.startsWith('--lock='));
     const lock = lockArg ? { video: +opt('video', 24000), phase: lockArg === '--lock' ? 0 : +lockArg.slice(7), tol: +opt('tol', 0), spu: flag('spu'),
       ...(opt('phi') !== undefined ? { phi: +opt('phi') } : {}), ...(opt('phi-tol') !== undefined ? { phiTol: +opt('phi-tol') } : {}),
-      /* (runner v6) the vernier's line: --line=<cycles>, else on the virtual console its own (3,412.5 video ticks at its
-       * ratio - 2,152.5 on a one-oscillator model, VIDEO_RATIO_CY2081); and --hrange=<x1>,<x2> (hex) for GP1(06h) */
-      ...(opt('line') !== undefined ? { lineLen: +opt('line') } : vc ? { lineLen: 3412.5 * vc.psx.gpu.vDen / vc.psx.gpu.vNum } : {}),
+      /* (runner v6) the vernier's line: --line=<cycles>, else NOTHING - on the virtual console as on a console. A console run never
+       * sends one, so its runner uses its own 2,690,688 / 1,250 = 2,152.5504 cycles (main.cpp vernLine); --emu sent the emulated
+       * model's own (3,412.5 video ticks at its ratio: 2,152.5 on the one-oscillator 7001 / 7501 / 9001 / PSone, 2,172.309 on the
+       * PAL 7502), and the runner starts a test at landT2 + vernS[last] + 20000 - 131 lines - so the 7001's emulated start sat ~6
+       * cycles from its console's (clock-map, 7001 scoreboard RFR 36 vs 35), the 7502's ~2,600 (main, 2026-12-03: "a reference
+       * must match the console's own setup"). PSX_HWRUNNER_LINE=model gives the old line back (a candidate for tools/discriminate.js;
+       * tools/consolegrade.js keys on the line sent, HWRUNNER_LINE0). --hrange=<x1>,<x2> (hex) for GP1(06h) */
+      ...(opt('line') !== undefined ? { lineLen: +opt('line') } : vc && process.env.PSX_HWRUNNER_LINE === 'model' ? { lineLen: 3412.5 * vc.psx.gpu.vDen / vc.psx.gpu.vNum } : {}),
       ...(opt('hrange') !== undefined ? { hrange: { x1: parseInt(opt('hrange').split(',')[0], 16), x2: parseInt(opt('hrange').split(',')[1], 16) } } : {}),
       /* (runner v7) --toggle: GPUSTAT bit 31's toggle read beside the tick; --width=<256|320|368|512|640> before the landing */
       ...(flag('toggle') ? { toggle: true } : {}), ...(opt('width') !== undefined ? { width: +opt('width') } : {}) } : null;

@@ -234,7 +234,48 @@ static void after(int depth, int w, int h, int kind, int blank) {
  *   one fetch, the CLUT already in (4-bit 8 x 1 behind its twin from another page); no fetch at all (the same quad warm: the
  *   control); one fetch and no CLUT (15-bit 4 x 1 behind its twin from another page); the CLUT's load and a fetch (the 4-bit
  *   8 x 1 after GP0(01h)). No row is held back: it is a map, and the rule written from it is judged on gpu-tex-shown1's hb rows. */
-#ifdef WIN5
+#ifdef WIN7
+/* WIN7 (hwtests/gpu-flat-win2, 2026-12-03; PATH-TO-ACCURATE #3): gpu-flat-win1's flat polygons IN THE VERTICAL BLANKING - no fetch, the line
+ * hold alone: the drawing's own time (the quiet value) and the hold's staircase. The three ~1,024-pixel shapes (tri 128 x 16, quads 64 x 16 and
+ * 128 x 8) and two short ones (tri 32 x 16, 16 x 32). */
+static void fw(uint32_t* d, int x, int y, int w, int h, int quad) {
+    int k = 0;
+    for (int i = 0; i < (quad ? 4 : 5); i++) d[k++] = 0;
+    d[k++] = quad ? 0x28808080u : 0x20808080u;
+    d[k++] = xy(x, y); d[k++] = xy(x + w, y); d[k++] = xy(x, y + h);
+    if (quad) d[k++] = xy(x + w, y + h);
+}
+static void frow(int w, int h, int quad) {
+    row(0, w, h, 0, w, PN, 1, 0, 1);
+    Shape& s = S[NS - 1];
+    fw(s.t, 192, 128, w, h, quad); fw(s.pre, 192, 16, w, h, quad);
+    sprintf(s.name, "F %s %3dx%-2d blank", quad ? "quad" : "tri ", w, h);
+}
+static void defs() {
+    frow(128, 16, 0); frow(64, 16, 1); frow(128, 8, 1); frow(32, 16, 0); frow(16, 32, 0);
+}
+#elif defined(WIN6)
+/* WIN6 (hwtests/gpu-flat-win1, 2026-12-03; PATH-TO-ACCURATE #3): FLAT OPAQUE POLYGONS AT 2-CYCLE STARTS - no texel, no fill: what the display
+ * costs a polygon that only writes. Triangles (20h, five GP0 NOP words first) 32 x 16, 64 x 16, 128 x 16 and 16 x 32, the right angle at the
+ * top left; quads (28h, four NOP words first) 32 x 16, 64 x 16, 128 x 8. Each behind its twin, as win5's. */
+static void fw(uint32_t* d, int x, int y, int w, int h, int quad) {
+    int k = 0;
+    for (int i = 0; i < (quad ? 4 : 5); i++) d[k++] = 0;
+    d[k++] = quad ? 0x28808080u : 0x20808080u;
+    d[k++] = xy(x, y); d[k++] = xy(x + w, y); d[k++] = xy(x, y + h);
+    if (quad) d[k++] = xy(x + w, y + h);
+}
+static void frow(int w, int h, int quad) {
+    row(0, w, h, 0, w, PN, 0, 0, 1);
+    Shape& s = S[NS - 1];
+    fw(s.t, 192, 128, w, h, quad); fw(s.pre, 192, 16, w, h, quad);
+    sprintf(s.name, "F %s %3dx%-2d shown", quad ? "quad" : "tri ", w, h);
+}
+static void defs() {
+    frow(32, 16, 0); frow(64, 16, 0); frow(128, 16, 0); frow(16, 32, 0);
+    frow(32, 16, 1); frow(64, 16, 1); frow(128, 8, 1);
+}
+#elif defined(WIN5)
 /* WIN5 (hwtests/gpu-tex-win5): SINGLE WARM TEXTURED TRIANGLES (24h; two GP0 NOP words first, so the nine-word probe carries its seven):
  * a quad is two triangles with a wait between them, which hides the rows of the first half; a triangle's rows lie one after
  * another to its end. 32 x 16, 8 x 8, 64 x 8 and 16 x 32, the right angle at the top left, each behind its twin (every texel

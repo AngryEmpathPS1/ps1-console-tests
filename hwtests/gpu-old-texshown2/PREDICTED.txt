@@ -1,0 +1,18 @@
+gpu-old-texshown2 on this emulator BEFORE any console ran it (2026-12-03): scratch/_cores/v0.377.395 as the SCPH-1001, --lock=0 --raw. The core: the same over the filled page and the page of zeros; 320 x 240 284,485 cycles.
+
+
+gpu/gpu-old-texshown2
+A lone polygon or line's last words stored back to back, D cycles, one GPUSTAT read: the first D with bit 26 set
+and with bit 28 set, fastest..slowest over eight start points in the blanking. No assertions.
+
+shape                  bit 26        bit 28
+fill 320x16 v15       19163..19204  10097..10119
+fill 320x64 v63       75739..75780  38317..38338
+fill 320x128 v127     151664..151705  76373..76394
+fill 320x240 v255     284485..284487  142980..142983
+zero 320x16 v15       19163..19204  10097..10119
+zero 320x64 v63       75739..75780  38317..38338
+zero 320x128 v127     151664..151705  76373..76394
+zero 320x240 v255     284485..284524  142980..142981
+
+gpu/gpu-old-texshown2: Done.

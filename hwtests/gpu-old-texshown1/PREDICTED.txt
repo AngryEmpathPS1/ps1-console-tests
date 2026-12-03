@@ -1,0 +1,37 @@
+gpu-old-texshown1 on this emulator BEFORE any console ran it (2026-12-03): scratch/_cores/v0.377.395 as the SCPH-1001 (scph1001.bin) and the SCPH-1000 (scph1000_v10j.bin), --lock=0 --raw. The core charges the old GPU the same in the blanking and on shown lines.
+
+== SCPH-1001
+
+gpu/gpu-old-texshown1
+A lone polygon or line's last words stored back to back, D cycles, one GPUSTAT read: the first D with bit 26 set
+and with bit 28 set, fastest..slowest over eight start points in the blanking. No assertions.
+
+shape                  bit 26        bit 28
+opaq tex15 Q 64x64 blank 18199..18240   9307..9328 
+opaq tex15 Q 128x32 blank 17985..18026   9292..9313 
+opaq tex15 Q 320x16 u256 blank 19163..19204  10097..10119
+opaq tex8 Q 128x32 blank 11058..11058   5809..5809 
+opaq tex4 Q 128x32 blank  7777..7818    4157..4179 
+flat Q 320x16 blank    2904..2945    1513..1534 
+opaq tex15 Q 64x64 shown 18199..18240   9307..9328 
+opaq tex15 Q 128x32 shown 17985..18026   9292..9313 
+opaq tex15 Q 320x16 u256 shown 19163..19204  10097..10119
+opaq tex8 Q 128x32 shown 11058..11058   5809..5809 
+opaq tex4 Q 128x32 shown  7777..7818    4157..4179 
+flat Q 320x16 shown    2904..2945    1513..1534 
+
+gpu/gpu-old-texshown1: Done.
+
+== SCPH-1000
+opaq tex15 Q 64x64 blank 18199..18240   9307..9328 
+opaq tex15 Q 128x32 blank 17985..18026   9292..9313 
+opaq tex15 Q 320x16 u256 blank 19163..19204  10097..10119
+opaq tex8 Q 128x32 blank 11058..11058   5809..5809 
+opaq tex4 Q 128x32 blank  7777..7818    4157..4179 
+flat Q 320x16 blank    2904..2945    1513..1534 
+opaq tex15 Q 64x64 shown 18199..18240   9307..9328 
+opaq tex15 Q 128x32 shown 17985..18026   9292..9313 
+opaq tex15 Q 320x16 u256 shown 19163..19204  10097..10119
+opaq tex8 Q 128x32 shown 11058..11058   5809..5809 
+opaq tex4 Q 128x32 shown  7777..7818    4157..4179 
+flat Q 320x16 shown    2904..2945    1513..1534 
