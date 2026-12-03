@@ -306,3 +306,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-03-rfr-anchor](2026-12-03-rfr-anchor/) | 3 | 0 |
 | [2026-12-03-rfr-anchor2](2026-12-03-rfr-anchor2/) | 3 | 0 |
 | [2026-12-03-spuowed](2026-12-03-spuowed/) | 9 | 0 |
+| [2026-12-03-spuwqread3](2026-12-03-spuwqread3/) | 13 | 0 |
