@@ -247,6 +247,7 @@
 | [2026-12-04-cold-iowritewaitrand23p632r2try1](2026-12-04-cold-iowritewaitrand23p632r2try1/) | 6 | 0 |
 | [2026-12-04-cold-iowritewaitrand23p633r1try1](2026-12-04-cold-iowritewaitrand23p633r1try1/) | 6 | 0 |
 | [2026-12-04-cold-iowritewaitrand23p633r2try1](2026-12-04-cold-iowritewaitrand23p633r2try1/) | 6 | 0 |
+| [2026-12-04-powercycle](2026-12-04-powercycle/) | 2 | 0 |
 | [2026-12-04-rfr-anchor3](2026-12-04-rfr-anchor3/) | 6 | 0 |
 | [2026-12-04-rfr-anchor4](2026-12-04-rfr-anchor4/) | 6 | 0 |
 | [2026-12-04-rfr-anchor5](2026-12-04-rfr-anchor5/) | 6 | 0 |
