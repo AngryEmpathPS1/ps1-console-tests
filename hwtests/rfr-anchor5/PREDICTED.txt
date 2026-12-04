@@ -1,0 +1,8 @@
+rfr-anchor5 - TWO FORECASTS, committed before any console run (2026-12-04, the clock-map session)
+Cores: next c04bdfd59d and next + experiments/land_twhold.js; SCPH-7001, hwrunner --emu --lock=0 --video=24000 --line=2152.5504.
+Each group's cost mod 256 at the 15 phases X 16..240 (experiments/clockmap/rfranchor/rfra5.js; X 0 the warm-up, not used). A group may read
+'negative': a timer restart waits on RAM stores queued just before it, so code between them lets it come sooner.
+
+anchor/rfra5-next.txt: R1 14  R2 3  R3 15/16  R4 28/30  R5 214/212/210/213/207/206/202/216/200/194/208/209  T1 27/36  T2 0/250  T3 23/33/28  T4 240/230/235  T5 21/26
+anchor/rfra5-tw.txt: R1 14  R2 3  R3 15/16  R4 28/30  R5 189/196/194/190/193/187/186/182/180/174/188  T1 9  T2 18/21  T3 5  T4 1  T5 22/27
+anchor/rfra5-next.txt less anchor/rfra5-tw.txt: R1 15/15 0.00  R2 15/15 0.00  R3 15/15 0.00  R4 15/15 0.00  R5 0/15 20.33  T1 0/15 18.60  T2 0/15 -18.60  T3 0/15 19.00  T4 0/15 -18.00  T5 0/15 -1.00
