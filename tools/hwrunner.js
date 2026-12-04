@@ -267,6 +267,7 @@ function savedStartKey(biosOpt) {
   for (const k of ['PSX_MODEL', 'PSX_VC_STATE', 'PSX_VC_SPUCLASS', 'PSX_VC_ENVPHASE', 'PSX_VC_CART', 'PSX_VC_CART_KIND', 'PSX_CD_FIRMWARE', 'PSX_BIOS', 'PSX_PLAIN_STATE', 'PSX_UNIROM_CART', 'PSX_RUNNER_EXE']) h.update(k + '=' + (process.env[k] || ''));
   for (const k of ['PSX_VC_CART', 'PSX_CD_FIRMWARE']) if (process.env[k] && fs.existsSync(path.resolve(REPO, process.env[k]))) h.update(fs.readFileSync(path.resolve(REPO, process.env[k])));
   h.update('refresh-phase=' + (opt('refresh-phase') || ''));
+  if (process.env.PSX_VC_BOOT) h.update('PSX_VC_BOOT=' + process.env.PSX_VC_BOOT);   // set only: an unset run keeps its old key
   const key = h.digest('hex').slice(0, 16);
   return { key, file: path.join(process.env.PSX_VC_START_DIR ? path.resolve(process.env.PSX_VC_START_DIR) : path.join(REPO, 'scratch', 'vcstart'), key + '.state') };
 }

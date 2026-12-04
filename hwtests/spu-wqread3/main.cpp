@@ -34,6 +34,12 @@
  *                           RAM: C M Q, S M Q, S S Q, C S Q, C M O Q (the fuzz corpus's cold SPU cases move both ways under the lander)
  *   PART 12 (spu-wqread3l): a manual write's end: FIFO stores, then SPUCNT mode 1 (U), then the load - F F F F U Q, F F U Q, U Q, S U Q,
  *                           and F F F F C Q (SPUCNT unchanged). The fuzz corpus's 16201 #57 (cold) parts there under the lander.
+ *   PART 13 (spu-wqread3m): five and six control stores - more than the write buffer's four - adjacent and two instructions apart, and
+ *                           five voice stores (16201 #57 through the fuzz host on the 7001: warm too, the lander over at a load behind five)
+ *   PART 14 (spu-wqread3n): the instrument's own check - a load with no stores (Q, and Q behind five nops) at the first, middle and last
+ *                           row, between S S S S S Q and C M O N Q: is the 2-cycle residual of parts 10 / 13 the start's alignment, row by row?
+ *   PART 15 (spu-wqread3o): the LOAD's block - V = lhu voice 0's current volume (1C0Ch), W = lhu 1E5Ch (the current-volume block, the load
+ *                           16201 #57 parts at): C M V, C M W, S S W, C M O N W, C M O N V (part 14 on the 7001: the residual was alignment)
  * Between trials (outside the timed window) the FIFO is emptied: mode 1 written (what F left drains to sound RAM 0000h, the capture
  * area), a wait, mode 0 back, the transfer address 0. Read by experiments/spu_wqread2.js (the same line format).
  * No assertions. Every wait is bounded. THE RULE: run here first: `node hwtests/run.js spu-wqread3 --ntsc --frames=3000 --quiet=2000`.
@@ -60,6 +66,8 @@ static volatile uint16_t sink[8] __attribute__((aligned(16)));
 extern "C" { unsigned long long run_at(uint32_t target, volatile uint16_t* ram, uint32_t cnt, const void* tail); }
 #define S_ "  sh $t6, 0x1c00($t0)\n"
 #define S2_ "  sh $t6, 0x1c02($t0)\n"
+#define S3_ "  sh $t6, 0x1c10($t0)\n"
+#define S4_ "  sh $t6, 0x1c12($t0)\n"
 #define C_ "  sh $a2, 0x1daa($t0)\n"
 #define C2 "  sh $a2, 0x1daa($t0)\n"
 #define M_ "  sh $t6, 0x1d90($t0)\n"
@@ -85,6 +93,8 @@ extern "C" { unsigned long long run_at(uint32_t target, volatile uint16_t* ram, 
 #define TAIL(name, body) ".globl tl_" name "\ntl_" name ":\n" body L_ M2 "  nop\n  sll $t7, $t7, 16\n  or $v1, $v1, $t7\n  jr $ra\n  move $v0, $zero\n"
 #define P_ "  lhu $t8, 0x1dae($t0)\n"
 #define Q_ "  lhu $t8, 0x1da6($t0)\n"
+#define VL_ "  lhu $t8, 0x1c0c($t0)\n"  /* part 15: voice 0's current ADSR volume (the voice block) */
+#define WL_ "  lhu $t8, 0x1e5c($t0)\n"  /* part 15: 1E5Ch, the current-volume block (16201 #57's load) */
 #define TAILP(name, body, ld) ".globl tl_" name "\ntl_" name ":\n" body ld L_ "  nop\n  jr $ra\n  move $v0, $zero\n"
 #define ROWL(p, b, ld) TAILP(p "_0", b, ld) TAILP(p "_1", b N_, ld) TAILP(p "_2", b N_ N_, ld) TAILP(p "_3", b N_ N_ N_, ld) TAILP(p "_4", b N_ N_ N_ N_, ld) \
     TAILP(p "_5", b N_ N_ N_ N_ N_, ld) TAILP(p "_6", b N_ N_ N_ N_ N_ N_, ld) TAILP(p "_7", b N_ N_ N_ N_ N_ N_ N_, ld) TAILP(p "_8", b N_ N_ N_ N_ N_ N_ N_ N_, ld)
@@ -142,6 +152,12 @@ __asm__(
     ROWL("kcmq", C_ M_, Q_) ROWL("ksmq", S_ M_, Q_) ROWL("kssq", S_ S2_, Q_) ROWL("kcsq", C_ S_, Q_) ROWL("kcmoq", C_ M_ O_, Q_)
 #elif PART == 12
     ROWL("ffffuq", OR1_ F_ F_ F_ F_ U_, Q_) ROWL("ffuq", OR1_ F_ F_ U_, Q_) ROWL("uq", OR1_ U_, Q_) ROWL("suq", OR1_ S_ U_, Q_) ROWL("ffffcq", OR1_ F_ F_ F_ F_ C_, Q_)
+#elif PART == 13
+    ROWL("c5", C_ M_ O_ NN_ E_, Q_) ROWL("c6", C_ M_ O_ NN_ E_ V_, Q_) ROWL("g4", M_ N_ N_ O_ N_ N_ NN_ N_ N_ E_, Q_) ROWL("g5", M_ N_ N_ O_ N_ N_ NN_ N_ N_ E_ N_ N_ V_, Q_) ROWL("s5", S_ S2_ S3_ S4_ S_, Q_)
+#elif PART == 14
+    ROWL("z1", "", Q_) ROWL("x5", S_ S2_ S3_ S4_ S_, Q_) ROWL("z2", N_ N_ N_ N_ N_, Q_) ROWL("x4", C_ M_ O_ NN_, Q_) ROWL("z3", "", Q_)
+#elif PART == 15
+    ROWL("cmv", C_ M_, VL_) ROWL("cmw", C_ M_, WL_) ROWL("ssw", S_ S2_, WL_) ROWL("cmonw", C_ M_ O_ NN_, WL_) ROWL("cmonv", C_ M_ O_ NN_, VL_)
 #else
     ROW("c", C_) ROW("cc", C_ C2) ROW("m", M_) ROW("a", A_) ROW("f", F_)
 #endif
@@ -194,6 +210,18 @@ static const Queue QS[] = { { "cold C M Q", T9(kcmq) }, { "cold S M Q", T9(ksmq)
 X9(ffffuq) X9(ffuq) X9(uq) X9(suq) X9(ffffcq)
 static const Queue QS[] = { { "F F F F U Q", T9(ffffuq) }, { "F F U Q", T9(ffuq) }, { "U Q", T9(uq) }, { "S U Q", T9(suq) }, { "F F F F C Q", T9(ffffcq) } };
 #define WARM tl_uq_0
+#elif PART == 13
+X9(c5) X9(c6) X9(g4) X9(g5) X9(s5)
+static const Queue QS[] = { { "C M O N E Q", T9(c5) }, { "C M O N E V Q", T9(c6) }, { "M nn O nn N nn E Q", T9(g4) }, { "M nn O nn N nn E nn V Q", T9(g5) }, { "S S S S S Q", T9(s5) } };
+#define WARM tl_c5_0
+#elif PART == 14
+X9(z1) X9(x5) X9(z2) X9(x4) X9(z3)
+static const Queue QS[] = { { "Q (first)", T9(z1) }, { "S S S S S Q", T9(x5) }, { "n n n n n Q", T9(z2) }, { "C M O N Q", T9(x4) }, { "Q (last)", T9(z3) } };
+#define WARM tl_z1_0
+#elif PART == 15
+X9(cmv) X9(cmw) X9(ssw) X9(cmonw) X9(cmonv)
+static const Queue QS[] = { { "C M V", T9(cmv) }, { "C M W", T9(cmw) }, { "S S W", T9(ssw) }, { "C M O N W", T9(cmonw) }, { "C M O N V", T9(cmonv) } };
+#define WARM tl_cmv_0
 #else
 X9(c) X9(cc) X9(m) X9(a) X9(f)
 static const Queue QS[] = { { "C", T9(c) }, { "C C", T9(cc) }, { "M", T9(m) }, { "A", T9(a) }, { "F", T9(f) } };
@@ -269,6 +297,12 @@ int main() {
     printf("\nspu/spu-wqread3k\n");
 #elif PART == 12
     printf("\nspu/spu-wqread3l\n");
+#elif PART == 13
+    printf("\nspu/spu-wqread3m\n");
+#elif PART == 14
+    printf("\nspu/spu-wqread3n\n");
+#elif PART == 15
+    printf("\nspu/spu-wqread3o\n");
 #else
     printf("\nspu/spu-wqread3c\n");
 #endif
@@ -321,6 +355,12 @@ int main() {
     printf("\nspu/spu-wqread3k: Done.\n");
 #elif PART == 12
     printf("\nspu/spu-wqread3l: Done.\n");
+#elif PART == 13
+    printf("\nspu/spu-wqread3m: Done.\n");
+#elif PART == 14
+    printf("\nspu/spu-wqread3n: Done.\n");
+#elif PART == 15
+    printf("\nspu/spu-wqread3o: Done.\n");
 #else
     printf("\nspu/spu-wqread3c: Done.\n");
 #endif

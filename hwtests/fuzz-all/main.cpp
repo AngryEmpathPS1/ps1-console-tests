@@ -19,7 +19,7 @@
  * aligned on the refresh grid: wrap.s), the rest hashes (FNV-1a of words). The table's verbose flag adds every value
  * (tools/fuzzall.js's shrinker and trail read those).
  *
- * SAFE. No CD access, no memory-control or cache-control writes, no SIO, no Timer 2 writes, interrupts off throughout;
+ * SAFE. No CD access (but THE CD MODE's reads with flags bit 31: below), no memory-control or cache-control writes, no SIO, no Timer 2 writes, interrupts off throughout;
  * the generator keeps every load and store inside DATA, the scratchpad and a list of I/O registers (tools/fuzzall.js).
  */
 #include <common.h>
@@ -405,6 +405,86 @@ static void step(uint32_t s) { BREAD[2] = s; if (dbSteps) dbPut(s); }
  * alignment burns, so tools/fzclock.js has each run's time from outside the console: (end - start) - burn = the case + a constant.
  * The same scope as the DB-25 out: a GameShark and its Pico up (dbOn); everywhere else fz_mark stays 0 and no MK line is printed. */
 static int markOn;
+/* THE CD MODE (2026-12-03, main from bus-plan's coverage hole: no fuzz case ever ran DMA3; the console fuzzer). With flags bit 31, a case
+ * that names a sector (override type 5: tools/fuzzall.js opCd) gets it read before its cold run - Setloc, ReadN, the INT1, Want Data,
+ * Pause and its INT2 - so the drive is paused and the sector waits in the data FIFO while the case runs: the drive's timing (which
+ * varies run to run) stays out of the timed run, and the case times the FIFO's read path, DMA3, beside everything else. The first
+ * such batch line does Init, the lead-out check (GetTD; The X-Files (USA) Disc 1 ends at 57:59, tools/consolerun.js DISC_AT) and
+ * Setmode 80h (double speed, 2,048-byte sectors); a wrong disc or none turns the mode off for the batch (the CD line says why). The CD's
+ * interrupts are polled with its enable at 0, as hwtests/cd-small-reads, a first 1 or 4 read again (console rule 1), every wait bounded
+ * in time. After each case DMA3 is stopped and its registers zeroed and the FIFO reset; at the end the enable goes back as found. Only
+ * Init, GetTD, Setmode, Setloc, ReadN and Pause: no raw servo command. Without bit 31 nothing here runs and no CD register is touched. */
+static volatile uint8_t *const CDR = (volatile uint8_t *)0x1F801800u;
+static int cdOn;
+static uint8_t cdIe0, cdR[16];
+static uint32_t cdRn, cdLoads, cdFails, cdSkipped, cdWaitK;   /* cdWaitK: thousands of cycles spent waiting for the drive (the cost) */
+static inline uint8_t bcdOf(uint32_t v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
+static inline void cdIdx(uint32_t i) { CDR[0] = (uint8_t)i; }
+static inline uint32_t cdFlag() { cdIdx(1); return CDR[3] & 7u; }
+static void cdAck() { cdIdx(1); CDR[3] = 0x1F; cdIdx(0); }
+/* the next interrupt within cyc cycles: its type (0: none came), its response bytes in cdR, acknowledged */
+static uint32_t cdNext(uint32_t cyc) {
+    uint32_t s = 0, f = 0; uint16_t l = T2;
+    while (s < cyc) {
+        if ((f = cdFlag()) != 0) break;
+        const uint16_t t = T2; s += t >= l ? (uint32_t)(t - l) : (uint32_t)t + 49152u - l; l = t;
+    }
+    cdWaitK += s / 1000;
+    if (!f) return 0;
+    if (f == 1 || f == 4) { idle(300); f = cdFlag(); }   /* a two-bit type half set shows 1 before 3, 4 before 5 (psx-spx) */
+    cdRn = 0;
+    while ((CDR[0] & 0x20) && cdRn < 16) cdR[cdRn++] = CDR[1];
+    cdAck();
+    return f;
+}
+/* a command: its first answer, 3 or 5 (0: none in 2 s); a stray INT1 / INT2 before it acknowledged and passed over, at most four */
+static uint32_t cdCmd(uint8_t c, const uint8_t *p, uint32_t np) {
+    for (uint32_t i = 0; i < 100000 && (CDR[0] & 0x80); i++) {}   /* BUSYSTS: the last command taken */
+    cdIdx(0);
+    for (uint32_t i = 0; i < np; i++) CDR[2] = p[i];
+    CDR[1] = c;
+    for (int n = 0; n < 5; n++) { const uint32_t f = cdNext(67738000u); if (f == 3 || f == 5 || f == 0) return f; }
+    return 0;
+}
+static uint32_t cdWaitFor(uint32_t want, uint32_t cyc) { for (int n = 0; n < 5; n++) { const uint32_t f = cdNext(cyc); if (f == want || f == 0 || f == 5) return f; } return 0; }
+static void cdClear() {
+    for (int i = 0; i < 200000 && (R32(0x1F8010B8u) & 0x01000000u); i++) {}   /* DMA3 done, or stopped below */
+    R32(0x1F8010B8u) = 0; R32(0x1F8010B0u) = 0; R32(0x1F8010B4u) = 0;
+    cdIdx(0); CDR[3] = 0x00;                   /* Want Data off: the FIFO reset */
+}
+static void cdBegin() {
+    cdIdx(0); cdIe0 = CDR[3];                  /* 1803h index 0 reads the interrupt enable */
+    cdIdx(1); CDR[2] = 0;                      /* polled */
+    cdAck(); cdRn = 0; while ((CDR[0] & 0x20) && cdRn < 16) cdR[cdRn++] = CDR[1];
+    cdClear();
+    const uint32_t i3 = cdCmd(0x0A, 0, 0), i2 = i3 == 3 ? cdWaitFor(2, 338690000u) : 0;   /* Init; its INT2 within 10 s */
+    const uint8_t t0[1] = { 0 }; uint32_t td = 0, mm = 0, ss = 0;
+    for (int n = 0; n < 20; n++) { td = cdCmd(0x14, t0, 1); if (td == 3 && cdRn >= 3) break; idle(16934400u); }   /* GetTD 0, as discset.h */
+    if (td == 3 && cdRn >= 3) { mm = (cdR[1] >> 4) * 10 + (cdR[1] & 15); ss = (cdR[2] >> 4) * 10 + (cdR[2] & 15); }
+    const int disc1 = td == 3 && mm * 60 + ss >= 57 * 60 + 58 && mm * 60 + ss <= 58 * 60;
+    const uint8_t m80[1] = { 0x80 };
+    const uint32_t sm = disc1 ? cdCmd(0x0E, m80, 1) : 0;
+    cdOn = disc1 && sm == 3;
+    hout("CD %s: Init INT%u/INT%u, lead-out %u:%u (GetTD INT%u), Setmode INT%u\n", cdOn ? "on" : disc1 ? "off (Setmode)" : "off: not The X-Files (USA) Disc 1",
+         i3, i2, mm, ss, td, sm);
+}
+/* the case's sector into the data FIFO, the drive paused: 0, or the step that failed */
+static uint32_t cdLoad(uint32_t lba) {
+    cdIdx(0); CDR[3] = 0x00;
+    const uint32_t a = lba + 150;
+    const uint8_t loc[3] = { bcdOf(a / 4500), bcdOf((a / 75) % 60), bcdOf(a % 75) };
+    if (cdCmd(0x02, loc, 3) != 3) return 1;                       /* Setloc */
+    if (cdCmd(0x06, 0, 0) != 3) return 2;                         /* ReadN */
+    const uint32_t d = cdWaitFor(1, 135476000u);                  /* the sector (INT1) within 4 s: the first one spins the disc up */
+    if (d != 1) return d ? 3 : 4;
+    cdIdx(0); CDR[3] = 0x00; CDR[3] = 0x80;                       /* Want Data, after the INT1's acknowledge (cd-small-reads) */
+    if (cdCmd(0x09, 0, 0) != 3) return 5;                         /* Pause ... */
+    const uint32_t p = cdWaitFor(2, 67738000u);                   /* ... and its INT2 within 2 s */
+    if (p != 2) return p ? 6 : 7;
+    cdIdx(0);
+    return (CDR[0] & 0x40) ? 0 : 8;                               /* DRQSTS: the FIFO holds data */
+}
+
 /* flags bit 1 (lite): only the VG lines (time and registers), for probes of a few hundred cases inside the runner's 256 KB log */
 static bool lite;
 static void runCase(const uint32_t *c, bool verbose) {
@@ -419,9 +499,11 @@ static void runCase(const uint32_t *c, bool verbose) {
     for (int r = 0; r < 32; r++) CTX[8 + r] = rval();
     CTX[40] = rval(); CTX[41] = rval();
     for (int i = 0; i < 64; i++) CTX[48 + i] = rval();
+    uint32_t cdLba = 0xFFFFFFFFu;
     for (uint32_t i = 0; i < nOver; i++) {
         const uint32_t k = over[2 * i], v = over[2 * i + 1], t = k >> 28, n = k & 0xFFFF;
-        if (t == 0 && n < 512) DATAINIT[n] = v;
+        if (t == 5) cdLba = v;                 /* THE CD MODE: the case's sector */
+        else if (t == 0 && n < 512) DATAINIT[n] = v;
         else if (t == 1 && n < 256) SCRINIT[n] = v;
         else if (t == 2 && n < 32) CTX[8 + n] = v;
         else if (t == 3 && n < 64) CTX[48 + n] = v;
@@ -436,6 +518,13 @@ static void runCase(const uint32_t *c, bool verbose) {
      * another one (busvalue: repro-9001-14 alone reads 0, the trail's rung did not). CODEBUF + codeOff is 16-byte aligned. */
     for (uint32_t i = nCode + 2, e = ((nCode + 2 + 3) & ~3u) + 4; i < e; i++) dst[i] = 0;
     CTX[0] = CODEBUF + codeOff;
+    /* THE CD MODE: the sector read before the setup, whose 200,000-cycle wait then follows the drive's Pause. A failed load prints CDF
+     * (the case, the sector, the step: 1 Setloc 2 ReadN 3/4 no INT1 5 Pause 6/7 no INT2 8 FIFO empty, the last response's stat) and the
+     * case still runs - its line is then not a CD case, and tools/modelscore.js leaves it out. */
+    if (cdLba != 0xFFFFFFFFu) {
+        if (!cdOn) cdSkipped++;
+        else { step(0x89); const uint32_t r = cdLoad(cdLba); cdLoads++; step(0x8A); if (r) { cdFails++; hout("CDF %u %u %u %x\n", id, cdLba, r, cdRn ? cdR[0] : 0xFFu); } }
+    }
     setupCase(seed);
     step(0x82);
     fz_flush();
@@ -454,6 +543,7 @@ static void runCase(const uint32_t *c, bool verbose) {
      * what the case drew. Bounded wait for GPUSTAT bit 26 (ready for a command word: 0 while a primitive draws), 100,000 polls as over3b. */
     for (int i = 0; i < 100000 && !(GPUSTAT & 0x04000000u); i++) {}
     GP1 = 0x01000000u; GP1 = 0x04000000u;
+    if (cdLba != 0xFFFFFFFFu && cdOn) cdClear();   /* THE CD MODE: DMA3 stopped and zeroed, the FIFO reset, before the next case */
     if (verbose) { verboseRun(id, 0, OUT0); verboseRun(id, 1, OUT1); }
     else if (lite) { verboseRun(id, -1, OUT0); verboseRun(id, -2, OUT1); }
     step(0x85);
@@ -604,6 +694,7 @@ int main() {
     hout("DRW");
     for (int i = 0; i < 256; i++) hout(" %x", R32(0x80190100u + i * 4));
     hout("\n");
+    if (flags & 0x80000000u) cdBegin();         /* THE CD MODE (above): Init, the disc check, Setmode */
     step(0x93);
     uint32_t at = 5;
     /* the refresh again, after the setup and just before the first case, and once more after the last (the cart consoles' cases run
@@ -642,6 +733,10 @@ int main() {
         hout("FEED cases %u\n", fed);
     }
     if (refOn && t2Check("RFR3")) { probeRefresh(); hout("RFR3 %u %u\n", refR0, ((uint32_t)e + 49152u - refR0) & 0xFFu); }
+    if (flags & 0x80000000u) {                 /* THE CD MODE: the count, and the enable as found (the drive stays paused: the queue stops it) */
+        hout("CD loads %u failed %u skipped %u, %u k cycles waiting on the drive\n", cdLoads, cdFails, cdSkipped, cdWaitK);
+        cdIdx(1); CDR[2] = cdIe0; cdIdx(0);
+    }
     DPCR = dpcr0; DICR = dicr0;
     /* WHAT GP1(00h) DOES NOT RESET, PUT BACK (2026-11-17, the GPU session through main: a fuzz job left the GPU's Timing Control
      * set on the PSone and the 7001, and every GPU timing test after read about a cycle dear; gpu-tri-scan is clean once it is 0).

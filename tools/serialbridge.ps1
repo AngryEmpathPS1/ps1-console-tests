@@ -159,6 +159,50 @@ public static class Who {   // WHO CONNECTED (header)
   }
 }
 
+public static class Boots {   // THE BOOT RECORD (2026-12-03, main's (a), the queue session; tools/bootpath.js): every cart snapshot frame the
+  // console sends ("AESNAP01" ... "\nENDSNAP\n", tools/cartsnap.js - the Pre-Boot frame at power-on / RESET, the break frame at the shell)
+  // kept whole with the time its first byte came, client or no client, in <lines>/boots/<port>-<time>.bin and a line in
+  // <lines>/<port>-boots.jsonl; a runner banner (PSXRUNNER<n>) gets a line too. Rare and small: a few KB a boot, no chatty I/O.
+  static readonly byte[] MAGIC = System.Text.Encoding.ASCII.GetBytes("AESNAP01"), TRAIL = System.Text.Encoding.ASCII.GetBytes("\nENDSNAP\n"), BANNER = System.Text.Encoding.ASCII.GetBytes("PSXRUNNER");
+  static int magicAt = 0, trailAt = 0, bannerAt = 0; static MemoryStream frame = null; static DateTime frameT; static System.Text.StringBuilder banner = null;
+  static bool bootSinceBanner = true;   // a banner is kept only as the first after a frame (or the bridge's start): the queue's 'V' pokes print one every few minutes (2026-12-03: 30 lines a port in 10 min)
+  const int CAP = 1 << 18;   // 256 KB: a v4 Pre-Boot frame is ~13 KB; a frame that never ends is cut here and kept as cut
+  static void Line(string dir, int port, string json) { try { File.AppendAllText(Path.Combine(dir, port + "-boots.jsonl"), json + "\n"); } catch { } }
+  static void EndFrame(string dir, int port, bool whole) {
+    try {
+      string bd = Path.Combine(dir, "boots"); Directory.CreateDirectory(bd);
+      string name = port + "-" + frameT.ToString("yyyyMMdd'T'HHmmss.fff'Z'") + ".bin";
+      File.WriteAllBytes(Path.Combine(bd, name), frame.ToArray());
+      Line(dir, port, "{\"t\": \"" + frameT.ToString("o") + "\", \"port\": " + port + ", \"kind\": \"aesnap\", \"bytes\": " + frame.Length + ", \"whole\": " + (whole ? "true" : "false") + ", \"file\": \"boots/" + name + "\"}");
+    } catch { }
+    frame = null; bootSinceBanner = true;
+  }
+  public static void Feed(int port, string dir, byte[] buf, int n) {
+    if (string.IsNullOrEmpty(dir)) return;
+    try {
+      for (int i = 0; i < n; i++) {
+        byte b = buf[i];
+        if (frame != null) {
+          frame.WriteByte(b);
+          trailAt = b == TRAIL[trailAt] ? trailAt + 1 : (b == TRAIL[0] ? 1 : 0);
+          if (trailAt == TRAIL.Length) { trailAt = 0; EndFrame(dir, port, true); }
+          else if (frame.Length >= CAP) EndFrame(dir, port, false);
+          continue;
+        }
+        magicAt = b == MAGIC[magicAt] ? magicAt + 1 : (b == MAGIC[0] ? 1 : 0);
+        if (magicAt == MAGIC.Length) { magicAt = 0; frame = new MemoryStream(); frame.Write(MAGIC, 0, MAGIC.Length); frameT = DateTime.UtcNow; trailAt = 0; continue; }
+        if (banner != null) {
+          if (b == 10 || banner.Length >= 120) { if (bootSinceBanner) Line(dir, port, "{\"t\": \"" + DateTime.UtcNow.ToString("o") + "\", \"port\": " + port + ", \"kind\": \"runner\", \"line\": " + Who.Esc(banner.ToString()) + "}"); bootSinceBanner = false; banner = null; }
+          else if (b >= 32 && b < 127) banner.Append((char)b);
+          continue;
+        }
+        bannerAt = b == BANNER[bannerAt] ? bannerAt + 1 : (b == BANNER[0] ? 1 : 0);
+        if (bannerAt == BANNER.Length) { bannerAt = 0; banner = new System.Text.StringBuilder("PSXRUNNER"); }
+      }
+    } catch { }
+  }
+}
+
 public static class PsxSerialBridge {
   static readonly object gate = new object();
   static NetworkStream client = null;
@@ -354,6 +398,7 @@ public static class PsxSerialBridge {
         try { n = dev.Read(buf, 0, buf.Length); } catch (Exception e) { Console.WriteLine("serialbridge: device read failed: " + e.Message); HealthEvent("DEVICE READ FAILED " + e.Message); Environment.Exit(3); return; }
         if (n <= 0) { Console.WriteLine("serialbridge: device closed"); HealthEvent("DEVICE CLOSED"); Environment.Exit(3); return; }
         Interlocked.Add(ref inBytes, n); Interlocked.Exchange(ref lastInTicks, DateTime.UtcNow.Ticks);
+        Boots.Feed(port, linesDir, buf, n);   // THE BOOT RECORD (class Boots)
         lock (gate) {
           if (stimMode) {   // THE STIM CHANNEL (header): the Pico's STIM replies, to port + 2 only
             if (stimClient != null) { try { stimClient.Write(buf, 0, n); } catch { stimClient = null; } }
