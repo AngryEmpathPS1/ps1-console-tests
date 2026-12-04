@@ -417,7 +417,7 @@ static int markOn;
 static volatile uint8_t *const CDR = (volatile uint8_t *)0x1F801800u;
 static int cdOn;
 static uint8_t cdIe0, cdR[16];
-static uint32_t cdRn, cdLoads, cdFails, cdSkipped, cdWaitK;   /* cdWaitK: thousands of cycles spent waiting for the drive (the cost) */
+static uint32_t cdRn, cdLoads, cdFails, cdSkipped, cdWaitK, cdLastS;   /* cdWaitK: thousands of cycles spent waiting for the drive (the cost) */
 static inline uint8_t bcdOf(uint32_t v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
 static inline void cdIdx(uint32_t i) { CDR[0] = (uint8_t)i; }
 static inline uint32_t cdFlag() { cdIdx(1); return CDR[3] & 7u; }
@@ -429,7 +429,7 @@ static uint32_t cdNext(uint32_t cyc) {
         if ((f = cdFlag()) != 0) break;
         const uint16_t t = T2; s += t >= l ? (uint32_t)(t - l) : (uint32_t)t + 49152u - l; l = t;
     }
-    cdWaitK += s / 1000;
+    cdWaitK += s / 1000; cdLastS = s;
     if (!f) return 0;
     if (f == 1 || f == 4) { idle(300); f = cdFlag(); }   /* a two-bit type half set shows 1 before 3, 4 before 5 (psx-spx) */
     cdRn = 0;
@@ -443,10 +443,14 @@ static uint32_t cdCmd(uint8_t c, const uint8_t *p, uint32_t np) {
     cdIdx(0);
     for (uint32_t i = 0; i < np; i++) CDR[2] = p[i];
     CDR[1] = c;
-    for (int n = 0; n < 5; n++) { const uint32_t f = cdNext(67738000u); if (f == 3 || f == 5 || f == 0) return f; }
+    /* ONE DEADLINE for the command, stray interrupts included (2026-12-04: five waits of 2 s each could add up to 10 s a command) */
+    for (uint32_t left = 67738000u, n = 0; n < 5 && left > 1000; n++) { const uint32_t f = cdNext(left); if (f == 3 || f == 5 || f == 0) return f; left = cdLastS < left ? left - cdLastS : 0; }
     return 0;
 }
-static uint32_t cdWaitFor(uint32_t want, uint32_t cyc) { for (int n = 0; n < 5; n++) { const uint32_t f = cdNext(cyc); if (f == want || f == 0 || f == 5) return f; } return 0; }
+static uint32_t cdWaitFor(uint32_t want, uint32_t cyc) {
+    for (uint32_t left = cyc, n = 0; n < 5 && left > 1000; n++) { const uint32_t f = cdNext(left); if (f == want || f == 0 || f == 5) return f; left = cdLastS < left ? left - cdLastS : 0; }
+    return 0;
+}
 static void cdClear() {
     for (int i = 0; i < 200000 && (R32(0x1F8010B8u) & 0x01000000u); i++) {}   /* DMA3 done, or stopped below */
     R32(0x1F8010B8u) = 0; R32(0x1F8010B0u) = 0; R32(0x1F8010B4u) = 0;
@@ -459,7 +463,7 @@ static void cdBegin() {
     cdClear();
     const uint32_t i3 = cdCmd(0x0A, 0, 0), i2 = i3 == 3 ? cdWaitFor(2, 338690000u) : 0;   /* Init; its INT2 within 10 s */
     const uint8_t t0[1] = { 0 }; uint32_t td = 0, mm = 0, ss = 0;
-    for (int n = 0; n < 20; n++) { td = cdCmd(0x14, t0, 1); if (td == 3 && cdRn >= 3) break; idle(16934400u); }   /* GetTD 0, as discset.h */
+    for (int n = 0; n < 6; n++) { td = cdCmd(0x14, t0, 1); if (td == 3 && cdRn >= 3) break; idle(16934400u); }   /* GetTD 0, as discset.h (6 tries, not its 20: the batch's worst case stays under a minute) */
     if (td == 3 && cdRn >= 3) { mm = (cdR[1] >> 4) * 10 + (cdR[1] & 15); ss = (cdR[2] >> 4) * 10 + (cdR[2] & 15); }
     const int disc1 = td == 3 && mm * 60 + ss >= 57 * 60 + 58 && mm * 60 + ss <= 58 * 60;
     const uint8_t m80[1] = { 0x80 };
@@ -519,11 +523,18 @@ static void runCase(const uint32_t *c, bool verbose) {
     for (uint32_t i = nCode + 2, e = ((nCode + 2 + 3) & ~3u) + 4; i < e; i++) dst[i] = 0;
     CTX[0] = CODEBUF + codeOff;
     /* THE CD MODE: the sector read before the setup, whose 200,000-cycle wait then follows the drive's Pause. A failed load prints CDF
-     * (the case, the sector, the step: 1 Setloc 2 ReadN 3/4 no INT1 5 Pause 6/7 no INT2 8 FIFO empty, the last response's stat) and the
-     * case still runs - its line is then not a CD case, and tools/modelscore.js leaves it out. */
+     * (the case, the sector, the step: 1 Setloc 2 ReadN 3/4 no INT1 5 Pause 6/7 no INT2 8 FIFO empty, the last response's stat).
+     * A CD CASE NEVER RUNS WITHOUT ITS SECTOR (2026-12-04, after the first 7001 trial froze the console with no line out, cause not yet
+     * known): with the mode off or the load failed the case is skipped - CDS <case> and no c line (tools/modelscore.js counts it
+     * missing) - so no DMA3 or FIFO read ever meets a FIFO with no data; two failed loads turn the mode off for the rest of the batch,
+     * so the bounded waits cannot add up to minutes. */
     if (cdLba != 0xFFFFFFFFu) {
-        if (!cdOn) cdSkipped++;
-        else { step(0x89); const uint32_t r = cdLoad(cdLba); cdLoads++; step(0x8A); if (r) { cdFails++; hout("CDF %u %u %u %x\n", id, cdLba, r, cdRn ? cdR[0] : 0xFFu); } }
+        uint32_t r = 0xFFu;
+        if (cdOn) {
+            step(0x89); r = cdLoad(cdLba); cdLoads++; step(0x8A);
+            if (r) { cdFails++; hout("CDF %u %u %u %x\n", id, cdLba, r, cdRn ? cdR[0] : 0xFFu); if (cdFails >= 2) { cdOn = 0; cdClear(); hout("CD off: two loads failed\n"); } }
+        }
+        if (r) { cdSkipped++; cdClear(); hout("CDS %u\n", id); BREAD[1] = 0; return; }
     }
     setupCase(seed);
     step(0x82);
