@@ -415,7 +415,7 @@ static int markOn;
  * in time. After each case DMA3 is stopped and its registers zeroed and the FIFO reset; at the end the enable goes back as found. Only
  * Init, GetTD, Setmode, Setloc, ReadN and Pause: no raw servo command. Without bit 31 nothing here runs and no CD register is touched. */
 static volatile uint8_t *const CDR = (volatile uint8_t *)0x1F801800u;
-static int cdOn;
+static int cdOn, cdArmed, cdBegun;           /* armed: flags bit 31; begun: Init and the disc check done, at the first CD case */
 static uint8_t cdIe0, cdR[16];
 static uint32_t cdRn, cdLoads, cdFails, cdSkipped, cdWaitK, cdLastS;   /* cdWaitK: thousands of cycles spent waiting for the drive (the cost) */
 static inline uint8_t bcdOf(uint32_t v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
@@ -456,7 +456,7 @@ static void cdClear() {
     R32(0x1F8010B8u) = 0; R32(0x1F8010B0u) = 0; R32(0x1F8010B4u) = 0;
     cdIdx(0); CDR[3] = 0x00;                   /* Want Data off: the FIFO reset */
 }
-static void cdBegin() {
+static void cdBegin(uint32_t lead) {         /* lead: the disc's lead-out in seconds (override type 6, tools/fuzzall.js CD_DISCS) */
     cdIdx(0); cdIe0 = CDR[3];                  /* 1803h index 0 reads the interrupt enable */
     cdIdx(1); CDR[2] = 0;                      /* polled */
     cdAck(); cdRn = 0; while ((CDR[0] & 0x20) && cdRn < 16) cdR[cdRn++] = CDR[1];
@@ -465,11 +465,11 @@ static void cdBegin() {
     const uint8_t t0[1] = { 0 }; uint32_t td = 0, mm = 0, ss = 0;
     for (int n = 0; n < 6; n++) { td = cdCmd(0x14, t0, 1); if (td == 3 && cdRn >= 3) break; idle(16934400u); }   /* GetTD 0, as discset.h (6 tries, not its 20: the batch's worst case stays under a minute) */
     if (td == 3 && cdRn >= 3) { mm = (cdR[1] >> 4) * 10 + (cdR[1] & 15); ss = (cdR[2] >> 4) * 10 + (cdR[2] & 15); }
-    const int disc1 = td == 3 && mm * 60 + ss >= 57 * 60 + 58 && mm * 60 + ss <= 58 * 60;
+    const int disc1 = td == 3 && mm * 60 + ss + 1 >= lead && mm * 60 + ss <= lead + 1;   /* the named disc: within a second (discset.h) */
     const uint8_t m80[1] = { 0x80 };
     const uint32_t sm = disc1 ? cdCmd(0x0E, m80, 1) : 0;
     cdOn = disc1 && sm == 3;
-    hout("CD %s: Init INT%u/INT%u, lead-out %u:%u (GetTD INT%u), Setmode INT%u\n", cdOn ? "on" : disc1 ? "off (Setmode)" : "off: not The X-Files (USA) Disc 1",
+    hout("CD %s: Init INT%u/INT%u, lead-out %u:%u (GetTD INT%u), Setmode INT%u\n", cdOn ? "on" : disc1 ? "off (Setmode)" : "off: not the batch's disc",
          i3, i2, mm, ss, td, sm);
 }
 /* the case's sector into the data FIFO, the drive paused: 0, or the step that failed */
@@ -503,10 +503,11 @@ static void runCase(const uint32_t *c, bool verbose) {
     for (int r = 0; r < 32; r++) CTX[8 + r] = rval();
     CTX[40] = rval(); CTX[41] = rval();
     for (int i = 0; i < 64; i++) CTX[48 + i] = rval();
-    uint32_t cdLba = 0xFFFFFFFFu;
+    uint32_t cdLba = 0xFFFFFFFFu, cdLead = 57u * 60u + 59u;   /* no type 6: The X-Files (USA) Disc 1, the first CD host's one disc */
     for (uint32_t i = 0; i < nOver; i++) {
         const uint32_t k = over[2 * i], v = over[2 * i + 1], t = k >> 28, n = k & 0xFFFF;
         if (t == 5) cdLba = v;                 /* THE CD MODE: the case's sector */
+        else if (t == 6) cdLead = v;           /* ... and its disc's lead-out, in seconds */
         else if (t == 0 && n < 512) DATAINIT[n] = v;
         else if (t == 1 && n < 256) SCRINIT[n] = v;
         else if (t == 2 && n < 32) CTX[8 + n] = v;
@@ -530,6 +531,7 @@ static void runCase(const uint32_t *c, bool verbose) {
      * so the bounded waits cannot add up to minutes. */
     if (cdLba != 0xFFFFFFFFu) {
         uint32_t r = 0xFFu;
+        if (cdArmed && !cdBegun) { cdBegun = 1; step(0x8B); cdBegin(cdLead); }   /* Init and the disc check at the first CD case */
         if (cdOn) {
             step(0x89); r = cdLoad(cdLba); cdLoads++; step(0x8A);
             if (r) { cdFails++; hout("CDF %u %u %u %x\n", id, cdLba, r, cdRn ? cdR[0] : 0xFFu); if (cdFails >= 2) { cdOn = 0; cdClear(); hout("CD off: two loads failed\n"); } }
@@ -705,7 +707,7 @@ int main() {
     hout("DRW");
     for (int i = 0; i < 256; i++) hout(" %x", R32(0x80190100u + i * 4));
     hout("\n");
-    if (flags & 0x80000000u) cdBegin();         /* THE CD MODE (above): Init, the disc check, Setmode */
+    cdArmed = (flags & 0x80000000u) != 0;      /* THE CD MODE (above): Init, the disc check and Setmode come at the first CD case */
     step(0x93);
     uint32_t at = 5;
     /* the refresh again, after the setup and just before the first case, and once more after the last (the cart consoles' cases run
@@ -746,7 +748,7 @@ int main() {
     if (refOn && t2Check("RFR3")) { probeRefresh(); hout("RFR3 %u %u\n", refR0, ((uint32_t)e + 49152u - refR0) & 0xFFu); }
     if (flags & 0x80000000u) {                 /* THE CD MODE: the count, and the enable as found (the drive stays paused: the queue stops it) */
         hout("CD loads %u failed %u skipped %u, %u k cycles waiting on the drive\n", cdLoads, cdFails, cdSkipped, cdWaitK);
-        cdIdx(1); CDR[2] = cdIe0; cdIdx(0);
+        if (cdBegun) { cdIdx(1); CDR[2] = cdIe0; cdIdx(0); }
     }
     DPCR = dpcr0; DICR = dicr0;
     /* WHAT GP1(00h) DOES NOT RESET, PUT BACK (2026-11-17, the GPU session through main: a fuzz job left the GPU's Timing Control

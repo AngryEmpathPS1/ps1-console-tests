@@ -333,3 +333,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-03-rfr-anchor2](2026-12-03-rfr-anchor2/) | 3 | 0 |
 | [2026-12-03-spuowed](2026-12-03-spuowed/) | 11 | 0 |
 | [2026-12-03-spuwqread3](2026-12-03-spuwqread3/) | 16 | 0 |
+| [2026-12-04-discstop-7001-main](2026-12-04-discstop-7001-main/) | 6 | 0 |
+| [2026-12-04-spuwkick2](2026-12-04-spuwkick2/) | 6 | 0 |
