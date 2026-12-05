@@ -384,5 +384,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-04-cold-iowritewaitrand23p633r1try1](2026-12-04-cold-iowritewaitrand23p633r1try1/) | 6 | 0 |
 | [2026-12-04-cold-iowritewaitrand23p633r2try1](2026-12-04-cold-iowritewaitrand23p633r2try1/) | 6 | 0 |
 | [2026-12-04-discstop-7001-main](2026-12-04-discstop-7001-main/) | 6 | 0 |
+| [2026-12-04-discstop-7001-series-main](2026-12-04-discstop-7001-series-main/) | 6 | 0 |
 | [2026-12-04-r2val](2026-12-04-r2val/) | 6 | 0 |
 | [2026-12-04-spuwkick2](2026-12-04-spuwkick2/) | 6 | 0 |
