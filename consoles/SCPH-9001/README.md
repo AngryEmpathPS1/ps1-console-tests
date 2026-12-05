@@ -500,3 +500,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-04-rfr-anchor5](2026-12-04-rfr-anchor5/) | 6 | 0 |
 | [2026-12-04-rfr-anchor6](2026-12-04-rfr-anchor6/) | 6 | 0 |
 | [2026-12-04-rfr-anchor7](2026-12-04-rfr-anchor7/) | 6 | 0 |
+| [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |

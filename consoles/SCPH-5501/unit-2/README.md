@@ -794,3 +794,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-03-cold-iowritewaitrand20p632r2try1](2026-12-03-cold-iowritewaitrand20p632r2try1/) | 5 | 0 |
 | [2026-12-03-cold-iowritewaitrand20p633r1try1](2026-12-03-cold-iowritewaitrand20p633r1try1/) | 5 | 0 |
 | [2026-12-03-cold-iowritewaitrand20p633r2try1](2026-12-03-cold-iowritewaitrand20p633r2try1/) | 5 | 0 |
+| [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |
