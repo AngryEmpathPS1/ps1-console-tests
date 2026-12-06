@@ -338,3 +338,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-30-exp1trains-r1](2026-11-30-exp1trains-r1/) | 2 | 0 |
 | [2026-11-30-exp1trains-r2](2026-11-30-exp1trains-r2/) | 2 | 0 |
 | [2026-12-02-spinpeek-1001-r2](2026-12-02-spinpeek-1001-r2/) | 6 | 0 |
+| [2026-12-05-discstop-1001-series](2026-12-05-discstop-1001-series/) | 6 | 0 |
