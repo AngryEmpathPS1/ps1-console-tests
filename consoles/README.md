@@ -10,10 +10,10 @@ Every log, by console. A session folder is a date and, where a day had several s
 | [SCPH-101](SCPH-101/README.md) | "System ROM Version 4.5 05/25/00 A" | a1/03/06 version C3 | 2 | 284 | 1937 |
 | [SCPH-5000](SCPH-5000/README.md) | "System ROM Version 2.2 12/04/95 J" | 95/07/24 version C1 | no answer | 29 | 1777 |
 | [SCPH-5501](SCPH-5501/README.md) | "System ROM Version 3.0 11/18/96 A" | 97/01/10 version C2 | 2 | 176 | 2525 |
-| [SCPH-5501/unit-2](SCPH-5501/unit-2/README.md) | "System ROM Version 3.0 11/18/96 A" | 97/01/10 version C2 | 2 | 782 | 5292 |
-| [SCPH-7001](SCPH-7001/README.md) | "System ROM Version 4.1 12/16/97 A" | 97/08/14 version C2 | 2 | 376 | 3728 |
+| [SCPH-5501/unit-2](SCPH-5501/unit-2/README.md) | "System ROM Version 3.0 11/18/96 A" | 97/01/10 version C2 | 2 | 784 | 5304 |
+| [SCPH-7001](SCPH-7001/README.md) | "System ROM Version 4.1 12/16/97 A" | 97/08/14 version C2 | 2 | 378 | 3740 |
 | [SCPH-7501](SCPH-7501/README.md) | "System ROM Version 4.1 12/16/97 A" | 98/06/10 version C3 | 2 | 179 | 3547 |
-| [SCPH-7501/unit-2](SCPH-7501/unit-2/README.md) |  |  |  | 255 | 1831 |
+| [SCPH-7501/unit-2](SCPH-7501/unit-2/README.md) |  |  |  | 257 | 1843 |
 | [SCPH-7502](SCPH-7502/README.md) | "System ROM Version 4.1 12/16/97 E" | 98/06/10 version C3 | 2 | 224 | 1932 |
-| [SCPH-9001](SCPH-9001/README.md) | "System ROM Version 4.1 12/16/97 A" | 99/02/01 version C3 | 2 | 487 | 3886 |
+| [SCPH-9001](SCPH-9001/README.md) | "System ROM Version 4.1 12/16/97 A" | 99/02/01 version C3 | 2 | 489 | 3898 |
 | [SCPH-9001/borrowed-1](SCPH-9001/borrowed-1/README.md) | "System ROM Version 4.1 12/16/97 A" | 99/02/01 version C3 | 2 | 1 | 389 |

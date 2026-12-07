@@ -50,6 +50,7 @@ class RunnerLink {
    * arrives (bytes that only begin like it pass on as soon as they part from it; a frame that never ends is cut at 256 KB, as the
    * bridge's record does) and counted in this.snap.skipped. */
   take(x) {
+    if (this.raw) { this.q.push(x); return; }
     const s = this.snap;
     if (s.inFrame) {
       s.len++; s.t = x === SNAP_TRAIL[s.t] ? s.t + 1 : (x === SNAP_TRAIL[0] ? 1 : 0);
@@ -60,7 +61,13 @@ class RunnerLink {
     if (s.held.length) { for (const y of s.held) this.q.push(y); s.held = []; s.m = 0; if (x === SNAP_MAGIC[0]) { s.held.push(x); s.m = 1; return; } }
     this.q.push(x);
   }
-  write(...parts) { for (const p of parts) this.link.write(p instanceof Uint8Array ? p : Uint8Array.from(p)); }
+  /* NOT IN A MEMORY READ (2026-12-07): 'M' answers with RAM, and the cart's cold block at 80190000h BEGINS "AESNAP01" - the filter above
+   * ate it, so every cartread of the 7001's series 38-50 got "14 of 256 bytes" (the disc stops were blamed; none was in boot 41's read).
+   * So a command byte 'M' turns the filter off until the next command byte. */
+  write(...parts) {
+    if (parts[0] && parts[0].length === 1) { this.raw = parts[0][0] === 0x4D; if (this.raw) { const s = this.snap; s.m = 0; s.held = []; s.inFrame = false; s.t = 0; } }
+    for (const p of parts) this.link.write(p instanceof Uint8Array ? p : Uint8Array.from(p));
+  }
   /* idleMs: while bytes keep coming, the deadline moves on - a slow line is not a dead one. The SCPH-7501 (2026-10-08
    * evening, a 25-process gate suite on the host starving the serial bridge): a log came back at 10-40 bytes a second, the
    * fixed deadline called the console deaf mid-log, and the recovery talked Unirom's protocol to a runner still sending -
