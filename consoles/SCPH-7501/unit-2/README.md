@@ -257,3 +257,5 @@
 | [2026-12-04-rfr-anchor7](2026-12-04-rfr-anchor7/) | 6 | 0 |
 | [2026-12-05-discstop-7501u2-series](2026-12-05-discstop-7501u2-series/) | 6 | 0 |
 | [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |
+| [2026-12-07-dma-otc-rfreg](2026-12-07-dma-otc-rfreg/) | 6 | 0 |
+| [2026-12-07-dma-otc-s0](2026-12-07-dma-otc-s0/) | 6 | 0 |

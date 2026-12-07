@@ -1,0 +1,143 @@
+cd-dma3dpcr on this emulator BEFORE any console ran it (2026-12-07, the CD session; SCPH-7001 model, --disc synthetic, --ntsc).
+Two candidates (and a third read off the same rows):
+  P0 next a3fddea688 + land_cdpace (scratch/_cores/landcdpace): DPCR never stops a DMA3 - polls 0 and Busy clear at the end in every row.
+  P1 the same + scratch/cd7/dpcrfreeze.patch: channel 3 turned off before the transfer's end freezes it, Busy held until DPCR turns it on,
+     which ends it after the time it still had: polls 300 wherever the DPCR store lands inside the transfer (warm N 0-256 here, cold N 0-1;
+     the 512 / 1024-nop rows overflow the cache, so their warm run is cold).
+  P2 (not built): a disable freezes only inside the 5 cycles before the transfer takes the bus (cd-dma3start's free span): warm N 0-3.
+On r3, P1 reads 900011-300 warm 10,116 (console 10,129) and 900013-309 cold 8,244 (8,257) but ALSO the other run of each (console: no freeze).
+Neither core models words left unmoved by a freeze (both move all 32 at the store): a console moved < 32 under polls 300 is news.
+
+=== P0 (landcdpace)
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020843 COM_DELAY 00031125, DPCR 07654321
+V0 C N0: e 15 f 837/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1381 moved 32 bcr 00000020 madr 015c38
+V0 C N1: e 794 f 824/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1302 moved 32 bcr 00000020 madr 015c38
+V0 C N2: e 805 f 827/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1310 moved 32 bcr 00000020 madr 015c38
+V0 C N3: e 804 f 826/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1305 moved 32 bcr 00000020 madr 015c38
+V0 C N4: e 805 f 827/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1309 moved 32 bcr 00000020 madr 015c38
+V0 C N5: e 806 f 828/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1309 moved 32 bcr 00000020 madr 015c38
+V0 C N6: e 813 f 836/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1319 moved 32 bcr 00000020 madr 015c38
+V0 C N8: e 822 f 845/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1323 moved 32 bcr 00000020 madr 015c38
+V0 C N12: e 831 f 854/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1336 moved 32 bcr 00000020 madr 015c38
+V0 C N16: e 844 f 867/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1351 moved 32 bcr 00000020 madr 015c38
+V0 C N32: e 876 f 899/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1377 moved 32 bcr 00000020 madr 015c38
+V0 C N64: e 954 f 977/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1459 moved 32 bcr 00000020 madr 015c38
+V0 C N128: e 1096 f 1119/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1601 moved 32 bcr 00000020 madr 015c38
+V0 C N256: e 1388 f 1411/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1893 moved 32 bcr 00000020 madr 015c38
+V0 C N512: e 1976 f 2026/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 2570 moved 32 bcr 00000020 madr 015c38
+V0 C N1024: e 3144 f 3194/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 3737 moved 32 bcr 00000020 madr 015c38
+V0 W N0: e 8 f 832/1 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1315 moved 32 bcr 00000020 madr 015c38
+V0 W N1: e 9 f 815/1 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1299 moved 32 bcr 00000020 madr 015c38
+V0 W N2: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1294 moved 32 bcr 00000020 madr 015c38
+V0 W N3: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N4: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1298 moved 32 bcr 00000020 madr 015c38
+V0 W N5: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N6: e 800 f 823/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1302 moved 32 bcr 00000020 madr 015c38
+V0 W N8: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N12: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N16: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1296 moved 32 bcr 00000020 madr 015c38
+V0 W N32: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N64: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N128: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1292 moved 32 bcr 00000020 madr 015c38
+V0 W N256: e 791 f 814/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1294 moved 32 bcr 00000020 madr 015c38
+V0 W N512: e 1394 f 1443/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1993 moved 32 bcr 00000020 madr 015c38
+V0 W N1024: e 1973 f 2023/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 2570 moved 32 bcr 00000020 madr 015c38
+V1 C N0: e 15 f 866/3 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1350 moved 32 bcr 00000000 madr 015cb8
+V1 C N1: e 213 f 864/5 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1348 moved 32 bcr 00000000 madr 015cb8
+V1 C N2: e 220 f 865/6 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1348 moved 32 bcr 00000000 madr 015cb8
+V1 C N3: e 215 f 866/5 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1348 moved 32 bcr 00000000 madr 015cb8
+V1 C N4: e 215 f 866/5 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 C N5: e 221 f 866/6 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1347 moved 32 bcr 00000000 madr 015cb8
+V1 C N6: e 319 f 865/4 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1348 moved 32 bcr 00000000 madr 015cb8
+V1 C N8: e 424 f 865/3 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1347 moved 32 bcr 00000000 madr 015cb8
+V1 C N12: e 529 f 865/2 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1343 moved 32 bcr 00000000 madr 015cb8
+V1 C N16: e 634 f 867/1 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1346 moved 32 bcr 00000000 madr 015cb8
+V1 C N32: e 866 f 889/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1371 moved 32 bcr 00000000 madr 015cb8
+V1 C N64: e 938 f 961/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1439 moved 32 bcr 00000000 madr 015cb8
+V1 C N128: e 1087 f 1110/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1592 moved 32 bcr 00000000 madr 015cb8
+V1 C N256: e 1378 f 1401/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1880 moved 32 bcr 00000000 madr 015cb8
+V1 C N512: e 1966 f 2016/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 2558 moved 32 bcr 00000000 madr 015cb8
+V1 C N1024: e 3134 f 3184/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 3727 moved 32 bcr 00000000 madr 015cb8
+V1 W N0: e 8 f 866/8 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N1: e 9 f 866/8 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N2: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N3: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N4: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N5: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1353 moved 32 bcr 00000000 madr 015cb8
+V1 W N6: e 213 f 865/6 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1347 moved 32 bcr 00000000 madr 015cb8
+V1 W N8: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1345 moved 32 bcr 00000000 madr 015cb8
+V1 W N12: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1351 moved 32 bcr 00000000 madr 015cb8
+V1 W N16: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1345 moved 32 bcr 00000000 madr 015cb8
+V1 W N32: e 109 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N64: e 110 f 866/7 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N128: e 214 f 866/6 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1344 moved 32 bcr 00000000 madr 015cb8
+V1 W N256: e 320 f 866/5 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1350 moved 32 bcr 00000000 madr 015cb8
+V1 W N512: e 1380 f 1429/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1977 moved 32 bcr 00000000 madr 015cb8
+V1 W N1024: e 1534 f 1584/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 2128 moved 32 bcr 00000000 madr 015cb8
+
+=== P1 (dpcrfreeze)
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020843 COM_DELAY 00031125, DPCR 07654321
+V0 C N0: e 15 f 3394/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4711 moved 32 bcr 00000020 madr 015c38
+V0 C N1: e 800 f 4135/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 5401 moved 32 bcr 00000020 madr 015c38
+V0 C N2: e 805 f 827/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1306 moved 32 bcr 00000020 madr 015c38
+V0 C N3: e 804 f 826/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1304 moved 32 bcr 00000020 madr 015c38
+V0 C N4: e 805 f 827/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1309 moved 32 bcr 00000020 madr 015c38
+V0 C N5: e 806 f 828/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1308 moved 32 bcr 00000020 madr 015c38
+V0 C N6: e 814 f 837/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1318 moved 32 bcr 00000020 madr 015c38
+V0 C N8: e 822 f 845/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1325 moved 32 bcr 00000020 madr 015c38
+V0 C N12: e 831 f 854/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1335 moved 32 bcr 00000020 madr 015c38
+V0 C N16: e 844 f 867/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1351 moved 32 bcr 00000020 madr 015c38
+V0 C N32: e 876 f 899/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1377 moved 32 bcr 00000020 madr 015c38
+V0 C N64: e 953 f 976/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1460 moved 32 bcr 00000020 madr 015c38
+V0 C N128: e 1096 f 1119/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1601 moved 32 bcr 00000020 madr 015c38
+V0 C N256: e 1388 f 1411/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1894 moved 32 bcr 00000020 madr 015c38
+V0 C N512: e 1972 f 2026/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 2571 moved 32 bcr 00000020 madr 015c38
+V0 C N1024: e 3145 f 3201/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 3743 moved 32 bcr 00000020 madr 015c38
+V0 W N0: e 8 f 3336/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4606 moved 32 bcr 00000020 madr 015c38
+V0 W N1: e 9 f 3337/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4602 moved 32 bcr 00000020 madr 015c38
+V0 W N2: e 10 f 3338/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4603 moved 32 bcr 00000020 madr 015c38
+V0 W N3: e 11 f 3339/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4603 moved 32 bcr 00000020 madr 015c38
+V0 W N4: e 12 f 3340/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4607 moved 32 bcr 00000020 madr 015c38
+V0 W N5: e 13 f 3341/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4607 moved 32 bcr 00000020 madr 015c38
+V0 W N6: e 800 f 823/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1307 moved 32 bcr 00000020 madr 015c38
+V0 W N8: e 16 f 3344/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4607 moved 32 bcr 00000020 madr 015c38
+V0 W N12: e 20 f 3348/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4600 moved 32 bcr 00000020 madr 015c38
+V0 W N16: e 24 f 3352/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4602 moved 32 bcr 00000020 madr 015c38
+V0 W N32: e 40 f 3368/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4600 moved 32 bcr 00000020 madr 015c38
+V0 W N64: e 72 f 3400/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4595 moved 32 bcr 00000020 madr 015c38
+V0 W N128: e 136 f 3464/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4604 moved 32 bcr 00000020 madr 015c38
+V0 W N256: e 264 f 3592/300 moved 32 bcr 00000020 madr 015c38 chcr 11000000 | on: h 4600 moved 32 bcr 00000020 madr 015c38
+V0 W N512: e 1394 f 1443/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 1992 moved 32 bcr 00000020 madr 015c38
+V0 W N1024: e 1968 f 2018/0 moved 32 bcr 00000020 madr 015c38 chcr 00000000 | on: h 2559 moved 32 bcr 00000020 madr 015c38
+V1 C N0: e 15 f 3373/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4686 moved 32 bcr 00000000 madr 015cb8
+V1 C N1: e 112 f 3447/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4768 moved 32 bcr 00000000 madr 015cb8
+V1 C N2: e 220 f 3547/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4756 moved 32 bcr 00000000 madr 015cb8
+V1 C N3: e 214 f 3548/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4758 moved 32 bcr 00000000 madr 015cb8
+V1 C N4: e 215 f 3549/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4758 moved 32 bcr 00000000 madr 015cb8
+V1 C N5: e 221 f 3548/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4754 moved 32 bcr 00000000 madr 015cb8
+V1 C N6: e 218 f 3553/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4763 moved 32 bcr 00000000 madr 015cb8
+V1 C N8: e 323 f 3658/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4765 moved 32 bcr 00000000 madr 015cb8
+V1 C N12: e 428 f 3763/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4764 moved 32 bcr 00000000 madr 015cb8
+V1 C N16: e 533 f 3868/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4755 moved 32 bcr 00000000 madr 015cb8
+V1 C N32: e 866 f 889/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1371 moved 32 bcr 00000000 madr 015cb8
+V1 C N64: e 938 f 961/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1444 moved 32 bcr 00000000 madr 015cb8
+V1 C N128: e 1082 f 1110/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1588 moved 32 bcr 00000000 madr 015cb8
+V1 C N256: e 1379 f 1402/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1883 moved 32 bcr 00000000 madr 015cb8
+V1 C N512: e 1964 f 2014/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 2556 moved 32 bcr 00000000 madr 015cb8
+V1 C N1024: e 3134 f 3184/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 3725 moved 32 bcr 00000000 madr 015cb8
+V1 W N0: e 8 f 3336/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4658 moved 32 bcr 00000000 madr 015cb8
+V1 W N1: e 9 f 3337/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4658 moved 32 bcr 00000000 madr 015cb8
+V1 W N2: e 10 f 3338/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4660 moved 32 bcr 00000000 madr 015cb8
+V1 W N3: e 11 f 3339/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4655 moved 32 bcr 00000000 madr 015cb8
+V1 W N4: e 12 f 3340/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4656 moved 32 bcr 00000000 madr 015cb8
+V1 W N5: e 13 f 3341/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4662 moved 32 bcr 00000000 madr 015cb8
+V1 W N6: e 123 f 3451/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4657 moved 32 bcr 00000000 madr 015cb8
+V1 W N8: e 16 f 3344/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4649 moved 32 bcr 00000000 madr 015cb8
+V1 W N12: e 20 f 3348/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4658 moved 32 bcr 00000000 madr 015cb8
+V1 W N16: e 24 f 3352/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4657 moved 32 bcr 00000000 madr 015cb8
+V1 W N32: e 40 f 3368/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4655 moved 32 bcr 00000000 madr 015cb8
+V1 W N64: e 72 f 3400/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4652 moved 32 bcr 00000000 madr 015cb8
+V1 W N128: e 136 f 3464/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4648 moved 32 bcr 00000000 madr 015cb8
+V1 W N256: e 264 f 3592/300 moved 32 bcr 00000000 madr 015cb8 chcr 11220100 | on: h 4661 moved 32 bcr 00000000 madr 015cb8
+V1 W N512: e 1380 f 1429/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 1977 moved 32 bcr 00000000 madr 015cb8
+V1 W N1024: e 1547 f 1597/0 moved 32 bcr 00000000 madr 015cb8 chcr 00220100 | on: h 2135 moved 32 bcr 00000000 madr 015cb8

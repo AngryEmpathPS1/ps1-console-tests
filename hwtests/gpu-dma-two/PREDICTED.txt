@@ -1,0 +1,74 @@
+gpu-dma-two on this emulator BEFORE any console ran it (2026-12-07): scratch/_cores/linecut (v0.377.408 + land_cutorder + land_linecut), SCPH-7001 BIOS, --lock=0. Warm: K 0-2 green only, K 3-7 and the fuzz spacing (99) red only (the second start refused), K 8+ both. Cold: K 2-3 green and blue (the second MADR took over the first transfer), the rest both, K 0 green only.
+
+
+gpu/gpu-dma-two
+R m K a b c busy: two one-block GPU DMAs, the second's GP1(04h) / MADR2 / BCR2 / CHCR2 stored K nops behind the first's CHCR2
+(K 99: the fuzz case's spacing); m 1 with the code fetched again (FlushCache). a / b / c the pixels at (2,2) / (34,2) / (66,2):
+001f the first block (red), 03e0 the second (green), 7c00 the four words behind the second (blue). No assertions.
+
+R 0 0 0000 03e0 0000 0
+R 0 1 0000 03e0 0000 0
+R 0 2 0000 03e0 0000 0
+R 0 3 001f 0000 0000 0
+R 0 4 001f 0000 0000 0
+R 0 5 001f 0000 0000 0
+R 0 6 001f 0000 0000 0
+R 0 7 001f 0000 0000 0
+R 0 8 001f 03e0 0000 0
+R 0 10 001f 03e0 0000 0
+R 0 12 001f 03e0 0000 0
+R 0 14 001f 03e0 0000 0
+R 0 16 001f 03e0 0000 0
+R 0 20 001f 03e0 0000 0
+R 0 24 001f 03e0 0000 0
+R 0 99 001f 0000 0000 0
+R 1 0 0000 03e0 0000 0
+R 1 1 001f 03e0 0000 0
+R 1 2 0000 03e0 7c00 0
+R 1 3 0000 03e0 7c00 0
+R 1 4 001f 03e0 0000 0
+R 1 5 001f 03e0 0000 0
+R 1 6 001f 03e0 0000 0
+R 1 7 001f 03e0 0000 0
+R 1 8 001f 03e0 0000 0
+R 1 10 001f 03e0 0000 0
+R 1 12 001f 03e0 0000 0
+R 1 14 001f 03e0 0000 0
+R 1 16 001f 03e0 0000 0
+R 1 20 001f 03e0 0000 0
+R 1 24 001f 03e0 0000 0
+R 1 99 001f 03e0 0000 0
+R 0 0 0000 03e0 0000 0
+R 0 1 0000 03e0 0000 0
+R 0 2 0000 03e0 0000 0
+R 0 3 001f 0000 0000 0
+R 0 4 001f 0000 0000 0
+R 0 5 001f 0000 0000 0
+R 0 6 001f 0000 0000 0
+R 0 7 001f 0000 0000 0
+R 0 8 001f 03e0 0000 0
+R 0 10 001f 03e0 0000 0
+R 0 12 001f 03e0 0000 0
+R 0 14 001f 03e0 0000 0
+R 0 16 001f 03e0 0000 0
+R 0 20 001f 03e0 0000 0
+R 0 24 001f 03e0 0000 0
+R 0 99 001f 0000 0000 0
+R 1 0 0000 03e0 0000 0
+R 1 1 001f 03e0 0000 0
+R 1 2 0000 03e0 7c00 0
+R 1 3 0000 03e0 7c00 0
+R 1 4 001f 03e0 0000 0
+R 1 5 001f 03e0 0000 0
+R 1 6 001f 03e0 0000 0
+R 1 7 001f 03e0 0000 0
+R 1 8 001f 03e0 0000 0
+R 1 10 001f 03e0 0000 0
+R 1 12 001f 03e0 0000 0
+R 1 14 001f 03e0 0000 0
+R 1 16 001f 03e0 0000 0
+R 1 20 001f 03e0 0000 0
+R 1 24 001f 03e0 0000 0
+R 1 99 001f 03e0 0000 0
+
+gpu/gpu-dma-two: Done.

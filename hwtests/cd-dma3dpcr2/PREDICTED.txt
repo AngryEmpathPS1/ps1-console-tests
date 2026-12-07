@@ -1,0 +1,45 @@
+cd-dma3dpcr2 on this emulator BEFORE any console ran it (2026-12-07, the CD session; SCPH-7001 model, --disc synthetic, --ntsc).
+Core: next a3fddea688 + land_cdpace + land_cdgo (scratch/_cores/cdgo): a DMA3 takes the bus CD_DMA_TAKE 3 after the CHCR write; DPCR off before then = never started.
+This core lands F's DPCR write 3 cycles after the CHCR write at N0 (no freeze at any N), Q's 2 cycles after at N0-N1 warm (freeze).
+The r3 cases (900011-300 froze warm, 900013-309 froze cold on the 7001) are layout F: a console that freezes F W N0 says the core's queue
+spaces queued I/O writes one cycle too far apart there.
+
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020843 COM_DELAY 00031125, DPCR 07654321
+F C N0: e 57 f 897/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1454 moved 32 bcr 00000020 madr 013954
+F C N1: e 57 f 853/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1331 moved 32 bcr 00000020 madr 013954
+F C N2: e 837 f 867/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1345 moved 32 bcr 00000020 madr 013954
+F C N3: e 837 f 856/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1338 moved 32 bcr 00000020 madr 013954
+F C N4: e 844 f 863/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1347 moved 32 bcr 00000020 madr 013954
+F C N5: e 850 f 873/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1361 moved 32 bcr 00000020 madr 013954
+F C N6: e 844 f 866/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1348 moved 32 bcr 00000020 madr 013954
+F C N8: e 851 f 873/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1357 moved 32 bcr 00000020 madr 013954
+F W N0: e 26 f 853/1 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1335 moved 32 bcr 00000020 madr 013954
+F W N1: e 808 f 831/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1312 moved 32 bcr 00000020 madr 013954
+F W N2: e 809 f 832/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1316 moved 32 bcr 00000020 madr 013954
+F W N3: e 808 f 831/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1309 moved 32 bcr 00000020 madr 013954
+F W N4: e 808 f 831/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1309 moved 32 bcr 00000020 madr 013954
+F W N5: e 833 f 857/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1339 moved 32 bcr 00000020 madr 013954
+F W N6: e 808 f 831/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1309 moved 32 bcr 00000020 madr 013954
+F W N8: e 808 f 831/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1312 moved 32 bcr 00000020 madr 013954
+Q C N0: e 44 f 839/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1317 moved 32 bcr 00000020 madr 013954
+Q C N1: e 49 f 845/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1327 moved 32 bcr 00000020 madr 013954
+Q C N2: e 827 f 857/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1339 moved 32 bcr 00000020 madr 013954
+Q C N3: e 826 f 858/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1336 moved 32 bcr 00000020 madr 013954
+Q C N4: e 835 f 857/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1341 moved 32 bcr 00000020 madr 013954
+Q C N5: e 844 f 863/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1344 moved 32 bcr 00000020 madr 013954
+Q C N6: e 838 f 860/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1343 moved 32 bcr 00000020 madr 013954
+Q C N8: e 841 f 860/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1341 moved 32 bcr 00000020 madr 013954
+Q W N0: e 22 f 3350/300 moved 0 bcr 00000020 madr 013954 chcr 11000000 | on: h 4600 moved 32 bcr 00000020 madr 013954
+Q W N1: e 22 f 3350/300 moved 0 bcr 00000020 madr 013954 chcr 11000000 | on: h 4599 moved 32 bcr 00000020 madr 013954
+Q W N2: e 23 f 829/1 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1316 moved 32 bcr 00000020 madr 013954
+Q W N3: e 805 f 830/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1308 moved 32 bcr 00000020 madr 013954
+Q W N4: e 805 f 828/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1306 moved 32 bcr 00000020 madr 013954
+Q W N5: e 805 f 828/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1307 moved 32 bcr 00000020 madr 013954
+Q W N6: e 805 f 828/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1308 moved 32 bcr 00000020 madr 013954
+Q W N8: e 805 f 828/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1307 moved 32 bcr 00000020 madr 013954
+
+=== land_cdpace alone (scratch/_cores/landcdpace): no row freezes
+F W N0: e 26 f 853/1 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1335 moved 32 bcr 00000020 madr 013954
+F W N1: e 808 f 831/0 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1312 moved 32 bcr 00000020 madr 013954
+Q W N0: e 22 f 829/1 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1312 moved 32 bcr 00000020 madr 013954
+Q W N1: e 22 f 829/1 moved 32 bcr 00000020 madr 013954 chcr 00000000 | on: h 1307 moved 32 bcr 00000020 madr 013954

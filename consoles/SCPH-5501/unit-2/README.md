@@ -796,3 +796,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-03-cold-iowritewaitrand20p633r2try1](2026-12-03-cold-iowritewaitrand20p633r2try1/) | 5 | 0 |
 | [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |
 | [2026-12-06-discstop-5501u2-series](2026-12-06-discstop-5501u2-series/) | 6 | 0 |
+| [2026-12-07-dma-otc-rfreg](2026-12-07-dma-otc-rfreg/) | 6 | 0 |
+| [2026-12-07-dma-otc-s0](2026-12-07-dma-otc-s0/) | 6 | 0 |

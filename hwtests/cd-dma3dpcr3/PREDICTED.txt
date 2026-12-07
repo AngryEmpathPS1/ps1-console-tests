@@ -1,0 +1,36 @@
+cd-dma3dpcr3 on this emulator BEFORE any console ran it (2026-12-07, the CD session; SCPH-7001 model, --disc synthetic, --ntsc).
+  P0 next a3fddea688 + land_cdpace (scratch/_cores/landcdpace): no row freezes.
+  P1 the same + land_cdgo (scratch/_cores/cdgo; the take CD_DMA_TAKE 3 after the CHCR write): P3 W alone freezes.
+  H  the hypothesis the test asks (not built): a line fill right behind the CHCR store holds the bus, and a DPCR store from the filled line
+     lands before the take - freezes P1 E and P3 E (the CHCR store's line cached, the next one not), as 900011-300 (word 1) and
+     900013-309 (word 3) froze on the 7001; P0 (the DPCR words in the CHCR line) never.
+
+=== P0
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020843 COM_DELAY 00031125, DPCR 07654321
+P0 C: e 839 f 942/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1493 moved 32 bcr 00000020 madr 015ac4
+P0 W: e 27 f 846/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1329 moved 32 bcr 00000020 madr 015ac4
+P0 E: e 814 f 859/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1339 moved 32 bcr 00000020 madr 015ac4
+P1 C: e 68 f 942/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1498 moved 32 bcr 00000020 madr 015ac4
+P1 W: e 46 f 864/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1347 moved 32 bcr 00000020 madr 015ac4
+P1 E: e 817 f 862/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1343 moved 32 bcr 00000020 madr 015ac4
+P2 C: e 67 f 941/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1494 moved 32 bcr 00000020 madr 015ac4
+P2 W: e 52 f 886/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1380 moved 32 bcr 00000020 madr 015ac4
+P2 E: e 48 f 882/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1374 moved 32 bcr 00000020 madr 015ac4
+P3 C: e 75 f 949/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1500 moved 32 bcr 00000020 madr 015ac4
+P3 W: e 45 f 867/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1370 moved 32 bcr 00000020 madr 015ac4
+P3 E: e 54 f 872/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1377 moved 32 bcr 00000020 madr 015ac4
+
+=== P1
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020843 COM_DELAY 00031125, DPCR 07654321
+P0 C: e 839 f 942/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1493 moved 32 bcr 00000020 madr 015ac4
+P0 W: e 27 f 846/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1329 moved 32 bcr 00000020 madr 015ac4
+P0 E: e 814 f 859/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1339 moved 32 bcr 00000020 madr 015ac4
+P1 C: e 68 f 942/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1498 moved 32 bcr 00000020 madr 015ac4
+P1 W: e 46 f 864/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1346 moved 32 bcr 00000020 madr 015ac4
+P1 E: e 817 f 862/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1350 moved 32 bcr 00000020 madr 015ac4
+P2 C: e 67 f 941/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1500 moved 32 bcr 00000020 madr 015ac4
+P2 W: e 48 f 882/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1375 moved 32 bcr 00000020 madr 015ac4
+P2 E: e 48 f 882/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1371 moved 32 bcr 00000020 madr 015ac4
+P3 C: e 70 f 944/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1502 moved 32 bcr 00000020 madr 015ac4
+P3 W: e 45 f 3422/300 moved 0 bcr 00000020 madr 015ac4 chcr 11000000 | on: h 4708 moved 32 bcr 00000020 madr 015ac4
+P3 E: e 61 f 883/0 moved 32 bcr 00000020 madr 015ac4 chcr 00000000 | on: h 1386 moved 32 bcr 00000020 madr 015ac4

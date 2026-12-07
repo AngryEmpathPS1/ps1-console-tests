@@ -1,0 +1,90 @@
+gpu-abort-line on this emulator BEFORE any console ran it (2026-12-07): scratch/_cores/v0.377.408, SCPH-5501 BIOS, --lock=0 --raw. Every line whole at every N: this core never takes a line back.
+
+ResetGraph:itb=80012b48,ehk=80012b78
+ResetGraph:SR=ff01
+ResetGraph:Interrupt hooks enabled.
+ResetGraph:About to init interrupts.
+ResetGraph:Interrupts enabled!
+
+gpu/gpu-abort-line
+GP1(01h) N cycles after a primitive's last word; the 256x256 area at (512,256) read back.
+px = pixels drawn; rows = first..last drawn row; bits 26/27/28 right after the reset; ready = cycles until GPUSTAT.26.
+LINE/GLINE: the diagonal (512,256)-(767,511); PLINE three segments; HLINE one row of 256. No assertions.
+
+  LINE  N      0 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +48
+  LINE  N     16 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N     32 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N     48 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N     64 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N     96 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +32
+  LINE  N    128 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    160 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    192 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    256 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    320 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    384 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    512 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N    768 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N   1024 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N   2048 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N 400000 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  LINE  N   none | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px
+
+  GLINE N      0 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N     16 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N     32 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N     48 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N     64 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N     96 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    128 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    160 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    192 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    256 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    320 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    384 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    512 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N    768 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N   1024 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N   2048 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N 400000 | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px | after reset 101, ready +24
+  GLINE N   none | px   256  rows   0..255 (  0 whole)  first part-row   0:   1 px
+
+  PLINE N      0 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N     16 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N     32 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N     48 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N     64 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N     96 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    128 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    160 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    192 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    256 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    320 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    384 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    512 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N    768 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N   1024 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N   2048 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N 400000 | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px | after reset 101, ready +24
+  PLINE N   none | px   765  rows   0..255 (  1 whole)  first part-row   1:   2 px
+
+  HLINE N      0 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N     16 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N     32 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N     48 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N     64 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N     96 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    128 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    160 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    192 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    256 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    320 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    384 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    512 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N    768 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N   1024 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N   2048 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N 400000 | px   256  rows  44.. 44 (  1 whole) | after reset 101, ready +24
+  HLINE N   none | px   256  rows  44.. 44 (  1 whole)
+
+Done.
