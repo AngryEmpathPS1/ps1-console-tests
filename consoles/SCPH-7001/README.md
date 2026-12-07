@@ -389,3 +389,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-04-spuwkick2](2026-12-04-spuwkick2/) | 6 | 0 |
 | [2026-12-05-discstop-7001-series-main](2026-12-05-discstop-7001-series-main/) | 6 | 0 |
 | [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |
+| [2026-12-06-discstop-7001-series-main](2026-12-06-discstop-7001-series-main/) | 6 | 0 |

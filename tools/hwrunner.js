@@ -36,10 +36,29 @@ const argv = process.argv.slice(2);
 const opt = (k, d) => { const a = argv.find((x) => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const flag = (k) => argv.includes('--' + k);
 
+const SNAP_MAGIC = Buffer.from('AESNAP01'), SNAP_TRAIL = Buffer.from('\nENDSNAP\n');   // tools/cartsnap.js's frame (RunnerLink.take)
 class RunnerLink {
   constructor(link) {
     this.link = link; this.q = []; this.waiter = null;
-    this.off = link.onData((b) => { for (const x of b) this.q.push(x); if (this.waiter) { const w = this.waiter; this.waiter = null; w(); } });
+    this.snap = { m: 0, held: [], inFrame: false, t: 0, len: 0, skipped: 0 };
+    this.off = link.onData((b) => { for (const x of b) this.take(x); if (this.waiter) { const w = this.waiter; this.waiter = null; w(); } });
+  }
+  /* A CART'S SNAPSHOT FRAMES ARE NOT THE RUNNER'S (2026-12-06, main: in the power-on series a cart console's boot disc-ID job read the
+   * cart's frame where the runner's answer was due - "wanted DONE, got AESN" - failed, marked 3405 / 3395 DISC-SPINNING, and the queue
+   * deadlocked for hours). The cart sends "AESNAP01" ... "\nENDSNAP\n" out SIO1 at every boot (tools/cartsnap.js), and the bridge keeps
+   * bytes no client took and hands them to the next one. The runner never prints that magic, so a whole frame is dropped here as it
+   * arrives (bytes that only begin like it pass on as soon as they part from it; a frame that never ends is cut at 256 KB, as the
+   * bridge's record does) and counted in this.snap.skipped. */
+  take(x) {
+    const s = this.snap;
+    if (s.inFrame) {
+      s.len++; s.t = x === SNAP_TRAIL[s.t] ? s.t + 1 : (x === SNAP_TRAIL[0] ? 1 : 0);
+      if (s.t === SNAP_TRAIL.length || s.len >= (1 << 18)) { s.inFrame = false; s.t = 0; s.skipped++; console.error(`hwrunner: a cart snapshot frame skipped (${s.len + SNAP_MAGIC.length} bytes) - the console booted through its cart`); }
+      return;
+    }
+    if (x === SNAP_MAGIC[s.m]) { s.held.push(x); if (++s.m === SNAP_MAGIC.length) { s.held = []; s.m = 0; s.inFrame = true; s.t = 0; s.len = 0; } return; }
+    if (s.held.length) { for (const y of s.held) this.q.push(y); s.held = []; s.m = 0; if (x === SNAP_MAGIC[0]) { s.held.push(x); s.m = 1; return; } }
+    this.q.push(x);
   }
   write(...parts) { for (const p of parts) this.link.write(p instanceof Uint8Array ? p : Uint8Array.from(p)); }
   /* idleMs: while bytes keep coming, the deadline moves on - a slow line is not a dead one. The SCPH-7501 (2026-10-08
