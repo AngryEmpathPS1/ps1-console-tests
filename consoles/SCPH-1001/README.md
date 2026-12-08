@@ -351,6 +351,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-a0dma2](2026-12-08-a0dma2/) | 6 | 0 |
 | [2026-12-08-a0lose5](2026-12-08-a0lose5/) | 6 | 0 |
 | [2026-12-08-cutfill1](2026-12-08-cutfill1/) | 6 | 0 |
+| [2026-12-08-cutfill2](2026-12-08-cutfill2/) | 6 | 0 |
 | [2026-12-08-cutstart1](2026-12-08-cutstart1/) | 6 | 0 |
 | [2026-12-08-cutstart2](2026-12-08-cutstart2/) | 6 | 0 |
 | [2026-12-08-dmastart](2026-12-08-dmastart/) | 6 | 0 |

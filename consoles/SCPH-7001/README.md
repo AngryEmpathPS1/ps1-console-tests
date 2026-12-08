@@ -403,8 +403,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-a0dma2](2026-12-08-a0dma2/) | 6 | 0 |
 | [2026-12-08-a0lose5](2026-12-08-a0lose5/) | 6 | 0 |
 | [2026-12-08-cutfill1](2026-12-08-cutfill1/) | 6 | 0 |
+| [2026-12-08-cutfill2](2026-12-08-cutfill2/) | 6 | 0 |
 | [2026-12-08-cutstart1](2026-12-08-cutstart1/) | 6 | 0 |
 | [2026-12-08-cutstart2](2026-12-08-cutstart2/) | 6 | 0 |
+| [2026-12-08-dma-otc-chain3r](2026-12-08-dma-otc-chain3r/) | 6 | 0 |
 | [2026-12-08-dma-otc-ins](2026-12-08-dma-otc-ins/) | 6 | 0 |
 | [2026-12-08-dma-otc-ins2](2026-12-08-dma-otc-ins2/) | 6 | 0 |
 | [2026-12-08-dma-otc-ins3](2026-12-08-dma-otc-ins3/) | 6 | 0 |
@@ -414,6 +416,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-dma-otc-ramrd4](2026-12-08-dma-otc-ramrd4/) | 6 | 0 |
 | [2026-12-08-dma-otc-ramrd5](2026-12-08-dma-otc-ramrd5/) | 6 | 0 |
 | [2026-12-08-dma-otc-rdq](2026-12-08-dma-otc-rdq/) | 6 | 0 |
+| [2026-12-08-dma-otc-rrchain](2026-12-08-dma-otc-rrchain/) | 6 | 0 |
 | [2026-12-08-dmacpu](2026-12-08-dmacpu/) | 14 | 0 |
 | [2026-12-08-dmaorder2](2026-12-08-dmaorder2/) | 22 | 0 |
 | [2026-12-08-dmastart](2026-12-08-dmastart/) | 6 | 0 |
