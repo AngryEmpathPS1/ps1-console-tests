@@ -1,0 +1,22 @@
+
+gpu/gpu-acc-cold1
+a primitive's word stores (lui/ori/sw) between two Timer 2 reads, WARM and COLD (FlushCache), to GP0 or Timer 1's target. No assertions.
+
+TRI GP0        WARM  17  17  17  17  COLD  29  29  29  29
+TRI GP0+STAT   WARM  21  21  21  21  COLD  39  39  39  39
+TRI T1         WARM  17  17  17  17  COLD  42  42  38  38
+TRI T1+STAT    WARM  21  21  21  21  COLD  37  37  37  37
+TTRI GP0       WARM  26  26  26  26  COLD  51  51  51  51
+TTRI GP0+STAT  WARM  30  30  30  30  COLD  62  62  62  62
+TTRI T1        WARM  26  26  26  26  COLD  58  58  58  62
+TTRI T1+STAT   WARM  30  30  30  30  COLD  60  60  60  60
+PLINE GP0      WARM  20  20  20  20  COLD  36  36  36  36
+PLINE GP0+STAT WARM  24  24  24  24  COLD  54  55  51  51
+PLINE T1       WARM  20  20  20  20  COLD  44  44  44  44
+PLINE T1+STAT  WARM  24  24  24  24  COLD  46  46  42  42
+FILL GP0       WARM  14  14  14  14  COLD  24  24  24  24
+FILL GP0+STAT  WARM  18  18  18  18  COLD  33  37  33  33
+FILL T1        WARM  14  14  14  14  COLD  29  29  29  29
+FILL T1+STAT   WARM  18  18  18  18  COLD  31  31  31  31
+
+gpu/gpu-acc-cold1: Done.

@@ -1,0 +1,32 @@
+gpu-acc-busy1 - FORECAST, frozen before any console run (2026-12-08, the GPU session; exe sha1 622f82b38e56a3455ed312a35b967aa1e253efe6).
+
+BASE (this core, v0.377.422 - every GPU register access an ordinary I/O access, whatever the GPU is doing):
+
+gpu/gpu-acc-busy1
+one GPU register access k NOPs after a CPU-fed primitive, warm; cost = Timer 2 around it (the access and one timer read).
+Each line: primitive, access, runs k0-k1:cost. No assertions.
+
+NONE STAT: 0-381:8
+NONE GP0: 0-381:6
+NONE READ: 0-381:8
+TRI STAT: 0-381:8
+TRI GP0: 0-381:6
+TRI READ: 0-381:8
+TTRI STAT: 0-381:8
+TTRI GP0: 0-381:6
+TTRI READ: 0-381:8
+PLINE STAT: 0-381:8
+PLINE GP0: 0-381:6
+PLINE READ: 0-381:8
+FILL STAT: 0-381:8
+FILL GP0: 0-381:6
+FILL READ: 0-381:8
+
+gpu/gpu-acc-busy1: Done.
+
+H (the hypothesis this is run to test): on the SCPH-7001 at least one of STAT / GP0 / READ costs more than NONE's at some k
+behind TRI, TTRI, PLINE or FILL - the console holds a CPU's GPU register access at points of the GPU's work - and the r3 GPU
+cases' cold-only error is cold code meeting those points at other k than warm code. If every row reads as NONE's on the
+console too, H is refuted and the cold bias is not the access cost behind a CPU-fed primitive.
+
+NOT FORECAST: where in k, by how much, which access.

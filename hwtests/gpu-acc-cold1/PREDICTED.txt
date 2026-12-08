@@ -1,0 +1,32 @@
+gpu-acc-cold1 - FORECAST, frozen before any console run (2026-12-08, the GPU session; exe sha1 b546ad9f4c3c60bd77ef291f719caaa8818eac2d).
+
+BASE (this core, v0.377.422):
+
+gpu/gpu-acc-cold1
+a primitive's word stores (lui/ori/sw) between two Timer 2 reads, WARM and COLD (FlushCache), to GP0 or Timer 1's target. No assertions.
+
+TRI GP0        WARM  17  17  17  17  COLD  39  39  39  39
+TRI GP0+STAT   WARM  21  21  21  21  COLD  39  39  39  39
+TRI T1         WARM  17  17  17  17  COLD  39  39  39  39
+TRI T1+STAT    WARM  21  21  21  21  COLD  40  40  40  40
+TTRI GP0       WARM  26  26  26  26  COLD  70  64  64  64
+TTRI GP0+STAT  WARM  30  30  30  30  COLD  69  69  69  69
+TTRI T1        WARM  26  26  26  26  COLD  60  60  60  60
+TTRI T1+STAT   WARM  30  30  30  30  COLD  64  64  64  64
+PLINE GP0      WARM  20  20  20  20  COLD  48  48  48  48
+PLINE GP0+STAT WARM  24  24  24  24  COLD  52  56  52  52
+PLINE T1       WARM  20  20  20  20  COLD  46  46  46  46
+PLINE T1+STAT  WARM  24  24  24  24  COLD  45  49  45  45
+FILL GP0       WARM  14  14  14  14  COLD  34  34  34  34
+FILL GP0+STAT  WARM  18  18  18  18  COLD  32  32  32  36
+FILL T1        WARM  14  14  14  14  COLD  30  30  30  30
+FILL T1+STAT   WARM  18  18  18  18  COLD  34  34  34  34
+
+gpu/gpu-acc-cold1: Done.
+
+H: on the SCPH-7001 the COLD rows to GP0 cost more than this core's, by more than the T1 rows differ from this core's -
+a CPU-fed primitive stored from cold code costs the console extra cycles at the GPU itself - and that is the r3 GPU cold
+bias (cold -35.6 a case over ~4-6 such primitives a case would need ~6-9 cycles a primitive). Refuted if GP0's cold rows
+match this core's (or differ only as T1's do).
+
+NOT FORECAST: by how much, which primitive.
