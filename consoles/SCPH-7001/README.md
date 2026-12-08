@@ -390,7 +390,17 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-05-discstop-7001-series-main](2026-12-05-discstop-7001-series-main/) | 6 | 0 |
 | [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |
 | [2026-12-06-discstop-7001-series-main](2026-12-06-discstop-7001-series-main/) | 6 | 0 |
+| [2026-12-07-a0last](2026-12-07-a0last/) | 6 | 0 |
+| [2026-12-07-a0lose](2026-12-07-a0lose/) | 6 | 0 |
+| [2026-12-07-a0lose2](2026-12-07-a0lose2/) | 6 | 0 |
+| [2026-12-07-a0lose3](2026-12-07-a0lose3/) | 6 | 0 |
+| [2026-12-07-a0lose4](2026-12-07-a0lose4/) | 6 | 0 |
 | [2026-12-07-discstop-7001-series-main](2026-12-07-discstop-7001-series-main/) | 6 | 0 |
 | [2026-12-07-dma-otc-rfreg](2026-12-07-dma-otc-rfreg/) | 6 | 0 |
 | [2026-12-07-dma-otc-s0](2026-12-07-dma-otc-s0/) | 6 | 0 |
 | [2026-12-07-dma-otc-take](2026-12-07-dma-otc-take/) | 6 | 0 |
+| [2026-12-08-dma-otc-ins](2026-12-08-dma-otc-ins/) | 6 | 0 |
+| [2026-12-08-dma-otc-ins2](2026-12-08-dma-otc-ins2/) | 6 | 0 |
+| [2026-12-08-dma-otc-ins3](2026-12-08-dma-otc-ins3/) | 6 | 0 |
+| [2026-12-08-dma-otc-ramrd](2026-12-08-dma-otc-ramrd/) | 6 | 0 |
+| [2026-12-08-dma-otc-ramrd2](2026-12-08-dma-otc-ramrd2/) | 6 | 0 |

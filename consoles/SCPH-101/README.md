@@ -300,3 +300,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-02-tqpair1-r2t1](2026-12-02-tqpair1-r2t1/) | 9 | 0 |
 | [2026-12-02-wqread1-r1t1](2026-12-02-wqread1-r1t1/) | 1 | 0 |
 | [2026-12-02-wqread1-r2t1](2026-12-02-wqread1-r2t1/) | 1 | 0 |
+| [2026-12-07-a0last](2026-12-07-a0last/) | 6 | 0 |
+| [2026-12-07-a0lose](2026-12-07-a0lose/) | 6 | 0 |
+| [2026-12-07-a0lose2](2026-12-07-a0lose2/) | 6 | 0 |
+| [2026-12-07-a0lose3](2026-12-07-a0lose3/) | 6 | 0 |
+| [2026-12-07-a0lose4](2026-12-07-a0lose4/) | 6 | 0 |

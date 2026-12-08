@@ -240,3 +240,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-01-rectmix2p](2026-12-01-rectmix2p/) | 5 | 0 |
 | [2026-12-01-rectmix3p](2026-12-01-rectmix3p/) | 5 | 0 |
 | [2026-12-01-rectmix4p](2026-12-01-rectmix4p/) | 5 | 0 |
+| [2026-12-07-a0lose3](2026-12-07-a0lose3/) | 6 | 0 |
+| [2026-12-07-a0lose4](2026-12-07-a0lose4/) | 6 | 0 |

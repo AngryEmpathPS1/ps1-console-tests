@@ -1,0 +1,64 @@
+gpu-dma-line on this emulator BEFORE any console ran it (2026-12-07): scratch/_cores/lqa (v0.377.408 + land_cutorder + land_linecut + land_quadreset + land_dmaagain), SCPH-7001 BIOS, --lock=0; both passes alike. Warm (m 0): at every word w, K 0 and K 4-5 the block first, K 1-3 the quad first (its corners the block's words); the fuzz shapes (F) the quad first. Cold (m 1): the quad first at w0 K 1-2, w1 K 1, w2 K 3-4, w3 K 2-3; the block first everywhere else and in all four fuzz shapes.
+
+gpu/gpu-dma-line
+R m t a b A B W busy: a one-block GPU DMA (a dark red triangle) started by its store to CHCR2 at word a of a cache line (t L),
+the CPU's green quad b nops behind; t F: the fuzz case 900012-89's own sequence, a nops into a line. m 1 with the code fetched
+again (FlushCache). A (2,2): 0008 the triangle; B (98,2): 03e0 the quad as stored; W (34,2): 03e0 only if the quad took the
+block's words as its corners. No assertions.
+
+R 0 L 0 0 0008 03e0 0000 0
+R 0 L 0 1 03e0 0000 03e0 0
+R 0 L 0 2 03e0 0000 03e0 0
+R 0 L 0 3 03e0 0000 03e0 0
+R 0 L 0 4 0008 03e0 0000 0
+R 0 L 0 5 0008 03e0 0000 0
+R 0 L 1 0 0008 03e0 0000 0
+R 0 L 1 1 03e0 0000 03e0 0
+R 0 L 1 2 03e0 0000 03e0 0
+R 0 L 1 3 03e0 0000 03e0 0
+R 0 L 1 4 0008 03e0 0000 0
+R 0 L 1 5 0008 03e0 0000 0
+R 0 L 2 0 0008 03e0 0000 0
+R 0 L 2 1 03e0 0000 03e0 0
+R 0 L 2 2 03e0 0000 03e0 0
+R 0 L 2 3 03e0 0000 03e0 0
+R 0 L 2 4 0008 03e0 0000 0
+R 0 L 2 5 0008 03e0 0000 0
+R 0 L 3 0 0008 03e0 0000 0
+R 0 L 3 1 03e0 0000 03e0 0
+R 0 L 3 2 03e0 0000 03e0 0
+R 0 L 3 3 03e0 0000 03e0 0
+R 0 L 3 4 0008 03e0 0000 0
+R 0 L 3 5 0008 03e0 0000 0
+R 0 F 0 0 03e0 0000 03e0 0
+R 0 F 1 0 03e0 0000 03e0 0
+R 0 F 2 0 03e0 0000 03e0 0
+R 0 F 3 0 03e0 0000 03e0 0
+R 1 L 0 0 0008 03e0 0000 0
+R 1 L 0 1 03e0 0000 03e0 0
+R 1 L 0 2 03e0 0000 03e0 0
+R 1 L 0 3 0008 03e0 0000 0
+R 1 L 0 4 0008 03e0 0000 0
+R 1 L 0 5 0008 03e0 0000 0
+R 1 L 1 0 0008 03e0 0000 0
+R 1 L 1 1 03e0 0000 03e0 0
+R 1 L 1 2 0008 03e0 0000 0
+R 1 L 1 3 0008 03e0 0000 0
+R 1 L 1 4 0008 03e0 0000 0
+R 1 L 1 5 0008 03e0 0000 0
+R 1 L 2 0 0008 03e0 0000 0
+R 1 L 2 1 0008 03e0 0000 0
+R 1 L 2 2 0008 03e0 0000 0
+R 1 L 2 3 03e0 0000 03e0 0
+R 1 L 2 4 03e0 0000 03e0 0
+R 1 L 2 5 0008 03e0 0000 0
+R 1 L 3 0 0008 03e0 0000 0
+R 1 L 3 1 0008 03e0 0000 0
+R 1 L 3 2 03e0 0000 03e0 0
+R 1 L 3 3 03e0 0000 03e0 0
+R 1 L 3 4 0008 03e0 0000 0
+R 1 L 3 5 0008 03e0 0000 0
+R 1 F 0 0 0008 03e0 0000 0
+R 1 F 1 0 0008 03e0 0000 0
+R 1 F 2 0 0008 03e0 0000 0
+R 1 F 3 0 0008 03e0 0000 0

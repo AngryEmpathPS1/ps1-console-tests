@@ -257,7 +257,14 @@
 | [2026-12-04-rfr-anchor7](2026-12-04-rfr-anchor7/) | 6 | 0 |
 | [2026-12-05-discstop-7501u2-series](2026-12-05-discstop-7501u2-series/) | 6 | 0 |
 | [2026-12-05-dma-otc-rfirst](2026-12-05-dma-otc-rfirst/) | 6 | 0 |
+| [2026-12-07-a0lose3](2026-12-07-a0lose3/) | 6 | 0 |
+| [2026-12-07-a0lose4](2026-12-07-a0lose4/) | 6 | 0 |
 | [2026-12-07-dma-otc-rfreg](2026-12-07-dma-otc-rfreg/) | 6 | 0 |
 | [2026-12-07-dma-otc-s0](2026-12-07-dma-otc-s0/) | 6 | 0 |
 | [2026-12-07-dma-otc-s0b](2026-12-07-dma-otc-s0b/) | 6 | 0 |
 | [2026-12-07-dma-otc-take](2026-12-07-dma-otc-take/) | 6 | 0 |
+| [2026-12-08-dma-otc-ins](2026-12-08-dma-otc-ins/) | 6 | 0 |
+| [2026-12-08-dma-otc-ins2](2026-12-08-dma-otc-ins2/) | 6 | 0 |
+| [2026-12-08-dma-otc-ins3](2026-12-08-dma-otc-ins3/) | 6 | 0 |
+| [2026-12-08-dma-otc-ramrd](2026-12-08-dma-otc-ramrd/) | 6 | 0 |
+| [2026-12-08-dma-otc-ramrd2](2026-12-08-dma-otc-ramrd2/) | 6 | 0 |

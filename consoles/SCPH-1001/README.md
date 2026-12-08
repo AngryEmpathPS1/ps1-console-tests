@@ -340,3 +340,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-02-spinpeek-1001-r2](2026-12-02-spinpeek-1001-r2/) | 6 | 0 |
 | [2026-12-05-discstop-1001-series](2026-12-05-discstop-1001-series/) | 6 | 0 |
 | [2026-12-06-discstop-1001-series](2026-12-06-discstop-1001-series/) | 6 | 0 |
+| [2026-12-07-a0lose3](2026-12-07-a0lose3/) | 6 | 0 |
+| [2026-12-07-a0lose4](2026-12-07-a0lose4/) | 6 | 0 |
+| [2026-12-07-a0lose4-r2](2026-12-07-a0lose4-r2/) | 6 | 0 |
+| [2026-12-07-a0lose4-r3](2026-12-07-a0lose4-r3/) | 6 | 0 |
+| [2026-12-07-a0lose4-r4](2026-12-07-a0lose4-r4/) | 6 | 0 |
+| [2026-12-07-a0lose4-r5](2026-12-07-a0lose4-r5/) | 6 | 0 |
+| [2026-12-07-a0lose4-r6](2026-12-07-a0lose4-r6/) | 6 | 0 |
