@@ -1,0 +1,115 @@
+cd-pauseslot2 on this emulator BEFORE any console ran it (2026-12-08, the CD session; SCPH-7001 model, drive program SC430934,
+--disc=xfiles --ntsc; hwtests/run.js). Read with: node experiments/cd7/slotsplit.js <runner log> [more logs] (its last lines are
+the tally of form by where the read's last jump landed, GetlocP less the target).
+
+Cores: K = next 218d0190a7 + experiments/land_dadrckeep.js (scratch/_cores/chain-db42540120); N = next 218d0190a7.
+Under K the slot trace (experiments/cd7/slottrace-pre.js) gives the rule: the first sector decoded after the read's last jump goes
+in ring slot 0, so the target sits in slot s = target - that sector; the hold after the Pause writes slots 0-2 before its next jump,
+so the row is fast (rewritten 1.0-1.75 ms after INT2) when s <= 2 and slow (~53 ms) when s = 3. Here a landing at GetlocP -3 gives
+s = 2 and -4 gives s = 3, in all 20 rows. The GetlocP poll moves the landing itself (L80 and L485 take the other form than in
+cd-pauseslot), so only the rows inside this test are compared.
+
+THE FORECAST (K): fast exactly when the landing is -3 (or -11, a turn below); slow at -4 / -12. N: every row slow (the in-flight
+sector's finish moves the program's DADRC 0, so the slot is reached only a ring later).
+WHAT THE CONSOLE CAN SAY: (a) its form sorts by landing, with one edge (maybe at another landing than -3 / -4: the decoder's blind
+after a jump against GetlocP is not measured here) and the landing varies run to run - then the 21 / 30 split is the read's landing
+scatter and land_dadrckeep's rule is right; (b) one landing gives both forms - then the split is in the hold, not the read.
+
+=== keep (slotsplit)
+L270 land -4 slow 5.50 ms sector -1
+L141 land -4 slow 53.00 ms sector -4
+L530 land -3 fast 1.00 ms sector -2
+L80 land -3 fast 1.25 ms sector -2
+L50 land -4 slow 53.25 ms sector -4
+L255 land -11 fast 1.25 ms sector -2
+L228 land -11 fast 1.00 ms sector -2
+L34 land -12 slow 53.00 ms sector -4
+L565 land -3 fast 1.50 ms sector -2
+L485 land -4 slow 54.00 ms sector -4
+L270 land -4 slow 53.25 ms sector -4
+L141 land -4 slow 53.25 ms sector -4
+L530 land -3 fast 1.00 ms sector -2
+L80 land -3 fast 1.25 ms sector -2
+L50 land -4 slow 53.00 ms sector -4
+L255 land -11 fast 1.00 ms sector -2
+L228 land -11 fast 1.75 ms sector -2
+L34 land -12 slow 52.75 ms sector -4
+L565 land -3 fast 1.25 ms sector -2
+L485 land -4 slow 54.00 ms sector -4
+landing: fast / slow / none
+  -12: 0 / 2 / 0
+  -11: 4 / 0 / 0
+  -4: 0 / 8 / 0
+  -3: 6 / 0 / 0
+
+=== keep: the locp lines
+L270: INT1 19052099 pause-INT2 1444637 late 279	  locp 29:-272 143:-271 4834:27 4906:28 4987:29 5291:-4
+L141: INT1 3491224 pause-INT2 1391704 late 198	  locp 73:128 231:36 553:3 700:-4
+L530: INT1 3104664 pause-INT2 1367813 late 200	  locp 80:-390 250:-28 481:4 642:-3
+L80: INT1 3629849 pause-INT2 1388111 late 199	  locp 80:449 218:54 659:4 807:-3
+L50: INT1 2397749 pause-INT2 1377405 late 198	  locp 96:29 359:-4
+L255: INT1 6429635 pause-INT2 1376196 late 203	  locp 80:-206 234:-34 478:8 638:1 685:2 768:3 815:4 1084:-11 1143:-10 1222:-9 1301:-8 1349:-7 1418:-6 1475:-5 1551:-4
+L228: INT1 5225157 pause-INT2 1378039 late 198	  locp 96:26 268:1 334:2 393:3 463:4 725:-11 791:-10 850:-9 944:-8 991:-7 1077:-6 1124:-5 1194:-4
+L34: INT1 5875576 pause-INT2 1384327 late 203	  locp 79:193 232:25 398:0 466:1 525:2 595:3 857:-12 923:-11 982:-10 1052:-9 1122:-8 1208:-7 1255:-6 1325:-5 1381:-4
+L565: INT1 3148743 pause-INT2 1378264 late 198	  locp 81:-532 297:-28 513:4 661:-3
+L485: INT1 3978504 pause-INT2 1377294 late 198	  locp 67:79 690:3 838:-4
+L270: INT1 3364108 pause-INT2 1376182 late 202	  locp 79:214 217:27 511:3 659:-4
+L141: INT1 3509239 pause-INT2 1385491 late 199	  locp 100:128 225:36 547:3 695:-4
+L530: INT1 3083677 pause-INT2 1387353 late 198	  locp 80:-390 251:-28 481:4 642:-3
+L80: INT1 3637023 pause-INT2 1379804 late 198	  locp 80:449 217:54 658:4 806:-3
+L50: INT1 2401590 pause-INT2 1385779 late 201	  locp 96:29 360:-4
+L255: INT1 6418102 pause-INT2 1386375 late 198	  locp 79:-206 232:-34 475:8 637:1 684:2 767:3 814:4 1082:-11 1142:-10 1225:-9 1272:-8 1348:-7 1418:-6 1475:-5 1550:-4
+L228: INT1 5243789 pause-INT2 1348094 late 201	  locp 97:26 287:1 334:2 394:3 504:4 725:-11 804:-10 873:-9 934:-8 990:-7 1067:-6 1147:-5 1194:-4
+L34: INT1 5884521 pause-INT2 1393395 late 198	  locp 75:193 199:25 412:0 459:1 538:2 634:3 858:-12 917:-11 996:-10 1075:-9 1123:-8 1192:-7 1250:-6 1325:-5 1394:-4
+L565: INT1 3137065 pause-INT2 1376760 late 203	  locp 75:-532 268:-28 498:4 659:-3
+L485: INT1 3965861 pause-INT2 1385671 late 198	  locp 66:79 691:3 839:-4
+
+=== next (slotsplit)
+L270 land -4 slow 37.00 ms sector -6
+L141 land -4 slow 46.00 ms sector -5
+L530 land -3 slow 53.25 ms sector -4
+L80 land -3 slow 53.00 ms sector -4
+L50 land -4 slow 53.25 ms sector -4
+L255 land -11 slow 53.25 ms sector -4
+L228 land -11 slow 46.00 ms sector -5
+L34 land -12 slow 53.00 ms sector -4
+L565 land -3 slow 53.50 ms sector -4
+L485 land -4 slow 46.50 ms sector -5
+L270 land -4 slow 46.25 ms sector -5
+L141 land -4 slow 53.25 ms sector -4
+L530 land -3 slow 53.25 ms sector -4
+L80 land -3 slow 53.00 ms sector -4
+L50 land -4 slow 53.00 ms sector -4
+L255 land -11 slow 53.25 ms sector -4
+L228 land -11 slow 54.00 ms sector -4
+L34 land -12 slow 52.75 ms sector -4
+L565 land -3 slow 46.75 ms sector -5
+L485 land -4 slow 54.00 ms sector -4
+landing: fast / slow / none
+  -12: 0 / 2 / 0
+  -11: 0 / 4 / 0
+  -4: 0 / 8 / 0
+  -3: 0 / 6 / 0
+
+=== next: the locp lines
+L270: INT1 19052099 pause-INT2 1444637 late 279	  locp 29:-272 143:-271 4834:27 4906:28 4987:29 5291:-4
+L141: INT1 3491224 pause-INT2 1391704 late 198	  locp 73:128 231:36 553:3 700:-4
+L530: INT1 3104664 pause-INT2 1367813 late 200	  locp 80:-390 250:-28 481:4 642:-3
+L80: INT1 3629849 pause-INT2 1388111 late 199	  locp 80:449 218:54 659:4 807:-3
+L50: INT1 2397749 pause-INT2 1377405 late 198	  locp 96:29 359:-4
+L255: INT1 6429635 pause-INT2 1376196 late 203	  locp 80:-206 234:-34 478:8 638:1 685:2 768:3 815:4 1084:-11 1143:-10 1222:-9 1301:-8 1349:-7 1418:-6 1475:-5 1551:-4
+L228: INT1 5225157 pause-INT2 1378039 late 198	  locp 96:26 268:1 334:2 393:3 463:4 725:-11 791:-10 850:-9 944:-8 991:-7 1077:-6 1124:-5 1194:-4
+L34: INT1 5875576 pause-INT2 1384327 late 203	  locp 79:193 232:25 398:0 466:1 525:2 595:3 857:-12 923:-11 982:-10 1052:-9 1122:-8 1208:-7 1255:-6 1325:-5 1381:-4
+L565: INT1 3148743 pause-INT2 1378264 late 198	  locp 81:-532 297:-28 513:4 661:-3
+L485: INT1 3978504 pause-INT2 1377294 late 198	  locp 67:79 690:3 838:-4
+L270: INT1 3364108 pause-INT2 1376182 late 202	  locp 79:214 217:27 511:3 659:-4
+L141: INT1 3509239 pause-INT2 1385491 late 199	  locp 100:128 225:36 547:3 695:-4
+L530: INT1 3083677 pause-INT2 1387353 late 198	  locp 80:-390 251:-28 481:4 642:-3
+L80: INT1 3637023 pause-INT2 1379804 late 198	  locp 80:449 217:54 658:4 806:-3
+L50: INT1 2401590 pause-INT2 1385779 late 201	  locp 96:29 360:-4
+L255: INT1 6418102 pause-INT2 1386375 late 198	  locp 79:-206 232:-34 475:8 637:1 684:2 767:3 814:4 1082:-11 1142:-10 1225:-9 1272:-8 1348:-7 1418:-6 1475:-5 1550:-4
+L228: INT1 5243789 pause-INT2 1348094 late 201	  locp 97:26 287:1 334:2 394:3 504:4 725:-11 804:-10 873:-9 934:-8 990:-7 1067:-6 1147:-5 1194:-4
+L34: INT1 5884521 pause-INT2 1393395 late 198	  locp 75:193 199:25 412:0 459:1 538:2 634:3 858:-12 917:-11 996:-10 1075:-9 1123:-8 1192:-7 1250:-6 1325:-5 1394:-4
+L565: INT1 3137065 pause-INT2 1376760 late 203	  locp 75:-532 268:-28 498:4 659:-3
+L485: INT1 3965861 pause-INT2 1385671 late 198	  locp 66:79 691:3 839:-4
+

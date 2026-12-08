@@ -115,6 +115,17 @@ static void probeRefresh() {
 #define R32(a) (*(volatile uint32_t *)(a))
 #define R16(a) (*(volatile uint16_t *)(a))
 
+/* THE HOST'S START WALKED (2026-12-08, the cold-io session; hwtests/fuzz-host-walk builds this file with FZ_WALK): Timer 2 as the
+ * runner left it (its T2_MODE = 0 write resets it, then it runs free at the system clock) read at four points from main's entry to the
+ * anchor - each the cycles since that write, absolute, where the RFR line's refresh reading is mod 256 (the consoles 225, the core 232:
+ * STATUS, the ADDED paragraph under v0.377.416's land_brrm entry). Off (no code) in fuzz-all itself. */
+#ifdef FZ_WALK
+static volatile uint16_t fzWalk[8];
+#define FZ_WK(i) (fzWalk[i] = R16(0x1F801120u))
+#else
+#define FZ_WK(i) ((void)0)
+#endif
+
 /* THE DB-25 OUT (2026-11-17; AngryEmpath's exception to the 1F000000h-1F07FFFFh ban, through main: "Allow it"). SCOPE, exactly:
  *   - this HOST code only, never a generated case (tools/fuzzall.js's generator ban is unchanged);
  *   - writes to 1F060008h ONLY (the GameShark's comms-out byte); reads of 1F060000h (the PC's byte) and 1F020010h (STB) for the handshake;
@@ -585,12 +596,17 @@ int main() {
      * {101, 7001, 7502, 9001} (experiments/fuzz-all/oddone.js) - so every batch records what its boot left: the delay / size registers
      * 1F801008h-1F801020h, RAM size 1F801060h, cache control FFFE0130h, DPCR, DICR, I_MASK and SR. READ ONLY, before anything here
      * writes them (the hard rules: none of these is ever written by this host but DPCR / DICR, put back as found). */
+    FZ_WK(0);
     uint32_t setup[12];
     for (int i = 0; i < 7; i++) setup[i] = R32(0x1F801008u + i * 4);
-    setup[7] = R32(0x1F801060u); setup[8] = R32(0xFFFE0130u); setup[9] = R32(0x1F8010F0u); setup[10] = R32(0x1F8010F4u); setup[11] = R32(0x1F801074u);
+    FZ_WK(1);
+    setup[7] = R32(0x1F801060u); FZ_WK(4); setup[8] = R32(0xFFFE0130u); FZ_WK(5); setup[9] = R32(0x1F8010F0u); FZ_WK(6); setup[10] = R32(0x1F8010F4u); FZ_WK(7);
+    setup[11] = R32(0x1F801074u);
+    FZ_WK(2);
     const uint32_t sr0 = fz_getsr();
     uint16_t tmode[3], ttgt[3];
     for (int i = 0; i < 3; i++) { tmode[i] = R16(0x1F801104u + i * 16) & 0x03FFu; ttgt[i] = R16(0x1F801108u + i * 16); }
+    FZ_WK(3);
     /* TARGET 49150, A PERIOD OF 49,152 CYCLES (2026-11-19): a target T gives a period of T + 2 cycles on hardware (M104), so the 49151
      * this host set until then ran 49,153 - one cycle past 192 x 256, and the refresh / SPU phase at each case crept one cycle a wrap.
      * The CPU session's rfanchor (experiments/fuzz-all/2026-11-19-rfanchor, consoles 305a0367f): with 49150 the SCPH-7001 and the cart
@@ -600,6 +616,9 @@ int main() {
     R16(0x1F801124u) = 0x0008;                 /* system clock, reset after reaching the target */
     const uint16_t e = T2;                     /* the anchor: the runner's locked start put us at a fixed refresh phase */
     hout("\nfuzz/fuzz-all\n");
+#ifdef FZ_WALK
+    hout("WALK %u %u %u %u WALK2 %u %u %u %u\n", fzWalk[0], fzWalk[1], fzWalk[2], fzWalk[3], fzWalk[4], fzWalk[5], fzWalk[6], fzWalk[7]);
+#endif
     EnterCriticalSection();
     const uint32_t mask0 = I_MASK;
     I_MASK = 0;

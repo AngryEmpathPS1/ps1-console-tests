@@ -359,3 +359,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-fifocpuover2](2026-12-08-fifocpuover2/) | 6 | 0 |
 | [2026-12-08-fifocpuover3](2026-12-08-fifocpuover3/) | 6 | 0 |
 | [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
+| [2026-12-08-oracle-gte-s1](2026-12-08-oracle-gte-s1/) | 1 | 0 |

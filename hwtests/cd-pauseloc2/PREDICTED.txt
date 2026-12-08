@@ -1,0 +1,70 @@
+cd-pauseloc2 on this emulator BEFORE any console ran it (2026-12-08, the CD session; SCPH-7001 model, drive program SC430934,
+--disc=xfiles --ntsc; hwtests/run.js). Read with: node experiments/cd7/holdsplit.js <runner log> [more].
+
+Cores: K = next 218d0190a7 + experiments/land_dadrckeep.js (scratch/_cores/chain-db42540120); N = next 218d0190a7 - both alike here
+(GetlocL and GetlocP do not see the slot).
+THE FORECAST: GetlocP through the hold as cd-pauseloc (-2 at ~44 ms from INT1, -1 at ~52, -8 at ~65). The hold's first GetlocL below
+the target: E3 (-3 at INT2, ~43 ms) or L3 (-3 at ~50 ms), never A2 (-2 first, at ~52: a sector ahead). cd-pauseloc on the 7001 gave
+E3 23, L3 17, A2 20 of 60. THE QUESTION: does A2 follow the read's landing (the column), as the slot's form did in cd-pauseslot2?
+The poll moves this core's landings (here -5 .. -1, where cd-pauseslot2 had -3 / -4).
+
+=== keep (holdsplit)
+L270 land -13 E3 -3@43.9
+L141 land -4 L3 -3@51.6
+L530 land -11 E3 -3@43.3
+L80 land -1 E3 -3@42.9
+L50 land -2 E3 -3@45.0
+L255 land -5 L3 -3@49.4
+L228 land -4 E3 -3@43.0
+L34 land -5 L3 -3@51.4
+L565 land -11 L3 -3@49.1
+L485 land -1 E3 -3@43.3
+L270 land -3 L3 -3@49.6
+L141 land -4 E3 -3@43.3
+L530 land -11 L3 -3@51.2
+L80 land -2 E3 -3@42.9
+L50 land -2 L3 -3@51.1
+L255 land -5 L3 -3@49.3
+L228 land -4 L3 -3@49.8
+L34 land -4 E3 -3@42.4
+L565 land -11 L3 -3@49.5
+L485 land -2 L3 -3@51.0
+landing: E3 / L3 / A2 / other
+  -13: 1 / 0 / 0 / 0
+  -11: 1 / 3 / 0 / 0
+  -5: 0 / 3 / 0 / 0
+  -4: 3 / 2 / 0 / 0
+  -3: 0 / 1 / 0 / 0
+  -2: 2 / 2 / 0 / 0
+  -1: 2 / 0 / 0 / 0
+
+=== next (holdsplit)
+L270 land -13 E3 -3@43.9
+L141 land -4 L3 -3@51.6
+L530 land -11 E3 -3@43.3
+L80 land -1 E3 -3@42.9
+L50 land -2 E3 -3@45.0
+L255 land -5 L3 -3@49.4
+L228 land -4 E3 -3@43.0
+L34 land -5 L3 -3@51.4
+L565 land -11 L3 -3@49.1
+L485 land -1 E3 -3@43.3
+L270 land -3 L3 -3@49.6
+L141 land -4 E3 -3@43.3
+L530 land -11 L3 -3@51.2
+L80 land -2 E3 -3@42.9
+L50 land -2 L3 -3@51.1
+L255 land -5 L3 -3@49.3
+L228 land -4 L3 -3@49.8
+L34 land -4 E3 -3@42.4
+L565 land -11 L3 -3@49.5
+L485 land -2 L3 -3@51.0
+landing: E3 / L3 / A2 / other
+  -13: 1 / 0 / 0 / 0
+  -11: 1 / 3 / 0 / 0
+  -5: 0 / 3 / 0 / 0
+  -4: 3 / 2 / 0 / 0
+  -3: 0 / 1 / 0 / 0
+  -2: 2 / 2 / 0 / 0
+  -1: 2 / 0 / 0 / 0
+

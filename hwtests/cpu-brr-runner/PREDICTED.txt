@@ -1,0 +1,28 @@
+cpu-brr-runner: THE FORECAST, frozen before any console ran it (2026-12-08, the cold-io session). Exe sha1 ded4836398cecbf77cf9a0ae761bbfcfdeb1ee43.
+Cores as the SCPH-7001 (tools/hwrunner.js --emu --lock=0 --raw), on next 218d0190a7 (v0.377.420 + 7) through experiments/coldio/brrrun/mkbrrx.js:
+  N = the core as is (land_brrm: a branch to a missing target with the slot's load still due leaves the fixup unpaid, PAID LATER at the next hit
+      in a fill sequence - here the loop's first turn);
+  X = land_brrm narrowed to golf's shape (PSX_BRRMX=1: a backward branch absorbs the fixup as v0.377.415 did - NOT PAID).
+Pass 0 reads as pass 1 on both. k 3 is the control (its loads are done before the jal: neither rule fires) and reads the same on N and X.
+THE READING: S 1 (no stores, the fixup alone) at p 96-224: N k 0-2 = k 3 - 2, X k 0-2 = k 3 - 3 (1134 / 1133 against 1136). S 0 adds the
+stores against the refresh: N - X = +4 at p 0-80 and 240 for k 0-1 (0 on the flat stretch) and +4 at p 112-224 for k 2. The refresh phase p of a console may sit some cycles off the emulator's
+(the fuzz host reads 225 there, 232 here): judge k 0-2 against k 3 at the same p and the flat stretch, not one absolute row.
+Neither (k 0-2 = k 3 - 1, or a row that moves with k where neither does) means the fixup is paid elsewhere - at the stub, say.
+
+rows (pass 1): S k | p 0 16 32 ... 240
+N S0 k0 | 1141 1141 1142 1143 1141 1139 1137 1134 1134 1134 1134 1134 1134 1134 1134 1142
+X S0 k0 | 1137 1137 1142 1139 1137 1139 1133 1134 1134 1134 1134 1134 1134 1134 1134 1133
+N S0 k1 | 1141 1141 1142 1143 1143 1139 1137 1134 1134 1134 1134 1134 1134 1134 1134 1142
+X S0 k1 | 1137 1137 1142 1139 1139 1135 1133 1134 1134 1134 1134 1134 1134 1134 1134 1133
+N S0 k2 | 1141 1145 1143 1141 1143 1136 1134 1137 1137 1137 1137 1137 1137 1137 1137 1143
+X S0 k2 | 1137 1141 1147 1137 1139 1136 1138 1133 1133 1133 1133 1133 1133 1133 1133 1138
+N S0 k3 | 1140 1147 1144 1142 1144 1144 1139 1139 1139 1139 1139 1139 1139 1139 1139 1140
+X S0 k3 | 1140 1147 1144 1142 1144 1144 1139 1139 1139 1139 1139 1139 1139 1139 1139 1140
+N S1 k0 | 1138 1138 1142 1140 1138 1139 1134 1134 1134 1134 1134 1134 1134 1134 1134 1134
+X S1 k0 | 1137 1137 1141 1139 1137 1138 1133 1133 1133 1133 1133 1133 1133 1133 1133 1133
+N S1 k1 | 1138 1138 1142 1140 1140 1136 1134 1134 1134 1134 1134 1134 1134 1134 1134 1134
+X S1 k1 | 1137 1137 1141 1139 1139 1135 1133 1133 1133 1133 1133 1133 1133 1133 1133 1133
+N S1 k2 | 1138 1142 1143 1138 1140 1136 1134 1134 1134 1134 1134 1134 1134 1134 1134 1134
+X S1 k2 | 1137 1141 1142 1137 1139 1135 1133 1133 1133 1133 1133 1133 1133 1133 1133 1133
+N S1 k3 | 1140 1144 1141 1142 1141 1141 1136 1136 1136 1136 1136 1136 1136 1136 1136 1136
+X S1 k3 | 1140 1144 1141 1142 1141 1141 1136 1136 1136 1136 1136 1136 1136 1136 1136 1136

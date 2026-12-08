@@ -531,6 +531,14 @@ if (require.main === module) {
     const reps = Math.max(1, +opt('repeat', 1));
     // --crumbs: the program sends breadcrumb bytes of its own over SIO1 ahead of the runner's DONE (hwtests/queue-cleanup-safe);
     // up to 64 are skipped, and a run that never ends names the ones that came (finish)
+    /* WHAT THE VIRTUAL CONSOLE RAN ON, whole files (tools/fileid.js): <out>/fingerprints.json, or one line on stderr - never in a
+     * log, which graders compare with a console's. */
+    if (flag('emu')) {
+      const v = require('./virtualconsole.js');
+      const files = require('./fileid.js').record({ bios: opt('bios') || v.BIOS_DEFAULT, uniromCart: v.CART_DEFAULT, drive: process.env.PSX_CD_FIRMWARE, cart: process.env.PSX_VC_CART, runner: RUNNER_EXE });
+      if (opt('out')) { try { fs.mkdirSync(opt('out'), { recursive: true }); fs.writeFileSync(path.join(opt('out'), 'fingerprints.json'), JSON.stringify(files, null, 1) + '\n'); } catch (e) { console.error('hwrunner: fingerprints not written: ' + e.message); } }
+      else console.error('hwrunner: files ' + Object.entries(files).map(([k, f]) => `${k}=${f.sha256 || 'missing'}`).join(' '));
+    }
     const runOpts = { delay: +opt('delay', 1000), timeout: +opt('timeout', 600), out: opt('out'), lock, accept, stray: flag('crumbs') ? 64 : 0 };
     const list = names.flatMap((n) => Array(reps).fill(n));
     let res;

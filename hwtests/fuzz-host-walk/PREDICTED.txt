@@ -1,0 +1,18 @@
+fuzz-host-walk: THE FORECAST, frozen before any console ran it (2026-12-08, the cold-io session). Host exe sha1 e731ea88; the console runs
+experiments/coldio/walk/w501.exe (sha1 a514413e: r3's case 900014-501 alone on this host, experiments/coldio/walk/mkwalk.js; r3's own host.exe
+is fuzz-all's build of the same source byte for byte, f83005a8).
+The WALK line: Timer 2 since the runner's T2_MODE = 0 write at main's entry, after the 7 delay-register reads, after the other 5 setup
+reads, after SR and the 6 timer reads (just before the anchor). The RFR line as fuzz-all's.
+Cores as the SCPH-7001 (hwrunner --emu --lock=0 --video=24000 --raw, cart boot, SC430934) on next 218d0190a7 (v0.377.420 + 7) through
+experiments/coldio/brrrun/mkbrrx.js:
+  N (as is)                WALK 4499 4623 4714 4790   RFR 178 78 0
+  X (land_brrm narrowed)   WALK 4493 4620 4711 4783   RFR 185 71 0
+What it decides: where the host's start parts from the console. r3's host reads 225 on the console against 232 here (mod 256, 7);
+the first WALK point that parts says which stretch - the runner tail, crt0 and its BSS clear (point 0), the bus / size registers
+(0 -> 1), the cache control, DPCR, DICR, I_MASK reads (1 -> 2), SR and the timers (2 -> 3). X - N is land_brrm's part (6 at point 0).
+
+SECOND BUILD (the same day, after the first console runs: the five setup reads 12 long on both cores): a point after each of the reads
+of 1F801060, FFFE0130, DPCR, DICR (the WALK2 line; the order in time is WALK 0, 1, WALK2 0-3, WALK 2, 3). Host sha1 320121ae; the
+console runs experiments/coldio/walk/w501b.exe (sha1 1627bae2). The layout moved (main's entry 4536, not 4499). Forecast, the same cores:
+  N   WALK 4536 4647 4806 4882 WALK2 4696 4717 4750 4776   RFR 92 171 7
+  X   WALK 4531 4642 4806 4882 WALK2 4691 4712 4745 4776   RFR 92 171 7

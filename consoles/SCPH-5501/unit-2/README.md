@@ -807,8 +807,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-a0lose5](2026-12-08-a0lose5/) | 6 | 0 |
 | [2026-12-08-cutfill1](2026-12-08-cutfill1/) | 6 | 0 |
 | [2026-12-08-cutfill2](2026-12-08-cutfill2/) | 6 | 0 |
+| [2026-12-08-cutfill3](2026-12-08-cutfill3/) | 6 | 0 |
 | [2026-12-08-cutstart1](2026-12-08-cutstart1/) | 6 | 0 |
 | [2026-12-08-cutstart2](2026-12-08-cutstart2/) | 6 | 0 |
+| [2026-12-08-dma-otc-bcrlate](2026-12-08-dma-otc-bcrlate/) | 6 | 0 |
 | [2026-12-08-dma-otc-chain3r](2026-12-08-dma-otc-chain3r/) | 6 | 0 |
 | [2026-12-08-dma-otc-ins](2026-12-08-dma-otc-ins/) | 6 | 0 |
 | [2026-12-08-dma-otc-ins2](2026-12-08-dma-otc-ins2/) | 6 | 0 |
@@ -820,8 +822,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-dma-otc-ramrd5](2026-12-08-dma-otc-ramrd5/) | 6 | 0 |
 | [2026-12-08-dma-otc-rdq](2026-12-08-dma-otc-rdq/) | 6 | 0 |
 | [2026-12-08-dma-otc-rrchain](2026-12-08-dma-otc-rrchain/) | 6 | 0 |
+| [2026-12-08-dma-otc-skipread](2026-12-08-dma-otc-skipread/) | 6 | 0 |
 | [2026-12-08-dmastart](2026-12-08-dmastart/) | 6 | 0 |
 | [2026-12-08-fifocpuover](2026-12-08-fifocpuover/) | 6 | 0 |
 | [2026-12-08-fifocpuover2](2026-12-08-fifocpuover2/) | 6 | 0 |
 | [2026-12-08-fifocpuover3](2026-12-08-fifocpuover3/) | 6 | 0 |
+| [2026-12-08-fillwidth1](2026-12-08-fillwidth1/) | 6 | 0 |
+| [2026-12-08-fillwidth2](2026-12-08-fillwidth2/) | 6 | 0 |
 | [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
