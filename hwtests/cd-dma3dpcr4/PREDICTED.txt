@@ -1,0 +1,19 @@
+cd-dma3dpcr4 - forecast, frozen before any console run (the CD session, 2026-12-08)
+
+THE EMULATOR (next 9591852a3f + land_fillfirst + land_cdfillwin + land_cdendrd, as the SCPH-7001 with SC430934, The X-Files Disc 1;
+C:/psx-cd/dp4emu): no row freezes - every row polls 0 and moves 32 words before DPCR is set on again. This core never stops a started
+DMA3 (land_cdgo, which would, is held). Its rows: e 829-1026, f 880-1141.
+
+THE CONSOLE (SCPH-7001), from r3's `modelscore try` variants (experiments/cd7/cd-dma3frz.tar.gz) - "frozen" = polls 300, moved 0:
+  o8 W, o64 W        frozen (900011-300 'after' and 'after-otc64' froze warm)
+  o1 W, o8ns W       not frozen ('after-otc1', 'after-nootcstart')
+  o2 / o4 / o16 W    the edge between 1 and 8 words: unknown
+  o* C               not frozen (900011-300 never froze cold)
+  d3f2 C             frozen (900013-309 'before-op20-cdd'); d3f2 W not frozen
+  d3f0 C, d3f1 C     not frozen ('only' / 'before-op20-first')
+  d3n0, d3n2         never frozen (no dpcr op); d3n2 W may run long (900013-309 'before-nodpcr' warm 1,918 against 665 here)
+  d0f* C             frozen, every f (900014-304: the pair alone froze cold); d0f* W not frozen
+  d1f*               P1, no OTC: not frozen (cd-dma3dpcr3: P1 never)
+  d3f3 / d3f4 (COM_DELAY / SPU_DELAY), d3f5 (no restore), d3f6 (stores, no load): unknown - they say whether it is a CD_DELAY store,
+  any memory-control store, the first store or the second, and whether the load right behind the DPCR store matters.
+  Note: CD_DELAY here reads 00020843 (r3's op 20 wrote (CD_DELAY & FFFFF000h) | 943h: one bit more); f2 stores the value it read.

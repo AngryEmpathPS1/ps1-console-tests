@@ -1,0 +1,64 @@
+cd-dma3fill on this emulator BEFORE any console ran it (2026-12-08, the CD session; SCPH-7001 model, --disc synthetic, --ntsc;
+node hwtests/run.js cd-dma3fill --disc --ntsc --frames=6000 --quiet=3000).
+  N   next 4bde628c64 (v0.377.415 + 0, scratch/_cores/chain-4bde628c64): a line fill asked for while a paced DMA3 runs waits for the
+      current piece's end (CD_DMA_PACE, land_cdpace).
+  FF  N + experiments/land_fillfirst.js (scratch/_cores/ff3): the sequential fill of the line after the CHCR store's line goes first,
+      and the first piece waits for the fill's burst.
+HOW TO READ. a = the call (stores, the loop, a Timer 2 read) in cycles; the Timer read needs the bus, so a >= the transfer's end.
+  Not chopped (11000000h): a fill that WAITS puts the 150-turn loop after the transfer, a ~ 1,110; one that GOES FIRST runs it beside
+  the transfer, a ~ 805. Chopped 16 / 4 (11240100h): waits ~ 805, goes ~ 410. 1 / 8 (11300100h): ~ 380 against ~ 347.
+THE ROWS THAT PART THE MODELS: every E row of P0-P3 (the loop's line alone evicted) and P0 C. N: waits on all of them; FF: goes on all.
+  The C rows of P1-P3 and every J1 row read alike in both (C: the store lands inside the cold stream; J1: a jump's fill goes in both).
+WHAT EACH CONSOLE ANSWER MEANS.
+  E rows ~ 805 / 410 / 347 (all P)     -> the fill after the store goes first whatever the store's word: FF's rule, without the spc test.
+  E rows ~ 1,110 / 805 / 380 (all P)   -> the fill waits as in N; 900012-304's 966 needs another mechanism.
+  E rows part by P                     -> the store's word in its line decides (the r3 900010-309 / -308 one-poll moves).
+  J1 E like P1 E or not                -> does a jump's fill wait as a sequential one does (cd-dma3chop's call: held).
+  1 / 8 rows                           -> whether 1-word pieces let a fill in between (8-cycle CPU windows).
+
+=== N (chain-4bde628c64)          | FF (ff3)
+P0 C 11000000: a 1136 f 1184/0 moved 32| a 827 f 876/0 moved 32
+P0 W 11000000: a 802 f 821/0 moved 32| a 802 f 821/0 moved 32
+P0 E 11000000: a 1113 f 1131/0 moved 32| a 803 f 821/0 moved 32
+P0 C 11240100: a 826 f 870/0 moved 32| a 433 f 883/1 moved 32
+P0 W 11240100: a 408 f 847/1 moved 32| a 408 f 827/1 moved 32
+P0 E 11240100: a 802 f 820/0 moved 32| a 411 f 830/1 moved 32
+P0 C 11300100: a 406 f 1240/19 moved 32| a 369 f 1240/20 moved 32
+P0 W 11300100: a 344 f 1217/23 moved 32| a 344 f 1217/23 moved 32
+P0 E 11300100: a 382 f 1217/23 moved 32| a 347 f 1219/24 moved 32
+P1 C 11000000: a 833 f 877/0 moved 32| a 833 f 881/0 moved 32
+P1 W 11000000: a 803 f 822/0 moved 32| a 803 f 822/0 moved 32
+P1 E 11000000: a 1114 f 1132/0 moved 32| a 804 f 822/0 moved 32
+P1 C 11240100: a 439 f 889/1 moved 32| a 439 f 889/1 moved 32
+P1 W 11240100: a 409 f 828/1 moved 32| a 409 f 828/1 moved 32
+P1 E 11240100: a 803 f 834/0 moved 32| a 411 f 830/1 moved 32
+P1 C 11300100: a 375 f 1246/20 moved 32| a 375 f 1246/20 moved 32
+P1 W 11300100: a 345 f 1218/23 moved 32| a 345 f 1218/23 moved 32
+P1 E 11300100: a 383 f 1218/23 moved 32| a 347 f 1219/24 moved 32
+P2 C 11000000: a 833 f 879/0 moved 32| a 833 f 882/0 moved 32
+P2 W 11000000: a 832 f 850/0 moved 32| a 832 f 850/0 moved 32
+P2 E 11000000: a 1115 f 1133/0 moved 32| a 805 f 823/0 moved 32
+P2 C 11240100: a 439 f 894/1 moved 32| a 439 f 889/1 moved 32
+P2 W 11240100: a 410 f 829/1 moved 32| a 410 f 829/1 moved 32
+P2 E 11240100: a 804 f 835/0 moved 32| a 411 f 830/1 moved 32
+P2 C 11300100: a 375 f 1246/20 moved 32| a 381 f 1252/20 moved 32
+P2 W 11300100: a 346 f 1219/23 moved 32| a 346 f 1219/23 moved 32
+P2 E 11300100: a 384 f 1219/23 moved 32| a 347 f 1219/24 moved 32
+P3 C 11000000: a 834 f 878/0 moved 32| a 834 f 878/0 moved 32
+P3 W 11000000: a 805 f 824/0 moved 32| a 805 f 824/0 moved 32
+P3 E 11000000: a 1116 f 1134/0 moved 32| a 806 f 824/0 moved 32
+P3 C 11240100: a 445 f 895/1 moved 32| a 440 f 890/1 moved 32
+P3 W 11240100: a 411 f 830/1 moved 32| a 411 f 830/1 moved 32
+P3 E 11240100: a 805 f 836/0 moved 32| a 412 f 831/1 moved 32
+P3 C 11300100: a 376 f 1247/20 moved 32| a 381 f 1252/20 moved 32
+P3 W 11300100: a 347 f 1220/23 moved 32| a 347 f 1220/23 moved 32
+P3 E 11300100: a 378 f 1244/23 moved 32| a 379 f 1245/23 moved 32
+J1 C 11000000: a 833 f 877/0 moved 32| a 833 f 877/0 moved 32
+J1 W 11000000: a 832 f 859/0 moved 32| a 832 f 859/0 moved 32
+J1 E 11000000: a 832 f 859/0 moved 32| a 832 f 859/0 moved 32
+J1 C 11240100: a 439 f 889/1 moved 32| a 439 f 889/1 moved 32
+J1 W 11240100: a 438 f 861/1 moved 32| a 438 f 861/1 moved 32
+J1 E 11240100: a 438 f 861/1 moved 32| a 438 f 861/1 moved 32
+J1 C 11300100: a 375 f 1246/20 moved 32| a 375 f 1246/20 moved 32
+J1 W 11300100: a 378 f 1244/22 moved 32| a 378 f 1244/22 moved 32
+J1 E 11300100: a 374 f 1240/22 moved 32| a 374 f 1240/22 moved 32

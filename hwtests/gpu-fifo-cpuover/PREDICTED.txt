@@ -1,0 +1,57 @@
+gpu-fifo-cpuover: THE FORECAST, frozen before any console ran it (2026-12-08, the GPU session).
+Core: scratch/_cores/a0dma (v0.377.415 + land_gp0hold + land_a0row + land_a0dma) as the SCPH-7001; exe sha1 14c0b296. One model: this core's
+CPU overrun (cpuOvr, GP0_OVR's CPU side): the stores never stall (t ~14 ticks a word), and from K 13 the poly-line is lost (n 8, then 0),
+where r3 900011-18's console dump has the poly-line drawing on through the stored words. The question: stall or ring, and what the
+poly-line does when its terminator's slot is written over.
+
+R K t n stuck: a slow quad in the fill's colour, a white poly-line (2,2) (2,60) 55555555h, then K vertex words by the CPU;
+R 0 91 59 0
+R 1 73 59 0
+R 2 74 59 0
+R 3 88 59 0
+R 4 102 59 0
+R 5 116 59 0
+R 6 133 59 0
+R 7 146 59 0
+R 8 158 59 0
+R 9 172 59 0
+R 10 191 59 0
+R 11 202 59 0
+R 12 214 59 0
+R 13 228 8 0
+R 14 242 8 0
+R 15 256 8 0
+R 16 270 0 0
+R 17 288 0 0
+R 18 298 0 0
+R 19 318 0 0
+R 20 329 0 0
+R 21 340 0 0
+R 22 358 0 0
+R 23 368 0 0
+R 24 388 0 0
+R 0 42 59 0
+R 1 60 59 0
+R 2 74 59 0
+R 3 91 59 0
+R 4 102 59 0
+R 5 116 59 0
+R 6 130 59 0
+R 7 144 59 0
+R 8 158 59 0
+R 9 172 59 0
+R 10 186 59 0
+R 11 200 59 0
+R 12 214 59 0
+R 13 231 8 0
+R 14 244 8 0
+R 15 258 8 0
+R 16 270 0 0
+R 17 287 0 0
+R 18 298 0 0
+R 19 318 0 0
+R 20 326 0 0
+R 21 340 0 0
+R 22 356 0 0
+R 23 375 0 0
+R 24 382 0 0

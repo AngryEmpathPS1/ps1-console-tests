@@ -92,3 +92,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-30-at-romloop3-r2](2026-11-30-at-romloop3-r2/) | 5 | 0 |
 | [2026-11-30-exp1trains-r1](2026-11-30-exp1trains-r1/) | 2 | 0 |
 | [2026-11-30-exp1trains-r2](2026-11-30-exp1trains-r2/) | 2 | 0 |
+| [2026-12-08-cutfill1](2026-12-08-cutfill1/) | 6 | 0 |

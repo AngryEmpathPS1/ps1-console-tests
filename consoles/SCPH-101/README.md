@@ -305,3 +305,16 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-07-a0lose2](2026-12-07-a0lose2/) | 6 | 0 |
 | [2026-12-07-a0lose3](2026-12-07-a0lose3/) | 6 | 0 |
 | [2026-12-07-a0lose4](2026-12-07-a0lose4/) | 6 | 0 |
+| [2026-12-08-a0dma](2026-12-08-a0dma/) | 6 | 0 |
+| [2026-12-08-a0dma2](2026-12-08-a0dma2/) | 6 | 0 |
+| [2026-12-08-a0lose5](2026-12-08-a0lose5/) | 6 | 0 |
+| [2026-12-08-cutfill1](2026-12-08-cutfill1/) | 6 | 0 |
+| [2026-12-08-cutstart1](2026-12-08-cutstart1/) | 6 | 0 |
+| [2026-12-08-cutstart2](2026-12-08-cutstart2/) | 6 | 0 |
+| [2026-12-08-dmastart](2026-12-08-dmastart/) | 6 | 0 |
+| [2026-12-08-fifocpuover](2026-12-08-fifocpuover/) | 6 | 0 |
+| [2026-12-08-fifocpuover2](2026-12-08-fifocpuover2/) | 6 | 0 |
+| [2026-12-08-fifocpuover3](2026-12-08-fifocpuover3/) | 6 | 0 |
+| [2026-12-08-gccold](2026-12-08-gccold/) | 8 | 0 |
+| [2026-12-08-gp1cold](2026-12-08-gp1cold/) | 8 | 0 |
+| [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
