@@ -807,3 +807,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-dma-otc-ins3](2026-12-08-dma-otc-ins3/) | 6 | 0 |
 | [2026-12-08-dma-otc-ramrd](2026-12-08-dma-otc-ramrd/) | 6 | 0 |
 | [2026-12-08-dma-otc-ramrd2](2026-12-08-dma-otc-ramrd2/) | 6 | 0 |
+| [2026-12-08-dma-otc-ramrd3](2026-12-08-dma-otc-ramrd3/) | 6 | 0 |
