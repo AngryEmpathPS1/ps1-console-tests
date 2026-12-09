@@ -1,0 +1,15 @@
+cd-dma3dpcr5 - forecast, frozen before any console run (the CD session, 2026-12-09)
+
+THE EMULATOR (next 1f50aeff23 = v0.377.431 + 0, and v0.377.429 the ladder's core, identical; as the SCPH-7001 with SC430934, The X-Files
+Disc 1; C:/psx-cd/dp5): NO row freezes - every row polls 0 and moves 32 words before DPCR is set on again. e (the host's time across the
+body): cold 843-948; warm either ~44-49 (the Timer 2 read gets in before the transfer takes the bus: oh_m0 oh_m6 oh_m8 oh_n4 ox d3x) or
+810-884 (it waits for the transfer).
+
+THE CONSOLE (SCPH-7001), from fuzz-3's prefix ladder on r3 900011-300 and hwtests/cd-dma3dpcr4 ("frozen" = polls 300, moved 0):
+  oh_m0 C     FROZEN (the ladder's prefix ending at the dpcr op: tCold 60, the transfer's RAM unwritten)
+  oh_m3 C     runs (the prefix one ALU op longer: 1,014)
+  oh_m29 C    runs; oh_m29 W FROZEN (cd-dma3dpcr4 o8: cold never, warm froze with 29 nops after)
+  ox          never frozen (no dpcr op)
+  d0_m29 W    FROZEN, d0_m29 C runs (cd-dma3dpcr4 d0f0: P0 froze warm with 35 nops after)
+  d1_*        P1 without the OTC: runs at m29 (cd-dma3dpcr4 d1f0); the short M unknown
+  The rest - M 1-12, N 1-8, P3 - unknown: they are the question (where the edge sits in M, and whether it moves with N and P).

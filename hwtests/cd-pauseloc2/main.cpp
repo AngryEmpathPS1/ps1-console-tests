@@ -24,7 +24,7 @@
  * GetlocL header / GetlocP position changes as t:d - t in 0.1 ms from INT1 (the answer's arrival), d less the target (E an error).
  * No assertions - compare against your emulator. experiments/cd7/holdsplit.js reads it.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-pauseloc2 --disc=xfiles --ntsc --frames=12000 --quiet=9000
+ * THE RULE: run it here first: `node hwtests/run.js cd-pauseloc2 --disc=xfiles --ntsc --frames=12000 --quiet=9000`
  */
 #include <common.h>
 #include <psxapi.h>

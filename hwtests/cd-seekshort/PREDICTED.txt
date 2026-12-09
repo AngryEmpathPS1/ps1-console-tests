@@ -1,0 +1,19 @@
+cd-seekshort - the forecast, frozen before any console ran it (2026-12-09, the CD session; the owner is AngryEmpath)
+
+Read with: node experiments/cd7/seekangle.js <runner log> (tracks at the target, signed OUTWARD; a line fitted per cell over the run).
+The SCPH-7001, double speed, three boots back to back. Two readings, both from this core's drive program (SC430934) on the 7001:
+
+(C) v0.377.428 as it is - CNIN 2N jumps land exact and still (C:/psx-cd/seekangle/ss428.txt):
+    per cell, minutes 0.2-8: 600>515 0.0, 200>325 -3.2, 600>475 +3.2, 200>370 -2.0, 600>430 +1.7, 200>450 -2.5, 600>350 +1.2..0.9,
+    200>540 -2.0, 600>260 +2.0, 200>285 -0.9; slope 0.00/min in every cell; sd after the line 0.02-0.03 tracks (600>430 and
+    600>350 0.7-0.9, a start-sector step at v1 / v-5 and v2).
+
+(M) the lens bias of the 2N jumps of N 16+ (scratch/cd7/spread-notes.md: outward O 3.7 tracks + length x F/a, F/a from a per-boot
+    start relaxing over 2.05 min, ~1 track of scatter a landing) carried down to N 4 (scratch/cd7/mk_lens.js, PSX_CB_LMIN=4, f0 -0.12,
+    C:/psx-cd/seekangle/ssM.txt): every 2N cell rises outward through the first minutes (+0.13..+0.59 tracks/min over the run, the
+    longer moves more), its level 2-4 tracks out from (C), sd after the line 1.1-1.8 tracks; 600>515 and 200>285 (85 sectors) are not
+    2N jumps here and stay as (C).
+
+What decides it: the slope over the first four minutes and the sd after the line, per cell, against these two. Between them (a
+smaller bias or scatter on the CNIN count) is a third reading: the per-track numbers then fix the CNIN jumps' own constants.
+Measured once, this test joins the fit set (main's rule for the lens model: path4..9, cd-pauseslot and r3 stay held out).

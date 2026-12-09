@@ -29,7 +29,7 @@
  * trigger's edge, 0.01 ms between the last GetlocP with the old sector and the first with the new> s<ms since Init> : <INT2 M cycles> :" then
  * time(M):sector-less-target where GetlocP's sector changed (| at the INT2). experiments/cd7/seekangle.js reads it. No assertions.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-seekangle --disc=xfiles --frames=36000 --quiet=36000
+ * THE RULE: run it here first: `node hwtests/run.js cd-seekangle --disc=xfiles --frames=36000 --quiet=36000`
  */
 #include <common.h>
 #include <psxapi.h>

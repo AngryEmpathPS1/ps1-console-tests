@@ -19,7 +19,7 @@
  * then "  L" and "  P": the GetlocL header / GetlocP position changes as t:d - t in 0.1 ms from INT1 (the answer's arrival), d less
  * the target (E an error). No assertions - compare against your emulator.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-pauseloc --disc=xfiles --ntsc --frames=9000 --quiet=6000
+ * THE RULE: run it here first: `node hwtests/run.js cd-pauseloc --disc=xfiles --ntsc --frames=9000 --quiet=6000`
  */
 #include <common.h>
 #include <psxapi.h>

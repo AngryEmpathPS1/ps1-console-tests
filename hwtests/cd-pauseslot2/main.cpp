@@ -24,7 +24,7 @@
  * changes as t:d (t in 0.1 ms from ReadN, d the position less the target; E an error, I the INT1 met inside a GetlocP), then the 512
  * words 16 a line (experiments/cd7/slotread.js reads them; experiments/cd7/slotsplit.js reads both). No assertions.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-pauseslot2 --disc=xfiles --ntsc --frames=12000 --quiet=9000
+ * THE RULE: run it here first: `node hwtests/run.js cd-pauseslot2 --disc=xfiles --ntsc --frames=12000 --quiet=9000`
  */
 #include <common.h>
 #include <psxapi.h>

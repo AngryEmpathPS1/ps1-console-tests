@@ -25,7 +25,7 @@
  * j<j> v<trigger sector less origin> e<edge, 0.01 ms> s<ms> : <INT2> : time(M):sector-less-target ..."); "RAM <tag> s<ms> <addr>:"
  * then 16 bytes hex a line (-- an unanswered peek). experiments/cd7/seekdrift.js reads it. No assertions.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-seekdrift --disc=xfiles --frames=42000 --quiet=42000
+ * THE RULE: run it here first: `node hwtests/run.js cd-seekdrift --disc=xfiles --frames=42000 --quiet=42000`
  */
 #include <common.h>
 #include <psxapi.h>

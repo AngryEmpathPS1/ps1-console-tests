@@ -21,7 +21,7 @@
  * the transfer (a ~ f + 300); one that GOES FIRST runs it beside the transfer (a ~ f). Chopped 16 / 4: a fill that waits starts the loop
  * after the first piece (~390 later). 1 / 8: ~25 later. W rows fill nothing: the reference. No assertions - compare against your emulator.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-dma3fill --disc --ntsc --frames=6000 --quiet=3000
+ * THE RULE: run it here first: `node hwtests/run.js cd-dma3fill --disc --ntsc --frames=6000 --quiet=3000`
  */
 #include <common.h>
 #include <psxapi.h>

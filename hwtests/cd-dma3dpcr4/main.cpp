@@ -22,7 +22,7 @@
  * READ IT LIKE THIS. "d3f2 C: e .. f ../<polls> moved <w> ...": polls 300 and moved 0 = the transfer never started (the DPCR store landed
  * first); a small poll count = it ran. The n rows (no dpcr op) say how long the transfer and the stores after it take. No assertions.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-dma3dpcr4 --disc --ntsc --frames=6000 --quiet=3000
+ * THE RULE: run it here first: `node hwtests/run.js cd-dma3dpcr4 --disc --ntsc --frames=6000 --quiet=3000`
  */
 #include <common.h>
 #include <psxapi.h>

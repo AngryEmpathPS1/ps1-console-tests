@@ -1,0 +1,92 @@
+cd-dma3dpcr9 - forecast, frozen before any console run (the CD session with clock-map, 2026-12-09)
+
+As the SCPH-7001 with SC430934, The X-Files Disc 1, through tools/hwrunner.js --emu. F = polls 300 and moved 0 (frozen), . = ran.
+Columns: v0.377.431 + land_drain + land_dxw (clock-map's 432 as gating; scratch/_cores/c432) | the start-latency knob on it
+(experiments/cd7/mk_dpend.js + mk_dps.js, PSX_CB_DPEND=1 DPS=1) at CDSTART 5 | at CDSTART 3 | next 1f50aeff23 (v0.377.431).
+In the core the replay lands stores queued behind the OTC DMA_OTC_QUEUE_STEP = 2 apart (12 later after a full queue, fitted): the knob's
+edge in g does not move with N. A console edge that moves with N times the replay.
+
+n1g0C:    . F F .
+n1g0W:    . F F .
+n4g0C:    . F F .
+n4g0W:    . F F .
+n5g0C:    . F F .
+n5g0W:    . F F .
+n6g0C:    . F F .
+n6g0W:    . F F .
+n8g0C:    . F F .
+n8g0W:    . F F .
+n16g0C:   . F F .
+n16g0W:   . F F .
+q0C:      . . F .
+q0W:      . F F .
+n1g1C:    . F . .
+n1g1W:    . F . .
+n4g1C:    . F . .
+n4g1W:    . F . .
+n5g1C:    . F . .
+n5g1W:    . F . .
+n6g1C:    . F . .
+n6g1W:    . F . .
+n8g1C:    . F . .
+n8g1W:    . F . .
+n16g1C:   . F . .
+n16g1W:   . F . .
+q1C:      . F . .
+q1W:      . F F .
+n1g2C:    . F . .
+n1g2W:    . F . .
+n4g2C:    . F . .
+n4g2W:    . F . .
+n5g2C:    . F . .
+n5g2W:    . F . .
+n6g2C:    . F . .
+n6g2W:    . F . .
+n8g2C:    . F . .
+n8g2W:    . F . .
+n16g2C:   . F . .
+n16g2W:   . F . .
+q2C:      . F . .
+q2W:      . F F .
+n1g3C:    . . . .
+n1g3W:    . F . .
+n4g3C:    . . . .
+n4g3W:    . F . .
+n5g3C:    . . . .
+n5g3W:    . F . .
+n6g3C:    . . . .
+n6g3W:    . F . .
+n8g3C:    . . . .
+n8g3W:    . F . .
+n16g3C:   . . . .
+n16g3W:   . F . .
+q3C:      . . . .
+q3W:      . F . .
+n1g4C:    . . . .
+n1g4W:    . . . .
+n4g4C:    . . . .
+n4g4W:    . . . .
+n5g4C:    . . . .
+n5g4W:    . . . .
+n6g4C:    . . . .
+n6g4W:    . . . .
+n8g4C:    . . . .
+n8g4W:    . . . .
+n16g4C:   . . . .
+n16g4W:   . . . .
+q4C:      . . . .
+q4W:      . F . .
+n1g6C:    . . . .
+n1g6W:    . . . .
+n4g6C:    . . . .
+n4g6W:    . . . .
+n5g6C:    . . . .
+n5g6W:    . . . .
+n6g6C:    . . . .
+n6g6W:    . . . .
+n8g6C:    . . . .
+n8g6W:    . . . .
+n16g6C:   . . . .
+n16g6W:   . . . .
+q6C:      . . . .
+q6W:      . . . .

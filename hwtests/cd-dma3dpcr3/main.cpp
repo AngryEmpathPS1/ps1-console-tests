@@ -17,7 +17,7 @@
  *
  * READ IT LIKE THIS. "P1 E: e .. f ../<polls> moved <w> ...": polls 300 and moved 0 = the DPCR store landed before the take. No assertions.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-dma3dpcr3 --disc --ntsc --frames=6000 --quiet=3000
+ * THE RULE: run it here first: `node hwtests/run.js cd-dma3dpcr3 --disc --ntsc --frames=6000 --quiet=3000`
  */
 #include <common.h>
 #include <psxapi.h>

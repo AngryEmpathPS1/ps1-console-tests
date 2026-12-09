@@ -20,7 +20,7 @@
  * offline against The X-Files Disc 1's user data at the same offset (experiments/cd7/slotread.js): which sector the slot held
  * at each moment. Words 0 and 1 come from the host FIFO's 8 bytes, filled at Want Data. No assertions.
  *
- * THE RULE: run it here first: node hwtests/run.js cd-pauseslot --disc=xfiles --ntsc --frames=9000 --quiet=6000
+ * THE RULE: run it here first: `node hwtests/run.js cd-pauseslot --disc=xfiles --ntsc --frames=9000 --quiet=6000`
  */
 #include <common.h>
 #include <psxapi.h>
