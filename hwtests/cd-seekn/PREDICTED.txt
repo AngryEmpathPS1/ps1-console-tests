@@ -1,0 +1,14 @@
+cd-seekn - the forecast, frozen before any console ran it (2026-12-09, the CD session; the owner is AngryEmpath)
+
+Read with: node experiments/cd7/seekangle.js <runner log> (tracks at the target, signed OUTWARD; a line per cell over the run).
+The SCPH-7001 (SC430934), The X-Files Disc 1, through tools/hwrunner.js --emu on the next core (v0.377.431, scratch/_cores/next):
+360 trials, no timeouts, 18.4 minutes. Per cell (N = the distance / 21 sectors, nominal) the level over the run, tracks outward:
+
+  1x in : N12 +2.2 N13 +2.8 N14 +4.5 N15 +1.3 N16 +1.5 N17 +3.7 N18 +3.9 N19 +2.2 N20 +2.4
+  1x out: N12 -1.8 N13 -2.9 N14 +1.5 N15 -1.3 N16 -1.7 N17 -3.8 N18 +0.0 N19 -2.2 N20 -2.4
+  2x in : N12 +0.6 N13 +2.8 N14 +3.1 N15 +1.3 N16 +1.5 N17 +3.7 N18 +1.9 N19 +0.9 N20 +2.3
+  2x out: N12 -2.7 N13 -2.9 N14 -3.8 N15 -1.3 N16 -2.5 N17 -3.8 N18 +0.1 N19 -2.2 N20 -2.4
+
+The core: no step at N 16 at either speed and no drift; the levels jump cell to cell by 1-3 tracks (the program's own path, the start
+sector's pattern as in cd-seekshort). Readings: (S) the console's levels step between N 15 and 16 at both speeds; (F) 1x against 2x
+differ by a time (one frame, 136 / 68 us) rather than by tracks; (N) neither.

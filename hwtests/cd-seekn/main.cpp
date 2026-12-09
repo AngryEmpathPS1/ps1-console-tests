@@ -41,9 +41,9 @@ static void drain() { for (int n = 0; n < 32 && hasResp(); n++) resp(); }   /* r
 static uint8_t bcd(uint8_t v) { return ((v / 10) << 4) | (v % 10); }
 static uint8_t unbcd(uint8_t v) { return (v >> 4) * 10 + (v & 15); }
 
-static uint32_t clk8;
+static uint32_t clk8, msAcc, msRem;   /* cd-seekn: msAcc counts ms apart from clk8 - the test runs past the 17 minutes a 32-bit sysclock/8 count holds */
 static uint16_t lastT;
-static inline void tick() { uint16_t t = readTimer(2); clk8 += (uint16_t)(t - lastT); lastT = t; }
+static inline void tick() { uint16_t t = readTimer(2); const uint16_t d = (uint16_t)(t - lastT); clk8 += d; lastT = t; msRem += d; while (msRem >= 4234u) { msRem -= 4234u; msAcc++; } }
 static inline uint32_t now() { tick(); return clk8 * 8; }
 
 static const uint32_t LIMIT = 67737600u;   /* 2 seconds */
@@ -168,7 +168,7 @@ int main() {
     idx(1); *CD2 = 0;                               /* CD interrupts masked: polled */
     ackAll();
     uint16_t prev = initTimer(2, 2);                /* sysclock/8 */
-    lastT = readTimer(2); clk8 = 0;
+    lastT = readTimer(2); clk8 = 0; msAcc = 0; msRem = 0;
     command(0x0A); waitInt(3); drain(); ackAll(); waitInt(2); drain(); ackAll();   /* Init */
     simple(0x0C);                                                                   /* Demute */
     {
@@ -187,7 +187,7 @@ int main() {
                     setloc(target);
                     uint32_t edge = 0; const int32_t v = trigger(j, &edge);
                     const uint32_t t2 = seekPath(half / 2);
-                    tick(); const uint32_t ms = clk8 / 4234u;   /* sysclock/8 counts: 4,233.6 a ms; 2^32 of them is 17 minutes */
+                    tick(); const uint32_t ms = msAcc;   /* sysclock/8 counts: 4,233.6 a ms (4,234 taken) */
                     printf("%s %u>%u r%d j%d v%d e%u s%u : %u.%02u :", sp ? "2x" : "1x", (unsigned)origin, (unsigned)target, r, j,
                            v < 0 ? -9999 : (int)(v - (int32_t)origin), (unsigned)(edge / 339u), (unsigned)ms,
                            (unsigned)(t2 / 1000000u), (unsigned)((t2 % 1000000u) / 10000u));
