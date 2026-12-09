@@ -1,0 +1,176 @@
+cd-dma3fill2 on this emulator BEFORE any console ran it (2026-12-09, the CD session; SCPH-7001 model, drive program SC430934, X-Files
+Disc 1, experiments/cd7/runhw.sh (kept from scratch/cd7/runhw.sh) = tools/hwrunner.js --emu --disc=xfiles --raw). Three rules for a LONE line fill between a paced DMA3's pieces:
+  L   v0.377.424 + experiments/land_cdendhold.js (scratch/_cores/eh07): a fill needs CD_DMA_FILLWIN = 10 cycles of window, at any piece size
+      (land_cdfillwin; the window between pieces is 2^c + 4: so only c >= 3 lets fills in).
+  1W  L + experiments/land_cdfill1w.js (scratch/_cores/r4c8): between 1-word pieces (d0) a fill takes the ordinary 6-cycle window.
+  8W  L with the line at 8 words (scratch/_cores/r4c9: s.dw > 8): pieces of 1-8 words (d0-d3) let fills in at the ordinary window.
+HOW TO READ. a = the stores, six lines of nops (cold in C) and a Timer 2 read; f = to Busy seen clear. Fills held to the transfer's end
+put a near f; fills that get in leave a far below f. W rows: the nops alone, the same in all three (c0: a read's window is too short too).
+THE ROWS THAT PART THE RULES (C rows, a):
+  d0 c1 / c2:  L 2063 / 2193   1W 218 / 228   8W 218 / 228
+  d1 c1 / c2:  L 1839 / 1901   1W 1839 / 1901   8W 362 / 372
+  d2 c1 / c2:  L 1727 / 1761   1W 1727 / 1761   8W 650 / 660
+  d3 c1 / c2:  L 1671 / 1685   1W 1671 / 1685   8W 1226 / 1236
+  d4 c1 / c2:  1647 / 1649 in all three (16-word pieces: cd-dma3fill's measured 16 / 4 holds the fill)
+WHAT EACH CONSOLE ANSWER MEANS. C a near f on d0-d3 c1-c2: L (the window decides). Far below on d0 only: 1W. Far below on d0-d3: 8W (the
+piece size decides). A mix along d: the line sits elsewhere, or the window and the piece size both count - fit it from the rows.
+THE EMULATOR'S ROWS, each rule (C and W; a and f/polls):
+== eh07
+d0 c0 C 11000100: a 2000 f 2054/0 moved 64
+d0 c0 W 11000100: a 1942 f 1961/0 moved 64
+d0 c1 C 11100100: a 2063 f 2113/0 moved 64
+d0 c1 W 11100100: a 45 f 2047/1 moved 64
+d0 c2 C 11200100: a 2193 f 2243/0 moved 64
+d0 c2 W 11200100: a 45 f 2173/1 moved 64
+d0 c3 C 11300100: a 215 f 2423/55 moved 64
+d0 c3 W 11300100: a 45 f 2394/62 moved 64
+d0 c4 C 11400100: a 157 f 2927/117 moved 64
+d0 c4 W 11400100: a 45 f 2898/125 moved 64
+d1 c0 C 11010100: a 1808 f 1858/0 moved 64
+d1 c0 W 11010100: a 1750 f 1769/0 moved 64
+d1 c1 C 11110100: a 1839 f 1889/0 moved 64
+d1 c1 W 11110100: a 69 f 1823/1 moved 64
+d1 c2 C 11210100: a 1901 f 1956/0 moved 64
+d1 c2 W 11210100: a 69 f 1885/1 moved 64
+d1 c3 C 11310100: a 335 f 2007/23 moved 64
+d1 c3 W 11310100: a 69 f 1978/30 moved 64
+d1 c4 C 11410100: a 229 f 2255/53 moved 64
+d1 c4 W 11410100: a 69 f 2226/61 moved 64
+d2 c0 C 11020100: a 1712 f 1762/0 moved 64
+d2 c0 W 11020100: a 1654 f 1673/0 moved 64
+d2 c1 C 11120100: a 1727 f 1777/0 moved 64
+d2 c1 W 11120100: a 117 f 1711/1 moved 64
+d2 c2 C 11220100: a 1761 f 1811/0 moved 64
+d2 c2 W 11220100: a 117 f 1741/1 moved 64
+d2 c3 C 11320100: a 575 f 1799/7 moved 64
+d2 c3 W 11320100: a 117 f 1770/14 moved 64
+d2 c4 C 11420100: a 373 f 1919/20 moved 64
+d2 c4 W 11420100: a 117 f 1890/29 moved 64
+d3 c0 C 11030100: a 1670 f 1720/0 moved 64
+d3 c0 W 11030100: a 1606 f 1625/0 moved 64
+d3 c1 C 11130100: a 1671 f 1721/0 moved 64
+d3 c1 W 11130100: a 213 f 1655/1 moved 64
+d3 c2 C 11230100: a 1685 f 1735/0 moved 64
+d3 c2 W 11230100: a 213 f 1669/1 moved 64
+d3 c3 C 11330100: a 1055 f 1723/1 moved 64
+d3 c3 W 11330100: a 213 f 1666/6 moved 64
+d3 c4 C 11430100: a 670 f 1751/4 moved 64
+d3 c4 W 11430100: a 213 f 1722/13 moved 64
+d4 c0 C 11040100: a 1640 f 1690/0 moved 64
+d4 c0 W 11040100: a 1582 f 1601/0 moved 64
+d4 c1 C 11140100: a 1647 f 1697/0 moved 64
+d4 c1 W 11140100: a 405 f 1627/1 moved 64
+d4 c2 C 11240100: a 1649 f 1699/0 moved 64
+d4 c2 W 11240100: a 405 f 1633/1 moved 64
+d4 c3 C 11340100: a 1638 f 1688/0 moved 64
+d4 c3 W 11340100: a 405 f 1641/1 moved 64
+d4 c4 C 11440100: a 1237 f 1710/1 moved 64
+d4 c4 W 11440100: a 405 f 1638/5 moved 64
+nochop C 11000000: a 1625 f 1675/0 moved 64
+nochop W 11000000: a 1567 f 1586/0 moved 64
+== r4c8
+d0 c0 C 11000100: a 2000 f 2054/0 moved 64
+d0 c0 W 11000100: a 1942 f 1961/0 moved 64
+d0 c1 C 11100100: a 218 f 2045/52 moved 64
+d0 c1 W 11100100: a 45 f 2016/62 moved 64
+d0 c2 C 11200100: a 228 f 2171/53 moved 64
+d0 c2 W 11200100: a 45 f 2142/62 moved 64
+d0 c3 C 11300100: a 215 f 2423/55 moved 64
+d0 c3 W 11300100: a 45 f 2394/62 moved 64
+d0 c4 C 11400100: a 157 f 2927/118 moved 64
+d0 c4 W 11400100: a 45 f 2898/125 moved 64
+d1 c0 C 11010100: a 1816 f 1866/0 moved 64
+d1 c0 W 11010100: a 1750 f 1769/0 moved 64
+d1 c1 C 11110100: a 1839 f 1889/0 moved 64
+d1 c1 W 11110100: a 69 f 1823/1 moved 64
+d1 c2 C 11210100: a 1901 f 1956/0 moved 64
+d1 c2 W 11210100: a 69 f 1885/1 moved 64
+d1 c3 C 11310100: a 335 f 2007/23 moved 64
+d1 c3 W 11310100: a 69 f 1978/30 moved 64
+d1 c4 C 11410100: a 229 f 2255/53 moved 64
+d1 c4 W 11410100: a 69 f 2226/61 moved 64
+d2 c0 C 11020100: a 1712 f 1762/0 moved 64
+d2 c0 W 11020100: a 1654 f 1673/0 moved 64
+d2 c1 C 11120100: a 1727 f 1777/0 moved 64
+d2 c1 W 11120100: a 117 f 1711/1 moved 64
+d2 c2 C 11220100: a 1761 f 1811/0 moved 64
+d2 c2 W 11220100: a 117 f 1741/1 moved 64
+d2 c3 C 11320100: a 575 f 1799/7 moved 64
+d2 c3 W 11320100: a 117 f 1770/14 moved 64
+d2 c4 C 11420100: a 373 f 1919/20 moved 64
+d2 c4 W 11420100: a 117 f 1890/29 moved 64
+d3 c0 C 11030100: a 1670 f 1720/0 moved 64
+d3 c0 W 11030100: a 1606 f 1625/0 moved 64
+d3 c1 C 11130100: a 1671 f 1721/0 moved 64
+d3 c1 W 11130100: a 213 f 1655/1 moved 64
+d3 c2 C 11230100: a 1685 f 1735/0 moved 64
+d3 c2 W 11230100: a 213 f 1669/1 moved 64
+d3 c3 C 11330100: a 1055 f 1723/1 moved 64
+d3 c3 W 11330100: a 213 f 1666/6 moved 64
+d3 c4 C 11430100: a 670 f 1751/4 moved 64
+d3 c4 W 11430100: a 213 f 1722/13 moved 64
+d4 c0 C 11040100: a 1640 f 1690/0 moved 64
+d4 c0 W 11040100: a 1582 f 1601/0 moved 64
+d4 c1 C 11140100: a 1647 f 1697/0 moved 64
+d4 c1 W 11140100: a 405 f 1627/1 moved 64
+d4 c2 C 11240100: a 1649 f 1699/0 moved 64
+d4 c2 W 11240100: a 405 f 1633/1 moved 64
+d4 c3 C 11340100: a 1638 f 1688/0 moved 64
+d4 c3 W 11340100: a 405 f 1641/1 moved 64
+d4 c4 C 11440100: a 1237 f 1710/1 moved 64
+d4 c4 W 11440100: a 405 f 1638/5 moved 64
+nochop C 11000000: a 1625 f 1675/0 moved 64
+nochop W 11000000: a 1567 f 1586/0 moved 64
+== r4c9
+d0 c0 C 11000100: a 2004 f 2054/0 moved 64
+d0 c0 W 11000100: a 1942 f 1961/0 moved 64
+d0 c1 C 11100100: a 218 f 2045/52 moved 64
+d0 c1 W 11100100: a 45 f 2016/62 moved 64
+d0 c2 C 11200100: a 228 f 2171/53 moved 64
+d0 c2 W 11200100: a 45 f 2142/62 moved 64
+d0 c3 C 11300100: a 215 f 2423/55 moved 64
+d0 c3 W 11300100: a 45 f 2394/62 moved 64
+d0 c4 C 11400100: a 157 f 2927/118 moved 64
+d0 c4 W 11400100: a 45 f 2898/125 moved 64
+d1 c0 C 11010100: a 1812 f 1865/0 moved 64
+d1 c0 W 11010100: a 1750 f 1769/0 moved 64
+d1 c1 C 11110100: a 362 f 1821/20 moved 64
+d1 c1 W 11110100: a 69 f 1792/30 moved 64
+d1 c2 C 11210100: a 372 f 1883/21 moved 64
+d1 c2 W 11210100: a 69 f 1854/30 moved 64
+d1 c3 C 11310100: a 335 f 2007/23 moved 64
+d1 c3 W 11310100: a 69 f 1978/30 moved 64
+d1 c4 C 11410100: a 229 f 2255/54 moved 64
+d1 c4 W 11410100: a 69 f 2226/61 moved 64
+d2 c0 C 11020100: a 1712 f 1762/0 moved 64
+d2 c0 W 11020100: a 1654 f 1673/0 moved 64
+d2 c1 C 11120100: a 650 f 1709/4 moved 64
+d2 c1 W 11120100: a 117 f 1680/14 moved 64
+d2 c2 C 11220100: a 660 f 1739/5 moved 64
+d2 c2 W 11220100: a 117 f 1710/14 moved 64
+d2 c3 C 11320100: a 575 f 1799/7 moved 64
+d2 c3 W 11320100: a 117 f 1770/14 moved 64
+d2 c4 C 11420100: a 376 f 1922/22 moved 64
+d2 c4 W 11420100: a 117 f 1890/29 moved 64
+d3 c0 C 11030100: a 1668 f 1718/0 moved 64
+d3 c0 W 11030100: a 1606 f 1625/0 moved 64
+d3 c1 C 11130100: a 1226 f 1671/0 moved 64
+d3 c1 W 11130100: a 213 f 1629/3 moved 64
+d3 c2 C 11230100: a 1236 f 1685/0 moved 64
+d3 c2 W 11230100: a 213 f 1643/4 moved 64
+d3 c3 C 11330100: a 1055 f 1721/1 moved 64
+d3 c3 W 11330100: a 213 f 1666/6 moved 64
+d3 c4 C 11430100: a 661 f 1751/6 moved 64
+d3 c4 W 11430100: a 213 f 1722/13 moved 64
+d4 c0 C 11040100: a 1640 f 1690/0 moved 64
+d4 c0 W 11040100: a 1582 f 1601/0 moved 64
+d4 c1 C 11140100: a 1643 f 1693/0 moved 64
+d4 c1 W 11140100: a 405 f 1627/1 moved 64
+d4 c2 C 11240100: a 1649 f 1699/0 moved 64
+d4 c2 W 11240100: a 405 f 1633/1 moved 64
+d4 c3 C 11340100: a 1634 f 1684/0 moved 64
+d4 c3 W 11340100: a 405 f 1636/1 moved 64
+d4 c4 C 11440100: a 1237 f 1713/1 moved 64
+d4 c4 W 11440100: a 405 f 1638/5 moved 64
+nochop C 11000000: a 1631 f 1681/0 moved 64
+nochop W 11000000: a 1567 f 1586/0 moved 64

@@ -1,0 +1,65 @@
+cpu-rfr-fill: THE FORECAST, frozen before any console ran it (2026-12-09, the clock-map session). Exe sha1 4cebcf73fa26360e5cc826a2faecb3de58a5d06a.
+Core as the SCPH-7001 (tools/hwrunner.js --emu --lock=0 --raw), on next stack 3a4c89bda2 (v0.377.425 + landers).
+N = the core as is. N+28 = the same with its DRAM refresh grid moved 28 cycles later at the test's Timer 2 reset (C:/psx-fuzz/refsh.js,
+BRR_D=28: the shift that put most of hwtests/cpu-brr-runner's S 1 rows on the 7001's, |error| 98 -> 34).
+On the core, all three probes meet the refresh at the SAME six phases, the stall falling 6, 5, 4, 3, 2, 1:
+  N:     LOAD base 10, FILL0 base 13, FILL2 base 11 - each above its base at p 52-57 [6,5,4,3,2,1]
+  N+28:  the same at p 80-85
+THE READING (pass 1; pass 0 should read alike):
+  (a) START DRIFT: the console's three windows sit together (at whatever p its start puts them) - the core's refresh placement is
+      right for fills and loads alike, and brr's 24-32 is the start's (lock -> Timer 2 reset).
+  (b) FILL PLACEMENT: the console's FILL0 / FILL2 windows sit at other phases than its LOAD window (by the number of cycles the core
+      misplaces the refresh against a line fill), or differ in width / stall shape - the core's fill-vs-refresh rule is off, and
+      that reaches every cold line fill of every case.
+  The absolute p of the console's LOAD window says how far this test's start is from the core's (not a model error by itself).
+Pass-0 rows differing from pass 1, or a probe whose base differs (FILL0 13, FILL2 11 here), are findings of their own.
+
+rows (N, pass 1):
+F LOAD 1   0: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1  16: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1  32: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1  48: 10 10 10 10 16 15 14 13 12 11 10 10 10 10 10 10
+F LOAD 1  64: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1  80: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1  96: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 112: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 128: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 144: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 160: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 176: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 192: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 208: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 224: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F LOAD 1 240: 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+F FILL0 1   0: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1  16: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1  32: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1  48: 13 13 13 13 19 18 17 16 15 14 13 13 13 13 13 13
+F FILL0 1  64: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1  80: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1  96: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 112: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 128: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 144: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 160: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 176: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 192: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 208: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 224: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL0 1 240: 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13 13
+F FILL2 1   0: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1  16: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1  32: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1  48: 11 11 11 11 17 16 15 14 13 12 11 11 11 11 11 11
+F FILL2 1  64: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1  80: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1  96: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 112: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 128: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 144: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 160: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 176: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 192: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 208: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 224: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+F FILL2 1 240: 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11

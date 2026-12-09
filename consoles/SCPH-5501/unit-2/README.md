@@ -830,6 +830,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-fillwidth1](2026-12-08-fillwidth1/) | 6 | 0 |
 | [2026-12-08-fillwidth2](2026-12-08-fillwidth2/) | 6 | 0 |
 | [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
+| [2026-12-09-cpu-rfr-fill-r1](2026-12-09-cpu-rfr-fill-r1/) | 6 | 0 |
 | [2026-12-09-dma-otc-qbase](2026-12-09-dma-otc-qbase/) | 6 | 0 |
 | [2026-12-09-dma-otc-qdepth](2026-12-09-dma-otc-qdepth/) | 6 | 0 |
 | [2026-12-09-dma-otc-rdblk](2026-12-09-dma-otc-rdblk/) | 6 | 0 |
