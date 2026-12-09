@@ -1,0 +1,21 @@
+
+io/io-cold-defer1
+four stores to one device (GP0, MDEC0, SPU voice 23, DMA2 MADR/BCR, T1 target), then none / its own read / another, between two Timer 2 reads, WARM and COLD. No assertions.
+
+GP0 NONE     WARM  17  17  17  17  COLD  29  29  29  29
+GP0 SAME     WARM  21  21  21  21  COLD  42  42  42  42
+GP0 OTHER    WARM  21  21  21  21  COLD  40  40  40  40
+MDEC NONE    WARM  17  17  17  17  COLD  29  35  29  29
+MDEC SAME    WARM  21  21  21  21  COLD  46  42  42  42
+MDEC OTHER   WARM  21  21  21  21  COLD  40  40  40  40
+SPU NONE     WARM  20  20  20  20  COLD  29  29  29  33
+SPU SAME     WARM  49  49  49  49  COLD  61  61  61  61
+SPU OTHER    WARM  28  28  28  28  COLD  40  40  40  40
+DMA NONE     WARM  17  17  17  17  COLD  33  29  29  29
+DMA SAME     WARM  21  21  21  21  COLD  42  42  42  42
+DMA OTHER    WARM  21  21  21  21  COLD  40  43  40  40
+T1 NONE      WARM  17  17  17  17  COLD  31  31  31  35
+T1 SAME      WARM  21  21  21  21  COLD  42  42  42  42
+T1 OTHER     WARM  21  21  21  21  COLD  40  44  40  40
+
+io/io-cold-defer1: Done.

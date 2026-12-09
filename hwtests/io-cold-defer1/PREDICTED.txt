@@ -1,0 +1,43 @@
+io-cold-defer1 - FORECAST, frozen before any console run (2026-12-08, cold-io, asked by main; exe sha1 24b1776303692b78565ef77f0f98ecc643c286e5).
+
+BASE (next, stack 5adc26c781 on v0.377.424; hwrunner --emu --lock=0 --raw, as the queue runs it):
+GP0 NONE     WARM  17  17  17  17  COLD  39  39  39  39
+GP0 SAME     WARM  21  21  21  21  COLD  47  43  43  43
+GP0 OTHER    WARM  21  21  21  21  COLD  43  43  43  43
+MDEC NONE    WARM  17  17  17  17  COLD  39  43  45  39
+MDEC SAME    WARM  21  21  21  21  COLD  43  43  43  43
+MDEC OTHER   WARM  21  21  21  21  COLD  43  43  43  43
+SPU NONE     WARM  22  22  22  22  COLD  37  37  37  37
+SPU SAME     WARM  51  51  51  51  COLD  67  62  62  62
+SPU OTHER    WARM  30  30  30  30  COLD  41  41  41  41
+DMA NONE     WARM  17  17  17  17  COLD  39  43  39  39
+DMA SAME     WARM  21  21  21  21  COLD  43  43  43  43
+DMA OTHER    WARM  21  21  21  21  COLD  43  43  43  43
+T1 NONE      WARM  17  17  17  17  COLD  39  39  39  39
+T1 SAME      WARM  21  21  21  21  COLD  43  43  43  43
+T1 OTHER     WARM  21  21  21  21  COLD  47  43  43  43
+
+KNOB (scratch/_cores/gpsr = next + experiments/coldio/gp0post/mkgps.js + mkgpr.js; PSX_GPS=2 PSX_GPS_R=1 PSX_GPR=2 - GP0 / GP1 stores posted, GPUSTAT / GPUREAD wait for them):
+GP0 NONE     WARM  17  17  17  17  COLD  29  29  29  29
+GP0 SAME     WARM  21  21  21  21  COLD  47  43  43  43
+GP0 OTHER    WARM  21  21  21  21  COLD  39  39  39  39
+MDEC NONE    WARM  17  17  17  17  COLD  39  43  43  39
+MDEC SAME    WARM  21  21  21  21  COLD  47  43  43  43
+MDEC OTHER   WARM  21  21  21  21  COLD  43  43  43  43
+SPU NONE     WARM  22  22  22  22  COLD  42  37  37  37
+SPU SAME     WARM  51  51  51  51  COLD  62  62  62  62
+SPU OTHER    WARM  30  30  30  30  COLD  41  41  41  41
+DMA NONE     WARM  17  17  17  17  COLD  39  43  39  39
+DMA SAME     WARM  21  21  21  21  COLD  43  43  43  43
+DMA OTHER    WARM  21  21  21  21  COLD  47  43  43  43
+T1 NONE      WARM  17  17  17  17  COLD  39  39  39  39
+T1 SAME      WARM  21  21  21  21  COLD  43  43  43  43
+T1 OTHER     WARM  21  21  21  21  COLD  47  43  43  43
+
+Rows that move by 4-6 in one rep are DRAM refresh draws (they move between --lock settings, the other reps not).
+
+H-ALL (one bus mechanism): every device's cold stores are deferred to its next read as GP0's are - MDEC and DMA NONE read ~10 under
+the core (29-33 where both cores read 39), SAME pays it back (43+), OTHER stays low; SPU (halfwords, already a queued turn) the same shape.
+H-GPU (main's alternative): MDEC, SPU and DMA read as the base core within the refresh draw, as T1 does; only GP0 has the deferred shape.
+Either way T1 (on-die, the control) reads as the core. A third shape (a device low at NONE that its SAME read does not pay back) is reported
+as found. The rule goes into one place (posting for every device that shows the shape) only if the devices that show it share it.

@@ -1,0 +1,30 @@
+
+io/io-cold-defer2
+four stores to GP0, MDEC0 or the T1 target, then none or its own read, the first Timer 2 read at word 0-3 of a line, WARM and COLD. No assertions.
+
+GP0 W0         WARM  17  17  17  17  COLD  29  29  33  29
+GP0 W0+SAME    WARM  21  21  21  21  COLD  42  42  42  42
+GP0 W1         WARM  17  17  17  17  COLD  36  36  40  36
+GP0 W1+SAME    WARM  21  21  21  21  COLD  42  42  42  42
+GP0 W2         WARM  17  17  17  17  COLD  34  33  33  33
+GP0 W2+SAME    WARM  21  21  21  21  COLD  39  44  39  39
+GP0 W3         WARM  17  17  17  17  COLD  35  31  31  31
+GP0 W3+SAME    WARM  21  21  21  21  COLD  39  39  39  39
+MDEC W0        WARM  17  17  17  17  COLD  29  29  29  29
+MDEC W0+SAME   WARM  21  21  21  21  COLD  42  42  42  42
+MDEC W1        WARM  17  17  17  17  COLD  36  40  36  39
+MDEC W1+SAME   WARM  21  21  21  21  COLD  42  46  42  46
+MDEC W2        WARM  17  17  17  17  COLD  33  33  33  33
+MDEC W2+SAME   WARM  21  21  21  21  COLD  44  39  39  39
+MDEC W3        WARM  17  17  17  17  COLD  31  31  31  31
+MDEC W3+SAME   WARM  21  21  21  21  COLD  39  39  39  39
+T1 W0          WARM  17  17  17  17  COLD  31  31  31  31
+T1 W0+SAME     WARM  21  21  21  21  COLD  43  42  42  42
+T1 W1          WARM  17  17  17  17  COLD  38  38  38  44
+T1 W1+SAME     WARM  21  21  21  21  COLD  42  42  42  42
+T1 W2          WARM  17  17  17  17  COLD  35  35  35  39
+T1 W2+SAME     WARM  21  21  21  21  COLD  39  39  39  39
+T1 W3          WARM  17  17  17  17  COLD  35  35  35  35
+T1 W3+SAME     WARM  21  21  21  21  COLD  39  39  39  39
+
+io/io-cold-defer2: Done.

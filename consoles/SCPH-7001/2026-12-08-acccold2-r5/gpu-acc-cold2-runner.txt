@@ -1,0 +1,28 @@
+
+gpu/gpu-acc-cold2
+a triangle's 4 word stores to GP0 or Timer 1's target, then one follower, between two Timer 2 reads, WARM and COLD (FlushCache). No assertions.
+
+GP0 NONE       WARM  17  17  17  17  COLD  29  29  29  33
+T1 NONE        WARM  17  17  17  17  COLD  35  35  35  35
+GP0 NOP8       WARM  24  24  24  24  COLD  51  51  55  55
+T1 NOP8        WARM  24  24  24  24  COLD  54  58  54  54
+GP0 NOP16      WARM  32  32  32  32  COLD  68  69  64  64
+T1 NOP16       WARM  32  32  32  32  COLD  67  67  67  71
+GP0 RAM        WARM  23  23  23  23  COLD  40  40  40  45
+T1 RAM         WARM  23  23  23  23  COLD  42  40  40  45
+GP0 T1CNT      WARM  21  21  21  21  COLD  37  37  37  37
+T1 T1CNT       WARM  21  21  21  21  COLD  39  39  39  39
+GP0 CHCR2      WARM  21  21  21  21  COLD  37  37  37  37
+T1 CHCR2       WARM  21  21  21  21  COLD  37  40  37  37
+GP0 SPU        WARM  36  36  36  36  COLD  52  56  52  52
+T1 SPU         WARM  36  36  36  36  COLD  52  52  52  52
+GP0 GP1ACK     WARM  17  17  17  17  COLD  33  33  33  33
+T1 GP1ACK      WARM  17  17  17  17  COLD  35  35  35  35
+GP0 GP0NOP     WARM  17  17  17  17  COLD  33  33  33  33
+T1 GP0NOP      WARM  17  17  17  17  COLD  35  39  35  35
+GP0 READ       WARM  21  21  21  21  COLD  39  39  39  39
+T1 READ        WARM  21  21  21  21  COLD  37  37  37  37
+GP0 STAT       WARM  21  21  21  21  COLD  39  39  39  39
+T1 STAT        WARM  21  21  21  21  COLD  37  43  37  41
+
+gpu/gpu-acc-cold2: Done.

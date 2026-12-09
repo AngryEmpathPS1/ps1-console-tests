@@ -1,0 +1,51 @@
+gpu-acc-cold2 forecast, frozen before any console run (the GPU session, 2026-12-08). Exe sha1 acb36c0e.
+BASE = next f25cde1614 (v0.377.423 + 6), scratch/_cores/nextfz. KNOB = the same + experiments/coldio/gp0post/mkgps.js + mkgpr.js, PSX_GPS=1 PSX_GPS_R=1 PSX_GPR=1 PSX_GPR_D=0.
+The knob posts every cold GP0 store (3 cycles each) and only GPUSTAT pays; if the console reads GP0 RAM / GP0NOP / GP1ACK / READ at BASE, those pay too.
+
+== BASE
+GP0 NONE       WARM  17  17  17  17  COLD  39  43  39  39
+T1 NONE        WARM  17  17  17  17  COLD  43  43  43  43
+GP0 NOP8       WARM  24  24  24  24  COLD  52  52  52  56
+T1 NOP8        WARM  24  24  24  24  COLD  54  54  54  54
+GP0 NOP16      WARM  32  32  32  32  COLD  64  64  64  68
+T1 NOP16       WARM  32  32  32  32  COLD  67  71  67  67
+GP0 RAM        WARM  23  23  23  23  COLD  50  50  50  50
+T1 RAM         WARM  23  23  23  23  COLD  50  50  50  50
+GP0 T1CNT      WARM  21  21  21  21  COLD  39  39  39  43
+T1 T1CNT       WARM  21  21  21  21  COLD  39  39  39  44
+GP0 CHCR2      WARM  21  21  21  21  COLD  39  39  39  39
+T1 CHCR2       WARM  21  21  21  21  COLD  43  39  39  39
+GP0 SPU        WARM  35  35  35  35  COLD  54  54  54  54
+T1 SPU         WARM  35  35  35  35  COLD  54  54  54  54
+GP0 GP1ACK     WARM  18  18  18  18  COLD  46  50  46  46
+T1 GP1ACK      WARM  18  18  18  18  COLD  50  46  46  46
+GP0 GP0NOP     WARM  18  18  18  18  COLD  46  46  46  46
+T1 GP0NOP      WARM  18  18  18  18  COLD  46  46  46  52
+GP0 READ       WARM  21  21  21  21  COLD  39  39  39  39
+T1 READ        WARM  21  21  21  21  COLD  39  39  39  39
+GP0 STAT       WARM  21  21  21  21  COLD  39  39  44  39
+T1 STAT        WARM  21  21  21  21  COLD  39  39  39  44
+
+== KNOB
+GP0 NONE       WARM  17  17  17  17  COLD  29  29  29  29
+T1 NONE        WARM  17  17  17  17  COLD  43  43  43  43
+GP0 NOP8       WARM  24  24  24  24  COLD  50  50  55  50
+T1 NOP8        WARM  24  24  24  24  COLD  54  54  54  54
+GP0 NOP16      WARM  32  32  32  32  COLD  64  64  64  70
+T1 NOP16       WARM  32  32  32  32  COLD  71  67  67  71
+GP0 RAM        WARM  23  23  23  23  COLD  39  39  39  39
+T1 RAM         WARM  23  23  23  23  COLD  54  50  50  55
+GP0 T1CNT      WARM  21  21  21  21  COLD  36  36  36  36
+T1 T1CNT       WARM  21  21  21  21  COLD  39  39  39  39
+GP0 CHCR2      WARM  21  21  21  21  COLD  36  36  36  36
+T1 CHCR2       WARM  21  21  21  21  COLD  39  43  39  39
+GP0 SPU        WARM  35  35  35  35  COLD  51  51  51  51
+T1 SPU         WARM  35  35  35  35  COLD  54  54  54  54
+GP0 GP1ACK     WARM  18  18  18  18  COLD  41  41  41  41
+T1 GP1ACK      WARM  18  18  18  18  COLD  51  46  46  46
+GP0 GP0NOP     WARM  18  18  18  18  COLD  33  33  33  33
+T1 GP0NOP      WARM  18  18  18  18  COLD  36  36  36  36
+GP0 READ       WARM  21  21  21  21  COLD  36  36  36  41
+T1 READ        WARM  21  21  21  21  COLD  39  39  39  39
+GP0 STAT       WARM  21  21  21  21  COLD  39  39  39  39
+T1 STAT        WARM  21  21  21  21  COLD  39  39  39  39
