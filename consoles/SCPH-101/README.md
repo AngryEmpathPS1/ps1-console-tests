@@ -324,3 +324,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-gp1cold](2026-12-08-gp1cold/) | 8 | 0 |
 | [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
 | [2026-12-09-dma-otc-qdepth](2026-12-09-dma-otc-qdepth/) | 6 | 0 |
+| [2026-12-09-dma-otc-rdblk](2026-12-09-dma-otc-rdblk/) | 6 | 0 |
+| [2026-12-09-dma-otc-rdblk2](2026-12-09-dma-otc-rdblk2/) | 6 | 0 |

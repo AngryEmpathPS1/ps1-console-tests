@@ -479,4 +479,12 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-icdefer2-r4](2026-12-08-icdefer2-r4/) | 6 | 0 |
 | [2026-12-08-icdefer2-r5](2026-12-08-icdefer2-r5/) | 6 | 0 |
 | [2026-12-08-icdefer2-r6](2026-12-08-icdefer2-r6/) | 6 | 0 |
+| [2026-12-09-acccold3-r1](2026-12-09-acccold3-r1/) | 6 | 0 |
+| [2026-12-09-acccold3-r2](2026-12-09-acccold3-r2/) | 6 | 0 |
+| [2026-12-09-acccold3-r3](2026-12-09-acccold3-r3/) | 6 | 0 |
+| [2026-12-09-acccold3-r4](2026-12-09-acccold3-r4/) | 6 | 0 |
+| [2026-12-09-acccold3-r5](2026-12-09-acccold3-r5/) | 6 | 0 |
+| [2026-12-09-acccold3-r6](2026-12-09-acccold3-r6/) | 6 | 0 |
 | [2026-12-09-dma-otc-qdepth](2026-12-09-dma-otc-qdepth/) | 6 | 0 |
+| [2026-12-09-dma-otc-rdblk](2026-12-09-dma-otc-rdblk/) | 6 | 0 |
+| [2026-12-09-dma-otc-rdblk2](2026-12-09-dma-otc-rdblk2/) | 6 | 0 |

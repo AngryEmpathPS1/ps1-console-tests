@@ -11,8 +11,8 @@
  * on. 16 x D nops, Timer 2 (t0); form A (top word 1023, 48 words); form B's three stores (top word 700, 40 words); the read R; lhu Timer 2 (t);
  * CHCR6 polled idle. R: 0 none; 1 lw DMA2 CHCR (1F8010A8h); 2 lw DMA4 CHCR (1F8010C8h); 3 lw I_STAT (1F801070h); 4 lhu Timer 0 count
  * (1F801100h); 5 lw GPUSTAT (1F801814h); 6 lw MDEC status (1F801824h); 7 lhu SPUSTAT (1F801DAEh); 8 lw RAM at low bits 0E8h of a 4 KB page;
- * 9 lw RAM at low bits 0C8h; 10 lw RAM at low bits 0A8h; 11 lw RAM at 0E8h of a 64 KB block (phys 0x1100E8 region); 12 lw kseg1 RAM, low
- * bits 0E8h; 13 lw BIOS ROM BFC000E8h; 14 lw scratchpad 1F8000E8h; 15 lw 1F8000E8h + 1000h's low bits through EXP1? no - lw DMA6 MADR (1F8010E0h).
+ * 9 lw RAM at low bits 0C8h; 10 lw RAM at low bits 0A8h; 11 lw RAM at low bits 0E8h of another 4 KB page; 12 lw kseg1 RAM, low bits
+ * 0E8h; 13 lw BIOS ROM BFC000E8h; 14 lw scratchpad 1F8000E8h (never on the bus: a control); 15 lw DMA6 MADR (1F8010E0h: its own store queued).
  *   R r  tc <t cold x16>  tw <t warm x16>  c <A,B cold>  w <A,B warm>
  * A value: one number when all 16 pre-delays agree, else all 16 joined by '/'. No assertions.
  */
