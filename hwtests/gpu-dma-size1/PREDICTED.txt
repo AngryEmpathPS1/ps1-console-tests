@@ -1,0 +1,24 @@
+gpu-dma-size1 forecast, frozen before any console run (the GPU session, 2026-12-09). Exe sha1 c5643512.
+BASE = next f25cde1614, scratch/_cores/nextfz. The block size changes nothing (the block starts after the end read); only the pad does (cold 19 / 20 / 25 / 22).
+If the console's column grows with the size, a block's size costs the CPU (cold3's DMA16 31 against DMA4 27); if only across pads, it is layout.
+
+PAD0 1     WARM  14  14  14  14  COLD  19  19  19  19
+PAD0 4     WARM  14  14  14  14  COLD  19  19  19  19
+PAD0 8     WARM  14  14  14  14  COLD  19  19  19  23
+PAD0 16    WARM  14  14  14  14  COLD  19  19  19  19
+PAD0 2x16  WARM  14  14  14  14  COLD  19  19  24  19
+PAD1 1     WARM  14  14  14  14  COLD  23  20  20  20
+PAD1 4     WARM  14  14  14  14  COLD  20  20  20  20
+PAD1 8     WARM  14  14  14  14  COLD  20  20  25  20
+PAD1 16    WARM  14  14  14  14  COLD  20  20  20  20
+PAD1 2x16  WARM  14  14  14  14  COLD  20  20  20  20
+PAD2 1     WARM  14  14  14  14  COLD  25  25  25  25
+PAD2 4     WARM  14  14  14  14  COLD  25  25  28  25
+PAD2 8     WARM  14  14  14  14  COLD  25  25  25  25
+PAD2 16    WARM  14  14  14  14  COLD  25  25  25  25
+PAD2 2x16  WARM  14  14  14  14  COLD  25  25  25  25
+PAD3 1     WARM  14  14  14  14  COLD  22  22  22  22
+PAD3 4     WARM  14  14  14  14  COLD  22  22  22  22
+PAD3 8     WARM  14  14  14  14  COLD  22  22  22  22
+PAD3 16    WARM  14  14  14  14  COLD  22  22  22  24
+PAD3 2x16  WARM  14  14  14  14  COLD  22  22  22  22
