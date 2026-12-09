@@ -1,0 +1,140 @@
+cd-dma3io on this emulator BEFORE any console ran it (2026-12-09, the CD session; SCPH-7001 model, drive program SC430934, X-Files Disc 1,
+experiments/cd7/runhw.sh = tools/hwrunner.js --emu --disc=xfiles --raw). Three cores:
+  424  v0.377.424: a read takes a window of 6 or more (CD_DMA_WIN), a fill 10 (land_cdfillwin).
+  EH   424 + experiments/land_cdendhold.js (scratch/_cores/eh07): the same windows; a chopped DMA3's last piece keeps the bus 7 cycles.
+  M3   EH + experiments/land_cdfill2.js (scratch/_cores/m3): any window takes a read (CD_DMA_WIN 5), a fill too up to 8-word pieces.
+HOW TO READ. a = the stores, eight reads of one region and a Timer 2 read (the row's code warm); f = to Busy seen clear. Reads held to the
+transfer's end put a near f (~1,600-2,100). M3 lets them in at every window up to 8-word pieces; 424 / EH hold most of them.
+WHAT EACH CONSOLE ANSWER MEANS. a near f on d0-d3 rows: the reads wait (M3 wrong, as r3's 900013-300 / 900012-302 say). a far below f
+on the RAM and timer rows but near f on the slow regions (BIOS, EXP1, SPU, CD): a slow access needs a window as long as itself. Far below
+on all: M3 right, and r3's cold misses lie elsewhere.
+THE EMULATOR'S ROWS:
+== v0.377.424
+ram 11000100: a 1983 f 2002/0 moved 64
+ram 11020100: a 1701 f 1720/0 moved 64
+ram 11220100: a 851 f 1703/7 moved 64
+ram 11230100: a 1619 f 1638/0 moved 64
+ram 11240100: a 1617 f 1636/0 moved 64
+ram 11320100: a 879 f 1763/8 moved 64
+ram 11000000: a 1615 f 1634/0 moved 64
+bios 11000100: a 1998 f 2039/0 moved 64
+bios 11020100: a 1710 f 1751/0 moved 64
+bios 11220100: a 852 f 1739/1 moved 64
+bios 11230100: a 1620 f 1661/0 moved 64
+bios 11240100: a 1620 f 1661/0 moved 64
+bios 11320100: a 880 f 1770/5 moved 64
+bios 11000000: a 1629 f 1670/0 moved 64
+exp1 11000100: a 1998 f 2039/0 moved 64
+exp1 11020100: a 1710 f 1751/0 moved 64
+exp1 11220100: a 852 f 1739/1 moved 64
+exp1 11230100: a 1620 f 1661/0 moved 64
+exp1 11240100: a 1620 f 1661/0 moved 64
+exp1 11320100: a 880 f 1770/5 moved 64
+exp1 11000000: a 1629 f 1670/0 moved 64
+spu 11000100: a 2100 f 2118/0 moved 64
+spu 11020100: a 1812 f 1830/0 moved 64
+spu 11220100: a 1837 f 1855/0 moved 64
+spu 11230100: a 1765 f 1783/0 moved 64
+spu 11240100: a 1729 f 1747/0 moved 64
+spu 11320100: a 722 f 1823/8 moved 64
+spu 11000000: a 1722 f 1740/0 moved 64
+cd 11000100: a 2006 f 2047/0 moved 64
+cd 11020100: a 1718 f 1759/0 moved 64
+cd 11220100: a 860 f 1751/1 moved 64
+cd 11230100: a 1628 f 1669/0 moved 64
+cd 11240100: a 1628 f 1674/0 moved 64
+cd 11320100: a 881 f 1771/5 moved 64
+cd 11000000: a 1636 f 1677/0 moved 64
+timer 11000100: a 1981 f 1999/0 moved 64
+timer 11020100: a 1693 f 1711/0 moved 64
+timer 11220100: a 1727 f 1745/0 moved 64
+timer 11230100: a 1655 f 1673/0 moved 64
+timer 11240100: a 1619 f 1637/0 moved 64
+timer 11320100: a 554 f 1764/9 moved 64
+timer 11000000: a 1613 f 1631/0 moved 64
+== eh07
+ram 11000100: a 1990 f 2009/0 moved 64
+ram 11020100: a 1705 f 1724/0 moved 64
+ram 11220100: a 851 f 1710/7 moved 64
+ram 11230100: a 1626 f 1645/0 moved 64
+ram 11240100: a 1618 f 1637/0 moved 64
+ram 11320100: a 879 f 1770/8 moved 64
+ram 11000000: a 1615 f 1634/0 moved 64
+bios 11000100: a 2005 f 2046/0 moved 64
+bios 11020100: a 1717 f 1758/0 moved 64
+bios 11220100: a 852 f 1746/1 moved 64
+bios 11230100: a 1627 f 1668/0 moved 64
+bios 11240100: a 1627 f 1668/0 moved 64
+bios 11320100: a 880 f 1777/5 moved 64
+bios 11000000: a 1629 f 1670/0 moved 64
+exp1 11000100: a 2005 f 2046/0 moved 64
+exp1 11020100: a 1717 f 1758/0 moved 64
+exp1 11220100: a 852 f 1746/1 moved 64
+exp1 11230100: a 1627 f 1668/0 moved 64
+exp1 11240100: a 1627 f 1668/0 moved 64
+exp1 11320100: a 880 f 1777/5 moved 64
+exp1 11000000: a 1629 f 1670/0 moved 64
+spu 11000100: a 2107 f 2125/0 moved 64
+spu 11020100: a 1819 f 1837/0 moved 64
+spu 11220100: a 1844 f 1862/0 moved 64
+spu 11230100: a 1772 f 1790/0 moved 64
+spu 11240100: a 1736 f 1754/0 moved 64
+spu 11320100: a 722 f 1830/8 moved 64
+spu 11000000: a 1722 f 1740/0 moved 64
+cd 11000100: a 2013 f 2054/0 moved 64
+cd 11020100: a 1725 f 1766/0 moved 64
+cd 11220100: a 860 f 1759/1 moved 64
+cd 11230100: a 1635 f 1676/0 moved 64
+cd 11240100: a 1635 f 1681/0 moved 64
+cd 11320100: a 881 f 1778/5 moved 64
+cd 11000000: a 1636 f 1677/0 moved 64
+timer 11000100: a 1988 f 2006/0 moved 64
+timer 11020100: a 1700 f 1718/0 moved 64
+timer 11220100: a 1734 f 1752/0 moved 64
+timer 11230100: a 1662 f 1680/0 moved 64
+timer 11240100: a 1626 f 1644/0 moved 64
+timer 11320100: a 554 f 1771/9 moved 64
+timer 11000000: a 1613 f 1631/0 moved 64
+== m3
+ram 11000100: a 266 f 1965/55 moved 64
+ram 11020100: a 837 f 1672/7 moved 64
+ram 11220100: a 851 f 1710/7 moved 64
+ram 11230100: a 1626 f 1645/0 moved 64
+ram 11240100: a 1618 f 1637/0 moved 64
+ram 11320100: a 453 f 1773/11 moved 64
+ram 11000000: a 1615 f 1634/0 moved 64
+bios 11000100: a 276 f 1981/51 moved 64
+bios 11020100: a 852 f 1693/3 moved 64
+bios 11220100: a 852 f 1717/3 moved 64
+bios 11230100: a 1627 f 1668/0 moved 64
+bios 11240100: a 1627 f 1668/0 moved 64
+bios 11320100: a 880 f 1777/5 moved 64
+bios 11000000: a 1629 f 1670/0 moved 64
+exp1 11000100: a 276 f 1981/51 moved 64
+exp1 11020100: a 852 f 1693/3 moved 64
+exp1 11220100: a 852 f 1717/3 moved 64
+exp1 11230100: a 1627 f 1668/0 moved 64
+exp1 11240100: a 1627 f 1668/0 moved 64
+exp1 11320100: a 880 f 1777/5 moved 64
+exp1 11000000: a 1629 f 1670/0 moved 64
+spu 11000100: a 370 f 2008/50 moved 64
+spu 11020100: a 1090 f 1719/5 moved 64
+spu 11220100: a 823 f 1787/9 moved 64
+spu 11230100: a 1495 f 1715/1 moved 64
+spu 11240100: a 1736 f 1754/0 moved 64
+spu 11320100: a 722 f 1829/10 moved 64
+spu 11000000: a 1722 f 1740/0 moved 64
+cd 11000100: a 284 f 1989/51 moved 64
+cd 11020100: a 860 f 1701/3 moved 64
+cd 11220100: a 860 f 1725/3 moved 64
+cd 11230100: a 1635 f 1676/0 moved 64
+cd 11240100: a 1635 f 1676/0 moved 64
+cd 11320100: a 881 f 1778/5 moved 64
+cd 11000000: a 1636 f 1677/0 moved 64
+timer 11000100: a 316 f 1954/50 moved 64
+timer 11020100: a 1036 f 1665/5 moved 64
+timer 11220100: a 751 f 1713/8 moved 64
+timer 11230100: a 1423 f 1643/0 moved 64
+timer 11240100: a 1626 f 1644/0 moved 64
+timer 11320100: a 454 f 1770/11 moved 64
+timer 11000000: a 1613 f 1631/0 moved 64
