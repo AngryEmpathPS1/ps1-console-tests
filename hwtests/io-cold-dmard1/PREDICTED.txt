@@ -1,0 +1,21 @@
+io-cold-dmard1 - FORECAST, frozen before any console run (cold-io, 2026-12-09)
+
+The core's rule (next 5adc26c781): cbHere() takes cold code off the line stream while ANY DMA channel is active, so a read after a CHCR start
+(G, GN, M, MN) never gets the stream's word-2/3 next-fill hold; GOFF (start bit clear) stays in the stream.
+
+THE CORE, COLD (4 reps; W = the end read's word; next | drn-f1 with PSX_CB_DRN=15 PSX_RAI=3):
+  G    P0Q0 W1 19|19   P1Q0 W2 20|20   P2Q0 W3 25|25   P3Q0 W0 22|22   P0Q1 W2 19|19   P0Q2 W3 26|26   P0Q3 W0 26|26
+  GN   the same as G (19 20 25 22 19 26 26) on both
+  GOFF P0Q0 W1 33|19   P1Q0 W2 33|33   P2Q0 W3 31|31   P3Q0 W0 37|22   P0Q1 W2 33|33   P0Q2 W3 33|33   P0Q3 W0 39|27
+  M    19 20 19 22 19 20 26 on both;  MN the same
+  +STAT: G (GPUSTAT behind a requesting DMA2) 23 51 45 26 50 47 53;  GN 23 30 30 26 29 31 30;  M 23 24 27 26-29 23 28 30;  MN alike
+
+FORECAST (the console):
+1. G's Q0 rows repeat gpu-dma-size1 (393171150): W1 20, W2 27, W3 24, W0 22, each within 1.
+2. An active DMA does not change the stream's word rule: GOFF reads as G at every row, within 2 (so the core's next-fill hold is right to
+   apply and wrong to drop - and drn-f1's GOFF W2 / W3 33 / 31 is then 6-9 high where G says 27 / 24).
+3. Whether the channel ever moves a word does not matter to the read: GN = G and MN = M, within 2, on the rows without STAT.
+4. The device does not matter: M = G at each W, within 2 (the line position's rule, as io-cold-defer1 / defer2 found for stores).
+5. +STAT: GPUSTAT after a REQUESTING DMA2 waits for its block (G+STAT 15 or more above GN+STAT at every W); MDEC1 after DMA0 does not
+   (M+STAT within 3 of MN+STAT).
+Any row more than 2 outside, per item, fails that item; the failures are written down beside this file with the logs.

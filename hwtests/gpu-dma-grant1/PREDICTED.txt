@@ -1,0 +1,23 @@
+gpu-dma-grant1 forecast, frozen before any console run (the GPU session, 2026-12-09). Exe sha1 7809f6ca.
+NEXT = scratch/_cores/next. The Timer 2 read passes at Q 0-2 (14 14 15) and is held from Q 3 (37); +GPUSTAT held at every Q (36, then 41).
+The console (io-cold-dmard1): Q0-3 12 12 14 15; gpu-dma-knee2: held ~8 cycles in. Its first held Q is DMA2's grant against the CPU.
+
+ Q   TIMER              +GPUSTAT
+ 0   14  14  14  14     36  36  36  36
+ 1   14  14  14  14     36  36  36  36
+ 2   15  15  15  15     36  36  36  36
+ 3   37  37  37  37     41  41  41  41
+ 4   37  37  37  37     41  41  44  41
+ 5   37  37  37  37     41  41  41  41
+ 6   37  37  42  37     41  41  41  41
+ 7   37  37  47  37     41  41  41  41
+ 8   37  37  37  37     41  41  41  41
+ 9   37  37  37  37     41  41  41  41
+10   37  37  37  37     41  41  41  41
+11   37  37  37  37     41  41  41  41
+12   37  37  37  40     41  51  41  41
+13   37  37  37  37     41  41  41  41
+14   37  47  37  37     41  41  41  41
+15   37  47  37  37     51  41  41  41
+
+gpu/gpu-dma-grant1: Done.
