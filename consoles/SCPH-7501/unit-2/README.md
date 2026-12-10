@@ -292,5 +292,10 @@
 | [2026-12-09-dma-otc-qdepth](2026-12-09-dma-otc-qdepth/) | 6 | 0 |
 | [2026-12-09-dma-otc-rdblk](2026-12-09-dma-otc-rdblk/) | 6 | 0 |
 | [2026-12-09-dma-otc-rdblk2](2026-12-09-dma-otc-rdblk2/) | 6 | 0 |
+| [2026-12-10-dma-otc-qdicr](2026-12-10-dma-otc-qdicr/) | 6 | 0 |
+| [2026-12-10-dma-otc-qdicr2](2026-12-10-dma-otc-qdicr2/) | 6 | 0 |
+| [2026-12-10-dma-otc-qdicr3](2026-12-10-dma-otc-qdicr3/) | 6 | 0 |
+| [2026-12-10-dma-otc-qdicr4](2026-12-10-dma-otc-qdicr4/) | 6 | 0 |
+| [2026-12-10-dma-otc-qdmard](2026-12-10-dma-otc-qdmard/) | 6 | 0 |
 | [2026-12-10-rdyph1-r1](2026-12-10-rdyph1-r1/) | 6 | 0 |
 | [2026-12-10-rdyph1-r2](2026-12-10-rdyph1-r2/) | 6 | 0 |
