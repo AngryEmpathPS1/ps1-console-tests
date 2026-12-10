@@ -2,9 +2,9 @@
  * card-commit - WHEN A MEMORY CARD KEEPS WHAT IS WRITTEN TO IT, AND WHAT IT SAYS TO A SECTOR NUMBER PAST 3FFh (external audit
  * 2026-12-09, findings F and E; owner AngryEmpath).
  *
- * *** FOR A SACRIFICIAL CARD ONLY, IN SLOT 2. IT WRITES TO THE CARD. *** It reads the card's header and directory first and
+ * *** FOR A SACRIFICIAL CARD ONLY, IN SLOT 2 (or slot 1 when the orders say so). IT WRITES TO THE CARD. *** It reads the card's header and directory first and
  * REFUSES a card with any directory entry in use (a save), or with no "MC" header (unless the orders say the whole card read
- * back uniform); it never writes slot 1. Still: back the whole card up first - experiments/card-commit-job.js does that,
+ * back uniform); it never writes a slot the orders do not name. Still: back the whole card up first - experiments/card-commit-job.js does that,
  * verifies the backup, and puts the card back. It writes sector 3F0h (a data frame of the 15th block) and puts it back as read.
  * An invalid sector is only WRITTEN when the orders ask (eWrites): a card that wraps would take it on frame 0 or 3FFh.
  *
@@ -27,7 +27,7 @@
 #define JOY_CTRL 0x1F80104A
 #define JOY_BAUD 0x1F80104E
 #define LIMIT 600000
-#define SLOT 1u                 /* slot 2, never slot 1 */
+#define SLOT (orders.slot & 1u)   /* 1: slot 2, the default */
 #define TARGET (orders.target)
 #define IMG 0x800C0000u      /* mode 3: the card as it should be, loaded as a data-only exe */
 #define DUMP 0x800E0000u     /* mode 2: every frame's 128 data bytes, for the PC to fetch */
@@ -38,9 +38,10 @@ struct Orders {
     uint32_t pcChecked;      /* the PC read the whole card, kept it and judged it expendable: no directory guard here */
     uint32_t eWrites;        /* also write sectors 400h and FFFFh (a card that wraps takes them on frames 0 and 3FFh) */
     uint32_t target;         /* the F test's sector */
+    uint32_t slot;           /* 0: slot 1, 1: slot 2 */
     uint32_t endMagic;       /* 'ENDC' 43444E45h */
 };
-__attribute__((used)) volatile struct Orders orders = { 0x544D4D43u, 1, 0, 0, 0x3F0u, 0x43444E45u };
+__attribute__((used)) volatile struct Orders orders = { 0x544D4D43u, 1, 0, 0, 0x3F0u, 1u, 0x43444E45u };
 
 static inline uint16_t t2() { return read16(0x1F801120); }
 static void wait(uint32_t cycles) { uint32_t e = 0; uint16_t last = t2(); while (e < cycles) { const uint16_t n = t2(); e += (uint16_t)(n - last); last = n; } }
@@ -257,7 +258,7 @@ static void run() {
         printf("restore: frames differing=%d written=%d\n", differ, put);
         return;
     }
-    if (!readFrame(0, gTmp)) { printf("REFUSED: no card in slot 2, or frame 0 does not read\n"); return; }
+    if (!readFrame(0, gTmp)) { printf("REFUSED: no card in slot %u, or frame 0 does not read\n", SLOT + 1); return; }
     printf("frame0=%02x%02x flag=%02x mode=%u ewrites=%u target=%x\n", gTmp[0], gTmp[1], gFlag, orders.mode, orders.eWrites, orders.target);
     if (!orders.mode) {
         for (uint32_t f = 1; f <= 15; f++) {          /* the directory in words, so the card's owner knows what is on it */
@@ -273,10 +274,10 @@ static void run() {
     }
     /* the guard: the header says "MC" and all fifteen directory entries are free (A0h) - or the PC has the card and judged it */
     if (!orders.pcChecked) {
-        if (gTmp[0] != 'M' || gTmp[1] != 'C') { printf("REFUSED: the card in slot 2 has no MC header (format it blank first)\n"); return; }
+        if (gTmp[0] != 'M' || gTmp[1] != 'C') { printf("REFUSED: the card has no MC header (format it blank first)\n"); return; }
         for (uint32_t f = 1; f <= 15; f++) {
             if (!readFrame(f, gTmp)) { printf("REFUSED: directory frame %u does not read\n", f); return; }
-            if (gTmp[0] != 0xA0) { printf("REFUSED: the card in slot 2 holds a save (directory entry %u is %02x). Use a BLANK sacrificial card.\n", f, gTmp[0]); return; }
+            if (gTmp[0] != 0xA0) { printf("REFUSED: the card holds a save (directory entry %u is %02x). Use a BLANK sacrificial card.\n", f, gTmp[0]); return; }
         }
     }
     if (!readFrame(TARGET, gOrig)) { printf("REFUSED: the target sector does not read\n"); return; }
@@ -329,7 +330,7 @@ static void run() {
 }
 
 int main() {
-    printf("\ncard-commit (slot 2, a SACRIFICIAL blank card)\n");
+    printf("\ncard-commit (slot %u, a SACRIFICIAL blank card)\n", SLOT + 1);
     const uint32_t sr = getSr(); setSr(sr & ~1u);
     run();
     deselect_();

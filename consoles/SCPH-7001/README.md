@@ -485,6 +485,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-09-acccold3-r4](2026-12-09-acccold3-r4/) | 6 | 0 |
 | [2026-12-09-acccold3-r5](2026-12-09-acccold3-r5/) | 6 | 0 |
 | [2026-12-09-acccold3-r6](2026-12-09-acccold3-r6/) | 6 | 0 |
+| [2026-12-09-card-probe](2026-12-09-card-probe/) | 6 | 0 |
 | [2026-12-09-cpu-rfr-fill-r1](2026-12-09-cpu-rfr-fill-r1/) | 6 | 0 |
 | [2026-12-09-cpu-rfr-fill-r2](2026-12-09-cpu-rfr-fill-r2/) | 6 | 0 |
 | [2026-12-09-dma-otc-qbase](2026-12-09-dma-otc-qbase/) | 6 | 0 |
@@ -515,6 +516,13 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-09-dmasize1-r4](2026-12-09-dmasize1-r4/) | 6 | 0 |
 | [2026-12-09-dmasize1-r5](2026-12-09-dmasize1-r5/) | 6 | 0 |
 | [2026-12-09-dmasize1-r6](2026-12-09-dmasize1-r6/) | 6 | 0 |
+| [2026-12-09-joyreset-r1](2026-12-09-joyreset-r1/) | 6 | 0 |
+| [2026-12-09-joyreset-r2](2026-12-09-joyreset-r2/) | 6 | 0 |
+| [2026-12-09-joyreset-r3](2026-12-09-joyreset-r3/) | 6 | 0 |
+| [2026-12-09-joyreset-r4](2026-12-09-joyreset-r4/) | 6 | 0 |
+| [2026-12-09-joyreset-r5](2026-12-09-joyreset-r5/) | 6 | 0 |
+| [2026-12-09-joyreset-r6](2026-12-09-joyreset-r6/) | 6 | 0 |
+| [2026-12-10-rdyph1-boots](2026-12-10-rdyph1-boots/) | 11 | 0 |
 | [2026-12-10-rdyph1-r1](2026-12-10-rdyph1-r1/) | 6 | 0 |
 | [2026-12-10-rdyph1-r2](2026-12-10-rdyph1-r2/) | 6 | 0 |
 | [2026-12-10-rdyph1-r3](2026-12-10-rdyph1-r3/) | 6 | 0 |

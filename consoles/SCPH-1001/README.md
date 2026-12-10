@@ -360,3 +360,13 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-fifocpuover3](2026-12-08-fifocpuover3/) | 6 | 0 |
 | [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
 | [2026-12-08-oracle-gte-s1](2026-12-08-oracle-gte-s1/) | 1 | 0 |
+| [2026-12-09-card-commit-r1](2026-12-09-card-commit-r1/) | 4 | 0 |
+| [2026-12-09-card-commit-r2](2026-12-09-card-commit-r2/) | 4 | 0 |
+| [2026-12-09-card-commit-r3](2026-12-09-card-commit-r3/) | 4 | 0 |
+| [2026-12-09-card-commit-r4](2026-12-09-card-commit-r4/) | 4 | 0 |
+| [2026-12-09-joyreset-r1](2026-12-09-joyreset-r1/) | 6 | 0 |
+| [2026-12-09-joyreset-r2](2026-12-09-joyreset-r2/) | 6 | 0 |
+| [2026-12-09-joyreset-r3](2026-12-09-joyreset-r3/) | 6 | 0 |
+| [2026-12-09-joyreset-r4](2026-12-09-joyreset-r4/) | 6 | 0 |
+| [2026-12-09-joyreset-r5](2026-12-09-joyreset-r5/) | 6 | 0 |
+| [2026-12-09-joyreset-r6](2026-12-09-joyreset-r6/) | 6 | 0 |

@@ -1,0 +1,34 @@
+cd-init-idle - FORECAST, frozen before any console run (2026-12-10, the CD session; the owner is AngryEmpath)
+
+Core: scratch/_cores/chain-fd22a80b75 (next fd22a80b75 = v0.377.433 + 1) under each model's drive program, tools/hwrunner.js --emu
+--lock=0, X-Files. Per idle (ms): the measured Init's INT2 after its INT3, thousands of system clock cycles, rounds 0-7.
+
+THE SHAPE: Init completes on the next tick of a ~4.27M-cycle (~126 ms) period of the drive program for up to ~300 ms after the Init
+before (0 ms 4.19M; 25 ms 3.34M; 50 ms 2.49M; 100 ms 0.80M; 150 ms 3.36M; 200 ms 1.67M; 300 ms 2.54M - each = 4.19M less the idle,
+mod ~4.27M), and from ~500 ms a short 110-160k (bimodal at 500 ms). Readings: (P) the console shows the same period and cutoff ->
+the program's own timing, nugget's suite state is idle-dependent; (Q) another period or cutoff -> the body (cdservo.js) feeds the
+program a different clock or state; (R) no period at all. Known beside it: the SCPH-9001's cd-init SETTLED rows (1 s idle) read
+263-284k on the console (2026-10-06) against 134-161k here - the short end is ~4 ms short already.
+
+SCPH-9001:
+  0 ms: 4180 4174 4208 4194 4209 4170 4201 4183
+  25 ms: 3344 3311 3353 3327 3338 3347 3330 3324
+  50 ms: 2483 2492 2498 2522 2503 2490 2475 2486
+  100 ms: 788 815 811 808 793 788 807 791
+  150 ms: 3372 3373 3369 3357 3350 3338 3370 3368
+  200 ms: 1656 1702 1676 1666 1658 1672 1667 1678
+  300 ms: 2534 2572 2554 2534 2544 2571 2537 2539
+  500 ms: 112 121 111 121 111 121 111 4187
+  750 ms: 111 124 112 111 111 111 111 124
+  1000 ms: 144 137 135 145 135 138 135 137
+SCPH-7001:
+  0 ms: 4192 4188 4171 4173 4180 4167 4189 4171
+  25 ms: 3342 3361 3332 3327 3323 3332 3339 3339
+  50 ms: 2477 2486 2495 2487 2491 2486 2494 2484
+  100 ms: 799 795 817 793 795 807 796 801
+  150 ms: 3359 3347 3367 3344 3347 3371 3338 3373
+  200 ms: 1656 1665 1664 1659 1661 1692 1668 1666
+  300 ms: 2544 2576 2529 2560 2530 2524 2568 2535
+  500 ms: 111 4211 111 4219 111 4220 111 4228
+  750 ms: 110 120 120 111 111 123 123 110
+  1000 ms: 161 134 142 136 160 135 134 160
