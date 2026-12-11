@@ -311,5 +311,11 @@
 | [2026-12-10-rdyph1-r2](2026-12-10-rdyph1-r2/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |
+| [2026-12-11-mdec-dma1x](2026-12-11-mdec-dma1x/) | 6 | 0 |
+| [2026-12-11-mdec-dma1x2](2026-12-11-mdec-dma1x2/) | 6 | 0 |
+| [2026-12-11-mdec-dma1xr](2026-12-11-mdec-dma1xr/) | 6 | 0 |
 | [2026-12-11-mdec-dmathru](2026-12-11-mdec-dmathru/) | 6 | 0 |
 | [2026-12-11-mdec-drain2](2026-12-11-mdec-drain2/) | 6 | 0 |
+| [2026-12-11-mdec-first2](2026-12-11-mdec-first2/) | 6 | 0 |
+| [2026-12-11-mdec-padbs](2026-12-11-mdec-padbs/) | 6 | 0 |
+| [2026-12-11-mdec-tailx](2026-12-11-mdec-tailx/) | 6 | 0 |

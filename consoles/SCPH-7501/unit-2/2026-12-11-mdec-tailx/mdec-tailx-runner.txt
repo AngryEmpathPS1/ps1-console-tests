@@ -1,0 +1,18 @@
+
+mdec/mdec-tailx
+A decode's DMA1 end by padding words behind the last block and DMA1's block size (one MADR read after a register-only
+delay): the last T with words to come < the first T with all, cycles from the command. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012000, color=1)... ok
+mdec_idctTable(addr=0x80012080)... ok
+m8 n8 p0 bs8 x0: 4504:104 5025:120 5272:128 end128;
+m8 n8 p0 bs8 x32: 4504:104 5025:120 5272:128 5529:136 5793:144 6297:160 end160; 8d8d8d8d 8d8d8d8d 8d8d8d8d 8d8d8d8d
+m8 n8 p8 bs8 x32: 4521:104 5025:120 5289:128 5536:136 5793:144 6321:160 end160; 97979797 97979797 97979797 97979797
+m8 n8 p0 bs32 x32: 4528:104 4528:120 4528:128 5552:136 5552:144 5552:160 end160; 97979797 97979797 97979797 97979797
+m8 n4 p4 bs8 x32: 2457:40 2968:56 3225:64 3489:72 3736:80 4257:96 end96; 97979797 97979797 97979797 97979797
+c15 1 p2 bs8 x32: 3225:104 4889:120 4889:128 5027:136 5027:144 5145:160 end160; 72597259 a5a5a5a5 72597259 a5a5a5a5
+c15 1 p2 bs32 x32: 3510:104 3510:120 3510:128 end132; 72597259 a5a5a5a5 72597259 a5a5a5a5
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-tailx: Done.

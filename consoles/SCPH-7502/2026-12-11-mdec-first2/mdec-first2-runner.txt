@@ -1,0 +1,23 @@
+
+mdec/mdec-first2
+A decode's DMA1 end by padding words behind the last block and DMA1's block size (one MADR read after a register-only
+delay): the last T with words to come < the first T with all, cycles from the command. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x800126d0, color=1)... ok
+mdec_idctTable(addr=0x80012750)... ok
+first m8 n8 p0 bs8 5241<5272 bs32 4473<4528
+again m8 n8 p0 bs8 5241<5272 bs32 4473<4528
+outB m8 n8 p0 bs8 5241<5272 bs32 4473<4538
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x800126d0, color=1)... ok
+mdec_idctTable(addr=0x80012750)... ok
+reload m8 n8 p0 bs8 5241<5272 bs32 4473<4528
+m8 n4 p0 bs8 3201<3225 bs32 2433<2491
+outB m8 n4 p0 bs8 3201<3225 bs32 2433<2476
+c15 1 p2 bs8 4857<4889 bs32 3500<3505
+c15 4 p0 bs8 12740<12761 bs32 12681<12747
+last m8 n8 p0 bs8 5241<5272 bs32 4473<4528
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-first2: Done.

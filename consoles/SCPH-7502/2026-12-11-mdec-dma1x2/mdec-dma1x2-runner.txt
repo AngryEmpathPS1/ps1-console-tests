@@ -1,0 +1,15 @@
+
+mdec/mdec-dma1x2
+A decode's DMA1 end under D passes of one CPU access (alu, Timer 2, uncached RAM read, scratchpad, I_STAT, RAM store):
+the last T with words to come < the first T with all, P = cycles a pass (from 40 vs 80 passes). No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80013000, color=1)... ok
+mdec_idctTable(addr=0x80013080)... ok
+m8 n4 bs8 alu 3204<3300 P4; tmr 3159<3225 P8; ram 3185<3265 P10; sp 3217<3229 P4; ist 3080<3233 P8; wr 3204<3227 P3;
+c15 1 bs8 alu 4836<4932 P4; tmr 4853<4918 P9; ram 4852<5000 P10; sp 4861<4888 P4; ist 4882<4929 P8; wr 4810<4904 P4;
+m8 n4 bs32 alu 2436<2532 P4; tmr 2403<2491 P9; ram 2405<2503 P10; sp 2483<2479 P4; ist 2432<2512 P8; wr 2474<2507 P4;
+c15 1 bs32 alu 3396<3510 P4; tmr 3450<3539 P9; ram 3455<3553 P10; sp 3445<3509 P4; ist 3509<3550 P8; wr 3504<3560 P4;
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-dma1x2: Done.
