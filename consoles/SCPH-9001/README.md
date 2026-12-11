@@ -541,3 +541,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-08-gccold](2026-12-08-gccold/) | 8 | 0 |
 | [2026-12-08-gp1cold](2026-12-08-gp1cold/) | 8 | 0 |
 | [2026-12-08-gpu-dma-fstore](2026-12-08-gpu-dma-fstore/) | 6 | 0 |
+| [2026-12-10-gpu-ll-fill2](2026-12-10-gpu-ll-fill2/) | 5 | 0 |
+| [2026-12-10-gpu-ll-fill3](2026-12-10-gpu-ll-fill3/) | 5 | 0 |
+| [2026-12-10-llfill1](2026-12-10-llfill1/) | 5 | 0 |

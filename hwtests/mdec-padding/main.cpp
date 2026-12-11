@@ -31,6 +31,11 @@
  * case completes, control and padding alike - DMA0 CHCR 00000201h, all 1,824 /
  * 1,824 / 1,856 / 1,888 words moved, MDEC status 8684FFFFh. The SCPH-1001 of
  * nugget b7d9561 would leave the 24-word case busy.
+ *
+ * FIXED 2026-12-10 (the MDEC session; tooling's docs/INSTRUMENT-AUDIT-3.md): until then the enables were stored straight behind
+ * the reset, inside its 7 deaf cycles (src MDEC_RESET_CYCLES, mdec-tablebusy). Case 1 kept them (cold code); cases 2-4, behind the
+ * previous case's reset, lost them, so DMA0 never started ("moved 0" on the 5501, 7501, 9001 and 1001 logs of 2026-10-05..09).
+ * Those rows say nothing about padding; read only logs from 2026-12-10 on. Three status reads now wait the reset out.
  */
 #include <common.h>
 #include <psxapi.h>
@@ -59,6 +64,7 @@ static void runCase(int n, int p) {
     for (int i = n * 6; i < words; i++) in[i] = 0xFE00FE00;
 
     write32(MDEC_CTRL, 0x80000000);                                     /* reset */
+    read32(MDEC_CTRL); read32(MDEC_CTRL); read32(MDEC_CTRL);            /* past the reset's 7 deaf cycles (2026-12-10 fix, below) */
     write32(MDEC_CTRL, 0x60000000);                                     /* DMA in and out */
     write32(MDEC_CMD, 0x40000001); for (int i = 0; i < 32; i++) write32(MDEC_CMD, 0x01010101);   /* quant, colour */
     write32(MDEC_CMD, 0x60000000); for (int i = 0; i < 32; i++) write32(MDEC_CMD, 0);            /* IDCT table */

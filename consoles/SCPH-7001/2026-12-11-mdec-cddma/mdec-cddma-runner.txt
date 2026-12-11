@@ -1,0 +1,33 @@
+
+mdec/mdec-cddma
+A 512-word DMA3 out of the CD FIFO beside the MDEC's DMA0 / DMA1 (8 DC-only macroblocks); per row: d3 end/words,
+d1 end/words, d0 end, MDEC status. Cycles from the first start. Needs a data disc. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80013000, color=1)... ok
+mdec_idctTable(addr=0x80013080)... ok
+Init INT3/INT2, Setmode INT3, DPCR 08009899, 64 input words
+A r0: d3 12674/512 d1 12674/37053 d0 12674 st 80040000
+A r1: d3 12592/512 d1 12592/1536 d0 12592 st 80040000
+A r2: d3 12592/512 d1 12592/1536 d0 12592 st 80040000
+B r0: d3 12805/512 d1 35597/1024 d0 26449 st 8604ffff
+B r1: d3 12720/512 d1 35446/1024 d0 26416 st 8604ffff
+B r2: d3 12714/512 d1 35534/1024 d0 26506 st 8604ffff
+C r0: d3 12740/512 d1 37738/1024 d0 28586 st 8604ffff
+C r1: d3 12741/512 d1 37644/1024 d0 28689 st 8604ffff
+C r2: d3 12737/512 d1 37617/1024 d0 28662 st 8604ffff
+D r0: s3 6862 d3 19455/512 d1 36178/1024 d0 27047 st 8604ffff
+D r1: s3 6827 d3 19377/512 d1 35999/1024 d0 26969 st 8604ffff
+D r2: s3 6804 d3 19357/512 d1 36073/1024 d0 27044 st 8604ffff
+E r0: d3 12657/512 d1 STUCK/0 d0 12657 st 80040000
+E r1: d3 12664/512 d1 STUCK/0 d0 12664 st 80040000
+E r2: d3 12665/512 d1 STUCK/0 d0 12665 st 80040000
+F r0: d3 12741/512 d1 12741/0 d0 STUCK st 6e01001f
+F r1: d3 12728/512 d1 12728/0 d0 STUCK st 6e01001f
+F r2: d3 12723/512 d1 12723/0 d0 STUCK st 6e01001f
+G r0: d3 12740/512 d1 35744/1536 d0 26776 st 8404ffff
+G r1: d3 12715/512 d1 35719/1536 d0 26751 st 8404ffff
+G r2: d3 12726/512 d1 35719/1536 d0 26727 st 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-cddma: Done.

@@ -297,5 +297,12 @@
 | [2026-12-10-dma-otc-qdicr3](2026-12-10-dma-otc-qdicr3/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdicr4](2026-12-10-dma-otc-qdicr4/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdmard](2026-12-10-dma-otc-qdmard/) | 6 | 0 |
+| [2026-12-10-mdec-mono-dma-x](2026-12-10-mdec-mono-dma-x/) | 6 | 0 |
+| [2026-12-10-mdec-padding](2026-12-10-mdec-padding/) | 6 | 0 |
+| [2026-12-10-mdec-phantom-x](2026-12-10-mdec-phantom-x/) | 6 | 0 |
+| [2026-12-10-mdec-rep](2026-12-10-mdec-rep/) | 6 | 0 |
+| [2026-12-10-mdec-rstcold](2026-12-10-mdec-rstcold/) | 6 | 0 |
 | [2026-12-10-rdyph1-r1](2026-12-10-rdyph1-r1/) | 6 | 0 |
 | [2026-12-10-rdyph1-r2](2026-12-10-rdyph1-r2/) | 6 | 0 |
+| [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
+| [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |

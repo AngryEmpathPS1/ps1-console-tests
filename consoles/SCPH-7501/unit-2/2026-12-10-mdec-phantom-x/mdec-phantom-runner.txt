@@ -1,0 +1,67 @@
+
+mdec/mdec-phantom
+Mono (8 bpp) commands read by the CPU: words handed out against blocks sent. No assertions - compare against your emulator.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80015560, color=1)... ok
+mdec_idctTable(addr=0x800155e0)... ok
+L: the last block's AC halfwords k at run r (blocks before it sparse)
+  N1 k 0 run0            in 1 words 112 (sent 1 blocks: 16) st 8204ffff g 674 921 1186 1440 1694 1948 2202 2456 2721 2975 3229 3483 3737 4002 | 8c8c8c8c 95959595 9e9e9e9e 7c797f86 8d8b888d 989c9595
+  N1 k 1 run0            in 2 words  96 (sent 1 blocks: 16) st 8204ffff g 664 906 1171 1423 1677 1931 2185 2450 2703 2957 3211 3465 | 95959595 9e9e9e9e 7c797f86 8d8b888d 989c9595
+  N1 k 2 run0            in 2 words  96 (sent 1 blocks: 16) st 8204ffff g 664 906 1171 1425 1679 1933 2187 2441 2706 2960 3214 3468 | 95959595 9e9e9e9e 7c797f86 8d8b888d 989c9595
+  N1 k 3 run0            in 3 words  80 (sent 1 blocks: 16) st 8204ffff g 658 911 1165 1421 1677 1933 2189 2445 2701 2957 | 9e9e9e9e 7c797f86 8d8b888d 989c9595
+  N1 k 4 run0            in 3 words  80 (sent 1 blocks: 16) st 8204ffff g 665 907 1172 1426 1680 1934 2188 2442 2707 2961 | 9e9e9e9e 7c797f86 8d8b888d 989c9595
+  N1 k 5 run0            in 4 words  64 (sent 1 blocks: 16) st 8204ffff g 666 908 1173 1426 1680 1934 2188 2453 | 7c797f86 8d8b888d 989c9595
+  N1 k 6 run0            in 4 words  64 (sent 1 blocks: 16) st 8204ffff g 666 918 1172 1426 1682 1938 2194 2450 | 7c797f86 8d8b888d 989c9595
+  N1 k 8 run0            in 5 words  64 (sent 1 blocks: 16) st 8204ffff g 667 909 1174 1428 1682 1936 2190 2444 | 80818282 8d8b888d 989c9595
+  N1 k10 run0            in 6 words  64 (sent 1 blocks: 16) st 8204ffff g 663 909 1174 1428 1682 1936 2190 2455 | 84858585 8d8b888d 989c9595
+  N1 k12 run0            in 7 words  64 (sent 1 blocks: 16) st 8204ffff g 664 915 1167 1432 1678 1943 2190 2455 | 81818181 8d8b888d 989c9595
+  N1 k14 run0            in 8 words  48 (sent 1 blocks: 16) st 8204ffff g 665 911 1176 1430 1684 1938 | 8d8b888d 989c9595
+  N1 k 0 run3            in 1 words  64 (sent 1 blocks: 16) st 8204ffff g 663 915 1169 1423 1677 1931 2187 2443 | 7f80808b 8d8b888d 989c9595
+  N1 k 1 run3            in 2 words  64 (sent 1 blocks: 16) st 8204ffff g 664 911 1165 1419 1673 1938 2192 2446 | 8183818a 8d8b888d 989c9595
+  N1 k 2 run3            in 2 words  64 (sent 1 blocks: 16) st 8204ffff g 664 906 1170 1425 1681 1937 2193 2449 | 8183818a 8d8b888d 989c9595
+  N1 k 3 run3            in 3 words  64 (sent 1 blocks: 16) st 8204ffff g 665 912 1166 1420 1674 1939 2193 2447 | 80818086 8d8b888d 989c9595
+  N1 k 4 run3            in 3 words  64 (sent 1 blocks: 16) st 8204ffff g 665 907 1172 1426 1680 1934 2188 2442 | 80818086 8d8b888d 989c9595
+  N1 k 5 run3            in 4 words  64 (sent 1 blocks: 16) st 8204ffff g 666 908 1173 1427 1681 1935 2189 2443 | 80818085 8d8b888d 989c9595
+  N1 k 6 run3            in 4 words  64 (sent 1 blocks: 16) st 8204ffff g 669 911 1165 1419 1675 1931 2187 2443 | 80818085 8d8b888d 989c9595
+  N1 k 8 run3            in 5 words  64 (sent 1 blocks: 16) st 8204ffff g 667 914 1169 1425 1681 1937 2193 2449 | 817f8184 8d8b888d 989c9595
+  N1 k10 run3            in 6 words  64 (sent 1 blocks: 16) st 8204ffff g 663 909 1175 1429 1683 1937 2191 2445 | 7f818283 8d8b888d 989c9595
+  N1 k12 run3            in 7 words  64 (sent 1 blocks: 16) st 8204ffff g 664 920 1175 1431 1687 1943 2199 2455 | 81818181 8d8b888d 989c9595
+  N1 k14 run3            in 8 words  48 (sent 1 blocks: 16) st 8204ffff g 665 911 1176 1430 1684 1938 | 8d8b888d 989c9595
+  N2 k 0 run0            in 2 words  80 (sent 2 blocks: 32) st 8204ffff g 664 911 1165 1419 1673 1938 2192 2446 2700 2954 | 867a7caa 8d8b888d 989c9595
+  N2 k 1 run0            in 3 words  80 (sent 2 blocks: 32) st 8204ffff g 665 907 1171 1426 1682 1938 2194 2450 2706 2962 | 76747da5 8d8b888d 989c9595
+  N2 k 2 run0            in 3 words  80 (sent 2 blocks: 32) st 8204ffff g 665 907 1172 1426 1680 1934 2188 2442 2707 2961 | 76747da5 8d8b888d 989c9595
+  N2 k 3 run0            in 4 words  80 (sent 2 blocks: 32) st 8204ffff g 669 911 1176 1432 1688 1944 2200 2456 2712 2968 | 837f8c9f 8d8b888d 989c9595
+  N2 k 4 run0            in 4 words  80 (sent 2 blocks: 32) st 8204ffff g 666 908 1173 1427 1681 1935 2189 2443 2708 2962 | 837f8c9f 8d8b888d 989c9595
+  N2 k 5 run0            in 5 words  80 (sent 2 blocks: 32) st 8204ffff g 667 909 1174 1423 1677 1942 2191 2445 2710 2959 | 837a8193 8d8b888d 989c9595
+  N2 k 6 run0            in 5 words  80 (sent 2 blocks: 32) st 8204ffff g 667 909 1174 1428 1682 1936 2190 2444 2709 2963 | 837a8193 8d8b888d 989c9595
+  N2 k 8 run0            in 6 words  80 (sent 2 blocks: 32) st 8204ffff g 668 910 1175 1429 1683 1937 2191 2445 2710 2964 | 83878a8c 8d8b888d 989c9595
+  N2 k10 run0            in 7 words  80 (sent 2 blocks: 32) st 8204ffff g 664 910 1175 1429 1683 1937 2191 2456 2710 2964 | 81818181 8d8b888d 989c9595
+  N2 k12 run0            in 8 words  64 (sent 2 blocks: 32) st 8204ffff g 665 911 1176 1430 1684 1938 2192 2457 | 8d8b888d 989c9595
+  N2 k14 run0            in 9 words  64 (sent 2 blocks: 32) st 8204ffff g 666 912 1177 1431 1685 1939 2193 2458 | 7e87837e 989c9595
+  N2 k 0 run3            in 2 words  80 (sent 2 blocks: 32) st 8204ffff g 667 909 1163 1418 1674 1930 2186 2442 2698 2954 | 7f80808b 7e87837e 989c9595
+  N2 k 1 run3            in 3 words  80 (sent 2 blocks: 32) st 8204ffff g 665 907 1172 1427 1683 1939 2195 2451 2707 2963 | 8183818a 7e87837e 989c9595
+  N2 k 2 run3            in 3 words  80 (sent 2 blocks: 32) st 8204ffff g 665 917 1171 1425 1681 1937 2193 2449 2705 2961 | 8183818a 7e87837e 989c9595
+  N2 k 3 run3            in 4 words  80 (sent 2 blocks: 32) st 8204ffff g 666 908 1173 1427 1681 1935 2189 2443 2708 2962 | 80818086 7e87837e 989c9595
+  N2 k 4 run3            in 4 words  80 (sent 2 blocks: 32) st 8204ffff g 669 911 1163 1428 1685 1941 2197 2453 2709 2965 | 80818086 7e87837e 989c9595
+  N2 k 5 run3            in 5 words  80 (sent 2 blocks: 32) st 8204ffff g 667 909 1174 1428 1682 1936 2190 2444 2709 2963 | 80818085 7e87837e 989c9595
+  N2 k 6 run3            in 5 words  80 (sent 2 blocks: 32) st 8204ffff g 667 914 1169 1425 1681 1937 2193 2449 2705 2961 | 80818085 7e87837e 989c9595
+  N2 k 8 run3            in 6 words  80 (sent 2 blocks: 32) st 8204ffff g 663 916 1170 1426 1682 1938 2194 2450 2706 2962 | 817f8184 7e87837e 989c9595
+  N2 k10 run3            in 7 words  80 (sent 2 blocks: 32) st 8204ffff g 664 910 1175 1429 1683 1937 2191 2456 2710 2964 | 7f818283 7e87837e 989c9595
+  N2 k12 run3            in 8 words  80 (sent 2 blocks: 32) st 8204ffff g 665 920 1175 1431 1687 1943 2199 2455 2711 2967 | 81818181 7e87837e 989c9595
+  N2 k14 run3            in 9 words  64 (sent 2 blocks: 32) st 8204ffff g 666 912 1169 1425 1681 1937 2193 2449 | 7e87837e 989c9595
+
+P: the input FIFO primed by a 32-word command first
+  FE00h x64, then sparse N1 in 1 words  16 (sent 1 blocks: 16) st 8204ffff g 656 913 |
+  FE00h x64, then mid N1 in 8 words  16 (sent 1 blocks: 16) st 8204ffff g 663 920 |
+  0001h x64, then sparse N1 in 1 words  16 (sent 1 blocks: 16) st 8204ffff g 656 913 |
+  0001h x64, then mid N1 in 8 words  16 (sent 1 blocks: 16) st 8204ffff g 663 912 |
+
+W: sparse N1 and the command's count past its block (FE00FE00h words)
+  sparse N1 + 0 FE00 words in 1 words  32 (sent 1 blocks: 16) st 8204ffff g 658 906 1162 1418 | 7f80808b
+  sparse N1 + 1 FE00 words in 2 words  32 (sent 1 blocks: 16) st 8204ffff g 659 905 1170 1424 | 8183818a
+  sparse N1 + 2 FE00 words in 3 words  32 (sent 1 blocks: 16) st 8204ffff g 660 906 1162 1418 | 80818086
+  sparse N1 + 3 FE00 words in 4 words  32 (sent 1 blocks: 16) st 8204ffff g 661 917 1172 1428 | 80818085
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-phantom: Done.

@@ -1,0 +1,24 @@
+ResetGraph:itb=80013264,ehk=80013294
+ResetGraph:SR=ff01
+ResetGraph:Interrupt hooks enabled.
+ResetGraph:About to init interrupts.
+ResetGraph:Interrupts enabled!
+
+mdec/mdec-rstcold
+The MDEC reset's window behind a fill (C) and behind queued SPU stores (P1-P3), against cached nops (W).
+N 0 to 31 left to right: how many of 6 tries kept the enable. No assertions.
+
+W  cached nops       00006666666666666666666666666666
+U  uncached target   66666666666666666666666666666666
+P1 1 SPU store first 00000666666666666666666666666666
+P2 2 SPU stores      00000000666666666666666666666666
+P3 3 SPU stores      00000000000000000000006666666666
+L  evicted line      66666666666666666666666666666666
+L2 reset, evicted    66666666666666666666666666666666
+FW W all cold        66666666666666666666666666666666
+FL L2 all cold       66666666666666666666666666666666
+PL1 SPU, rst, evict  00666666666666666666666666666666
+PL2                  00666666666666666666666666666666
+PL3                  00000000006666666666666666666666
+
+mdec/mdec-rstcold: Done.

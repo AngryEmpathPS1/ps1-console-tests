@@ -527,6 +527,17 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-dma-otc-qdicr3](2026-12-10-dma-otc-qdicr3/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdicr4](2026-12-10-dma-otc-qdicr4/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdmard](2026-12-10-dma-otc-qdmard/) | 6 | 0 |
+| [2026-12-10-gpu-ll-fill2](2026-12-10-gpu-ll-fill2/) | 5 | 0 |
+| [2026-12-10-gpu-ll-fill3](2026-12-10-gpu-ll-fill3/) | 5 | 0 |
+| [2026-12-10-llfill1](2026-12-10-llfill1/) | 5 | 0 |
+| [2026-12-10-mdec-mono-dma-r1](2026-12-10-mdec-mono-dma-r1/) | 6 | 0 |
+| [2026-12-10-mdec-mono-dma-r2](2026-12-10-mdec-mono-dma-r2/) | 6 | 0 |
+| [2026-12-10-mdec-mono-dma-r3](2026-12-10-mdec-mono-dma-r3/) | 6 | 0 |
+| [2026-12-10-mdec-padding](2026-12-10-mdec-padding/) | 6 | 0 |
+| [2026-12-10-mdec-phantom-r1](2026-12-10-mdec-phantom-r1/) | 6 | 0 |
+| [2026-12-10-mdec-phantom-r2](2026-12-10-mdec-phantom-r2/) | 6 | 0 |
+| [2026-12-10-mdec-rep](2026-12-10-mdec-rep/) | 6 | 0 |
+| [2026-12-10-mdec-rstcold](2026-12-10-mdec-rstcold/) | 6 | 0 |
 | [2026-12-10-rdyph1-boots](2026-12-10-rdyph1-boots/) | 11 | 0 |
 | [2026-12-10-rdyph1-r1](2026-12-10-rdyph1-r1/) | 6 | 0 |
 | [2026-12-10-rdyph1-r2](2026-12-10-rdyph1-r2/) | 6 | 0 |
@@ -534,3 +545,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-rdyph1-r4](2026-12-10-rdyph1-r4/) | 6 | 0 |
 | [2026-12-10-rdyph1-r5](2026-12-10-rdyph1-r5/) | 6 | 0 |
 | [2026-12-10-rdyph1-r6](2026-12-10-rdyph1-r6/) | 6 | 0 |
+| [2026-12-10-v900035](2026-12-10-v900035/) | 6 | 0 |
+| [2026-12-10-v900039](2026-12-10-v900039/) | 6 | 0 |
+| [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
+| [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |

@@ -1,0 +1,135 @@
+
+mdec/mdec-mono-dma
+Mono MDEC output timed through DMA1 and the CPU (Timer 2, system clock). No assertions - compare against your emulator.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80013484, color=1)... ok
+mdec_idctTable(addr=0x80013504)... ok
+A: DMA1 chunk times (depth, density, N, DMA1 bs, stream raw / padded to 32)
+  4 sparse N1 bs 8 raw in 1 IN    85 c 2463 END 2463 st 2804ffff
+  4 sparse N2 bs 8 raw in 2 IN    42 c 2471 2932 END 2932 st 2804ffff
+  4 sparse N2 bs16 raw in 2 IN    41 c 2416 END 2416 st 2804ffff
+  4 sparse N3 bs 8 raw in 3 IN    40 c 2472 2938 3457 END 3457 st 2804ffff
+  4 sparse N4 bs 8 raw in 4 IN    41 c 2459 2985 3447 3973 END 3973 st 2804ffff
+  4 sparse N4 bs16 raw in 4 IN    41 c 2421 3469 END 3469 st 2804ffff
+  4 sparse N4 bs32 raw in 4 IN    41 c END 2406 st 2804ffff
+  4 sparse N5 bs 8 raw in 5 IN    42 c 2470 2932 3494 3956 4518 END 4518 st 2804ffff
+  4 sparse N8 bs 8 raw in 8 IN    45 c 2477 2938 3464 4013 4474 5000 5549 6010 END 6010 st 2804ffff
+  4 sparse N8 bs16 raw in 8 IN    51 c 2477 3453 4525 5501 END 5501 st 2804ffff
+  4 sparse N8 bs32 raw in 8 IN    45 c 2487 4485 END 4485 st 2804ffff
+  4 sparse N1 bs 8 pad in32 IN    69 c END 901 st 8004ffff
+  4 sparse N2 bs 8 pad in32 IN    70 c 1481 END 1481 st 8004ffff
+  4 sparse N2 bs16 pad in32 IN    71 c END 1413 st 8004ffff
+  4 sparse N3 bs 8 pad in32 IN    69 c 1992 END 1992 st 8004ffff
+  4 sparse N4 bs 8 pad in32 IN    79 c 2497 END 2497 st 8004ffff
+  4 sparse N4 bs16 pad in32 IN    69 c 2495 END 2495 st 8004ffff
+  4 sparse N4 bs32 pad in32 IN    69 c END 2441 st 8004ffff
+  4 sparse N5 bs 8 pad in32 IN    69 c 2501 2967 3057 END 3057 st 8004ffff
+  4 sparse N8 bs 8 pad in32 IN    69 c 2501 2965 3486 4023 4551 END 4551 st 8004ffff
+  4 sparse N8 bs16 pad in32 IN    69 c 2509 3489 4567 END 4567 st 8004ffff
+  4 sparse N8 bs32 pad in32 IN    69 c 2525 4509 END 4509 st 8004ffff
+  4 mid    N1 bs 8 raw in 8 IN    45 c 880 END 880 st 8004ffff
+  4 mid    N2 bs 8 raw in16 IN    53 c 1468 END 1468 st 8004ffff
+  4 mid    N2 bs16 raw in16 IN    54 c END 1401 st 8004ffff
+  4 mid    N3 bs 8 raw in24 IN    61 c 1927 END 1927 st 8004ffff
+  4 mid    N4 bs 8 raw in32 IN    79 c 2513 END 2513 st 8004ffff
+  4 mid    N4 bs16 raw in32 IN    69 c 2495 END 2495 st 8004ffff
+  4 mid    N4 bs32 raw in32 IN    69 c 2511 END 2511 st 8004ffff
+  4 mid    N5 bs 8 raw in40 chunks 1 2444
+    STUCK at A: MDEC 30040007 DMA0 00000201/00000028 DMA1 01000200/00040008 madr 38f0
+  4 mid    N8 bs 8 raw in64 chunks 1 2474
+    STUCK at A: MDEC 3004001f DMA0 00000201/00000040 DMA1 01000200/00070008 madr 38f0
+  4 mid    N8 bs16 raw in64 chunks 1 2505
+    STUCK at A: MDEC 3004001f DMA0 00000201/00000040 DMA1 01000200/00030010 madr 3910
+  4 mid    N8 bs32 raw in64 chunks 1 2473
+    STUCK at A: MDEC b004001f DMA0 00000201/00000040 DMA1 01000200/00010020 madr 3950
+  4 mid    N1 bs 8 pad in32 IN    69 c END 902 st 8004ffff
+  4 mid    N2 bs 8 pad in32 IN    69 c 1480 END 1480 st 8004ffff
+  4 mid    N2 bs16 pad in32 IN    69 c END 1414 st 8004ffff
+  4 mid    N3 bs 8 pad in32 IN    69 c 1923 END 1923 st 8004ffff
+  8 sparse N1 bs 8 raw in 1 IN    40 c 1448 1690 END 1690 st 2a04ffff
+  8 sparse N1 bs16 raw in 1 IN    41 c 1397 END 1397 st 2a04ffff
+  8 sparse N2 bs 8 raw in 2 IN    42 c 1390 1650 1903 2159 END 2159 st 2a04ffff
+  8 sparse N2 bs16 raw in 2 IN    47 c 1460 1926 END 1926 st 2a04ffff
+  8 sparse N2 bs32 raw in 2 IN    42 c END 1382 st 2a04ffff
+  8 sparse N3 bs 8 raw in 3 IN    40 c 1434 1675 1921 2176 2432 2688 END 2688 st 2a04ffff
+  8 sparse N3 bs16 raw in 3 IN    40 c 1456 1917 2443 END 2443 st 2a04ffff
+  8 sparse N4 bs 8 raw in 4 IN    41 c 1449 1691 1932 2178 2427 2729 2971 3212 END 3212 st 2a04ffff
+  8 sparse N4 bs16 raw in 4 IN    41 c 1467 1928 2423 2989 END 2989 st 2a04ffff
+  8 sparse N4 bs32 raw in 4 IN    41 c 1473 2442 END 2442 st 2a04ffff
+  8 sparse N5 bs 8 raw in 5 IN    42 c 1400 1706 1948 2185 2441 2697 2953 3209 3465 3721 END 3721 st 2a04ffff
+  8 sparse N5 bs16 raw in 5 IN    42 c 1458 1928 2482 2952 END 3435 st 2a04ffff
+  8 sparse N8 bs 8 raw in 8 IN    45 c 1453 1709 1965 2221 2477 2733 2989 3245 3501 3757 4013 4269 4525 4781 5037 END 5228 st 2a04ffff
+  8 sparse N8 bs16 raw in 8 IN    45 c 1461 1922 2448 2997 3458 3984 4533 4994 END 4994 st 2a04ffff
+  8 sparse N8 bs32 raw in 8 IN    45 c 1487 2497 3471 4483 END 4483 st 2a04ffff
+  8 sparse N1 bs 8 pad in32 IN    79 c 978 END 978 st 8204ffff
+  8 sparse N1 bs16 pad in32 IN    69 c END 905 st 8204ffff
+  8 sparse N2 bs 8 pad in32 IN    79 c 1489 END 1489 st 8204ffff
+  8 sparse N2 bs16 pad in32 IN    69 c 1423 END 1423 st 8204ffff
+  8 sparse N2 bs32 pad in32 IN    69 c END 1414 st 8204ffff
+  8 sparse N3 bs 8 pad in32 IN    69 c 1477 1719 1956 END 1956 st 8204ffff
+  8 sparse N3 bs16 pad in32 IN    69 c 1485 1946 END 1946 st 8204ffff
+  8 sparse N4 bs 8 pad in32 IN    69 c 1477 1719 1975 2231 2487 END 2487 st 8204ffff
+  8 sparse N4 bs16 pad in32 IN    69 c 1423 1983 2444 END 2444 st 8204ffff
+  8 sparse N4 bs32 pad in32 IN    69 c 1511 2521 END 2521 st 8204ffff
+  8 sparse N5 bs 8 pad in32 IN    69 c 1477 1719 1956 2212 2468 2724 2980 END 2980 st 8204ffff
+  8 sparse N5 bs16 pad in32 IN    69 c 1422 1983 2444 3007 END 3007 st 8204ffff
+  8 sparse N8 bs 8 pad in32 IN    69 c 1477 1719 1956 2209 2466 2724 2977 3234 3492 3745 4002 4260 4513 END 4513 st 8204ffff
+  8 sparse N8 bs16 pad in32 IN    79 c 1495 1956 2483 3031 3492 4019 4577 END 4577 st 8204ffff
+  8 sparse N8 bs32 pad in32 IN    69 c 1501 2511 3479 4559 END 4559 st 8204ffff
+  8 mid    N1 bs 8 raw in 8 IN    49 c 948 END 948 st 8204ffff
+  8 mid    N1 bs16 raw in 8 IN    45 c END 881 st 8204ffff
+  8 mid    N2 bs 8 raw in16 IN    53 c 1464 END 1464 st 8204ffff
+  8 mid    N2 bs16 raw in16 IN    53 c 1404 END 1404 st 8204ffff
+  8 mid    N2 bs32 raw in16 IN    53 c END 1394 st 8204ffff
+  8 mid    N3 bs 8 raw in24 IN    61 c 1469 1711 1950 END 1950 st 8204ffff
+  8 mid    N3 bs16 raw in24 IN    61 c 1414 1975 END 1975 st 8204ffff
+  8 mid    N4 bs 8 raw in32 IN    69 c 1426 1733 1975 2212 2462 END 2462 st 8204ffff
+  8 mid    N4 bs16 raw in32 IN    69 c 1485 1950 2496 END 2496 st 8204ffff
+  8 mid    N4 bs32 raw in32 IN    69 c 1501 2511 END 2511 st 8204ffff
+  8 mid    N5 bs 8 raw in40 chunks 5 1436 1743 1985 2222 2472
+    STUCK at A: MDEC 32040007 DMA0 00000201/00000028 DMA1 01000200/00050008 madr 3970
+  8 mid    N5 bs16 raw in40 chunks 3 1485 1947 2473
+    STUCK at A: MDEC 32040007 DMA0 00000201/00000028 DMA1 01000200/00020010 madr 3990
+  8 mid    N8 bs 8 raw in64 chunks 5 1463 1700 1953 2210 2468
+    STUCK at A: MDEC 3204001f DMA0 00000201/00000040 DMA1 01000200/000b0008 madr 3970
+  8 mid    N8 bs16 raw in64 chunks 3 1438 1997 2461
+    STUCK at A: MDEC 3204001f DMA0 00000201/00000040 DMA1 01000200/00050010 madr 3990
+  8 mid    N8 bs32 raw in64 chunks 2 1497 2468
+    STUCK at A: MDEC b204001f DMA0 00000201/00000040 DMA1 01000200/00020020 madr 39d0
+  8 mid    N1 bs 8 pad in32 IN    69 c 913 END 913 st 8204ffff
+  8 mid    N1 bs16 pad in32 IN    79 c END 913 st 8204ffff
+  8 mid    N2 bs 8 pad in32 IN    69 c 1485 END 1485 st 8204ffff
+  8 mid    N2 bs16 pad in32 IN    69 c 1495 END 1495 st 8204ffff
+  8 mid    N2 bs32 pad in32 IN    69 c 1423 END 1423 st 8204ffff
+  8 mid    N3 bs 8 pad in32 IN    79 c 1487 1729 1966 END 1966 st 8204ffff
+  8 mid    N3 bs16 pad in32 IN    69 c 1485 1956 END 1956 st 8204ffff
+
+B: CPU reads (word times; words beyond N blocks' are phantoms)
+  4 sparse N1 raw in 1 words 32 (blocks' 8) st 8004ffff t 938 977 1003 1029 1055 1081 1107 1133 1445 1471 1501 1527 1553 1579 1605 1631 1954 1980 2016 2042 2068 2094 2120 2146 2469 2495 2525 2551 2577 2603 2629 2655
+  4 sparse N3 raw in 3 words 48 (blocks' 24) st 8004ffff t 914 940 966 992 1018 1044 1070 1096 1430 1456 1482 1508 1534 1560 1586 1612 1935 1961 1987 2013 2039 2068 2094 2120 2454 2480 2506 2532 2558 2584 2610 2636 2959 2985 3011 3037 3063 3092 3118 3144 3478 3504 3530 3556 3582 3608 3634 3660
+  4 sparse N1 pad in32 words 8 (blocks' 8) st 8004ffff t 943 969 995 1021 1047 1073 1099 1125
+  4 sparse N3 pad in32 words 24 (blocks' 24) st 8004ffff t 953 979 1005 1031 1057 1083 1109 1135 1469 1495 1521 1547 1573 1603 1629 1655 1978 2004 2030 2056 2082 2118 2144 2170
+  4 mid    N1 raw in 8 words 8 (blocks' 8) st 8004ffff t 919 945 971 997 1023 1049 1075 1101
+  4 mid    N3 raw in24 words 24 (blocks' 24) st 8004ffff t 935 961 987 1013 1039 1065 1091 1117 1451 1477 1503 1529 1555 1581 1607 1633 1956 1982 2008 2034 2060 2086 2112 2138
+  4 mid    N1 pad in32 words 8 (blocks' 8) st 8004ffff t 943 969 995 1021 1047 1073 1099 1125
+  4 mid    N3 pad in32 words 24 (blocks' 24) st 8004ffff t 943 969 995 1021 1047 1073 1099 1125 1459 1485 1511 1537 1563 1589 1615 1641 1964 1990 2016 2042 2068 2094 2120 2146
+  8 sparse N1 raw in 1 words 64 (blocks' 16) st 8204ffff t 659 685 711 737 763 789 815 841 911 937 963 989 1015 1041 1067 1093 1163 1189 1215 1241 1267 1293 1319 1345 1426 1452 1478 1504 1530 1556 1582 1608 1678 1704 1730 1756 1782 1808 1834 1860 1941 1967 1993 2019 2045 2071 2097 2123 2193 2219 2245 2271 2297 2323 2349 2375 2445 2471 2497 2523 2549 2575 2601 2627
+  8 sparse N3 raw in 3 words 96 (blocks' 48) st 8204ffff t 661 687 713 739 765 791 817 843 913 939 965 991 1017 1043 1069 1095 1165 1191 1217 1243 1269 1295 1321 1347 1428 1454 1480 1506 1532 1558 1584 1610 1680 1706 1732 1758 1784 1810 1836 1862 1943 1969 1995 2021 2047 2073 2099 2125 2195 2221 2247 2273 2299 2325 2351 2377 2447 2473 2499 2525 2551 2577 2603 2629 2710 2736 2762 2788 2814 2840 2866 2892
+  8 sparse N1 pad in32 words 16 (blocks' 16) st 8204ffff t 690 716 742 768 794 820 846 872 941 967 993 1019 1045 1071 1097 1123
+  8 sparse N3 pad in32 words 48 (blocks' 48) st 8204ffff t 690 716 742 768 794 820 846 872 942 968 994 1020 1046 1072 1098 1124 1194 1220 1246 1272 1298 1324 1350 1379 1460 1486 1512 1538 1564 1590 1616 1642 1712 1738 1764 1790 1816 1842 1868 1894 1964 1990 2016 2042 2068 2094 2120 2147
+  8 mid    N1 raw in 8 words 16 (blocks' 16) st 8204ffff t 666 692 718 744 770 796 822 848 918 944 970 996 1022 1048 1074 1100
+  8 mid    N3 raw in24 words 48 (blocks' 48) st 8204ffff t 682 708 734 760 786 812 838 864 934 960 986 1012 1038 1064 1090 1116 1186 1212 1238 1264 1290 1316 1342 1368 1449 1475 1501 1527 1553 1579 1605 1631 1701 1727 1753 1779 1805 1831 1857 1883 1964 1990 2016 2042 2068 2094 2120 2146
+  8 mid    N1 pad in32 words 16 (blocks' 16) st 8204ffff t 690 716 742 768 794 820 846 876 946 972 998 1024 1050 1076 1102 1132
+  8 mid    N3 pad in32 words 48 (blocks' 48) st 8204ffff t 690 716 742 768 794 820 846 872 942 968 994 1020 1046 1072 1098 1124 1194 1220 1246 1272 1298 1324 1350 1376 1457 1483 1509 1535 1561 1587 1613 1639 1709 1735 1761 1787 1813 1839 1865 1891 1972 1998 2024 2050 2076 2102 2128 2154
+
+D: the command word as DMA0's first word, the MDEC idle (8 bpp sparse, DMA1 bs 16)
+  N2 cmd in DMA0 st0 80040000 IN 0 DMA0 madr 40d0
+    STUCK at D: MDEC 80040000 DMA0 01000201/00010003 DMA1 01000200/00020010 madr 38d0
+  N2 cmd by CPU  st0 80040000 IN 79 END 1981 st 2a04ffff out0 83838383
+  N4 cmd in DMA0 st0 80040000 IN 0 DMA0 madr 40d0
+    STUCK at D: MDEC 80040000 DMA0 01000201/00010005 DMA1 01000200/00040010 madr 38d0
+  N4 cmd by CPU  st0 80040000 IN 86 END 2967 st 2a04ffff out0 83838383
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-mono-dma: Done.

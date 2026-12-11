@@ -1,0 +1,55 @@
+PREDICTED (frozen 2026-12-10 before any console ran it): v0.377.438 (scratch/_cores/v0.377.438), PSX_MODEL=SCPH-7001, node tools/hwrunner.js hwtests/build/gpu-ll-fill1.exe --emu --raw
+
+gpu/gpu-ll-fill1
+A GPU linked list of fills (DMA2, GP1(04h) = 2) started by one CHCR2 store at a locked start, D cycles, CHCR2 and GPUSTAT read
+back to back: WALK the first D with CHCR2 bit 24 clear, END that and GPUSTAT 26 + 28 set; 6 start points 360 cycles apart
+(Timer 0 at the system clock, reset by hblank). Display 320 x 240; 'blank' rows ~9 lines after VBlank's IRQ, 'off' rows the
+display off ~37 lines after it. C1 rows: the fill's words stored by the CPU. No assertions.
+lock    0 : 55 21 20 21
+lock  500 : 520 520 520 520
+lock 1001 : 1021 1021 1021 1021
+lock 1502 : 1522 1522 1522 1522
+lock 2003 : 2023 2023 2023 2023
+lock 2136 : 3 4 3 4
+row                                WALK at phase 0, 360, .. 1800 | END
+L1 [A]            16x1  blank      : 1 1 1 1 1 1 | 35 35 35 35 35 35
+L2 [A B 00] [00]  16x1  blank      : 31 31 31 31 31 31 | 44 44 43 44 44 32
+L3 [A B] [00]     16x1  blank      : 31 31 31 31 31 32 | 44 44 44 44 44 44
+L4 [A 00] [00]    16x1  blank      : 28 28 28 28 28 28 | 41 41 41 41 41 41
+L5 [A] [B] [00]   16x1  blank      : 55 55 55 55 55 55 | 68 68 68 67 68 68
+C1 A by the CPU   16x1  blank      : 0 0 0 0 0 0 | 18 18 18 18 18 18
+L1 [A]            16x4  blank      : 1 1 1 1 1 1 | 53 53 53 53 53 53
+L2 [A B 00] [00]  16x4  blank      : 40 40 40 40 40 40 | 62 62 62 62 62 62
+L3 [A B] [00]     16x4  blank      : 40 40 40 40 40 40 | 62 62 62 62 62 62
+L4 [A 00] [00]    16x4  blank      : 28 28 28 28 28 28 | 53 53 53 53 53 53
+L5 [A] [B] [00]   16x4  blank      : 55 56 55 55 55 55 | 68 68 68 68 64 68
+C1 A by the CPU   16x4  blank      : 0 0 0 0 0 0 | 36 36 36 36 36 36
+L1 [A]            16x16 blank      : 1 1 1 1 1 1 | 125 125 125 125 125 125
+L2 [A B 00] [00]  16x16 blank      : 112 112 112 112 112 112 | 134 134 134 134 134 134
+L3 [A B] [00]     16x16 blank      : 112 112 112 112 112 112 | 134 134 134 134 134 134
+L4 [A 00] [00]    16x16 blank      : 29 28 28 28 28 28 | 125 125 125 125 125 125
+L5 [A] [B] [00]   16x16 blank      : 112 112 112 112 112 112 | 134 134 134 134 134 134
+C1 A by the CPU   16x16 blank      : 0 0 0 0 0 0 | 108 108 108 108 108 108
+L1 [A]            48x7  blank      : 1 1 1 1 1 1 | 85 85 85 85 85 85
+L2 [A B 00] [00]  48x7  blank      : 72 72 72 72 72 72 | 94 94 94 94 94 94
+L3 [A B] [00]     48x7  blank      : 72 72 72 72 72 72 | 94 94 94 94 94 94
+L4 [A 00] [00]    48x7  blank      : 28 28 29 28 28 28 | 85 85 85 85 85 85
+L5 [A] [B] [00]   48x7  blank      : 72 72 72 72 72 72 | 94 94 94 94 94 94
+C1 A by the CPU   48x7  blank      : 0 0 0 0 0 0 | 68 68 68 68 68 68
+L1 [A]            64x4  blank      : 1 1 1 1 1 1 | 65 65 65 65 65 65
+L2 [A B 00] [00]  64x4  blank      : 52 52 52 52 52 52 | 74 74 74 74 74 74
+L3 [A B] [00]     64x4  blank      : 52 52 52 52 52 52 | 74 74 74 74 74 74
+L4 [A 00] [00]    64x4  blank      : 28 29 28 28 28 28 | 65 65 65 65 65 65
+L5 [A] [B] [00]   64x4  blank      : 55 55 55 55 56 55 | 64 74 74 74 74 72
+C1 A by the CPU   64x4  blank      : 0 0 0 0 0 0 | 48 48 48 48 48 48
+L1 [A]            64x16 blank      : 1 1 1 1 1 1 | 173 173 173 173 173 173
+L2 [A B 00] [00]  64x16 blank      : 160 160 160 160 160 160 | 182 182 182 182 182 182
+L3 [A B] [00]     64x16 blank      : 160 160 160 160 160 160 | 182 182 182 182 182 182
+L4 [A 00] [00]    64x16 blank      : 28 28 28 29 28 28 | 173 173 173 173 173 173
+L5 [A] [B] [00]   64x16 blank      : 160 160 160 160 160 160 | 182 182 182 182 182 182
+C1 A by the CPU   64x16 blank      : 0 0 0 0 0 0 | 156 156 156 156 156 156
+L2 [A B 00] [00]  16x16 off        : 112 112 112 112 112 112 | 134 134 134 134 134 134
+L5 [A] [B] [00]   16x16 off        : 112 112 112 112 112 112 | 134 134 134 134 134 134
+L2 [A B 00] [00]  48x7  off        : 72 72 72 72 72 72 | 94 94 94 94 94 94
+L5 [A] [B] [00]   48x7  off        : 72 72 72 72 72 72 | 94 94 94 94 94 94
+gpu/gpu-ll-fill1: Done.
