@@ -1,0 +1,36 @@
+gpu-tex-join4 forecast (GPU timing 2, 2026-12-11), frozen before any console run. Bit 26 fastest D per quad.
+F0 = v0.377.447 as printed (scratch/_cores/v0.377.447). F1 = the console hides at most 125 cycles of a quad's lone halves (the
+124-128 join2 / join3 showed): KQ/RQ = 447 + max(0, (T1 + T2 - Q on 447) - 125); every lone half as 447. Bit 28 as 447 in both.
+Expected on the 7001: halves within 3 of F0; quads with a first half of 4+ rows nearer F1 (F0 9-13 short); 1-2 row first halves
+and the 40 x 2 / 96 x 2 / 96 x 4 rectangles: no forecast between the two (both give 447 there - the join hides under 125).
+
+quad                  T1+T2   Q 447  hidden  F0     F1
+KQ 64x2 m1              372     324      48    324    324
+KQ 64x3 m1              422     374      48    374    374
+KQ 64x5 m1              498     450      48    450    450
+KQ 64x9 m1              638     590      48    590    590
+KQ 64x17 m1             909     864      45    864    864
+KQ 64x3 m2              406     325      81    325    325
+KQ 64x4 m2              456     375      81    375    375
+KQ 64x6 m2              532     451      81    451    451
+KQ 64x10 m2             672     591      81    591    591
+KQ 64x18 m2             943     865      78    865    865
+KQ 64x5 m4              475     337     138    337    350
+KQ 64x6 m4              525     387     138    387    400
+KQ 64x8 m4              601     463     138    463    476
+KQ 64x12 m4             741     603     138    603    616
+KQ 64x20 m4            1012     877     135    877    887
+KQ 64x9 m8              615     478     137    478    490
+KQ 64x10 m8             665     528     137    528    540
+KQ 64x12 m8             741     604     137    604    616
+KQ 64x16 m8             881     744     137    744    756
+KQ 64x24 m8            1152    1018     134   1018   1027
+KQ 64x17 m16            887     753     134    753    762
+KQ 64x18 m16            937     803     134    803    812
+KQ 64x20 m16           1013     879     134    879    888
+KQ 64x24 m16           1153    1019     134   1019   1028
+KQ 64x32 m16           1424    1293     131   1293   1299
+RQ 40x2                 386     299      87    299    299
+RQ 40x4                 474     344     130    344    349
+RQ 96x2                 593     492     101    492    492
+RQ 96x4                 828     734      94    734    734
