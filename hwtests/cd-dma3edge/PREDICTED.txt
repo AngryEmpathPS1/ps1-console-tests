@@ -1,0 +1,29 @@
+cd-dma3edge - forecast frozen 2026-12-11 before any console ran it (the CD session; main's go).
+
+THE CORE: v0.377.444 (src at 41c1c74f3, frozen as scratch/_cores/f444), `node hwtests/run.js cd-dma3edge --disc --ntsc --frames=8000
+--quiet=3000`, read with experiments/cd7/edgesum.js (x = 2n + p, the probe's slide in cycles of warm loop; runs split where Busy flips or
+t jumps > 30). Full forecast output: C:/psx-cd/edge/fc-444.txt (packed with the console logs when they come).
+
+HOW TO READ v AND t. v is the probe's own answer: Busy (bit 24) = it got in before the transfer's end. t is NOT the probe's time: the
+Timer 2 read right behind it is a bus access too and gets in at the next window (or the end). So a Busy probe's t says which window the
+timer read took; a not-Busy probe waited for the end (t ~ the end, ~820-870). N rows (no DMA) give the probe's own issue time per n:
+W t = 41 + 2n + p (t 41 at n 0, 421-462 at n 190-210); E pays the probe line's fill, +18..25.
+
+THE CORE'S EDGES (W = warm, E = the probe's line evicted):
+  G unchopped (11000000):  W x 0 Busy, x 1-17 not (wait the whole DMA).      E x 0-17 not.
+  G 16/4 (11240100):       W x 0 Busy t 428, x 1-17 Busy t 831.               E x 0-3 Busy t ~455, x 4-17 not.
+  A 16/4 (11240100):       W x 360-395 Busy (t 831), 396-441 not.            E x 360-441 not (the fill needs CD_DMA_FILLWIN 10).
+  B 8/2 window 1:          W timer moves 432 -> 631 at x 199.                 E 454 -> 657 at x 202.
+  B 8/2 window 2:          W timer moves 631 -> 839 at x 398 (still Busy).   E Busy to x 401, not from 402.
+
+WHAT EACH CONSOLE ANSWER MEANS (the shape, drawn before):
+  (1) A W's flip x on the console vs 396. The core admits a read with >= CD_DMA_WIN (5) of the gap left. cd-dma3fill's E row says the
+      console refuses one arriving with 5 left: if A W's console flip is EARLIER (x ~392-394), the console's rule needs more of the
+      gap left, by (396 - flip) / ... cycles; if it is 396, the read rule is right and the E row's difference is its fill / the grab.
+  (2) G unchopped W: cd-dma3len6 read the DMA holding the CPU from 5-7 cycles after the CHCR store, the core from ~4 - the console's
+      flip should come at x ~2-3 (1-2 cycles later than the core's x 1). That is the grab, apart from CD_DMA_FREE (rejected).
+  (3) E vs W per class: the core's E rows never get in at A (FILLWIN 10 > the 9-cycle gap). If the console's A E rows DO get in at
+      some x, the fill's own window is shorter than 10 - the land_cdfillwin constant's second measurement.
+  (4) B's two window positions (x 199 / 398 W) give the piece period at 8 words: core 199-200 per window. A console period longer per
+      window by k says the 8-word piece's own cost (land_dma3x's X(8) = 0) or the gap is k longer.
+  Run-to-run: a row near an edge may flip between rounds; read it over the console runs (rule 3), not from one.
