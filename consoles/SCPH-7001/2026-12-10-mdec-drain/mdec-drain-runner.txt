@@ -1,0 +1,26 @@
+
+mdec/mdec-drain
+DMA1 armed at 4096 cycles on a finished 4 bpp decode (w words in the FIFO), by block size: per skew cold/warm cycles
+from DMA1's CHCR store to CHCR seen clear. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012000, color=1)... ok
+mdec_idctTable(addr=0x80012080)... ok
+4bpp w8 bs1: 0/0 0/0 0/0 0/0
+4bpp w8 bs2: 178/97 178/97 173/97 164/102
+4bpp w8 bs4: 164/81 160/81 160/81 150/81
+4bpp w8 bs8: 161/81 150/71 150/71 149/71
+4bpp w16 bs1: 0/0 0/0 0/0 0/0
+4bpp w16 bs2: 210/92 201/100 196/105 204/100
+4bpp w16 bs4: 186/95 181/95 181/100 175/95
+4bpp w16 bs8: 173/99 166/95 168/90 168/89
+4bpp w16 bs16: 174/81 161/85 158/89 161/83
+4bpp w32 bs1: 0/0 0/0 0/0 0/0
+4bpp w32 bs2: 211/214 193/210 198/215 198/215
+4bpp w32 bs4: 236/95 212/105 212/95 224/95
+4bpp w32 bs8: 210/111 197/116 198/111 198/111
+4bpp w32 bs16: 188/105 182/111 185/105 174/110
+4bpp w32 bs32: 191/97 184/95 180/95 183/95
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-drain: Done.

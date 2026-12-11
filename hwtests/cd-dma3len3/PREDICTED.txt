@@ -1,0 +1,10 @@
+cd-dma3len3 - the forecasts, frozen before any console ran it (2026-12-11, the CD session)
+
+THE CORES (SCPH-7001, SC430934, scph7001.bin, hwrunner --emu, locked start; logs C:/psx-cd/dl/hw3-*.txt, packed with the console runs):
+  next fcf787ad5d (v0.377.440): a = 26 + 24 x L, the same for every M (M0 L48 1178, L72 1754, L96 2330; M128 the same).
+  DL = next + experiments/cd7/mk_dma3x.js at CDSTART 8, CDXS 8, CDXK 21, CDXH 40 (fitted on cd-dma3len's 24-clock rows only):
+     a = 16 + 24 x L + 8 x floor(max(0, L - 40) / 21), the same for every M (M0 L48 1168, L72 1752, L96 2336).
+THE TWO READINGS:
+  DMA side (the cost counts words from the DMA's start; DL as built): the steps at the same L for M 0 / 32 / 64 / 128.
+  Buffer side (the decoder's fetch runs ahead from the sector's start, then pays per bytes): the head start shrinks by M/4 words -
+     the first step near L ~40 - M/4 (M128: from the first words), the later steps moved down by M/4 too.

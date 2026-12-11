@@ -530,6 +530,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-gpu-ll-fill2](2026-12-10-gpu-ll-fill2/) | 5 | 0 |
 | [2026-12-10-gpu-ll-fill3](2026-12-10-gpu-ll-fill3/) | 5 | 0 |
 | [2026-12-10-llfill1](2026-12-10-llfill1/) | 5 | 0 |
+| [2026-12-10-mdec-drain](2026-12-10-mdec-drain/) | 6 | 0 |
+| [2026-12-10-mdec-edge](2026-12-10-mdec-edge/) | 6 | 0 |
+| [2026-12-10-mdec-edge2](2026-12-10-mdec-edge2/) | 6 | 0 |
+| [2026-12-10-mdec-edge3](2026-12-10-mdec-edge3/) | 6 | 0 |
+| [2026-12-10-mdec-edge4](2026-12-10-mdec-edge4/) | 6 | 0 |
 | [2026-12-10-mdec-mono-dma-r1](2026-12-10-mdec-mono-dma-r1/) | 6 | 0 |
 | [2026-12-10-mdec-mono-dma-r2](2026-12-10-mdec-mono-dma-r2/) | 6 | 0 |
 | [2026-12-10-mdec-mono-dma-r3](2026-12-10-mdec-mono-dma-r3/) | 6 | 0 |
@@ -549,3 +554,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-v900039](2026-12-10-v900039/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |
+| [2026-12-11-mdec-dmathru](2026-12-11-mdec-dmathru/) | 6 | 0 |

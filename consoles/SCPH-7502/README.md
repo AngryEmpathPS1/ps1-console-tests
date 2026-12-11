@@ -249,6 +249,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-09-dma-otc-rdblk](2026-12-09-dma-otc-rdblk/) | 6 | 0 |
 | [2026-12-09-dma-otc-rdblk2](2026-12-09-dma-otc-rdblk2/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdicr](2026-12-10-dma-otc-qdicr/) | 6 | 0 |
+| [2026-12-10-mdec-drain](2026-12-10-mdec-drain/) | 6 | 0 |
+| [2026-12-10-mdec-edge](2026-12-10-mdec-edge/) | 6 | 0 |
+| [2026-12-10-mdec-edge2](2026-12-10-mdec-edge2/) | 6 | 0 |
+| [2026-12-10-mdec-edge3](2026-12-10-mdec-edge3/) | 6 | 0 |
+| [2026-12-10-mdec-edge4](2026-12-10-mdec-edge4/) | 6 | 0 |
 | [2026-12-10-mdec-mono-dma-x](2026-12-10-mdec-mono-dma-x/) | 6 | 0 |
 | [2026-12-10-mdec-padding](2026-12-10-mdec-padding/) | 6 | 0 |
 | [2026-12-10-mdec-phantom-x](2026-12-10-mdec-phantom-x/) | 6 | 0 |
@@ -256,3 +261,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-mdec-rstcold](2026-12-10-mdec-rstcold/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |
+| [2026-12-11-mdec-dmathru](2026-12-11-mdec-dmathru/) | 6 | 0 |

@@ -297,6 +297,11 @@
 | [2026-12-10-dma-otc-qdicr3](2026-12-10-dma-otc-qdicr3/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdicr4](2026-12-10-dma-otc-qdicr4/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdmard](2026-12-10-dma-otc-qdmard/) | 6 | 0 |
+| [2026-12-10-mdec-drain](2026-12-10-mdec-drain/) | 6 | 0 |
+| [2026-12-10-mdec-edge](2026-12-10-mdec-edge/) | 6 | 0 |
+| [2026-12-10-mdec-edge2](2026-12-10-mdec-edge2/) | 6 | 0 |
+| [2026-12-10-mdec-edge3](2026-12-10-mdec-edge3/) | 6 | 0 |
+| [2026-12-10-mdec-edge4](2026-12-10-mdec-edge4/) | 6 | 0 |
 | [2026-12-10-mdec-mono-dma-x](2026-12-10-mdec-mono-dma-x/) | 6 | 0 |
 | [2026-12-10-mdec-padding](2026-12-10-mdec-padding/) | 6 | 0 |
 | [2026-12-10-mdec-phantom-x](2026-12-10-mdec-phantom-x/) | 6 | 0 |
@@ -306,3 +311,4 @@
 | [2026-12-10-rdyph1-r2](2026-12-10-rdyph1-r2/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |
+| [2026-12-11-mdec-dmathru](2026-12-11-mdec-dmathru/) | 6 | 0 |

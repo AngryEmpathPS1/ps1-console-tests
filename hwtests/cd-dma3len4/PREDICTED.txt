@@ -1,0 +1,16 @@
+cd-dma3len4 - the forecasts, frozen before any console ran it (2026-12-11, the CD session)
+
+THE CORES (SCPH-7001, SC430934, scph7001.bin, hwrunner --emu, locked start; C:/psx-cd/dl/hw4-*.txt, packed with the console runs):
+  gaps taken: G0 ~26 cycles, G256 ~6,750 (G4 / G16 / G64 between); the cold first row of a sequence may read short (the KNOWN-OPEN
+  cold CHCR-store case, cd-dma3start).
+  next fcf787ad5d: the second DMA a = 26 + 24 x L at every gap (L16 411, L64 1563, L128 3099).
+  DL = next + mk_dma3x (CDSTART 8, CDXS 8, CDXK 21, CDXH 40): 16 + 24 x L + 8 x floor(max(0, L - 40) / 21) at every gap
+     (L16 401, L64 1561, L128 3121). Both are (D) by construction: nothing in either core holds a FIFO.
+THE READINGS:
+  (D) a count from each DMA's start: cd-dma3len's excess at every gap (L16 0, L32 ~+3, L64 ~+12, L128 ~+35).
+  (F) a decoder-side buffer that runs ahead and refills while the host is idle: at G0 the second DMA has no head start - excess from
+      its first words at ~0.4 a word (L16 ~+6, L32 ~+12, L64 ~+25, L128 ~+50) - falling back to (D)'s values as the gap grows; the
+      gap where it is back = the refill time of the head start (~40 words).
+EVIDENCE BEHIND (F)'s FIFO (the dig, 2026-12-11): psx-spx documents only an 8-byte host FIFO (CXD1815Q notes, "data seems to go
+through a 8-byte data fifo") and CONFIG1.XSLOW (4 or 12 clocks a buffer DMA cycle; the drive program writes CONFIG1 = 40h, XSLOW = 1,
+in SC430934 and SC430916). Nothing documents a ~160-byte head start; the CXD1199AQ datasheet's host-interface section is unread.

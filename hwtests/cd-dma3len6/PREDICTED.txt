@@ -1,0 +1,16 @@
+cd-dma3len6 - predictions frozen before any console ran it (2026-12-11, the CD session; the owner is AngryEmpath).
+
+The staircase, split, offset and 1 KB rows: as hwtests/cd-dma3len5/PREDICTED.txt (G8c / G8e / RAM / ROW / REFRESH), now read on p
+(Timer 2 after the Busy poll ends), which cannot run ahead of the DMA. p = a + a few cycles wherever a waited (the poll's one read
+after the DMA, the loop exit and the timer read).
+
+What len5 already showed (7001 x2, 9001, 4 rounds): with the code warm, a = 13 - the 4 nops and the timer read ran before the DMA held
+the bus. So the DMA3 takes the bus more than ~6 cycles after its CHCR store, at least when the CPU's next accesses are I-cache hits.
+N (nops before the timer read, warm second DMA):
+  BUS-GRAB at cycle g after the store: a2 = N + ~9 while N + (the timer read's own start) < g, then the whole DMA (~16 + 24 x 32 + E).
+  The core (next fcf787ad5d): CD_DMA_START 18 is the cycles from the store to the first word; if the CPU is held from the store
+  itself (not from the grab), a2 is the whole DMA at every N - which len5 already contradicts on the consoles. The knob's
+  CDSTART 8 and the start-latency item (mk_dps) both rest on where g is.
+  The first (cold) DMA of each N row: its fetches go to the bus, so a1 = the whole DMA at every N (len - len4's case).
+
+Units: 4 rounds per console; the 7001 (2 units) and the 9001.

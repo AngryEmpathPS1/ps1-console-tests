@@ -1,0 +1,29 @@
+cd-dma3len - the forecast, frozen before any console ran it (2026-12-11, the CD session)
+
+THE CORE (scratch/_cores/next, stack fcf787ad5d = v0.377.440 + main's accepted landers; SCPH-7001, SC430934, scph7001.bin, the
+runner's locked start, hwrunner --emu; CD_DELAY 00020843 COM_DELAY 00031125 -> cdWordCost 24):
+  a = 26 + 24 x L in every round, no spread; b = a + 15.
+  L1 50 (r0 49), L2 74, L4 122, L8 218, L16 410, L32 794, L64 1562, L128 3098, L256 6170, L384 9242, L512 12314.
+
+WHAT THE CONSOLES ALREADY SAY (other tests, same CHCR 11000000h):
+  L32 (cd-dma3start N4+ rows, 7001 / 1001 / 9001 / 7501-u2): 788-802 - the core's 794 inside.
+  L512 (mdec-cddma row A, polled end, 7001 / 7501-u2): 12,592-12,675 - the core's polled end there ~12,532 (that test's own read).
+  So the console's excess over 24 a word is ~0-8 at 32 words and ~250-280 at 512.
+
+THE CANDIDATE SHAPES (each written before the run; what each predicts here):
+  H0 per word: a = c + w x L with w ~24.5. Excess grows LINEARLY in L, no spread between rounds. Contradicted on paper already
+     unless the start is ~10 cycles smaller than the core's: 0.54 a word at 512 would be +17 at 32, outside 788-802.
+  H1 a stall every T cycles of c each (DRAM refresh or a FIFO refill), at an arbitrary phase: excess ~ (a / T) x c on AVERAGE,
+     growing with L, and the rounds SPREAD by up to c at every length (a steal lands or not). With ~270 over ~12,300 cycles:
+     c / T ~ 0.022 (c 14 -> T ~640; c 7 -> T ~320). Short lengths (L1-L16, under T) show 0 or c, not a fraction.
+  H2 a stall every K words (a FIFO or buffer boundary): excess in STEPS at multiples of K words, the same in every round.
+  H3 a fixed cost that only appears past some length (a second piece, a page change): one step, flat either side.
+The console's per-round spread at each L is the discriminator between H1 and H0 / H2 / H3; the step positions between H2 and H3.
+
+ADDENDUM, written before any console row was read (main's check, 2026-12-11): the core charges DRAM refresh (DRAM_REFRESH_PERIOD
+256, DRAM_REFRESH_CYCLES 5; DMA_BURST_REFRESH 13 in GPU blocks, rows in OTC blocks, the store stream's cut) but the paced DMA3 (cdP)
+never consults refreshDue. So H1's first instance is REFRESH: one stall per 256 cycles of the transfer. ~270 over ~12,300 cycles is
+~48 refreshes at ~5.6 each - DRAM_REFRESH_CYCLES' 5 with a cycle of handback. Its shape here: excess ~ floor-or-ceil(a / 256) x ~5-6,
+the rounds spread by one refresh's cost (~5-6) at every length (whether the transfer straddles one more refresh), L1-L8 (50-218
+cycles, under 256) 0 or one stall. At L32 (~794 cycles) 3-4 stalls = 15-24 - which CD_DMA_START 18 may already have absorbed
+(the 32-word fit), so the excess past it would read ~(L x 24 / 256 - 3) x ~5.5: L512 ~+250, L256 ~+110, L128 ~+40, L64 ~+8.

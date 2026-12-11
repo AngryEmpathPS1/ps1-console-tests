@@ -1,0 +1,20 @@
+cd-dma3len5 - predictions frozen before any console ran it (2026-12-11, the CD session; the owner is AngryEmpath).
+
+Excess E(L) = a - (start + w x L), start from L1-L4. Candidates, each with its SHAPE:
+
+G8c (an AI's G8, a continuation cost; DMA-local count = experiments/cd7/mk_dma3x.js at CDXS 3 / CDXK 8 / CDXH 8):
+  A: T(L+1) - T(L) = w everywhere except +3 between L8->L9, L16->L17, L24->L25 ... (the step lands BEFORE word 9).
+     E(512) = 189 at both w (len2's consoles: +188 at 24, +199 at 40 - so G8c misses the 40-clock side by ~10).
+  O: nothing moves with the destination offset (0-60 bytes).  X: k changes nothing; X equals O L17 o0.
+  S: a1, a2 each as A at their own length (len4: the count restarts); t = a1 + a2 + the Busy poll's few cycles.
+G8e (a cost at a group's END): as G8c but the +3 lands between L7->L8, L15->L16 ... (the 8th word itself late).
+RAM (a staging / write group aligned to the ADDRESS, e.g. 8 words = 32 bytes): the step follows the address: O L9 at o0 crosses
+  one 32-byte boundary, at o4-o28 ... the count of boundaries crossed, floor((o/4 + L - 1) / 8) - floor(o/32), sets E -
+  E moves by 3 with the offset, period 32 bytes. A at o0 looks like G8c; O tells them apart.
+ROW (a 1 KB DRAM page re-opened): X costs a fixed extra once (every k crosses), O and A do not.
+REFRESH-coupled (deferred refresh at a group boundary): steps at no fixed L, smeared over rounds; E's spread per row ~ the
+  refresh cost (~4-5) and the step position wandering round to round.
+w-dependence: if E per step grows with w (40-clock steps bigger than 24-clock ones), the step is a bus-period cost (GPT: track
+  COM recovery / float); if the same at both w, a fixed-cycle sequencer cost.
+
+Units behind each number: 4 rounds per console; the 7001 (2 units) and the 9001 wanted, as cd-dma3len.

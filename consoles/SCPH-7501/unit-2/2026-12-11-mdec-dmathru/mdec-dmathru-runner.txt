@@ -1,0 +1,19 @@
+
+mdec/mdec-dmathru
+A Timer 2 read K cached nops after a DMA0 / DMA1 CHCR store: A (cycles from t0) and E (Busy seen clear). Rows N nothing,
+T table words, D decode words (DMA0), O 32 output words (DMA1). The second of two runs. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012000, color=1)... ok
+mdec_idctTable(addr=0x80012080)... ok
+N0: K0 7/24 K8 15/32 K16 23/40 K24 31/48 K32 39/56 K40 47/64 K48 55/72 K64 71/88 K96 103/120
+T0: K0 7/64 K8 51/68 K16 51/68 K24 61/78 K32 51/68 K40 51/68 K48 55/72 K64 71/88 K96 103/120
+D0: K0 7/70 K8 57/74 K16 57/74 K24 47/64 K32 47/64 K40 57/74 K48 55/72 K64 71/88 K96 103/120
+O0: K0 7/60 K8 47/64 K16 47/64 K24 47/64 K32 47/64 K40 57/74 K48 55/72 K64 71/88 K96 103/120
+N1: K0 7/24 K8 15/32 K16 23/40 K24 31/48 K32 39/56 K40 47/64 K48 55/72 K64 71/88 K96 103/120
+T1: K0 7/74 K8 61/78 K16 51/68 K24 51/68 K32 61/78 K40 51/68 K48 55/72 K64 71/88 K96 103/120
+D1: K0 7/60 K8 47/64 K16 47/64 K24 47/64 K32 57/74 K40 47/64 K48 55/72 K64 71/88 K96 103/120
+O1: K0 7/70 K8 47/64 K16 57/74 K24 47/64 K32 47/64 K40 57/74 K48 55/72 K64 71/88 K96 103/120
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-dmathru: Done.

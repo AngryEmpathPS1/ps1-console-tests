@@ -1,0 +1,17 @@
+cd-dma3len2 - the forecast, frozen before any console ran it (2026-12-11, the CD session)
+
+THE CORE (scratch/_cores/next, stack fcf787ad5d = v0.377.440; SCPH-7001, SC430934, scph7001.bin, hwrunner --emu, locked start):
+  a = 26 + 24 x L at the BIOS's CD_DELAY 00020843h, 26 + 40 x L at 00020943h, every round alike, b = a + 15.
+  24 clocks: L24 602 ... L80 1946, L128 3098, L256 6170, L512 12314.   40 clocks: L24 986 ... L80 3226, L128 5146, L256 10266, L512 20506.
+
+WHAT cd-dma3len SAID (7001 x2, 9001, 1001; the best of 8 rounds): 16 + 24 x L to 16 words; then over by +3 (32), +12 (64), +35 (128),
++83 (256), +131 (384), +179 (512) - 0.375 a word past ~32 words; the rounds up to ~15 above.
+
+THE TWO READINGS, and what each predicts here (best round):
+  P (per word past a head start of ~32 words; a buffer running ahead, then a feed slower by 3 clocks in 8 words):
+     24 clocks as cd-dma3len; 40 clocks 16 + 40 x L + 0.375 x max(0, L - 32): L64 2,588, L128 5,172, L256 10,332, L512 20,676.
+  T (per time, e.g. DRAM refresh ~4 a 256-cycle period, hidden for the first ~770 cycles):
+     40 clocks 16 + 40 x L + 0.0155 x max(0, 40 x L - 770): L64 ~2,580, L128 ~5,155, L256 ~10,310, L512 ~20,810.
+  So at 512 words, 40 clocks: P ~+170 over 16 + 40L, T ~+305. At 24 clocks both read as cd-dma3len.
+THE FINE GRID (24-80 words, step 4) at either setting: steps of 3 every 8 words (or 6 every 16 ...) say a per-K-words event; a
+smooth ramp with the rounds spread says a phase-drawn one; where the ramp leaves 16 + w x L says the head start.
