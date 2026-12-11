@@ -544,3 +544,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-gpu-ll-fill2](2026-12-10-gpu-ll-fill2/) | 5 | 0 |
 | [2026-12-10-gpu-ll-fill3](2026-12-10-gpu-ll-fill3/) | 5 | 0 |
 | [2026-12-10-llfill1](2026-12-10-llfill1/) | 5 | 0 |
+| [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |

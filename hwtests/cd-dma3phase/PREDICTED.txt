@@ -1,0 +1,30 @@
+cd-dma3phase - forecast frozen 2026-12-11 before any console ran it (the CD session; main's go).
+
+THE CORE: v0.377.447 (src at 22b274120), `node hwtests/run.js cd-dma3phase --disc --ntsc --frames=15000 --quiet=12000`, read with
+experiments/cd7/phasesum.js. Full output: C:/psx-cd/phase/fc.txt (packed with the console logs when they come).
+
+HOW TO READ d1-d5. Timer 2 from s (read just before the CHCR store) to each of five reads in a row. d1 gets in before the DMA takes
+the bus (the grab, cd-dma3edge's G rows); each later read takes the next CPU window between pieces, or the transfer's end. Rows 1-15
+of a sector start a fixed time + k after the row before ended (k from the table: K0 = row, K1 = 16 + row, K2 = 0, K3 = 5); row 0
+follows the load and is printed apart.
+
+THE CORE (rows 1-15, every sector, every k - the core has no state carried from one DMA to the next):
+  N (no DMA)  d1-d5   6 / 10 / 15 / 20 / 25         the instrument: 4-5 cycles a Timer 2 read
+  U unchopped d1 d2   6 / 791                      the whole 32-word transfer
+  A 16/4      d1-d3   6 / 401 / 803                one window, the end
+  B 8/2       d1-d5   6 / 206 / 404 / 603 / 809    three windows, the end
+  K0, K1, K2 and K3 alike: one value per number in all 60 chained rows of each class.
+  Row 0: U d2 16 (the transfer had not begun: row 0's DMA starts on the FIFO's own time), A d3 808, B d5 408 / 413.
+
+WHAT EACH CONSOLE ANSWER MEANS (cd-dma3edge's holes are 1-6 cycles wide, so look at d's spread, not the means):
+  1. One value per number in every class, every table (as the core): the piece length carries no hidden state; cd-dma3edge's holes
+     come from what differs between the two tests - its probe's own timing (one read slid on a loop, after host code between rows),
+     not the DMA's. The next test is the probe.
+  2. K0 / K1 values follow k with the same pattern in every sector and on every boot, K2 / K3 one value each: the words wait on a
+     clock the DMA's end is aligned to (the CD port's own clock); its period is where K0 / K1's pattern repeats. The model: that
+     clock in cdWordCost.
+  3. K2 / K3 differ row to row in a pattern repeated sector to sector: a state carried from DMA to DMA that the spacer does not
+     move (a FIFO depth, a word count inside the chip); its period in rows says what it counts.
+  4. K2 / K3 differ row to row with no repeated pattern: a free-running clock not locked to the DMA's end; its spread is the
+     clock's period.
+  The 7001 and the 9001 are different boards: a difference between the two is itself a finding.

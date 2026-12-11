@@ -552,6 +552,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-rdyph1-r6](2026-12-10-rdyph1-r6/) | 6 | 0 |
 | [2026-12-10-v900035](2026-12-10-v900035/) | 6 | 0 |
 | [2026-12-10-v900039](2026-12-10-v900039/) | 6 | 0 |
+| [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
 | [2026-12-11-mdec-busy24](2026-12-11-mdec-busy24/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |

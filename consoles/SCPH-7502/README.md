@@ -259,6 +259,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-mdec-phantom-x](2026-12-10-mdec-phantom-x/) | 6 | 0 |
 | [2026-12-10-mdec-rep](2026-12-10-mdec-rep/) | 6 | 0 |
 | [2026-12-10-mdec-rstcold](2026-12-10-mdec-rstcold/) | 6 | 0 |
+| [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
 | [2026-12-11-mdec-busy24](2026-12-11-mdec-busy24/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |

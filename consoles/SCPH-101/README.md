@@ -334,3 +334,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-09-dma-otc-rdblk](2026-12-09-dma-otc-rdblk/) | 6 | 0 |
 | [2026-12-09-dma-otc-rdblk2](2026-12-09-dma-otc-rdblk2/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdicr](2026-12-10-dma-otc-qdicr/) | 6 | 0 |
+| [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
