@@ -1,13 +1,15 @@
 /*
- * gpu/gpu-tex-join6 - A TEXTURED QUAD'S FOURTH VERTEX HELD BACK: does the GPU start the quad before its last word? (GPU timing 2,
- * PATH-TO-ACCURATE #2, 2026-12-11.)
+ * gpu/gpu-tex-join6 - A TEXTURED QUAD'S FOURTH VERTEX HELD BACK: how far does its first half get before the last word? (GPU timing
+ * 2, PATH-TO-ACCURATE #2, 2026-12-11.)
  *
  * WHY. gpu-tex-join4 / -join5 on the SCPH-7001 and the PSone: a 4-bit textured quad (2Dh) hides 44 / 78 / ~125 cycles of its two
  * lone halves (25h) at first-half rows 1 / 2 / 4+, and never more than ~126 at widths 16-96 (STATUS "The quad join on the 7001").
- * Every one of those timed D from the LAST word. If the GPU sets up, or even draws, the first half once its first three vertices
- * are in, part of the quad's work happens before that word and the time it hides is partly a head start. An outside review
- * (2026-12-11) put this first: hold the fourth vertex back by g cycles. If nothing starts before the last word, D from it stays
- * flat with g; if the first half starts early, D falls with g until the head start runs out, and the knee measures it.
+ * gpu-quad-gap (2026-11-16, land_quadhalf) showed a quad's set-up starts 3 cycles after its first triangle's last word, on quads
+ * of 1-2 rows (the PSone, 7501, 7001 within 0-3). This core then lets the first half DRAW too before the fourth vertex: with the
+ * vertex held back, D from the last word falls to the second half's own time (a 64 x 16 kite at M 8: 686 at g 0, 470 from g 255).
+ * Nothing has measured that on first halves of 4-8 rows, and the join's hidden time rests on it. An outside review (2026-12-11)
+ * asked the same: hold the fourth vertex back by g cycles; D falls with g while the first half still has work, and the knee
+ * measures how much of it runs ahead of the last word.
  *
  * WHAT IT DOES. gpu-tex-join5's harness (eight start points in the blanking; bit 26 and bit 28), each shape's words split in two:
  * those before the split stored, a countdown loop of n turns (3n cycles, cached code; "g<3n>"), then the rest stored back to back

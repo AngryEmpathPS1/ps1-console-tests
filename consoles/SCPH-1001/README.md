@@ -372,3 +372,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-09-joyreset-r6](2026-12-09-joyreset-r6/) | 6 | 0 |
 | [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
 | [2026-12-11-ioramq1](2026-12-11-ioramq1/) | 6 | 0 |
+| [2026-12-12-mdec-tailk3m](2026-12-12-mdec-tailk3m/) | 6 | 0 |
+| [2026-12-12-mdec-y12ac](2026-12-12-mdec-y12ac/) | 5 | 0 |
+| [2026-12-12-mdec-y12ac2](2026-12-12-mdec-y12ac2/) | 5 | 0 |
+| [2026-12-12-mdec-y12gap](2026-12-12-mdec-y12gap/) | 5 | 0 |

@@ -1,0 +1,90 @@
+gpu-tex-join6 forecast (GPU timing 2, 2026-12-11), frozen before any console run. Bit 26 fastest D from the last word
+stored, per polygon and gap g (cycles before the held-back words). Candidates:
+  F0 = v0.377.450. F1 = experiments/land_quadcap.js (a textured quad hides at most 200 GPU clocks of its halves).
+  Both start the first half 3 cycles after its third vertex's UV (land_quadhalf, gpu-quad-gap) and let it draw on: D falls
+  with g until the first half is done, then sits at about the second half's lone time (KT2). Flat past that knee.
+  S = only the SET-UP runs ahead (gpu-quad-gap's 1-2 row quads could not tell): D falls by at most the set-up (~1 row's worth)
+      and the knee comes early whatever M is; F0 / F1 put the knee later the more rows the first half has (m8: g 255).
+The halves (KT1 / KT2) hold their THIRD vertex back: every candidate says flat. Controls on KQ 64x12 m4: c3 (the gap before
+the third vertex - every candidate flat) and uv (between the fourth XY and its UV - as the held-back vertex).
+hid = KT1 + KT2 - KQ at the same g, where all three ran.
+
+polygon                   F0 D  hid |  F1 D  hid
+KQ 64x9 m1 g0              531  103 |   531  103
+KQ 64x9 m1 g15             517      |   517     
+KQ 64x9 m1 g33             496      |   496     
+KQ 64x9 m1 g63             470  164 |   470  164
+KQ 64x9 m1 g129            470      |   470     
+KQ 64x9 m1 g255            470      |   470     
+KQ 64x9 m1 g513            470  164 |   470  164
+KT1 64x9 m1 g0             163      |   163     
+KT2 64x9 m1 g0             471      |   471     
+KT1 64x9 m1 g63            163      |   163     
+KT2 64x9 m1 g63            471      |   471     
+KT1 64x9 m1 g513           163      |   163     
+KT2 64x9 m1 g513           471      |   471     
+KQ 64x10 m2 g0             531  137 |   531  137
+KQ 64x10 m2 g15            517      |   517     
+KQ 64x10 m2 g33            498      |   498     
+KQ 64x10 m2 g63            470  198 |   470  198
+KQ 64x10 m2 g129           470      |   470     
+KQ 64x10 m2 g255           470      |   470     
+KQ 64x10 m2 g513           470  198 |   470  198
+KT1 64x10 m2 g0            197      |   197     
+KT2 64x10 m2 g0            471      |   471     
+KT1 64x10 m2 g63           197      |   197     
+KT2 64x10 m2 g63           471      |   471     
+KT1 64x10 m2 g513          197      |   197     
+KT2 64x10 m2 g513          471      |   471     
+KQ 64x12 m4 g0             543  194 |   557  180
+KQ 64x12 m4 g15            530      |   541     
+KQ 64x12 m4 g33            512      |   521     
+KQ 64x12 m4 g63            482  255 |   494  243
+KQ 64x12 m4 g129           470      |   470     
+KQ 64x12 m4 g255           470      |   470     
+KQ 64x12 m4 g513           470  267 |   470  267
+KT1 64x12 m4 g0            266      |   266     
+KT2 64x12 m4 g0            471      |   471     
+KT1 64x12 m4 g63           266      |   266     
+KT2 64x12 m4 g63           471      |   471     
+KT1 64x12 m4 g513          266      |   266     
+KT2 64x12 m4 g513          471      |   471     
+KQ 64x16 m8 g0             686  191 |   694  183
+KQ 64x16 m8 g15            671      |   682     
+KQ 64x16 m8 g33            650      |   664     
+KQ 64x16 m8 g63            623  254 |   634  243
+KQ 64x16 m8 g129           557      |   568     
+KQ 64x16 m8 g255           470      |   470     
+KQ 64x16 m8 g513           470  407 |   470  407
+KT1 64x16 m8 g0            406      |   406     
+KT2 64x16 m8 g0            471      |   471     
+KT1 64x16 m8 g63           406      |   406     
+KT2 64x16 m8 g63           471      |   471     
+KT1 64x16 m8 g513          406      |   406     
+KT2 64x16 m8 g513          471      |   471     
+KQ 32x12 m4 g0             370  139 |   369  140
+KQ 32x12 m4 g15            354      |   355     
+KQ 32x12 m4 g33            337      |   333     
+KQ 32x12 m4 g63            309      |   309     
+KQ 32x12 m4 g129           309      |   309     
+KQ 32x12 m4 g255           309      |   309     
+KQ 32x12 m4 g513           309  200 |   309  200
+KT1 32x12 m4 g0            202      |   202     
+KT2 32x12 m4 g0            307      |   307     
+KT1 32x12 m4 g513          202      |   202     
+KT2 32x12 m4 g513          307      |   307     
+KQ 96x12 m4 g0             942  193 |   952  183
+KQ 96x12 m4 g15            927      |   940     
+KQ 96x12 m4 g33            909      |   920     
+KQ 96x12 m4 g63            880      |   892     
+KQ 96x12 m4 g129           814      |   826     
+KQ 96x12 m4 g255           759      |   759     
+KQ 96x12 m4 g513           759  376 |   759  376
+KT1 96x12 m4 g0            374      |   374     
+KT2 96x12 m4 g0            761      |   761     
+KT1 96x12 m4 g513          374      |   374     
+KT2 96x12 m4 g513          761      |   761     
+KQ 64x12 m4 c3g63          603      |   615     
+KQ 64x12 m4 uvg63          470      |   480     
+KQ 64x12 m4 c3g513         603      |   615     
+KQ 64x12 m4 uvg513         470      |   470     

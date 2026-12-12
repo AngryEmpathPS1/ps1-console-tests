@@ -19,7 +19,9 @@
  *
  * READ IT LIKE THIS. As cd-seekshort (experiments/cd7/seekangle.js reads it; the first word is the speed). No assertions.
  *
- * THE RULE: run it here first: `node hwtests/run.js cd-seekn --disc=xfiles --settle=600 --frames=40000 --quiet=40000`
+ * THE RULE: run it here first: `node hwtests/run.js cd-seekn --disc=xfiles --settle=600 --frames=70000 --quiet=40000`
+ * (70,000 frames, 2026-12-12: the test takes ~1,100 s on the console - its last trial 1,088 s after Init on the SCPH-7001 - and
+ * 1,106 s under the drive program; 40,000 x 1.25 gave the reference runner 1,100 s and every drive-program run timed out.)
  */
 #include <common.h>
 #include <psxapi.h>

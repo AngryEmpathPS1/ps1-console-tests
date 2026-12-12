@@ -1,0 +1,33 @@
+gpu-tex-join7 forecast (GPU timing 2, 2026-12-11), frozen before any console run. Bit 26 fastest D per quad and the
+time its join hides (hid = T1 + T2 - Q, the halves in the order the quad draws them). Candidates:
+  F0 = v0.377.450. F1 = experiments/land_quadcap.js (at most 200 GPU clocks hidden).
+  FIRST = the hidden time follows the half drawn first (join4: 44 / 78 / ~125 at its rows 1 / 2 / 4+): VQ (M,B) hides
+      what KQ (B,M) hides, i.e. VQ m1 / m2 / m4 rows (B 8 first) ~125 and VQ m8 B 1 / 2 / 4 ~44 / 78 / 125.
+  X = a 32-pixel block or write-back boundary: hid moves with x (mod 32) at a fixed shape; F0 / F1 / FIRST say flat in x.
+
+quad                      F0 Q  hid |  F1 Q  hid
+KQ 64x9 m1                 590   48 |   590   48
+VQ 64x9 m1                 503  138 |   515  126
+KQ 64x10 m2                591   81 |   591   81
+VQ 64x10 m2                536  138 |   548  126
+KQ 64x12 m4                603  138 |   615  126
+VQ 64x12 m4                604  138 |   616  126
+KQ 64x16 m8                744  137 |   755  126
+VQ 64x16 m8                744  137 |   755  126
+KQ 64x9 m8                 478  137 |   490  125
+VQ 64x9 m8                 524   88 |   524   88
+KQ 64x10 m8                528  137 |   540  125
+VQ 64x10 m8                526  137 |   538  125
+KQ 64x12 m8                604  137 |   616  125
+VQ 64x12 m8                603  137 |   615  125
+KQ 64x12 m4 x1             603  138 |   615  126
+KQ 64x12 m4 x2             603  138 |   615  126
+KQ 64x12 m4 x4             603  138 |   615  126
+KQ 64x12 m4 x8             603  138 |   615  126
+KQ 64x12 m4 x15            603  138 |   615  126
+KQ 64x12 m4 x16            603  138 |   615  126
+KQ 64x12 m4 x24            603  138 |   615  126
+KQ 96x12 m4               1001  138 |  1013  126
+KQ 96x12 m4 x8            1001  138 |  1013  126
+KQ 96x12 m4 x16           1001  138 |  1013  126
+KQ 96x12 m4 x24           1001  138 |  1013  126

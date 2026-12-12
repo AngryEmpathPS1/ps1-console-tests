@@ -572,3 +572,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-11-mdec-shape24](2026-12-11-mdec-shape24/) | 6 | 0 |
 | [2026-12-11-mdec-slice24](2026-12-11-mdec-slice24/) | 6 | 0 |
 | [2026-12-11-mdec-tailx](2026-12-11-mdec-tailx/) | 6 | 0 |
+| [2026-12-12-join6-r1](2026-12-12-join6-r1/) | 5 | 0 |
+| [2026-12-12-join6-r2](2026-12-12-join6-r2/) | 5 | 0 |
+| [2026-12-12-join7-r1](2026-12-12-join7-r1/) | 5 | 0 |
+| [2026-12-12-join7-r2](2026-12-12-join7-r2/) | 5 | 0 |
+| [2026-12-12-mdec-tailk3m](2026-12-12-mdec-tailk3m/) | 6 | 0 |
+| [2026-12-12-mdec-y12ac](2026-12-12-mdec-y12ac/) | 5 | 0 |
+| [2026-12-12-mdec-y12ac2](2026-12-12-mdec-y12ac2/) | 5 | 0 |
+| [2026-12-12-mdec-y12gap](2026-12-12-mdec-y12gap/) | 5 | 0 |

@@ -1,0 +1,18 @@
+PREDICTED: src v0.377.453, the old _mkrelease at RS 1.5 and the fixed _mkrelease (a held word takes the slot a pull frees) all print the same, 2026-12-12: K 3 hangs only with its command before DMA1's arming (D -1: 8401ffff, the command lost to the leftover Y1 words); every D >= 0 row finishes, at a gap of ~120+ cycles (DMA1's pull of the 45 leftover words comes first). K 0 finishes everywhere. The old _mkrelease at RS 1.6 lost mdec-tail's K 3 at a ~51-cycle gap: a console finishing D 0 here has at least that room.
+
+  K 3 D  -1: gap    0 cycles; second picture done 0 hung 4  status 8401ffff
+  K 3 D   0: gap  122 cycles; second picture done 4 hung 0  status 00000000
+  K 3 D   1: gap  153 cycles; second picture done 4 hung 0  status 00000000
+  K 3 D   2: gap  179 cycles; second picture done 4 hung 0  status 00000000
+  K 3 D   4: gap  226 cycles; second picture done 4 hung 0  status 00000000
+  K 3 D   8: gap  335 cycles; second picture done 4 hung 0  status 00000000
+  K 3 D  16: gap  549 cycles; second picture done 4 hung 0  status 00000000
+  K 3 D  32: gap  964 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D  -1: gap    0 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D   0: gap   47 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D   1: gap   77 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D   2: gap  103 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D   4: gap  155 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D   8: gap  260 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D  16: gap  472 cycles; second picture done 4 hung 0  status 00000000
+  K 0 D  32: gap  889 cycles; second picture done 4 hung 0  status 00000000
