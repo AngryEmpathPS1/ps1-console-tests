@@ -1,0 +1,77 @@
+gpu-spr28-1 forecast (GPU timing 2, 2026-12-12), frozen before any console run.
+
+F0 = v0.377.455 (scratch/_cores/b28t: 455 with a GPUSTAT-read log only; its gpu-replay vp rows are 455's), tools/hwrunner.js --emu
+as the SCPH-7001, --lock=0 --raw. A no-reload sprite holds bit 28 to its COMMAND word's take + 12 (GPU_CMD28_HOLD): its prev rows
+fall one for one with every nop before the last word (9 at 0/0/0, 0 by 4/4/4). A reload holds to the CLUT word's take + the reload
+(CLUT_HOLD): its cold rows fall only with the gap before the fourth word.
+L  = the hold follows the LAST word (the replay traced: the consoles read the last store + 14 whether the words came 3 or 15 cycles
+apart): every prev row of a kind reads its 0/0/0 value (9), the cold rows as F0.
+The old GPU (SCPH-1001) read 5 / 20 / 263 in the replay where the new consoles read 5 / 22 / 274: its row is in the same test.
+
+row                         bit 26        bit 28
+4 prev 0/0/0                 180..180        9..9    
+4 prev 1/1/1                 180..180        6..6    
+4 prev 2/2/2                 180..180        3..3    
+4 prev 4/4/4                 180..180        0..0    
+4 prev 8/8/8                 180..180        0..0    
+4 prev 0/0/4                 180..180        5..5    
+4 prev 0/0/8                 180..180        1..1    
+4 prev 0/0/16                180..180        0..0    
+4 prev 0/4/0                 180..180        5..5    
+4 prev 0/8/0                 180..180        1..1    
+4 prev 4/0/0                 180..180        5..5    
+4 prev 8/0/0                 180..180        1..1    
+4 prev 16/0/0                180..180        1..1    
+4 cold 0/0/0                 335..335       32..32   
+4 cold 1/1/1                 332..332       29..29   
+4 cold 2/2/2                 330..330       27..27   
+4 cold 4/4/4                 328..328       25..25   
+4 cold 8/8/8                 324..324       21..21   
+4 cold 0/0/4                 331..331       28..28   
+4 cold 0/0/8                 327..327       24..24   
+4 cold 0/0/16                319..319       16..16   
+4 cold 0/4/0                 332..332       29..29   
+4 cold 0/8/0                 332..332       29..29   
+4 cold 4/0/0                 333..333       30..30   
+4 cold 8/0/0                 333..333       30..30   
+4 cold 16/0/0                333..333       30..30   
+8 prev 0/0/0                 180..180        9..9    
+8 prev 1/1/1                 180..180        6..6    
+8 prev 2/2/2                 180..180        3..3    
+8 prev 4/4/4                 180..180        0..0    
+8 prev 8/8/8                 180..180        0..0    
+8 prev 0/0/4                 180..180        5..5    
+8 prev 0/0/8                 180..180        1..1    
+8 prev 0/0/16                180..180        0..0    
+8 prev 0/4/0                 180..180        5..5    
+8 prev 0/8/0                 180..180        1..1    
+8 prev 4/0/0                 180..180        5..5    
+8 prev 8/0/0                 180..180        1..1    
+8 prev 16/0/0                180..180        1..1    
+8 cold 0/0/0                 755..772      279..279  
+8 cold 1/1/1                 752..771      276..276  
+8 cold 2/2/2                 750..767      274..274  
+8 cold 4/4/4                 748..763      272..272  
+8 cold 8/8/8                 744..763      268..268  
+8 cold 0/0/4                 751..768      275..275  
+8 cold 0/0/8                 747..763      271..271  
+8 cold 0/0/16                739..754      263..263  
+8 cold 0/4/0                 752..768      276..276  
+8 cold 0/8/0                 752..769      276..276  
+8 cold 4/0/0                 753..769      277..277  
+8 cold 8/0/0                 753..770      277..277  
+8 cold 16/0/0                753..771      277..277  
+15 prev 0/0/0                180..180        9..9    
+15 prev 1/1/1                180..180        6..6    
+15 prev 2/2/2                180..180        3..3    
+15 prev 4/4/4                180..180        0..0    
+15 prev 8/8/8                180..180        0..0    
+15 prev 0/0/4                180..180        5..5    
+15 prev 0/0/8                180..180        1..1    
+15 prev 0/0/16               180..180        0..0    
+15 prev 0/4/0                180..180        5..5    
+15 prev 0/8/0                180..180        1..1    
+15 prev 4/0/0                180..180        5..5    
+15 prev 8/0/0                180..180        1..1    
+15 prev 16/0/0               180..180        1..1    
+

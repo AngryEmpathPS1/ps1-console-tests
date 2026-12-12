@@ -1,0 +1,44 @@
+gpu-tex-join8 forecast (GPU timing 2, 2026-12-12), frozen before any console run. Bit 26 fastest D per quad and the
+time its join hides (hid = T1 + T2 - Q, the halves in the order the quad draws them; a held-back or moved quad without its
+own halves uses the plain row's). Candidates, run as the SCPH-7001 (the emulated PSone has the same new GPU; it stands for both):
+  F0 = v0.377.454 (no join cap: hides the lone set-up past the gap plus both halves' grow, 129-141).
+  F1 = v0.377.455 (land_quadcap2: at most 200 GPU clocks, 126 cycles, whatever the order).
+  R  = join7's reversed rows read as 128 + 16 / B (136 / 132 / 130 at B 2 / 4 / 8), flat in W and M; below it the sum.
+  Held back (g): F0 / F1 say D falls one for one with g until the first half (B rows) is drawn, then sits at VT2's lone time.
+  Moved (x): every candidate says flat.
+
+quad                      F0 Q  hid |  F1 Q  hid |  R hid
+VQ 32x9 m8                 392   53 |   392   53 |    53
+VQ 32x10 m8                393   79 |   393   79 |    79
+VQ 32x11 m8                393  100 |   393  100 |   100
+VQ 32x12 m8                394  118 |   394  118 |   118
+VQ 32x16 m8                456  129 |   459  126 |   130
+VQ 32x24 m8                602  128 |   605  125 |   129
+VQ 64x9 m8                 524   88 |   524   88 |    88
+VQ 64x10 m8                526  137 |   538  125 |   136
+VQ 64x11 m8                566  137 |   578  125 |   133
+VQ 64x12 m8                603  137 |   615  125 |   132
+VQ 64x16 m8                744  137 |   755  126 |   130
+VQ 64x24 m8               1019  134 |  1028  125 |   129
+VQ 96x9 m8                 765  130 |   777  118 |   118
+VQ 96x10 m8                835  135 |   847  123 |   136
+VQ 96x11 m8                898  130 |   910  118 |   118
+VQ 96x12 m8                998  131 |  1010  119 |   119
+VQ 96x16 m8               1253  134 |  1265  122 |   130
+VQ 96x24 m8               1758  133 |  1768  123 |   129
+VQ 16x10 m8                323   51 |   323   51 |    51
+VQ 16x16 m8                326  111 |   326  111 |   111
+VQ 64x4 m2                 318  138 |   330  126 |   136
+VQ 64x18 m16               800  134 |   809  125 |   136
+KQ 64x16 m8                744  137 |   755  126 |      
+VQ 64x16 m8 g15            671  210 |   678  203 |      
+VQ 64x16 m8 g63            619  262 |   633  248 |      
+VQ 64x16 m8 g129           557  324 |   563  318 |      
+VQ 64x16 m8 g255           431  450 |   440  441 |      
+VQ 64x16 m8 g513           404  477 |   404  477 |      
+VQ 64x10 m8 g63            405  258 |   417  246 |      
+VQ 64x10 m8 g513           404  259 |   404  259 |      
+VQ 64x16 m8 x8             744  137 |   755  126 |   130
+VQ 64x16 m8 x24            744  137 |   755  126 |   130
+VQ 64x16 m8 x4             744  137 |   755  126 |   130
+VQ 64x16 m8 x16            744  137 |   755  126 |   130
