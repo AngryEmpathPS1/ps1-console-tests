@@ -1,0 +1,34 @@
+gpu-tex-join5 forecast (GPU timing 2, 2026-12-11), frozen before any console run. Bit 26 fastest D per quad (KQ) and
+the time its join hides of the lone halves (T1 + T2 - Q, the halves as each core prints them). Candidates:
+  F0 = v0.377.447. F1 = the join hides at most 125 (join4's cap): Q = F0 + max(0, hidden - 125).
+  G  = the quad pays each half's GPU_TRI_GROW as two lone triangles do (experiments/gpureach/mkqj3.patch QJGR 1);
+  GT = G with the first half's hidden under the second set-up when that outlasts it (QJGR 1, QJGT 1).
+On join4 (7001): quads RMS F0 7.33, F1 3.27, G 4.41, GT 3.96; on join3: F0 6.44, G / GT 4.93.
+What decides: G / GT say the join's extra follows each half's width over its rows - the narrow kites (W 16-32 at M 4+,
+aspect <= 8) hide as F0, the wide ones less; F1 says every M >= 4 kite hides 125 whatever its width.
+
+quad               F0 Q  hid |  F1 Q |  G Q  hid | GT Q  hid
+KQ 16x4 m2          279   35 |   279 |   284   30 |  282   32
+KQ 24x4 m2          293   42 |   293 |   299   36 |  296   39
+KQ 32x4 m2          313   48 |   313 |   319   42 |  316   45
+KQ 48x4 m2          341   65 |   341 |   347   59 |  344   62
+KQ 64x4 m2          375   81 |   375 |   381   75 |  378   78
+KQ 96x4 m2          466  113 |   466 |   472  107 |  469  110
+KQ 16x8 m4          302   52 |   302 |   302   52 |  302   52
+KQ 24x8 m4          325   69 |   325 |   327   67 |  326   68
+KQ 32x8 m4          354   87 |   354 |   359   82 |  357   84
+KQ 48x8 m4          400  118 |   400 |   406  112 |  403  115
+KQ 64x8 m4          463  138 |   476 |   469  132 |  469  132
+KQ 96x8 m4          745  137 |   757 |   751  131 |  751  131
+KQ 16x16 m8         343   94 |   343 |   343   94 |  343   94
+KQ 24x16 m8         383  126 |   384 |   383  126 |  383  126
+KQ 32x16 m8         456  129 |   460 |   456  129 |  456  129
+KQ 48x16 m8         599  130 |   604 |   601  128 |  601  128
+KQ 64x16 m8         744  137 |   756 |   749  132 |  749  132
+KQ 96x16 m8        1249  138 |  1262 |  1255  132 | 1255  132
+KQ 16x32 m16        475  125 |   475 |   475  125 |  475  125
+KQ 24x32 m16        610  126 |   611 |   610  126 |  610  126
+KQ 32x32 m16        746  128 |   749 |   746  128 |  746  128
+KQ 48x32 m16       1019  129 |  1023 |  1019  129 | 1019  129
+KQ 64x32 m16       1293  131 |  1299 |  1293  131 | 1293  131
+KQ 96x32 m16       2268  133 |  2276 |  2270  131 | 2270  131

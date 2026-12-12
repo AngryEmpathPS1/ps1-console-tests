@@ -1,0 +1,21 @@
+
+mdec/mdec-slice24
+A 14-macroblock 24 bpp decode, DMA1 in two columns restarted G cycles after the first ends (or ONE start);
+from the command: A's end, B's start, B's end, busy's clear. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x8001329c, color=1)... ok
+mdec_idctTable(addr=0x8001331c)... ok
+FF ONE: A 43469 B 43469 end 43469 busy 43497
+FF G0: A 21965 B 22001 end 43469 busy 43493
+FF G1000: A 21965 B 22995 end 43469 busy 43493
+FF G5000: A 21965 B 26999 end 47039 busy 47063
+FF G12000: A 21965 B 33995 end 54025 busy 54049
+DC ONE: A 43479 B 43479 end 43479 busy 43507
+DC G0: A 21965 B 22001 end 43469 busy 43493
+DC G1000: A 21966 B 22992 end 43470 busy 43494
+DC G5000: A 21967 B 26997 end 47037 busy 47061
+DC G12000: A 21975 B 34001 end 54031 busy 54055
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-slice24: Done.

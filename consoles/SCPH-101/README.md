@@ -335,5 +335,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-09-dma-otc-rdblk2](2026-12-09-dma-otc-rdblk2/) | 6 | 0 |
 | [2026-12-10-dma-otc-qdicr](2026-12-10-dma-otc-qdicr/) | 6 | 0 |
 | [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
+| [2026-12-11-ioramq1](2026-12-11-ioramq1/) | 6 | 0 |
 | [2026-12-11-join4-r1](2026-12-11-join4-r1/) | 6 | 0 |
 | [2026-12-11-join4-r2](2026-12-11-join4-r2/) | 6 | 0 |
+| [2026-12-11-join5-r1](2026-12-11-join5-r1/) | 6 | 0 |
+| [2026-12-11-join5-r2](2026-12-11-join5-r2/) | 6 | 0 |

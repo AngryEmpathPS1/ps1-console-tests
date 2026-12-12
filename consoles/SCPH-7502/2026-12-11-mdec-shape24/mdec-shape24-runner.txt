@@ -1,0 +1,17 @@
+
+mdec/mdec-shape24
+24 bpp, DC-only blocks or FF9's own, 1 / 2 / 14 macroblocks, padded; one read of DMA1's MADR and the status after a delay:
+T:words:busy where words or busy changes, T from the command. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80013368, color=1)... ok
+mdec_idctTable(addr=0x800133e8)... ok
+DC n1: 66:0:1 1831:62:1 2170:34:1 2507:96:1 2860:158:1 3214:130:1 3527:130:0 3541:192:0
+DC n2: 76:0:1 1831:62:1 2170:34:1 2517:96:1 2860:158:1 3204:130:1 3531:192:1 4903:254:1 5252:226:1 5589:288:1 5927:350:1 6266:322:1 6604:322:0 6608:384:0
+DC n14: P43483 42913:2654:1 43140:2626:1 43472:2688:0
+FF n1: 66:0:1 1831:62:1 2176:34:1 2507:96:1 2860:158:1 3204:130:1 3527:130:0 3541:192:0
+FF n2: 66:0:1 1831:62:1 2170:34:1 2517:96:1 2860:158:1 3204:130:1 3531:192:1 4903:254:1 5252:226:1 5589:288:1 5927:350:1 6266:322:1 6604:322:0 6608:384:0
+FF n14: P43473 42904:2654:1 43130:2626:1 43472:2688:0
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-shape24: Done.

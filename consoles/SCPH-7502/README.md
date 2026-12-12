@@ -260,6 +260,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-mdec-rep](2026-12-10-mdec-rep/) | 6 | 0 |
 | [2026-12-10-mdec-rstcold](2026-12-10-mdec-rstcold/) | 6 | 0 |
 | [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
+| [2026-12-11-ioramq1](2026-12-11-ioramq1/) | 6 | 0 |
 | [2026-12-11-mdec-busy24](2026-12-11-mdec-busy24/) | 6 | 0 |
 | [2026-12-11-mdec-cddma](2026-12-11-mdec-cddma/) | 7 | 0 |
 | [2026-12-11-mdec-dma1late](2026-12-11-mdec-dma1late/) | 6 | 0 |
@@ -271,4 +272,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-11-mdec-first2](2026-12-11-mdec-first2/) | 6 | 0 |
 | [2026-12-11-mdec-padbs](2026-12-11-mdec-padbs/) | 6 | 0 |
 | [2026-12-11-mdec-place24](2026-12-11-mdec-place24/) | 6 | 0 |
+| [2026-12-11-mdec-shape24](2026-12-11-mdec-shape24/) | 6 | 0 |
+| [2026-12-11-mdec-slice24](2026-12-11-mdec-slice24/) | 6 | 0 |
 | [2026-12-11-mdec-tailx](2026-12-11-mdec-tailx/) | 6 | 0 |
