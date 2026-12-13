@@ -587,3 +587,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-12-mdec-y12ac2](2026-12-12-mdec-y12ac2/) | 5 | 0 |
 | [2026-12-12-mdec-y12gap](2026-12-12-mdec-y12gap/) | 5 | 0 |
 | [2026-12-12-spr28-1-r1](2026-12-12-spr28-1-r1/) | 5 | 0 |
+| [2026-12-13-coldio-gtw3](2026-12-13-coldio-gtw3/) | 7 | 0 |
