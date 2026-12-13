@@ -1,0 +1,33 @@
+
+gpu/gpu-poly-clear
+A lone polygon or line's last words stored back to back, D cycles, one GPUSTAT read: the first D with bit 26 set
+and with bit 28 set, fastest..slowest over eight start points in the blanking. No assertions.
+
+shape                  bit 26        bit 28
+Q4 drawn 64x16         1344..1385     765..801  
+Q4 drawn 128x16        4042..4084    2193..2209 
+Q4 drawn 192x16        6005..6042    3218..3257 
+Q4 clear 64x16         1252..1253     688..689  
+Q4 clear 128x16        3906..3946    2114..2132 
+Q4 clear 192x16        5768..5814    3089..3132 
+Q8 drawn 64x16         1344..1385     765..806  
+Q8 drawn 128x16        5740..5786    3036..3081 
+Q8 drawn 192x16        8538..8575    4552..4566 
+Q8 clear 64x16         1252..1253     688..689  
+Q8 clear 128x16        5462..5501    2889..2918 
+Q8 clear 192x16        8112..8156    4324..4338 
+Q15 drawn 64x16        4678..4712    2490..2503 
+Q15 drawn 128x16       9141..9179    4840..4878 
+Q15 clear 64x16        4396..4422    2348..2378 
+Q15 clear 128x16       8587..8614    4552..4577 
+T4 drawn 128x32        3425..3470     123..123  
+T4 clear 128x32        3229..3287     123..123  
+T8 drawn 128x32        4293..4302     123..123  
+T8 clear 128x32        4020..4058     123..123  
+S15 drawn 64x16        3902..3945       8..8    
+S15 drawn 256x16      15638..15679      8..8    
+S15 clear 64x16        3642..3676       8..8    
+S15 clear 256x16      14568..14609      8..8    
+Q4 clear semi 128x16   3900..3942    2118..2129 
+
+gpu/gpu-poly-clear: Done.

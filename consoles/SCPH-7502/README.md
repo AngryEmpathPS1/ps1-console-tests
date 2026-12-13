@@ -279,3 +279,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-12-mdec-y12ac](2026-12-12-mdec-y12ac/) | 5 | 0 |
 | [2026-12-12-mdec-y12ac2](2026-12-12-mdec-y12ac2/) | 5 | 0 |
 | [2026-12-12-mdec-y12gap](2026-12-12-mdec-y12gap/) | 5 | 0 |
+| [2026-12-13-coldio-gtw4](2026-12-13-coldio-gtw4/) | 7 | 0 |
