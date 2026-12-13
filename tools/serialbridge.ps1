@@ -61,8 +61,15 @@
   mode without a restart - their loops' command lines never change (tools/bridges.ps1); -Admit log / off overrides the file (tests).
   tools/bridgeclients.js reads the files (the day's would-refuse list by tool). -LinesDir moves the lines folder (tests:
   experiments/bridgeadmittest.js).
+
+  ENFORCE (2026-12-13, main's go): with -Admit enforce, or grants/MODE "enforce", a connection that log mode calls "would-refuse"
+  is refused - one line to the client naming the allow list (the rate word: a 0 byte), then closed, the client being served left
+  alone - and logged as "refused". console-queue/grants/ALLOW lists scripts that may always connect, one path a line ('#'
+  comments), matched in the command line of the client or a parent ("allow"): the rack page's tools/db25map.js and dbsend.js.
+  It fails OPEN: a look-up that errors, or a process whose command line cannot be read, is served - a bridge fault must never
+  lock every session out of the consoles. grants/OPEN lets everyone in; deleting MODE turns it all off, no restart.
 #>
-param([string]$Com = 'COM3', [int]$Baud = 115200, [int]$Port = 3335, [switch]$FanOut, [ValidateSet('auto', 'off', 'log')][string]$Admit = 'auto', [string]$LinesDir = '')
+param([string]$Com = 'COM3', [int]$Baud = 115200, [int]$Port = 3335, [switch]$FanOut, [ValidateSet('auto', 'off', 'log', 'enforce')][string]$Admit = 'auto', [string]$LinesDir = '')
 
 $src = @"
 using System;
@@ -136,12 +143,31 @@ public static class Who {   // WHO CONNECTED (header)
   }
   public static string mode = "off", dir = null, qdir = null; static readonly object fileGate = new object();
   /* one connection, looked up and written (log mode: served whatever it says) */
-  public static void Seen(TcpClient c, int port, string ch) {
-    if (dir == null) return;
+  static bool Allowed(System.Collections.Generic.List<string[]> chain) {
+    string[] lines; try { lines = File.ReadAllLines(Path.Combine(Path.Combine(qdir, "grants"), "ALLOW")); } catch { return false; }
+    foreach (var l in lines) {
+      var e = l.Trim().Replace('\\', '/').ToLowerInvariant();
+      if (e.Length == 0 || e[0] == '#') continue;
+      foreach (var p in chain) if (p[2] != null && p[2].Replace('\\', '/').ToLowerInvariant().Contains(e)) return true;
+    }
+    return false;
+  }
+  /* the one line a refused client gets; what it sent is drained (a few reads at most) so the close does not reset the line away */
+  public static void Refuse(TcpClient c) {
+    try {
+      var s = c.GetStream(); var b = System.Text.Encoding.ASCII.GetBytes("serialbridge: REFUSED - no queue job, hold or allow-list entry for this process (console-queue/grants/ALLOW)\r\n");
+      s.Write(b, 0, b.Length); c.Client.Shutdown(System.Net.Sockets.SocketShutdown.Send);
+      s.ReadTimeout = 300; var d = new byte[4096]; for (int i = 0; i < 8 && s.Read(d, 0, d.Length) > 0; i++) { }
+    } catch { }
+    try { c.Close(); } catch { }
+  }
+  public static bool Seen(TcpClient c, int port, string ch) {   // false: refuse it (enforce)
+    if (dir == null) return true;
+    bool serve = true;
     var sw = System.Diagnostics.Stopwatch.StartNew(); string line;
     string m = mode;
     if (m == "auto") { try { m = File.ReadAllText(Path.Combine(Path.Combine(qdir, "grants"), "MODE")).Trim(); } catch { m = "off"; } }   // THE MODE (header)
-    if (m != "log") return;
+    if (m != "log" && m != "enforce") return true;
     try {
       int cport = ((IPEndPoint)c.Client.RemoteEndPoint).Port, pid = PidOf(cport, ((IPEndPoint)c.Client.LocalEndPoint).Port);
       var chain = pid > 0 ? Chain(pid) : new System.Collections.Generic.List<string[]>();
@@ -150,12 +176,15 @@ public static class Who {   // WHO CONNECTED (header)
       string hf = Path.Combine(qdir, "HOLD-" + port);
       if (verdict != "queue" && File.Exists(hf)) { verdict = "hold"; try { hold = File.ReadAllText(hf); if (hold.Length > 300) hold = hold.Substring(0, 300); } catch { } }
       if (verdict == "would-refuse" && File.Exists(Path.Combine(Path.Combine(qdir, "grants"), "OPEN"))) verdict = "open";
+      if (verdict == "would-refuse" && Allowed(chain)) verdict = "allow";
+      if (verdict == "would-refuse" && m == "enforce" && chain.Count > 0 && chain[0][2] != null) { verdict = "refused"; serve = false; }
       var cs = new System.Text.StringBuilder("[");
       for (int i = 0; i < chain.Count; i++) cs.Append(i > 0 ? ", " : "").Append("{\"pid\": " + chain[i][0] + ", \"exe\": " + Esc(chain[i][1]) + ", \"cmd\": " + Esc(chain[i][2]) + "}");
       line = "{\"t\": \"" + DateTime.UtcNow.ToString("o") + "\", \"port\": " + port + ", \"ch\": \"" + ch + "\", \"pid\": " + pid + ", \"verdict\": \"" + verdict + "\""
         + (hold != null ? ", \"hold\": " + Esc(hold) : "") + ", \"chain\": " + cs.Append("]") + ", \"ms\": " + sw.Elapsed.TotalMilliseconds.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + "}\n";
     } catch (Exception e) { line = "{\"t\": \"" + DateTime.UtcNow.ToString("o") + "\", \"port\": " + port + ", \"ch\": \"" + ch + "\", \"error\": " + Esc(e.Message) + "}\n"; }
     lock (fileGate) { try { File.AppendAllText(Path.Combine(dir, port + "-clients.jsonl"), line); } catch { } }
+    return serve;
   }
 }
 
@@ -322,8 +351,9 @@ public static class PsxSerialBridge {
       var trater = new Thread(() => {
         while (true) {
           using (var c = trates.AcceptTcpClient()) {
-            Who.Seen(c, port, "rate");
+            bool let_ = Who.Seen(c, port, "rate");
             var ns = c.GetStream(); var b = new byte[16]; int n = ns.Read(b, 0, b.Length);
+            if (!let_) { try { ns.WriteByte(0); } catch { } continue; }
             try { RateWord(int.Parse(System.Text.Encoding.ASCII.GetString(b, 0, n))); ns.WriteByte(1); } catch { ns.WriteByte(0); }
           }
         }
@@ -345,10 +375,11 @@ public static class PsxSerialBridge {
       var rater = new Thread(() => {
         while (true) {
           using (var c = rates.AcceptTcpClient()) {
-            Who.Seen(c, port, "rate");
+            bool let_ = Who.Seen(c, port, "rate");
             var ns = c.GetStream();
             var b = new byte[16];
             int n = ns.Read(b, 0, b.Length);
+            if (!let_) { try { ns.WriteByte(0); } catch { } continue; }
             try {
               int r = int.Parse(System.Text.Encoding.ASCII.GetString(b, 0, n));
               if (r == 1263 || r == 1264) RateWord(r);   // STIM on BEFORE the Pico hears it (header)
@@ -379,7 +410,7 @@ public static class PsxSerialBridge {
       var st = new Thread(() => {
         while (true) {
           var c = sl.AcceptTcpClient(); c.NoDelay = true; var ns = c.GetStream();
-          Who.Seen(c, port, "stim");
+          if (!Who.Seen(c, port, "stim")) { Who.Refuse(c); continue; }
           lock (gate) { if (stimBacklog.Length > 0) { try { ns.Write(stimBacklog.GetBuffer(), 0, (int)stimBacklog.Length); } catch { } stimBacklog.SetLength(0); } stimClient = ns; }
           var sb = new byte[65536];
           try { int n; while ((n = ns.Read(sb, 0, sb.Length)) > 0) { if (!stimMode) continue; lock (devGate) { dev.Write(sb, 0, n); } Interlocked.Add(ref outBytes, n); Interlocked.Exchange(ref lastOutTicks, DateTime.UtcNow.Ticks); } } catch { }
@@ -424,7 +455,7 @@ public static class PsxSerialBridge {
       var fc = listener.AcceptTcpClient();
       fc.NoDelay = true;
       var fns = fc.GetStream();
-      Who.Seen(fc, port, "fan");
+      if (!Who.Seen(fc, port, "fan")) { Who.Refuse(fc); continue; }
       lock (gate) {
         if (clients.Count == 0 && backlog.Length > 0) { try { fns.Write(backlog.GetBuffer(), 0, (int)backlog.Length); } catch { } backlog.SetLength(0); }
         clients.Add(fns);
@@ -448,7 +479,7 @@ public static class PsxSerialBridge {
       var c = listener.AcceptTcpClient();
       c.NoDelay = true;
       var ns = c.GetStream();
-      Who.Seen(c, port, "data");
+      if (!Who.Seen(c, port, "data")) { Who.Refuse(c); continue; }
       lock (gate) {
         if (backlog.Length > 0) { try { ns.Write(backlog.GetBuffer(), 0, (int)backlog.Length); } catch { } backlog.SetLength(0); }
         client = ns;
