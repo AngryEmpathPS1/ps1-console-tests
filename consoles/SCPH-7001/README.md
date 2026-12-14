@@ -590,6 +590,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-13-coldio-csr1](2026-12-13-coldio-csr1/) | 6 | 0 |
 | [2026-12-13-coldio-csr2](2026-12-13-coldio-csr2/) | 6 | 0 |
 | [2026-12-13-coldio-csr3](2026-12-13-coldio-csr3/) | 6 | 0 |
+| [2026-12-13-coldio-csr4](2026-12-13-coldio-csr4/) | 6 | 0 |
+| [2026-12-13-coldio-csr5](2026-12-13-coldio-csr5/) | 6 | 0 |
+| [2026-12-13-coldio-csr6](2026-12-13-coldio-csr6/) | 6 | 0 |
+| [2026-12-13-coldio-csr7](2026-12-13-coldio-csr7/) | 6 | 0 |
 | [2026-12-13-coldio-gtw3](2026-12-13-coldio-gtw3/) | 7 | 0 |
 | [2026-12-13-coldio-gtw4](2026-12-13-coldio-gtw4/) | 7 | 0 |
 | [2026-12-13-coldio-gtw5](2026-12-13-coldio-gtw5/) | 6 | 0 |
