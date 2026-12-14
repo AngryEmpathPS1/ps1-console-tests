@@ -377,6 +377,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-12-mdec-y12ac2](2026-12-12-mdec-y12ac2/) | 5 | 0 |
 | [2026-12-12-mdec-y12gap](2026-12-12-mdec-y12gap/) | 5 | 0 |
 | [2026-12-12-spr28-1-r1](2026-12-12-spr28-1-r1/) | 5 | 0 |
+| [2026-12-13-mdec-cold1](2026-12-13-mdec-cold1/) | 5 | 0 |
+| [2026-12-13-mdec-cold2](2026-12-13-mdec-cold2/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad](2026-12-13-mdec-y12pad/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad2](2026-12-13-mdec-y12pad2/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad3](2026-12-13-mdec-y12pad3/) | 5 | 0 |

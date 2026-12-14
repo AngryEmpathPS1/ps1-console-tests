@@ -279,6 +279,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-12-mdec-y12ac](2026-12-12-mdec-y12ac/) | 5 | 0 |
 | [2026-12-12-mdec-y12ac2](2026-12-12-mdec-y12ac2/) | 5 | 0 |
 | [2026-12-12-mdec-y12gap](2026-12-12-mdec-y12gap/) | 5 | 0 |
+| [2026-12-13-coldio-csr1](2026-12-13-coldio-csr1/) | 6 | 0 |
+| [2026-12-13-coldio-csr2](2026-12-13-coldio-csr2/) | 6 | 0 |
+| [2026-12-13-coldio-csr3](2026-12-13-coldio-csr3/) | 6 | 0 |
 | [2026-12-13-coldio-gtw4](2026-12-13-coldio-gtw4/) | 7 | 0 |
 | [2026-12-13-coldio-gtw5](2026-12-13-coldio-gtw5/) | 6 | 0 |
 | [2026-12-13-coldio-gtw6](2026-12-13-coldio-gtw6/) | 7 | 0 |
+| [2026-12-13-coldio-gtw7](2026-12-13-coldio-gtw7/) | 7 | 0 |
