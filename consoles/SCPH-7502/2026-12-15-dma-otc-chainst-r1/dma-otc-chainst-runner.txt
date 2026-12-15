@@ -1,0 +1,47 @@
+
+dma/dma-otc-chainst
+Warm: lhu Timer 2, L DMA6 starts of 24 words (forms full / bc / mc / c), a read R (CHCR6 or Timer 2), lhu Timer 2. Two measured
+passes a row. t: to the read (R = T2) or to the Timer 2 read after it; idle: to CHCR6 idle. No assertions.
+
+F full L 1 R chcr6: t 45 45 idle 126 88
+F full L 1 R t2: t 13 13 idle 136 88
+F full L 2 R chcr6: t 80 80 idle 161 123
+F full L 2 R t2: t 46 46 idle 160 122
+F full L 3 R chcr6: t 120 115 idle 201 158
+F full L 3 R t2: t 46 46 idle 197 161
+F full L 4 R chcr6: t 150 160 idle 233 203
+F full L 4 R t2: t 81 81 idle 242 194
+F full L 5 R chcr6: t 185 195 idle 268 238
+F full L 5 R t2: t 116 116 idle 267 239
+F bc L 1 R chcr6: t 43 53 idle 126 96
+F bc L 1 R t2: t 11 11 idle 124 86
+F bc L 2 R chcr6: t 77 87 idle 160 130
+F bc L 2 R t2: t 43 43 idle 162 129
+F bc L 3 R chcr6: t 82 92 idle 163 135
+F bc L 3 R t2: t 43 43 idle 196 154
+F bc L 4 R chcr6: t 113 113 idle 194 165
+F bc L 4 R t2: t 88 78 idle 206 158
+F bc L 5 R chcr6: t 148 147 idle 229 190
+F bc L 5 R t2: t 78 88 idle 202 169
+F mc L 1 R chcr6: t 53 46 idle 134 89
+F mc L 1 R t2: t 11 11 idle 124 86
+F mc L 2 R chcr6: t 77 77 idle 167 120
+F mc L 2 R t2: t 43 43 idle 157 119
+F mc L 3 R chcr6: t 82 82 idle 163 125
+F mc L 3 R t2: t 43 43 idle 192 160
+F mc L 4 R chcr6: t 123 113 idle 204 156
+F mc L 4 R t2: t 78 78 idle 196 168
+F mc L 5 R chcr6: t 147 157 idle 228 200
+F mc L 5 R t2: t 88 78 idle 207 159
+F c L 1 R chcr6: t 40 40 idle 121 83
+F c L 1 R t2: t 8 8 idle 131 83
+F c L 2 R chcr6: t 44 44 idle 125 87
+F c L 2 R t2: t 40 40 idle 125 87
+F c L 3 R chcr6: t 74 74 idle 155 117
+F c L 3 R t2: t 40 40 idle 156 126
+F c L 4 R chcr6: t 75 85 idle 156 128
+F c L 4 R t2: t 40 40 idle 155 117
+F c L 5 R chcr6: t 79 79 idle 160 122
+F c L 5 R t2: t 40 40 idle 189 151
+
+dma/dma-otc-chainst: Done.
