@@ -298,4 +298,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-14-coldio-dp9-7502-r1](2026-12-14-coldio-dp9-7502-r1/) | 6 | 0 |
 | [2026-12-14-coldio-dp9-7502-r2](2026-12-14-coldio-dp9-7502-r2/) | 6 | 0 |
 | [2026-12-14-coldio-dp9-7502-r3](2026-12-14-coldio-dp9-7502-r3/) | 6 | 0 |
+| [2026-12-15-dma-otc-chainrd-r1](2026-12-15-dma-otc-chainrd-r1/) | 6 | 0 |
+| [2026-12-15-dma-otc-chainrd-r2](2026-12-15-dma-otc-chainrd-r2/) | 6 | 0 |
+| [2026-12-15-dma-otc-chainrd-r3](2026-12-15-dma-otc-chainrd-r3/) | 6 | 0 |
 | [2026-12-15-dma-otc-coldskip](2026-12-15-dma-otc-coldskip/) | 6 | 0 |
