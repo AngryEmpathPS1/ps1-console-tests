@@ -595,6 +595,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-13-coldio-csr6](2026-12-13-coldio-csr6/) | 6 | 0 |
 | [2026-12-13-coldio-csr7](2026-12-13-coldio-csr7/) | 6 | 0 |
 | [2026-12-13-coldio-csr8](2026-12-13-coldio-csr8/) | 6 | 0 |
+| [2026-12-13-coldio-csr9](2026-12-13-coldio-csr9/) | 6 | 0 |
 | [2026-12-13-coldio-gtw3](2026-12-13-coldio-gtw3/) | 7 | 0 |
 | [2026-12-13-coldio-gtw4](2026-12-13-coldio-gtw4/) | 7 | 0 |
 | [2026-12-13-coldio-gtw5](2026-12-13-coldio-gtw5/) | 6 | 0 |
@@ -605,3 +606,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-13-mdec-y12pad](2026-12-13-mdec-y12pad/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad2](2026-12-13-mdec-y12pad2/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad3](2026-12-13-mdec-y12pad3/) | 5 | 0 |
+| [2026-12-14-coldio-dp10-r1](2026-12-14-coldio-dp10-r1/) | 6 | 0 |
+| [2026-12-14-coldio-dp10-r2](2026-12-14-coldio-dp10-r2/) | 6 | 0 |
+| [2026-12-14-coldio-dp10-r3](2026-12-14-coldio-dp10-r3/) | 6 | 0 |

@@ -1,0 +1,44 @@
+
+cdrom/cd-dma3dpcr10
+DPCR's channel 3 off g nops after a DMA3's CHCR store, x of the nops Timer 1 stores (DPCR's issue kept, its landing later). qGxX.
+Needs a data disc. No assertions - compare against your emulator.
+
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020943 COM_DELAY 0000132c SPU_DELAY 200931e1, DPCR 08009899
+q0x0 C: e 83 f 3819/300 moved 0 bcr 00000020 madr 0155a8 chcr 11000000 | on: h 6551 moved 32 bcr 00000020 madr 0155a8
+q0x0 W: e 38 f 3677/300 moved 0 bcr 00000020 madr 0155a8 chcr 11000000 | on: h 6317 moved 32 bcr 00000020 madr 0155a8
+q1x0 C: e 86 f 3819/300 moved 0 bcr 00000020 madr 0155a8 chcr 11000000 | on: h 6546 moved 32 bcr 00000020 madr 0155a8
+q1x0 W: e 78 f 3741/300 moved 0 bcr 00000020 madr 0155a8 chcr 11000000 | on: h 6438 moved 32 bcr 00000020 madr 0155a8
+q1x1 C: e 2263 f 2667/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3255 moved 32 bcr 00000020 madr 0155a8
+q1x1 W: e 2234 f 2574/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3078 moved 32 bcr 00000020 madr 0155a8
+q2x0 C: e 83 f 3821/300 moved 0 bcr 00000020 madr 0155a8 chcr 11000000 | on: h 6551 moved 32 bcr 00000020 madr 0155a8
+q2x0 W: e 57 f 3696/300 moved 0 bcr 00000020 madr 0155a8 chcr 11000000 | on: h 6339 moved 32 bcr 00000020 madr 0155a8
+q2x1 C: e 2255 f 2659/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3233 moved 32 bcr 00000020 madr 0155a8
+q2x1 W: e 2216 f 2563/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3050 moved 32 bcr 00000020 madr 0155a8
+q2x2 C: e 2264 f 2668/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3255 moved 32 bcr 00000020 madr 0155a8
+q2x2 W: e 2229 f 2566/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3050 moved 32 bcr 00000020 madr 0155a8
+q3x0 C: e 2269 f 2677/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3252 moved 32 bcr 00000020 madr 0155a8
+q3x0 W: e 2204 f 2538/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3024 moved 32 bcr 00000020 madr 0155a8
+q3x1 C: e 2275 f 2679/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3258 moved 32 bcr 00000020 madr 0155a8
+q3x1 W: e 2216 f 2553/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3037 moved 32 bcr 00000020 madr 0155a8
+q3x2 C: e 2264 f 2668/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3243 moved 32 bcr 00000020 madr 0155a8
+q3x2 W: e 2215 f 2549/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3033 moved 32 bcr 00000020 madr 0155a8
+q3x3 C: e 2272 f 2685/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3261 moved 32 bcr 00000020 madr 0155a8
+q3x3 W: e 2212 f 2546/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3036 moved 32 bcr 00000020 madr 0155a8
+q4x0 C: e 2270 f 2674/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3255 moved 32 bcr 00000020 madr 0155a8
+q4x0 W: e 2208 f 2547/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3031 moved 32 bcr 00000020 madr 0155a8
+q4x1 C: e 2271 f 2675/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3252 moved 32 bcr 00000020 madr 0155a8
+q4x1 W: e 2213 f 2547/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3031 moved 32 bcr 00000020 madr 0155a8
+q4x2 C: e 2264 f 2673/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3248 moved 32 bcr 00000020 madr 0155a8
+q4x2 W: e 2219 f 2558/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3042 moved 32 bcr 00000020 madr 0155a8
+q4x3 C: e 2273 f 2677/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3256 moved 32 bcr 00000020 madr 0155a8
+q4x3 W: e 2249 f 2599/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3100 moved 32 bcr 00000020 madr 0155a8
+q6x0 C: e 2263 f 2667/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3247 moved 32 bcr 00000020 madr 0155a8
+q6x0 W: e 2234 f 2574/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3078 moved 32 bcr 00000020 madr 0155a8
+q6x1 C: e 2273 f 2682/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3259 moved 32 bcr 00000020 madr 0155a8
+q6x1 W: e 2249 f 2612/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3096 moved 32 bcr 00000020 madr 0155a8
+q6x2 C: e 2263 f 2667/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3244 moved 32 bcr 00000020 madr 0155a8
+q6x2 W: e 2231 f 2565/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3051 moved 32 bcr 00000020 madr 0155a8
+q6x3 C: e 2264 f 2668/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3243 moved 32 bcr 00000020 madr 0155a8
+q6x3 W: e 2220 f 2554/0 moved 32 bcr 00000020 madr 0155a8 chcr 00000000 | on: h 3044 moved 32 bcr 00000020 madr 0155a8
+
+Done.

@@ -1,0 +1,92 @@
+
+cdrom/cd-dma3dpcr9
+DPCR's channel 3 off after a DMA3's CHCR store, an OTC of N words or none, then DPCR off g nops after the CHCR store, before the host's Timer 2 read; C cold, W warm.
+Needs a data disc. No assertions - compare against your emulator.
+
+Init INT3/INT2, Setmode INT3, CD_DELAY 00020943 COM_DELAY 0000132c SPU_DELAY 200931e1, DPCR 08009899
+n1g0 C: e 89 f 3825/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6561 moved 32 bcr 00000020 madr 014ba8
+n1g0 W: e 38 f 3677/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6311 moved 32 bcr 00000020 madr 014ba8
+n4g0 C: e 96 f 3827/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6565 moved 32 bcr 00000020 madr 014ba8
+n4g0 W: e 38 f 3677/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6319 moved 32 bcr 00000020 madr 014ba8
+n5g0 C: e 93 f 3833/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6578 moved 32 bcr 00000020 madr 014ba8
+n5g0 W: e 38 f 3677/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6311 moved 32 bcr 00000020 madr 014ba8
+n6g0 C: e 97 f 3828/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6578 moved 32 bcr 00000020 madr 014ba8
+n6g0 W: e 39 f 3678/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6311 moved 32 bcr 00000020 madr 014ba8
+n8g0 C: e 96 f 3830/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6560 moved 32 bcr 00000020 madr 014ba8
+n8g0 W: e 36 f 2548/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3050 moved 32 bcr 00000020 madr 014ba8
+n16g0 C: e 104 f 3835/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6578 moved 32 bcr 00000020 madr 014ba8
+n16g0 W: e 38 f 3678/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6311 moved 32 bcr 00000020 madr 014ba8
+q0 C: e 83 f 3814/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6549 moved 32 bcr 00000020 madr 014ba8
+q0 W: e 38 f 3677/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6311 moved 32 bcr 00000020 madr 014ba8
+n1g1 C: e 93 f 3824/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6565 moved 32 bcr 00000020 madr 014ba8
+n1g1 W: e 84 f 3735/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6423 moved 32 bcr 00000020 madr 014ba8
+n4g1 C: e 95 f 3826/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6562 moved 32 bcr 00000020 madr 014ba8
+n4g1 W: e 87 f 3738/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6409 moved 32 bcr 00000020 madr 014ba8
+n5g1 C: e 93 f 3830/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6572 moved 32 bcr 00000020 madr 014ba8
+n5g1 W: e 90 f 3741/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6426 moved 32 bcr 00000020 madr 014ba8
+n6g1 C: e 94 f 3833/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6578 moved 32 bcr 00000020 madr 014ba8
+n6g1 W: e 94 f 3745/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6427 moved 32 bcr 00000020 madr 014ba8
+n8g1 C: e 96 f 3830/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6578 moved 32 bcr 00000020 madr 014ba8
+n8g1 W: e 95 f 3746/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6417 moved 32 bcr 00000020 madr 014ba8
+n16g1 C: e 104 f 3840/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6598 moved 32 bcr 00000020 madr 014ba8
+n16g1 W: e 99 f 3750/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6424 moved 32 bcr 00000020 madr 014ba8
+q1 C: e 87 f 3818/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6565 moved 32 bcr 00000020 madr 014ba8
+q1 W: e 38 f 3677/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6319 moved 32 bcr 00000020 madr 014ba8
+n1g2 C: e 89 f 3820/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6574 moved 32 bcr 00000020 madr 014ba8
+n1g2 W: e 2238 f 2602/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3117 moved 32 bcr 00000020 madr 014ba8
+n4g2 C: e 94 f 3825/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6570 moved 32 bcr 00000020 madr 014ba8
+n4g2 W: e 2238 f 2602/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3117 moved 32 bcr 00000020 madr 014ba8
+n5g2 C: e 95 f 3826/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6570 moved 32 bcr 00000020 madr 014ba8
+n5g2 W: e 2238 f 2602/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3117 moved 32 bcr 00000020 madr 014ba8
+n6g2 C: e 96 f 3827/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6570 moved 32 bcr 00000020 madr 014ba8
+n6g2 W: e 2238 f 2602/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3117 moved 32 bcr 00000020 madr 014ba8
+n8g2 C: e 98 f 3829/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6570 moved 32 bcr 00000020 madr 014ba8
+n8g2 W: e 2258 f 2619/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3134 moved 32 bcr 00000020 madr 014ba8
+n16g2 C: e 104 f 3835/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6578 moved 32 bcr 00000020 madr 014ba8
+n16g2 W: e 2256 f 2617/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3129 moved 32 bcr 00000020 madr 014ba8
+q2 C: e 89 f 3820/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6566 moved 32 bcr 00000020 madr 014ba8
+q2 W: e 2217 f 2570/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3068 moved 32 bcr 00000020 madr 014ba8
+n1g3 C: e 2271 f 2695/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3266 moved 32 bcr 00000020 madr 014ba8
+n1g3 W: e 2212 f 2546/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3036 moved 32 bcr 00000020 madr 014ba8
+n4g3 C: e 2269 f 2693/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3267 moved 32 bcr 00000020 madr 014ba8
+n4g3 W: e 2214 f 2553/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3043 moved 32 bcr 00000020 madr 014ba8
+n5g3 C: e 2275 f 2701/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3272 moved 32 bcr 00000020 madr 014ba8
+n5g3 W: e 2216 f 2550/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3037 moved 32 bcr 00000020 madr 014ba8
+n6g3 C: e 2285 f 2711/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3283 moved 32 bcr 00000020 madr 014ba8
+n6g3 W: e 2220 f 2554/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3044 moved 32 bcr 00000020 madr 014ba8
+n8g3 C: e 2282 f 2710/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3283 moved 32 bcr 00000020 madr 014ba8
+n8g3 W: e 41 f 3700/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6382 moved 32 bcr 00000020 madr 014ba8
+n16g3 C: e 2292 f 2716/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3287 moved 32 bcr 00000020 madr 014ba8
+n16g3 W: e 38 f 3698/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6366 moved 32 bcr 00000020 madr 014ba8
+q3 C: e 2259 f 2683/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3254 moved 32 bcr 00000020 madr 014ba8
+q3 W: e 2216 f 2550/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3037 moved 32 bcr 00000020 madr 014ba8
+n1g4 C: e 2268 f 2697/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3270 moved 32 bcr 00000020 madr 014ba8
+n1g4 W: e 2235 f 2588/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3078 moved 32 bcr 00000020 madr 014ba8
+n4g4 C: e 2272 f 2700/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3268 moved 32 bcr 00000020 madr 014ba8
+n4g4 W: e 2239 f 2592/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3082 moved 32 bcr 00000020 madr 014ba8
+n5g4 C: e 2281 f 2705/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3277 moved 32 bcr 00000020 madr 014ba8
+n5g4 W: e 2245 f 2598/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3082 moved 32 bcr 00000020 madr 014ba8
+n6g4 C: e 2279 f 2703/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3271 moved 32 bcr 00000020 madr 014ba8
+n6g4 W: e 2238 f 2591/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3075 moved 32 bcr 00000020 madr 014ba8
+n8g4 C: e 2279 f 2703/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3271 moved 32 bcr 00000020 madr 014ba8
+n8g4 W: e 2238 f 2591/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3075 moved 32 bcr 00000020 madr 014ba8
+n16g4 C: e 2279 f 2703/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3271 moved 32 bcr 00000020 madr 014ba8
+n16g4 W: e 2243 f 2596/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3082 moved 32 bcr 00000020 madr 014ba8
+q4 C: e 2258 f 2682/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3253 moved 32 bcr 00000020 madr 014ba8
+q4 W: e 2217 f 2551/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3035 moved 32 bcr 00000020 madr 014ba8
+n1g6 C: e 2277 f 2711/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3281 moved 32 bcr 00000020 madr 014ba8
+n1g6 W: e 2204 f 2538/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3028 moved 32 bcr 00000020 madr 014ba8
+n4g6 C: e 2282 f 2710/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3283 moved 32 bcr 00000020 madr 014ba8
+n4g6 W: e 2213 f 2550/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3034 moved 32 bcr 00000020 madr 014ba8
+n5g6 C: e 2280 f 2704/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3275 moved 32 bcr 00000020 madr 014ba8
+n5g6 W: e 2212 f 2546/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3036 moved 32 bcr 00000020 madr 014ba8
+n6g6 C: e 2284 f 2708/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3279 moved 32 bcr 00000020 madr 014ba8
+n6g6 W: e 2212 f 2546/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3036 moved 32 bcr 00000020 madr 014ba8
+n8g6 C: e 2271 f 2698/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3269 moved 32 bcr 00000020 madr 014ba8
+n8g6 W: e 2208 f 2542/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3029 moved 32 bcr 00000020 madr 014ba8
+n16g6 C: e 2279 f 2708/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3281 moved 32 bcr 00000020 madr 014ba8
+n16g6 W: e 42 f 3701/300 moved 0 bcr 00000020 madr 014ba8 chcr 11000000 | on: h 6383 moved 32 bcr 00000020 madr 014ba8
+q6 C: e 2262 f 2686/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3260 moved 32 bcr 00000020 madr 014ba8
+q6 W: e 2214 f 2553/0 moved 32 bcr 00000020 madr 014ba8 chcr 00000000 | on: h 3043 moved 32 bcr 00000020 madr 014ba8
+
+Done.
