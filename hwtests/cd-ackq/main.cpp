@@ -21,6 +21,12 @@
  * at-once row from the INT3 to it; a value is followed by "e" when the interrupt was not INT2 and by "*" when the flag read anything
  * but 3 during the hold. Cycles at 33,868,800 a second (350 us = 11,854). No assertions - compare against your emulator.
  *
+ * MEASURED, SCPH-7001 x3 (2026-12-16; experiments/cd7/cd-ackq.tar.gz), against v0.377.476 at refresh phases 0 / 64 / 128 / 192
+ * (median, range, rows over nugget's 1,000 us): I500 + I300 console 20-23k [6.0-80.6k] 6 / 36, the drive program (SC430934) 46k
+ * [8.0-85.2k] 28 / 48, the planner 9-24k [8.2-27.8k] 0 / 48; G50 console 30k, program 39k, planner 41k; P20 console 35k, program
+ * 24k, planner 50k; I0 per round, the same to ~2% on the console's three runs, the program 0.25-1.6M longer in every round (1.12-4.02M
+ * against 0.68-3.10M) - an Init 30 ms after one whose INT2 was held. G0 / P0 agree on all three (~20.0k, ~8.0k).
+ *
  * THE RULE: run it here first: `node hwtests/run.js cd-ackq --disc --ntsc --frames=20000 --quiet=3000` (or `node tools/hwrunner.js cd-ackq --emu --disc`).
  */
 #include <common.h>
