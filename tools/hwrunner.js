@@ -265,6 +265,12 @@ function socketLink(spec) {
   });
 }
 
+/* The virtual console's CD object for the no-disc guard, or null where it has none to wrap: the Rust core's psx throws on psx.cdrom
+ * ("not carried by the Rust core"), which stopped every hwrunner run on it from 0d837b13c until this (gatechain's JS-Rust step printed nothing). */
+function cdromOf(vc) {
+  try { const cd = vc && vc.psx && vc.psx.cdrom; return cd && typeof cd.write8 === 'function' ? cd : null; } catch (e) { return null; }
+}
+
 function discFor() { return null; }
 
 function exeOf(name) {
@@ -437,7 +443,7 @@ async function discIn(vc, disc) {
   }
 }
 
-module.exports = { RunnerLink, startRunner, runTests, socketLink, discFor, discIn, exeOf, END_LINE, USES_SIO1, HOW, SPU_LOCKED };
+module.exports = { cdromOf, RunnerLink, startRunner, runTests, socketLink, discFor, discIn, exeOf, END_LINE, USES_SIO1, HOW, SPU_LOCKED };
 
 if (require.main === module) {
   (async () => {
@@ -463,8 +469,9 @@ if (require.main === module) {
      * drive holds none is counted, and the run ends with one WARNING line (stderr, so consolegrade's cached `err` and discriminate
      * carry it). Counts only; no run's cycles or output change. Wrapped on the instance like --memctrl, the JS core only. */
     const noDisc = { n: 0, cmds: new Map() };
-    if (vc && !vc.discLater && vc.psx.cdrom && typeof vc.psx.cdrom.write8 === 'function') {
-      const cd = vc.psx.cdrom, w8 = cd.write8.bind(cd), NEEDS_DISC = { 0x02: 'Setloc', 0x03: 'Play', 0x06: 'ReadN', 0x13: 'GetTN', 0x14: 'GetTD', 0x15: 'SeekL', 0x16: 'SeekP', 0x1B: 'ReadS', 0x1E: 'ReadTOC' };
+    const cdOf = cdromOf(vc);   // null on the Rust core (its psx proxy THROWS on a name it does not carry: psx.cdrom) - no guard there, the run goes on
+    if (vc && !vc.discLater && cdOf) {
+      const cd = cdOf, w8 = cd.write8.bind(cd), NEEDS_DISC = { 0x02: 'Setloc', 0x03: 'Play', 0x06: 'ReadN', 0x13: 'GetTN', 0x14: 'GetTD', 0x15: 'SeekL', 0x16: 'SeekP', 0x1B: 'ReadS', 0x1E: 'ReadTOC' };
       cd.write8 = (off, val) => {
         if ((off & 3) === 1 && cd.index === 0 && !cd.disc && NEEDS_DISC[val & 0xFF]) { noDisc.n++; noDisc.cmds.set(NEEDS_DISC[val & 0xFF], (noDisc.cmds.get(NEEDS_DISC[val & 0xFF]) || 0) + 1); }
         return w8(off, val);

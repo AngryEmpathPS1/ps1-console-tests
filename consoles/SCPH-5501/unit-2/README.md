@@ -851,3 +851,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-13-coldio-gtw5](2026-12-13-coldio-gtw5/) | 6 | 0 |
 | [2026-12-13-coldio-gtw6](2026-12-13-coldio-gtw6/) | 7 | 0 |
 | [2026-12-13-coldio-gtw7](2026-12-13-coldio-gtw7/) | 7 | 0 |
+| [2026-12-15-coldio-csr10](2026-12-15-coldio-csr10/) | 7 | 0 |
+| [2026-12-15-coldio-csr11](2026-12-15-coldio-csr11/) | 7 | 0 |
