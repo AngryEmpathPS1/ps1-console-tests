@@ -457,6 +457,37 @@ if (require.main === module) {
      * frames for the drive to spin up and settle, as a console's disc sits in for minutes before its first test.
      */
     if (vc && vc.discLater) await discIn(vc, vc.discLater);
+    /* THE NO-DISC GUARD (2026-12-15, CD session 1098f4173, main's ask): a test that reads the drive run with no disc in it fails every
+     * sector load (the drive answers error 80h) and prints only its empty-FIFO bus timing - six CD tests did, for weeks, with no
+     * word anywhere. Every CD command that needs a disc (Setloc, ReadN/ReadS, SeekL/SeekP, Play, GetTN/GetTD, ReadTOC - Setloc too: on the drive's own program a test that stops at a refused Setloc never reaches its ReadN, 2026-12-15) written while the
+     * drive holds none is counted, and the run ends with one WARNING line (stderr, so consolegrade's cached `err` and discriminate
+     * carry it). Counts only; no run's cycles or output change. Wrapped on the instance like --memctrl, the JS core only. */
+    const noDisc = { n: 0, cmds: new Map() };
+    if (vc && !vc.discLater && vc.psx.cdrom && typeof vc.psx.cdrom.write8 === 'function') {
+      const cd = vc.psx.cdrom, w8 = cd.write8.bind(cd), NEEDS_DISC = { 0x02: 'Setloc', 0x03: 'Play', 0x06: 'ReadN', 0x13: 'GetTN', 0x14: 'GetTD', 0x15: 'SeekL', 0x16: 'SeekP', 0x1B: 'ReadS', 0x1E: 'ReadTOC' };
+      cd.write8 = (off, val) => {
+        if ((off & 3) === 1 && cd.index === 0 && !cd.disc && NEEDS_DISC[val & 0xFF]) { noDisc.n++; noDisc.cmds.set(NEEDS_DISC[val & 0xFF], (noDisc.cmds.get(NEEDS_DISC[val & 0xFF]) || 0) + 1); }
+        return w8(off, val);
+      };
+    }
+    const noDiscWarn = () => { if (noDisc.n) console.error('hwrunner: WARNING: NO DISC: ' + noDisc.n + ' CD commands that need a disc (' + [...noDisc.cmds].map(([k, v]) => k + ' x' + v).join(', ') + ') ran with no disc in the drive - the drive answers them as a drive with none (the model: error 80h), so this run measures only the empty-FIFO timing. Pass --disc (a test\'s `node hwtests/run.js` recipe names it).'); };
+    /* --record-memctrl: the registers the runner FOUND at its entry, read from its RAM with the idle runner's 'M' (tools/memctrl.js readSnapshot) and
+     * written as the line --memctrl reads: memctrl.txt in --out (else on stderr). The address is kept in console-queue/memctrl-addr.json per runner
+     * build, so later runs read 36 bytes, not 64 KB. No test is touched; the read is before the first one, where a locked start does not see it. */
+    if (flag('record-memctrl')) {
+      const mc = require('./memctrl.js'), hf = path.join(REPO, 'console-queue', 'memctrl-addr.json');
+      const RUNNER_BUILD = (/PSXRUNNER[5-9] [^\n]*/.exec(fs.readFileSync(RUNNER_EXE, 'latin1')) || ['none'])[0];   // the build's own identity line
+      let hint = null; try { hint = JSON.parse(fs.readFileSync(hf, 'utf8'))[RUNNER_BUILD] || null; } catch (e) { /* none yet */ }
+      /* best effort: a record that cannot be read never fails the job (the link is drained with the identity exchange, as the start of a run does) */
+      let w = null;
+      try { w = await mc.readSnapshot(r, hint); } catch (e) { console.error('hwrunner: --record-memctrl: ' + e.message); try { await r.ident(); } catch (e2) { /* the job finds out */ } }
+      if (!w) console.error('hwrunner: --record-memctrl: no memory-control words found in the runner (a build this tool has not met?)');
+      else {
+        if (w.addr !== hint) { try { let j = {}; try { j = JSON.parse(fs.readFileSync(hf, 'utf8')); } catch (e) { /* new */ } j[RUNNER_BUILD] = w.addr; fs.writeFileSync(hf, JSON.stringify(j, null, 1)); } catch (e) { /* the hint is a speed-up only */ } }
+        const line = 'MEMCTRL ' + w.map((v) => v.toString(16).padStart(8, '0')).join(' ');
+        if (opt('out')) { fs.mkdirSync(opt('out'), { recursive: true }); fs.writeFileSync(path.join(opt('out'), 'memctrl.txt'), line + '\n'); } else console.error(line);
+      }
+    }
     const lockArg = argv.find((a) => a === '--lock' || a.startsWith('--lock='));
     const lock = lockArg ? { video: +opt('video', 24000), phase: lockArg === '--lock' ? 0 : +lockArg.slice(7), tol: +opt('tol', 0), spu: flag('spu'),
       ...(opt('phi') !== undefined ? { phi: +opt('phi') } : {}), ...(opt('phi-tol') !== undefined ? { phiTol: +opt('phi-tol') } : {}),
@@ -546,6 +577,7 @@ if (require.main === module) {
       res = [];
       for (const n of list) { const probe = await match.land(); for (const x of await runTests(r, [n], runOpts)) res.push({ ...x, match: { r: match.r, s: match.s, phi: match.phi, probe } }); }
     } else res = await runTests(r, list, runOpts);
+    noDiscWarn();
     if (flag('json')) { process.stdout.write(JSON.stringify(res) + '\n'); if (vc) vc.stop(); if (link.close) link.close(); process.exit(0); }
     for (const x of res) {
       if (!flag('raw')) console.log(`== ${x.name}: ${x.len} bytes, ${x.cycles} cycles, ${HOW[x.how] || 'how ' + x.how} (${x.secs.toFixed(1)} s)` +

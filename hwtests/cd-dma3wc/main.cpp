@@ -14,7 +14,7 @@
  * READ IT LIKE THIS. "<chcr> <CD_DELAY>: <COM0>:<end>/<left> ..." - cycles from before the CHCR store to Busy seen clear (Timer 2, sysclock),
  * BCR's words left when the CHCR store's routine returned. No assertions - compare against your emulator.
  *
- * THE RULE: run it here first: `node tools/hwrunner.js cd-dma3wc --emu --disc`.
+ * THE RULE: run it here first: `node hwtests/run.js cd-dma3wc --disc --ntsc --frames=20000 --quiet=3000` (or `node tools/hwrunner.js cd-dma3wc --emu --disc`).
  */
 #include <common.h>
 #include <psxapi.h>

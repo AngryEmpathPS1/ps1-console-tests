@@ -20,7 +20,7 @@
  * A read that beats the transfer reads a few cycles; one that waits reads the transfer's end (~800). No assertions - compare against
  * your emulator.
  *
- * THE RULE: run it here first: `node tools/hwrunner.js cd-dma3jump --emu --disc`.
+ * THE RULE: run it here first: `node hwtests/run.js cd-dma3jump --disc --ntsc --frames=20000 --quiet=3000` (or `node tools/hwrunner.js cd-dma3jump --emu --disc`).
  */
 #include <common.h>
 #include <psxapi.h>

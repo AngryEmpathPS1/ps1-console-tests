@@ -21,7 +21,7 @@
  * routine returned. C: "t <t> end <e>" - t from before the CHCR store to the next line's timer read. No assertions - compare against your
  * emulator.
  *
- * THE RULE: run it here first: `node tools/hwrunner.js cd-dma3com --emu --disc`.
+ * THE RULE: run it here first: `node hwtests/run.js cd-dma3com --disc --ntsc --frames=20000 --quiet=3000` (or `node tools/hwrunner.js cd-dma3com --emu --disc`).
  */
 #include <common.h>
 #include <psxapi.h>
