@@ -636,3 +636,6 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-16-dma-otc-coldskip4-r1](2026-12-16-dma-otc-coldskip4-r1/) | 7 | 0 |
 | [2026-12-16-dma-otc-coldskip4-r2](2026-12-16-dma-otc-coldskip4-r2/) | 7 | 0 |
 | [2026-12-16-dma-otc-coldskip4-r3](2026-12-16-dma-otc-coldskip4-r3/) | 7 | 0 |
+| [2026-12-16-dma-otc-coldskip5-r1](2026-12-16-dma-otc-coldskip5-r1/) | 7 | 0 |
+| [2026-12-16-dma-otc-coldskip5-r2](2026-12-16-dma-otc-coldskip5-r2/) | 7 | 0 |
+| [2026-12-16-dma-otc-coldskip5-r3](2026-12-16-dma-otc-coldskip5-r3/) | 7 | 0 |
