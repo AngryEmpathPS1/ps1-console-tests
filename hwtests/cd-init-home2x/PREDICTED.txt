@@ -1,0 +1,8 @@
+cd-init-home2x PREDICTED before any console run (the CD session, 2026-12-17). The model: v0.377.487 as the SCPH-7001 (SC430934), The
+X-Files, --settle=600 (log C:/psx-cd/ih2x-emu7001.txt). Init's INT3 61-106k cycles after its write; its INT2 14.8-19.9M after the INT3
+(440-590 ms), the same at every idle (100 ms to 4 s after the Pause's INT2) - it moves with the round (where the read stopped: 00:02:16
++ 8 x round), e.g. idle 100: r0 18.79M r1 19.43M r2 15.82M r3 16.48M r4 17.14M r5 17.83M r6 18.56M r7 14.84M. GetlocP after it: 01 00
+00 00 01 00 01 73 every time (absolute 00:01:73, home).
+THE QUESTION (gap 2cb36236): does the console's Init from a double-speed Pause near the start (a game's first Init after the BIOS)
+take this long, cycle with the start sector the same way, and stay flat with the idle - or does a long idle (the disc spun at 2X for
+seconds) or a short one change the spin-down to single speed inside Init?

@@ -334,5 +334,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-gteundef6](2026-12-17-gteundef6/) | 7 | 0 |
 | [2026-12-17-gteundef7](2026-12-17-gteundef7/) | 7 | 0 |
 | [2026-12-17-gteundef8](2026-12-17-gteundef8/) | 7 | 0 |
+| [2026-12-17-irgbgrid2-r1](2026-12-17-irgbgrid2-r1/) | 9 | 0 |
+| [2026-12-17-irgbgrid2-r2](2026-12-17-irgbgrid2-r2/) | 9 | 0 |
+| [2026-12-17-irgbgrid3-r1](2026-12-17-irgbgrid3-r1/) | 11 | 0 |
 | [2026-12-17-unststamp2-r1](2026-12-17-unststamp2-r1/) | 7 | 0 |
 | [2026-12-17-unststamp2-r2](2026-12-17-unststamp2-r2/) | 7 | 0 |

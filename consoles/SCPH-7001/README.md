@@ -655,6 +655,9 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-gteundef7](2026-12-17-gteundef7/) | 7 | 0 |
 | [2026-12-17-gteundef8](2026-12-17-gteundef8/) | 7 | 0 |
 | [2026-12-17-gteundef9](2026-12-17-gteundef9/) | 7 | 0 |
+| [2026-12-17-irgbgrid2-r1](2026-12-17-irgbgrid2-r1/) | 9 | 0 |
+| [2026-12-17-irgbgrid2-r2](2026-12-17-irgbgrid2-r2/) | 9 | 0 |
+| [2026-12-17-irgbgrid3-r1](2026-12-17-irgbgrid3-r1/) | 11 | 0 |
 | [2026-12-17-ptab-pad](2026-12-17-ptab-pad/) | 7 | 0 |
 | [2026-12-17-ptab-r1cold](2026-12-17-ptab-r1cold/) | 7 | 0 |
 | [2026-12-17-ptab-r2warm](2026-12-17-ptab-r2warm/) | 7 | 0 |
