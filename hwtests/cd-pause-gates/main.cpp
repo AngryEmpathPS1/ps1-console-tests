@@ -21,8 +21,9 @@
  * what ran before it in the queue (STATUS "cd-lateack's 22% is the held response's own draw"). No assertions. Prints "Done.".
  * About 45 s.
  *
- * Run here first: `node hwtests/run.js cd-pause-gates --disc=xfiles --frames=4000 --quiet=3500 --settle=600` (PSX_MODEL and
- * PSX_CD_FIRMWARE the console's).
+ * Run here first: `node hwtests/run.js cd-pause-gates --disc --frames=4000 --quiet=3500 --settle=600` (PSX_MODEL and
+ * PSX_CD_FIRMWARE the console's; the disc the console held - the SCPH-7501-u2 x3 of 2026-12-17 ran on Ridge Racer (USA), their
+ * folders' disc.json, so tools/consolegrade.js grades on it; --disc=ridgeracer here).
  */
 #define CDPAUSE_NO_MAIN
 #include "../cd-pause/main.cpp"

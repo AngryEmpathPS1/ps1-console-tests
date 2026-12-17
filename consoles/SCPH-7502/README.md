@@ -323,6 +323,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-16-dma-otc-coldskip5-r1](2026-12-16-dma-otc-coldskip5-r1/) | 7 | 0 |
 | [2026-12-16-dma-otc-coldskip5-r2](2026-12-16-dma-otc-coldskip5-r2/) | 7 | 0 |
 | [2026-12-16-dma-otc-coldskip5-r3](2026-12-16-dma-otc-coldskip5-r3/) | 7 | 0 |
+| [2026-12-17-gteundef11](2026-12-17-gteundef11/) | 7 | 0 |
+| [2026-12-17-gteundef12](2026-12-17-gteundef12/) | 7 | 0 |
 | [2026-12-17-gteundef2a](2026-12-17-gteundef2a/) | 7 | 0 |
 | [2026-12-17-gteundef2a-trunc](2026-12-17-gteundef2a-trunc/) | 7 | 0 |
 | [2026-12-17-gteundef2b](2026-12-17-gteundef2b/) | 7 | 0 |
@@ -332,3 +334,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-gteundef6](2026-12-17-gteundef6/) | 7 | 0 |
 | [2026-12-17-gteundef7](2026-12-17-gteundef7/) | 7 | 0 |
 | [2026-12-17-gteundef8](2026-12-17-gteundef8/) | 7 | 0 |
+| [2026-12-17-unststamp2-r1](2026-12-17-unststamp2-r1/) | 7 | 0 |
+| [2026-12-17-unststamp2-r2](2026-12-17-unststamp2-r2/) | 7 | 0 |
