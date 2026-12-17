@@ -161,9 +161,9 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-15-recttall](2026-11-15-recttall/) | 4 | 0 |
 | [2026-11-15-reduxspudbuf](2026-11-15-reduxspudbuf/) | 2 | 0 |
 | [2026-11-15-scex-discid](2026-11-15-scex-discid/) | 2 | 0 |
-| [2026-11-15-scexshort-doom-r1](2026-11-15-scexshort-doom-r1/) | 2 | 0 |
-| [2026-11-15-scexshort-doom-r2](2026-11-15-scexshort-doom-r2/) | 2 | 0 |
-| [2026-11-15-scexshort-doom-r3](2026-11-15-scexshort-doom-r3/) | 2 | 0 |
+| [2026-11-15-scexshort-doom-r1](2026-11-15-scexshort-doom-r1/) | 3 | 0 |
+| [2026-11-15-scexshort-doom-r2](2026-11-15-scexshort-doom-r2/) | 3 | 0 |
+| [2026-11-15-scexshort-doom-r3](2026-11-15-scexshort-doom-r3/) | 3 | 0 |
 | [2026-11-15-sprfirst](2026-11-15-sprfirst/) | 4 | 0 |
 | [2026-11-15-sprvb](2026-11-15-sprvb/) | 4 | 0 |
 | [2026-11-15-sprvb15](2026-11-15-sprvb15/) | 4 | 0 |

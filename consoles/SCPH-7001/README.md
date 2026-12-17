@@ -77,9 +77,9 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-16-otcioread](2026-11-16-otcioread/) | 2 | 0 |
 | [2026-11-16-quadgap](2026-11-16-quadgap/) | 2 | 0 |
 | [2026-11-16-scex-discid-b3](2026-11-16-scex-discid-b3/) | 2 | 0 |
-| [2026-11-16-scexshort-doom-b1](2026-11-16-scexshort-doom-b1/) | 2 | 0 |
-| [2026-11-16-scexshort-doom-b2](2026-11-16-scexshort-doom-b2/) | 2 | 0 |
-| [2026-11-16-scexshort-doom-b3](2026-11-16-scexshort-doom-b3/) | 2 | 0 |
+| [2026-11-16-scexshort-doom-b1](2026-11-16-scexshort-doom-b1/) | 3 | 0 |
+| [2026-11-16-scexshort-doom-b2](2026-11-16-scexshort-doom-b2/) | 3 | 0 |
+| [2026-11-16-scexshort-doom-b3](2026-11-16-scexshort-doom-b3/) | 3 | 0 |
 | [2026-11-16-semifill](2026-11-16-semifill/) | 2 | 0 |
 | [2026-11-16-semifill2](2026-11-16-semifill2/) | 2 | 0 |
 | [2026-11-16-spubootprobe](2026-11-16-spubootprobe/) | 5 | 0 |

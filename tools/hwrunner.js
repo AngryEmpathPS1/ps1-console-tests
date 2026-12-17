@@ -271,6 +271,13 @@ function cdromOf(vc) {
   try { const cd = vc && vc.psx && vc.psx.cdrom; return cd && typeof cd.write8 === 'function' ? cd : null; } catch (e) { return null; }
 }
 
+/* run.js's --disc=music, the same text (experiments/discnametest.js compares them): 14 silent CD-DA tracks, 76:00 in all
+ * (Metallica ReLoad's length). Missing here until 2026-12-16, so consensus.js opened a file called "music". */
+function musicDisc() {
+  const SECTORS = 76 * 60 * 75, N = 14, PER = Math.floor(SECTORS / N);
+  return { sectors: SECTORS, tracks: Array.from({ length: N }, (_, k) => ({ number: k + 1, audio: true, startLba: k * PER })), readSector() { return new Uint8Array(2352); } };
+}
+
 function discFor() { return null; }
 
 function exeOf(name) {

@@ -21,6 +21,8 @@
  * ReadN would be the console's extra track.
  * No unlock, so run it with no earlier test in the same power-on having sent 50h-56h. SAFE FOR THE DRIVE: reads end
  * before 00:05:00, about 50 s.
+ * THE RULE: run it here first: `node hwtests/run.js cd-scex-locr --disc=xfiles --frames=4000 --quiet=1000` (PSX_MODEL=SCPH-1001,
+ * PSX_CD_FIRMWARE its SC430916); the 1001s ran it on The X-Files D1.
  */
 #define main scex_main_unused
 #include "../cd-scex/main.cpp"
