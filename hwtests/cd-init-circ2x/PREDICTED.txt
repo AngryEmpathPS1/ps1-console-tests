@@ -1,0 +1,15 @@
+cd-init-circ2x PREDICTED before any console run (the CD session, 2026-12-17). The model: v0.377.488's src under the drive program,
+as the SCPH-7001 (SC430934, The X-Files) and the SCPH-9001 (SC430944, FF7 USA), --settle=600 (logs C:/psx-cd/ic2x/emu7001.txt,
+emu9001.txt; kept in experiments/cd7/ic2x.tar.gz with the console runs).
+
+The second Init's INT2 (from its INT3) falls in three groups on both models:
+  - FAST, 0.11-0.34M cycles, home 00:01:72: 7001 6 of 32 rows (waits 1000 and 2000), 9001 7 of 32 (waits 2000 and 4000).
+  - HOME, 14.7-18.6M, 00:01:72-73.
+  - UP THE SPIRAL, 12.4-13.1M, 00:02:35-38.
+The wait after Setmode 80h (600 / 1000 / 2000 / 4000 ms) does not decide the group in the model; polling does not either.
+Polls: the speed change runs the head up to ~00:02:51 in its first ~480 ms, then it jumps back and circles -9..-2 (00:01:66-73).
+
+THE QUESTION: cd-boot-steps' circling rows answer FAST on the SCPH-9001 (8 of 21) and never on the 7001 / 7501 / 1001 (0 of ~70).
+(A) the older drive's spindle is not yet at double speed when Init comes: then the 7001's FAST rows appear at the longer waits.
+(B) the older drive circles elsewhere at 2X (its 1X hold after Init is 00:01:67-00:02:00, the emulator's 00:01:65-73): the polls
+show it, and the wait changes nothing.
