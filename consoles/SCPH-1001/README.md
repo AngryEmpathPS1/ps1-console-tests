@@ -384,3 +384,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-13-mdec-y12pad3](2026-12-13-mdec-y12pad3/) | 5 | 0 |
 | [2026-12-13-polyclear-r2](2026-12-13-polyclear-r2/) | 6 | 0 |
 | [2026-12-13-polyclear-r3](2026-12-13-polyclear-r3/) | 6 | 0 |
+| [2026-12-17-card-busy-r1](2026-12-17-card-busy-r1/) | 4 | 0 |
+| [2026-12-17-card-busy-r2](2026-12-17-card-busy-r2/) | 4 | 0 |
