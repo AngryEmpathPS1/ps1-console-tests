@@ -1,0 +1,10 @@
+cd-pause-gates PREDICTED before any console run (the CD session, 2026-12-17). The model: src v0.377.48x as the SCPH-7501 (SC430940),
+The X-Files, --settle=600 (log C:/psx-cd/gates7501.txt). Times in tenths of a ms from the Pause's INT3 acknowledge, peeks ~1.5 ms apart:
+- S ($6B): 01 at 1, 0C at 8, 0D at 20-21, 01 at 39-41, then the hold's 0D at 63.6-64.0 and 01 at 104 (both S rows).
+- G ($41): 07 throughout - GFS (bit 0) never drops, not even through the hold's one-track jump at ~48 ms.
+- M ($42): bit 5 (moving) 34h at 48.4 ms, clear (14h) at 51.0; bit 3 (1Ch) at 63.6 with the 0Dh re-entry, 0Ch at 65.
+- C ($6C): 0Ch throughout.
+THE QUESTION: the SCPH-7501 console re-enters 0Dh after the hold's jump at ~70.8 ms in 8 of 12 cd-pause-peek rows (here ~64).
+Which gate holds it a 2X Q longer: G - GFS (bit 0) low past ~64 ms, i.e. the DSP's frame sync lost longer after the jump than its
+sync protection (13 + 3 frames) gives; M - bit 5 or 6 still set past ~64 ms (the program's own landing settle longer); C - $6C off
+0Ah / 0Ch (a spindle-state change, e.g. a relock); or none of the three (then the Q itself: its CRC or ADR at the console's Q 09).
