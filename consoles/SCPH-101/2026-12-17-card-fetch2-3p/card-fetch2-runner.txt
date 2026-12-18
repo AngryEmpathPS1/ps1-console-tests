@@ -1,0 +1,206 @@
+
+sio/card-fetch2
+A memory card's whole read, byte by byte (READ ONLY): cycles from each byte's write (Timer 2 at the system clock),
+an /ACK seen by its level (JOY_STAT bit 7) or by its latch alone (bit 9, "latch only": its pulse unknown).
+There are no assertions - compare against your emulator.
+
+port 1, frame 0: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1573..  1670 (8 of 8)  pulse  55.. 89
+  byte   2 -> 00h  /ACK +  1531..  1809 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   3 -> 5ah  /ACK +  1438..  1539 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   4 -> 5dh  /ACK +  1446..  1575 (8 of 8)  pulse  55.. 59  latch only 3
+  byte   5 -> 00h  /ACK +  1436..  1577 (8 of 8)  pulse  55.. 61  latch only 3
+  byte   6 -> 00h  /ACK +  1438..  1576 (8 of 8)  pulse  55.. 61  latch only 1
+  byte   7 -> 5ch  /ACK + 32340.. 32441 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   8 -> 5dh  /ACK +  1528..  1673 (8 of 8)  pulse  55.. 55
+  byte   9 -> 00h  /ACK +  1437..  1577 (8 of 8)  pulse  55.. 55  latch only 3
+  byte  10 -> 00h  /ACK +  1438..  1579 (8 of 8)  pulse  55.. 58  latch only 1
+  data 11-138  /ACK +  1378..  1715 mean 1491 (1024 acks, 0 silent, 268 latch only)  pulse  55.. 74
+  byte 139 -> 00h  /ACK +  1438..  1535 (8 of 8)  pulse  55.. 55  latch only 2
+  byte 140 -> 47h  no /ACK (8)
+port 1, frame 1: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1573..  1748 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   2 -> 00h  /ACK +  1530..  1804 (8 of 8)  pulse  55.. 60  latch only 2
+  byte   3 -> 5ah  /ACK +  1448..  1584 (8 of 8)  pulse  55.. 69  latch only 3
+  byte   4 -> 5dh  /ACK +  1390..  1624 (8 of 8)  pulse  55.. 65  latch only 1
+  byte   5 -> 00h  /ACK +  1438..  1626 (8 of 8)  pulse  55.. 55
+  byte   6 -> 00h  /ACK +  1448..  1581 (8 of 8)  pulse  55.. 55  latch only 2
+  byte   7 -> 5ch  /ACK + 32334.. 32516 (8 of 8)  pulse  55.. 55
+  byte   8 -> 5dh  /ACK +  1529..  1711 (8 of 8)  pulse  55.. 65  latch only 1
+  byte   9 -> 00h  /ACK +  1528..  1583 (8 of 8)  pulse  55.. 55  latch only 1
+  byte  10 -> 01h  /ACK +  1382..  1578 (8 of 8)  pulse  55.. 69
+  data 11-138  /ACK +  1378..  1718 mean 1493 (1024 acks, 0 silent, 239 latch only)  pulse  55.. 74
+  byte 139 -> 01h  /ACK +  1392..  1624 (8 of 8)  pulse  55.. 57  latch only 3
+  byte 140 -> 47h  no /ACK (8)
+port 1, frame 2: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1573..  1735 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   2 -> 00h  /ACK +  1578..  1711 (8 of 8)  pulse  55.. 55  latch only 2
+  byte   3 -> 5ah  /ACK +  1444..  1624 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   4 -> 5dh  /ACK +  1397..  1541 (8 of 8)  pulse  55.. 69  latch only 2
+  byte   5 -> 00h  /ACK +  1438..  1538 (8 of 8)  pulse  55.. 59  latch only 1
+  byte   6 -> 00h  /ACK +  1438..  1584 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   7 -> 5ch  /ACK + 32390.. 32474 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   8 -> 5dh  /ACK +  1618..  1676 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   9 -> 00h  /ACK +  1438..  1576 (8 of 8)  pulse  55.. 55
+  byte  10 -> 02h  /ACK +  1435..  1584 (8 of 8)  pulse  55.. 60  latch only 2
+  data 11-138  /ACK +  1378..  1714 mean 1495 (1024 acks, 0 silent, 249 latch only)  pulse  55.. 72
+  byte 139 -> 02h  /ACK +  1426..  1539 (8 of 8)  pulse  55.. 69  latch only 3
+  byte 140 -> 47h  no /ACK (8)
+port 1, frame 63: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1573..  1644 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   2 -> 00h  /ACK +  1571..  1673 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   3 -> 5ah  /ACK +  1438..  1544 (8 of 8)  pulse  55.. 69  latch only 3
+  byte   4 -> 5dh  /ACK +  1435..  1494 (8 of 8)  pulse  55.. 69  latch only 2
+  byte   5 -> 00h  /ACK +  1436..  1624 (8 of 8)  pulse  55.. 59  latch only 2
+  byte   6 -> 00h  /ACK +  1483..  1671 (8 of 8)  pulse  55.. 55
+  byte   7 -> 5ch  /ACK + 32384.. 32428 (8 of 8)  pulse  55.. 56  latch only 1
+  byte   8 -> 5dh  /ACK +  1525..  1717 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   9 -> 00h  /ACK +  1397..  1577 (8 of 8)  pulse  55.. 55  latch only 1
+  byte  10 -> 3fh  /ACK +  1435..  1582 (8 of 8)  pulse  55.. 58  latch only 1
+  data 11-138  /ACK +  1336..  1721 mean 1492 (1024 acks, 0 silent, 254 latch only)  pulse  55.. 74
+  byte 139 -> 3fh  /ACK +  1441..  1537 (8 of 8)  pulse  55.. 55  latch only 3
+  byte 140 -> 47h  no /ACK (8)
+port 1, frame 64: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1573..  1734 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   2 -> 00h  /ACK +  1530..  1725 (8 of 8)  pulse  55.. 60
+  byte   3 -> 5ah  /ACK +  1440..  1536 (8 of 8)  pulse  55.. 59  latch only 4
+  byte   4 -> 5dh  /ACK +  1435..  1528 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   5 -> 00h  /ACK +  1443..  1541 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   6 -> 00h  /ACK +  1488..  1624 (8 of 8)  pulse  55.. 60  latch only 1
+  byte   7 -> 5ch  /ACK + 32387.. 32477 (8 of 8)  pulse  55.. 56  latch only 2
+  byte   8 -> 5dh  /ACK +  1525..  1717 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   9 -> 00h  /ACK +  1392..  1573 (8 of 8)  pulse  55.. 58  latch only 1
+  byte  10 -> 40h  /ACK +  1435..  1583 (8 of 8)  pulse  55.. 55  latch only 2
+  data 11-138  /ACK +  1378..  1637 mean 1495 (1024 acks, 0 silent, 273 latch only)  pulse  55.. 73
+  byte 139 -> 40h  /ACK +  1486..  1587 (8 of 8)  pulse  55.. 57  latch only 4
+  byte 140 -> 47h  no /ACK (8)
+port 1, frame 512: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1581..  1663 (8 of 8)  pulse  55.. 55  latch only 3
+  byte   2 -> 00h  /ACK +  1577..  1712 (8 of 8)  pulse  55.. 55
+  byte   3 -> 5ah  /ACK +  1396..  1537 (8 of 8)  pulse  55.. 69  latch only 3
+  byte   4 -> 5dh  /ACK +  1397..  1487 (8 of 8)  pulse  55.. 69  latch only 2
+  byte   5 -> 00h  /ACK +  1438..  1625 (8 of 8)  pulse  55.. 61  latch only 2
+  byte   6 -> 02h  /ACK +  1487..  1624 (8 of 8)  pulse  55.. 60  latch only 1
+  byte   7 -> 5ch  /ACK + 32379.. 32482 (8 of 8)  pulse  55.. 56  latch only 1
+  byte   8 -> 5dh  /ACK +  1529..  1708 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   9 -> 02h  /ACK +  1480..  1578 (8 of 8)  pulse  55.. 58  latch only 1
+  byte  10 -> 00h  /ACK +  1435..  1586 (8 of 8)  pulse  55.. 56  latch only 2
+  data 11-138  /ACK +  1378..  1717 mean 1493 (1024 acks, 0 silent, 276 latch only)  pulse  55.. 73
+  byte 139 -> 02h  /ACK +  1439..  1537 (8 of 8)  pulse  55.. 55  latch only 2
+  byte 140 -> 47h  no /ACK (8)
+port 1, frame 1023: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1573..  1689 (8 of 8)  pulse  55.. 55
+  byte   2 -> 00h  /ACK +  1525..  1711 (8 of 8)  pulse  55.. 55  latch only 2
+  byte   3 -> 5ah  /ACK +  1393..  1543 (8 of 8)  pulse  55.. 69  latch only 3
+  byte   4 -> 5dh  /ACK +  1438..  1625 (8 of 8)  pulse  55.. 59  latch only 4
+  byte   5 -> 00h  /ACK +  1438..  1573 (8 of 8)  pulse  55.. 59  latch only 1
+  byte   6 -> 03h  /ACK +  1536..  1674 (8 of 8)  pulse  55.. 55  latch only 2
+  byte   7 -> 5ch  /ACK + 32388.. 32476 (8 of 8)  pulse  55.. 55  latch only 4
+  byte   8 -> 5dh  /ACK +  1525..  1713 (8 of 8)  pulse  55.. 55  latch only 1
+  byte   9 -> 03h  /ACK +  1438..  1541 (8 of 8)  pulse  55.. 55
+  byte  10 -> ffh  /ACK +  1438..  1576 (8 of 8)  pulse  55.. 58
+  data 11-138  /ACK +  1378..  1722 mean 1494 (1024 acks, 0 silent, 259 latch only)  pulse  55.. 73
+  byte 139 -> fch  /ACK +  1391..  1538 (8 of 8)  pulse  55.. 55  latch only 2
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 0: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1847..  1967 (8 of 8)  pulse  55..103
+  byte   2 -> 00h  /ACK +  1891..  1946 (8 of 8)  pulse  55..103
+  byte   3 -> 5ah  /ACK +  1843..  1898 (8 of 8)  pulse  55..103
+  byte   4 -> 5dh  /ACK +  1851..  1945 (8 of 8)  pulse  55..103
+  byte   5 -> 00h  /ACK +  1795..  1899 (8 of 8)  pulse  55..103
+  byte   6 -> 00h  /ACK +  1848..  1939 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1802..  1897 (8 of 8)  pulse  55..108
+  byte   8 -> 5dh  /ACK + 19914.. 20024 (8 of 8)  pulse  55..108
+  byte   9 -> 00h  /ACK +  1847..  1940 (8 of 8)  pulse  55..103
+  byte  10 -> 00h  /ACK +  1800..  1902 (8 of 8)  pulse  55..104
+  data 11-138  /ACK +  1435..  1584 mean 1500 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> 00h  /ACK +  1446..  1537 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 1: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1888..  1959 (8 of 8)  pulse  55.. 60
+  byte   2 -> 00h  /ACK +  1893..  1938 (8 of 8)  pulse  55..103
+  byte   3 -> 5ah  /ACK +  1843..  1895 (8 of 8)  pulse  55..108
+  byte   4 -> 5dh  /ACK +  1795..  1944 (8 of 8)  pulse  55..108
+  byte   5 -> 00h  /ACK +  1843..  1893 (8 of 8)  pulse  55..108
+  byte   6 -> 00h  /ACK +  1891..  1898 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1799..  1946 (8 of 8)  pulse  55..103
+  byte   8 -> 5dh  /ACK + 19959.. 20024 (8 of 8)  pulse  55..103
+  byte   9 -> 00h  /ACK +  1891..  1902 (8 of 8)  pulse  55..103
+  byte  10 -> 01h  /ACK +  1891..  1943 (8 of 8)  pulse  55..103
+  data 11-138  /ACK +  1438..  1586 mean 1502 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> 01h  /ACK +  1438..  1495 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 2: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1853..  1967 (8 of 8)  pulse  55..103
+  byte   2 -> 00h  /ACK +  1894..  1943 (8 of 8)  pulse  55.. 56
+  byte   3 -> 5ah  /ACK +  1843..  1895 (8 of 8)  pulse  55..108
+  byte   4 -> 5dh  /ACK +  1797..  1899 (8 of 8)  pulse  55..103
+  byte   5 -> 00h  /ACK +  1846..  1896 (8 of 8)  pulse  55..103
+  byte   6 -> 00h  /ACK +  1848..  1899 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1891..  1948 (8 of 8)  pulse  55.. 55
+  byte   8 -> 5dh  /ACK + 19961.. 20022 (8 of 8)  pulse  55..103
+  byte   9 -> 00h  /ACK +  1891..  1899 (8 of 8)  pulse  55..103
+  byte  10 -> 02h  /ACK +  1891..  1944 (8 of 8)  pulse  55..103
+  data 11-138  /ACK +  1438..  1579 mean 1501 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> 02h  /ACK +  1438..  1538 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 63: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1849..  1967 (8 of 8)  pulse  55..103
+  byte   2 -> 00h  /ACK +  1894..  1942 (8 of 8)  pulse  55..106
+  byte   3 -> 5ah  /ACK +  1846..  1896 (8 of 8)  pulse  55..103
+  byte   4 -> 5dh  /ACK +  1846..  1898 (8 of 8)  pulse  55..103
+  byte   5 -> 00h  /ACK +  1893..  1947 (8 of 8)  pulse  55.. 55
+  byte   6 -> 00h  /ACK +  1795..  1896 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1891..  1946 (8 of 8)  pulse  55..108
+  byte   8 -> 5dh  /ACK + 19956.. 20022 (8 of 8)  pulse  55..104
+  byte   9 -> 00h  /ACK +  1847..  1940 (8 of 8)  pulse  55..103
+  byte  10 -> 3fh  /ACK +  1850..  1939 (8 of 8)  pulse  55..103
+  data 11-138  /ACK +  1438..  1586 mean 1499 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> 3fh  /ACK +  1441..  1493 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 64: checksum ok 8 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1847..  1959 (8 of 8)  pulse  55..103
+  byte   2 -> 00h  /ACK +  1893..  1947 (8 of 8)  pulse  55..103
+  byte   3 -> 5ah  /ACK +  1843..  1853 (8 of 8)  pulse  55..108
+  byte   4 -> 5dh  /ACK +  1799..  1898 (8 of 8)  pulse  55..106
+  byte   5 -> 00h  /ACK +  1843..  1899 (8 of 8)  pulse  55..108
+  byte   6 -> 00h  /ACK +  1797..  1898 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1795..  1951 (8 of 8)  pulse  55..107
+  byte   8 -> 5dh  /ACK + 19871.. 20012 (8 of 8)  pulse  55..103
+  byte   9 -> 00h  /ACK +  1802..  1898 (8 of 8)  pulse  55..103
+  byte  10 -> 40h  /ACK +  1799..  1946 (8 of 8)  pulse  55..103
+  data 11-138  /ACK +  1438..  1580 mean 1502 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> 40h  /ACK +  1438..  1536 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 512: checksum ok 0 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1888..  1967 (8 of 8)  pulse  55.. 60
+  byte   2 -> 00h  /ACK +  1894..  1939 (8 of 8)  pulse  55..103
+  byte   3 -> 5ah  /ACK +  1801..  1895 (8 of 8)  pulse  55..108
+  byte   4 -> 5dh  /ACK +  1797..  1944 (8 of 8)  pulse  55..103
+  byte   5 -> 00h  /ACK +  1846..  1941 (8 of 8)  pulse  55..103
+  byte   6 -> 00h  /ACK +  1849..  1897 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1846..  1941 (8 of 8)  pulse  55..103
+  byte   8 -> 5dh  /ACK + 19961.. 20014 (8 of 8)  pulse  55..103
+  byte   9 -> 02h  /ACK +  1845..  1939 (8 of 8)  pulse  55..103
+  byte  10 -> 00h  /ACK +  1853..  1936 (8 of 8)  pulse  55..108
+  data 11-138  /ACK +  1435..  1540 mean 1501 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> 00h  /ACK +  1441..  1493 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+port 2, frame 1023: checksum ok 0 of 8; end bytes 47 47 47 47 47 47 47 47
+  byte   1 -> ffh  /ACK +  1849..  1959 (8 of 8)  pulse  55..103
+  byte   2 -> 00h  /ACK +  1891..  1943 (8 of 8)  pulse  55..103
+  byte   3 -> 5ah  /ACK +  1843..  1899 (8 of 8)  pulse  55..105
+  byte   4 -> 5dh  /ACK +  1852..  1898 (8 of 8)  pulse  55..106
+  byte   5 -> 00h  /ACK +  1795..  1941 (8 of 8)  pulse  55..113
+  byte   6 -> 00h  /ACK +  1795..  1895 (8 of 8)  pulse  55..103
+  byte   7 -> 5ch  /ACK +  1795..  1953 (8 of 8)  pulse  55..108
+  byte   8 -> 5dh  /ACK + 19914.. 20013 (8 of 8)  pulse  55..103
+  byte   9 -> 03h  /ACK +  1849..  1940 (8 of 8)  pulse  55..108
+  byte  10 -> ffh  /ACK +  1891..  1939 (8 of 8)  pulse  55.. 55
+  data 11-138  /ACK +  1438..  1586 mean 1500 (1024 acks, 0 silent, 0 latch only)  pulse  55..109
+  byte 139 -> ffh  /ACK +  1438..  1493 (8 of 8)  pulse  55..103
+  byte 140 -> 47h  no /ACK (8)
+
+resolution: one pass of the polling loop, at most 51 cycles
+
+sio/card-fetch2: Done.

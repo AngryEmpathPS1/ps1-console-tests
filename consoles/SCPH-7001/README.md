@@ -639,6 +639,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-16-dma-otc-coldskip5-r1](2026-12-16-dma-otc-coldskip5-r1/) | 7 | 0 |
 | [2026-12-16-dma-otc-coldskip5-r2](2026-12-16-dma-otc-coldskip5-r2/) | 7 | 0 |
 | [2026-12-16-dma-otc-coldskip5-r3](2026-12-16-dma-otc-coldskip5-r3/) | 7 | 0 |
+| [2026-12-17-bootsteps-r1](2026-12-17-bootsteps-r1/) | 7 | 0 |
+| [2026-12-17-card-getid-r1](2026-12-17-card-getid-r1/) | 7 | 0 |
 | [2026-12-17-gteundef10](2026-12-17-gteundef10/) | 7 | 0 |
 | [2026-12-17-gteundef11](2026-12-17-gteundef11/) | 7 | 0 |
 | [2026-12-17-gteundef12-r1](2026-12-17-gteundef12-r1/) | 7 | 0 |
@@ -655,6 +657,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-gteundef7](2026-12-17-gteundef7/) | 7 | 0 |
 | [2026-12-17-gteundef8](2026-12-17-gteundef8/) | 7 | 0 |
 | [2026-12-17-gteundef9](2026-12-17-gteundef9/) | 7 | 0 |
+| [2026-12-17-headfar-r1](2026-12-17-headfar-r1/) | 8 | 0 |
+| [2026-12-17-headfar-r2](2026-12-17-headfar-r2/) | 8 | 0 |
 | [2026-12-17-irgbgrid2-r1](2026-12-17-irgbgrid2-r1/) | 9 | 0 |
 | [2026-12-17-irgbgrid2-r2](2026-12-17-irgbgrid2-r2/) | 9 | 0 |
 | [2026-12-17-irgbgrid3-r1](2026-12-17-irgbgrid3-r1/) | 11 | 0 |
@@ -674,3 +678,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-unststamp2-r4](2026-12-17-unststamp2-r4/) | 7 | 0 |
 | [2026-12-17-unststamp2-r5](2026-12-17-unststamp2-r5/) | 7 | 0 |
 | [2026-12-17-unststamp2-r6](2026-12-17-unststamp2-r6/) | 7 | 0 |
+| [2026-12-17-wqland2-a](2026-12-17-wqland2-a/) | 7 | 0 |
+| [2026-12-17-wqland2-b](2026-12-17-wqland2-b/) | 7 | 0 |

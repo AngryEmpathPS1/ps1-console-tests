@@ -1,0 +1,33 @@
+
+cdrom/cd-init-far
+Init from a stopped disc (S: SeekL, Stop, 1 s) and a turning one (T: SeekL) at each place, in then out.
+Cycles from Init's write (1 ms = 33,869), the stats, and GetlocP's sector after. No assertions.
+
+00:02 S  Init INT3    102872 (00)  INT2   70132528 (02)  then GetlocP -3
+00:02 T  Init INT3     70064 (02)  INT2    3630368 (02)  then GetlocP -2
+10:00 S  Init INT3     98448 (00)  INT2   72801648 (02)  then GetlocP -3
+10:00 T  Init INT3     88848 (02)  INT2   19234600 (02)  then GetlocP -2
+20:00 S  Init INT3    103224 (00)  INT2   74432760 (02)  then GetlocP -3
+20:00 T  Init INT3     89408 (02)  INT2   17226560 (02)  then GetlocP -2
+30:00 S  Init INT3     98784 (00)  INT2   73697320 (02)  then GetlocP -3
+30:00 T  Init INT3     89400 (02)  INT2   22671672 (02)  then GetlocP -2
+40:00 S  Init INT3    102344 (00)  INT2   67764824 (02)  then GetlocP -2
+40:00 T  Init INT3     80296 (02)  INT2   29494368 (02)  then GetlocP -2
+50:00 S  Init INT3    103272 (00)  INT2   76087256 (02)  then GetlocP -3
+50:00 T  Init INT3     92640 (02)  INT2   34763288 (02)  then GetlocP -2
+50:00 S  Init INT3     97400 (00)  INT2   68592664 (02)  then GetlocP -2
+50:00 T  Init INT3     84576 (02)  INT2   35080360 (02)  then GetlocP -2
+40:00 S  Init INT3    101728 (00)  INT2   67543152 (02)  then GetlocP -3
+40:00 T  Init INT3     70024 (02)  INT2   29550032 (02)  then GetlocP -2
+30:00 S  Init INT3    103096 (00)  INT2   76201680 (02)  then GetlocP -3
+30:00 T  Init INT3     70040 (02)  INT2   26953056 (02)  then GetlocP -2
+20:00 S  Init INT3     99216 (00)  INT2   66272600 (02)  then GetlocP -2
+20:00 T  Init INT3     85128 (02)  INT2   17375112 (02)  then GetlocP -2
+10:00 S  Init INT3     99384 (00)  INT2   68792024 (02)  then GetlocP -3
+10:00 T  Init INT3     91488 (02)  INT2   19316232 (02)  then GetlocP -2
+00:02 S  Init INT3     99664 (00)  INT2   65529512 (02)  then GetlocP -2
+00:02 T  Init INT3     70040 (02)  INT2    3625816 (02)  then GetlocP -2
+
+waits that ran out: 0
+
+cdrom/cd-init-far: Done.

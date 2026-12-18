@@ -349,3 +349,13 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-12-join9-r1](2026-12-12-join9-r1/) | 6 | 0 |
 | [2026-12-12-join9-r2](2026-12-12-join9-r2/) | 6 | 0 |
 | [2026-12-12-spr28-1-r1](2026-12-12-spr28-1-r1/) | 5 | 0 |
+| [2026-12-17-card-dir-r4](2026-12-17-card-dir-r4/) | 7 | 0 |
+| [2026-12-17-card-fetch2-3p](2026-12-17-card-fetch2-3p/) | 7 | 0 |
+| [2026-12-17-card-getid-r1](2026-12-17-card-getid-r1/) | 7 | 0 |
+| [2026-12-17-card-wrap-r1](2026-12-17-card-wrap-r1/) | 7 | 0 |
+| [2026-12-17-card-wrap-r2](2026-12-17-card-wrap-r2/) | 7 | 0 |
+| [2026-12-17-card-wrap2-r1](2026-12-17-card-wrap2-r1/) | 7 | 0 |
+| [2026-12-17-card-wtime-3p](2026-12-17-card-wtime-3p/) | 4 | 0 |
+| [2026-12-17-wqland-r3](2026-12-17-wqland-r3/) | 7 | 0 |
+| [2026-12-17-wqland2-a](2026-12-17-wqland2-a/) | 7 | 0 |
+| [2026-12-17-wqland2-b](2026-12-17-wqland2-b/) | 7 | 0 |

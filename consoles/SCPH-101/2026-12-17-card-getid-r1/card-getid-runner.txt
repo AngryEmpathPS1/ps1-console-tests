@@ -1,0 +1,40 @@
+
+sio/card-getid
+A memory card's Get ID (53h), byte by byte (READ ONLY): cycles from each byte's write (Timer 2 at the system clock),
+an /ACK seen by its level (JOY_STAT bit 7) or by its latch alone (bit 9, "latch only": its pulse unknown).
+There are no assertions - compare against your emulator.
+
+port 1, 53h Get ID: last replies 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+  byte   1 -> ffh  /ACK +  1570..  1695 mean 1625 (16 of 16)  pulse  47.. 47  latch only 3
+  byte   2 -> 00h  /ACK +  1680..  1913 mean 1818 (16 of 16)  pulse  47.. 47  latch only 1
+  byte   3 -> 5ah  /ACK +  1421..  1575 mean 1492 (16 of 16)  pulse  47.. 87  latch only 4
+  byte   4 -> 5dh  /ACK +  1422..  1590 mean 1525 (16 of 16)  pulse  47.. 69  latch only 8
+  byte   5 -> 5ch  /ACK +  1477..  1584 mean 1533 (16 of 16)  pulse  47.. 61  latch only 2
+  byte   6 -> 5dh  /ACK +  1425..  1592 mean 1536 (16 of 16)  pulse  47.. 61
+  byte   7 -> 04h  /ACK +  1428..  1591 mean 1518 (16 of 16)  pulse  47.. 67  latch only 4
+  byte   8 -> 00h  /ACK +  1426..  1587 mean 1486 (16 of 16)  pulse  47.. 65  latch only 5
+  byte   9 -> 00h  /ACK +  1420..  1534 mean 1460 (16 of 16)  pulse  61.. 69  latch only 5
+  byte  10 -> 80h  no /ACK (16)
+port 1, 52h (the read's first two bytes, the reference): last replies 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  byte   1 -> ffh  /ACK +  1571..  1661 mean 1629 (16 of 16)  pulse  47.. 47  latch only 1
+  byte   2 -> 00h  /ACK +  1560..  1715 mean 1642 (16 of 16)  pulse  47.. 51
+port 2, 53h Get ID: last replies ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  byte   1 -> ffh  /ACK +  1854..  1906 mean 1874 (16 of 16)  pulse  47.. 88
+  byte   2 -> 00h  /ACK +  1807..  1961 mean 1876 (16 of 16)  pulse  47.. 92
+  byte   3 -> 5ah  /ACK +  1802..  1965 mean 1862 (16 of 16)  pulse  47.. 88
+  byte   4 -> 5dh  /ACK +  1808..  1961 mean 1897 (16 of 16)  pulse  47.. 92
+  byte   5 -> 00h  /ACK +  1802..  1958 mean 1906 (16 of 16)  pulse  47.. 88
+  byte   6 -> 00h  /ACK +  1807..  1961 mean 1895 (16 of 16)  pulse  47.. 88
+  byte   7 -> ffh  /ACK +  1801..  1965 mean 1876 (16 of 16)  pulse  47.. 88
+  byte   8 -> ffh  /ACK +  1803..  1961 mean 1877 (16 of 16)  pulse  47.. 88
+  byte   9 -> ffh  /ACK +  1802..  1960 mean 1868 (16 of 16)  pulse  47.. 92
+  byte  10 -> ffh  /ACK +  1808..  1965 mean 1895 (16 of 16)  pulse  47.. 92
+  byte  11 -> ffh  /ACK +  1802..  1957 mean 1869 (16 of 16)  pulse  47.. 88
+  byte  12 -> ffh  /ACK +  1803..  1960 mean 1870 (16 of 16)  pulse  47.. 92
+port 2, 52h (the read's first two bytes, the reference): last replies 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  byte   1 -> ffh  /ACK +  1854..  1906 mean 1872 (16 of 16)  pulse  47.. 92
+  byte   2 -> 00h  /ACK +  1810..  1960 mean 1919 (16 of 16)  pulse  47.. 94
+
+resolution: one pass of the polling loop, at most 58 cycles
+
+sio/card-getid: Done.

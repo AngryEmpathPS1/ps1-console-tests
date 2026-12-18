@@ -1,0 +1,24 @@
+
+sio/card-dir
+A memory card's directory, names only (READ ONLY: the only command sent is 52h).
+There are no assertions.
+
+port 1: header MC (bad checksum)
+port 1 dir 1: -- (bad checksum; 15 bytes, end ff, card sum 00, ours 50)
+port 1 dir 2: -- (bad checksum; 43 bytes, end ff, card sum 00, ours 02)
+port 1 dir 3: -- (bad checksum; 32 bytes, end ff, card sum 00, ours 03)
+port 1 dir 4: -- (bad checksum; 15 bytes, end ff, card sum 00, ours 04)
+port 1 dir 5: -- (bad checksum; 26 bytes, end ff, card sum 00, ours 05)
+port 1 dir 6: -- (bad checksum; 65 bytes, end ff, card sum 00, ours 06)
+port 1 dir 7: -- (bad checksum; 40 bytes, end ff, card sum 00, ours 07)
+port 1 dir 8: -- (bad checksum; 24 bytes, end ff, card sum 00, ours 08)
+port 1 dir 9: -- (bad checksum; 18 bytes, end ff, card sum 00, ours 09)
+port 1 dir 10: -- (bad checksum; 23 bytes, end ff, card sum 00, ours 0a)
+port 1 dir 11: -- (bad checksum; 54 bytes, end ff, card sum 00, ours 0b)
+port 1 dir 12: -- (bad checksum; 24 bytes, end ff, card sum 00, ours 0c)
+port 1 dir 13: -- (bad checksum; 18 bytes, end ff, card sum 00, ours 0d)
+port 1 dir 14: -- (bad checksum; 26 bytes, end ff, card sum 00, ours 0e)
+port 1 dir 15: -- (bad checksum; 15 bytes, end ff, card sum 00, ours 0f)
+port 2: no card (no /ACK to 81h)
+
+sio/card-dir: Done.

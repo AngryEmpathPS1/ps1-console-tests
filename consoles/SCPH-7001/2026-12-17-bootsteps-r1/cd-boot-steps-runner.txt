@@ -1,0 +1,52 @@
+
+cdrom/cd-boot-steps
+The drive's steps in a game's boot (ReadTOC and Init after a double-speed read), an Init while circling at double speed, and the holds a seek leaves.
+Needs a pressed disc of 53+ minutes. Cycles at the system clock (1 ms = 33,869). About a minute; nothing prints until each part is done.
+
+BIOS READTOC: Setloc 00:02:24, SeekL, Setmode, ReadN, 8 sectors, Pause, four frames, ReadTOC:
+  2x       INT3    229278   INT2   36929337 after it   then GetlocP 00:01:72  mode 20
+  2x       INT3    102207   INT2   82785239 after it   then GetlocP 00:01:72  mode 20
+  2x       INT3    238315   INT2   37318571 after it   then GetlocP 00:01:73  mode 20
+  2x       INT3    147139   INT2   37340209 after it   then GetlocP 00:01:73  mode 20
+  1x       INT3     64569   INT2   21114024 after it   then GetlocP 00:01:73  mode 20
+  1x       INT3     64978   INT2   25362261 after it   then GetlocP 00:01:73  mode 20
+FIRST INIT: the same double-speed read and Pause, then Init:
+  Init     INT3    124650   INT2   20440478 after it   then GetlocP 00:01:73  mode 20
+  Init     INT3    173470   INT2   20382798 after it   then GetlocP 00:01:73  mode 20
+  Init     INT3    122415   INT2   20245493 after it   then GetlocP 00:01:73  mode 20
+  Init     INT3    162983   INT2   20213364 after it   then GetlocP 00:01:73  mode 20
+INIT WHILE CIRCLING AT 2X: Init, half a second, Setmode 80h, a second, Init; then GetlocP every 20 ms for 1.2 s:
+  Init     INT3     84713   INT2     112572 after it   then GetlocP 00:01:72  mode 20
+  after it
+    00:01:72..00:01:72(19) 00:02:41..00:02:41(2) 00:02:15(1) 00:02:07(1) 00:01:74..00:01:74(2)
+    00:01:68..00:01:73(5) 00:01:66..00:01:73(6) 00:01:65..00:01:73(6) 00:01:65..00:01:73(7) 00:01:66..00:01:73(6)
+    00:01:65..00:01:71(5)
+  Init     INT3     65360   INT2     160709 after it   then GetlocP 00:01:72  mode 20
+  after it
+    00:01:72..00:01:73(19) 00:02:41..00:02:41(2) 00:02:15(1) 00:02:07..00:02:07(2) 00:02:00(1)
+    00:01:68..00:01:73(5) 00:01:66..00:01:73(6) 00:01:65..00:01:73(6) 00:01:65..00:01:73(7) 00:01:66..00:01:73(6)
+    00:01:65..00:01:71(5)
+  Init     INT3     65643   INT2     168504 after it   then GetlocP 00:01:72  mode 20
+  after it
+    00:01:72..00:01:73(19) 00:02:41..00:02:41(2) 00:02:15(1) 00:02:07(1) 00:01:74(1)
+    00:01:66..00:01:73(6) 00:01:66..00:01:73(6) 00:01:65..00:01:73(6) 00:01:65..00:01:73(7) 00:01:66..00:01:73(6)
+    00:01:65..00:01:71(5)
+HOLDS: GetlocP every 10 ms for 1.2 s after each seek's INT2, as runs of climbing sectors (count):
+  after SeekL 00:02:16 at double speed
+    00:02:17..00:02:18(2) 00:02:11..00:02:19(7) 00:02:12..00:02:18(6) 00:02:11..00:02:18(7) 00:02:13..00:02:18(6)
+    00:02:12..00:02:18(6) 00:02:12..00:02:18(6) 00:02:11..00:02:18(6) 00:02:11..00:02:18(7) 00:02:12..00:02:18(6)
+    00:02:11..00:02:18(6) 00:02:11..00:02:18(7) 00:02:12..00:02:18(6) 00:02:11..00:02:18(7) 00:02:12..00:02:18(6)
+    00:02:12..00:02:16(6) 00:02:21..00:02:21(2) 00:02:14..00:02:18(4) 00:02:11..00:02:18(7) 00:02:12..00:02:18(6)
+    00:02:11..00:02:16(4)
+  after SeekL 52:00:00 at single speed
+    51:59:74..52:00:02(7) 51:59:60..52:00:02(25) 51:59:60..52:00:02(26) 51:59:60..52:00:02(26) 51:59:60..52:00:02(26)
+    51:59:60..51:59:67(10)
+  after SeekL 52:00:00 at double speed
+    52:00:00..52:00:02(4) 51:59:62..52:00:02(12) 51:59:61..52:00:02(13) 51:59:61..52:00:02(12) 51:59:60..52:00:02(13)
+    51:59:60..52:00:02(13) 51:59:60..52:00:02(13) 51:59:60..52:00:02(13) 51:59:61..52:00:02(13) 51:59:61..52:00:02(13)
+    51:59:61(1)
+  after SeekP 00:02:16 at single speed
+    00:02:07..00:02:15(13) 00:02:07..00:02:15(12) 00:02:07..00:02:15(13) 00:02:07..00:02:15(13) 00:02:07..00:02:15(12)
+    00:02:07..00:02:15(13) 00:02:07..00:02:15(12) 00:02:07..00:02:15(13) 00:02:07..00:02:15(13) 00:02:07..00:02:11(6)
+
+cdrom/cd-boot-steps: Done.

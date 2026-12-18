@@ -386,3 +386,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-13-polyclear-r3](2026-12-13-polyclear-r3/) | 6 | 0 |
 | [2026-12-17-card-busy-r1](2026-12-17-card-busy-r1/) | 4 | 0 |
 | [2026-12-17-card-busy-r2](2026-12-17-card-busy-r2/) | 4 | 0 |
+| [2026-12-17-card-dir-r3](2026-12-17-card-dir-r3/) | 7 | 0 |
+| [2026-12-17-card-dir-r4](2026-12-17-card-dir-r4/) | 7 | 0 |
+| [2026-12-17-card-getid-r1](2026-12-17-card-getid-r1/) | 7 | 0 |
+| [2026-12-17-card-wtime-r1](2026-12-17-card-wtime-r1/) | 4 | 0 |
+| [2026-12-17-card-wtime-r2](2026-12-17-card-wtime-r2/) | 4 | 0 |
+| [2026-12-17-card-wtime-r3](2026-12-17-card-wtime-r3/) | 4 | 0 |
+| [2026-12-17-pad-ack-joint-r1](2026-12-17-pad-ack-joint-r1/) | 7 | 0 |
+| [2026-12-17-psoneds-hist](2026-12-17-psoneds-hist/) | 8 | 0 |
