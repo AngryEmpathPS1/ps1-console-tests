@@ -340,5 +340,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-irgbgrid3-r1](2026-12-17-irgbgrid3-r1/) | 11 | 0 |
 | [2026-12-17-unststamp2-r1](2026-12-17-unststamp2-r1/) | 7 | 0 |
 | [2026-12-17-unststamp2-r2](2026-12-17-unststamp2-r2/) | 7 | 0 |
+| [2026-12-18-fifogrid-r1](2026-12-18-fifogrid-r1/) | 10 | 0 |
+| [2026-12-18-fifogrid2-r1](2026-12-18-fifogrid2-r1/) | 12 | 0 |
+| [2026-12-18-fifogrid3-r1](2026-12-18-fifogrid3-r1/) | 11 | 0 |
+| [2026-12-18-fifogrid4-r1](2026-12-18-fifogrid4-r1/) | 9 | 0 |
 | [2026-12-18-lwc2grid-r1](2026-12-18-lwc2grid-r1/) | 11 | 0 |
 | [2026-12-18-lwc2grid2-r1](2026-12-18-lwc2grid2-r1/) | 8 | 0 |
+| [2026-12-18-lwc2grid3-r1](2026-12-18-lwc2grid3-r1/) | 8 | 0 |

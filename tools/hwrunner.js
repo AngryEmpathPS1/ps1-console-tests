@@ -454,7 +454,14 @@ module.exports = { cdromOf, RunnerLink, startRunner, runTests, socketLink, discF
 
 if (require.main === module) {
   (async () => {
-    const names = argv.filter((a) => !a.startsWith('--'));
+    /* --pin / PSX_PIN: a fuzz-all-host program runs as its pinned copy (tools/pinexe.js); --pin refuses what it cannot pin, PSX_PIN leaves it as it is */
+    const pinSpec = opt('pin') !== undefined ? opt('pin') : process.env.PSX_PIN || null;
+    const names = argv.filter((a) => !a.startsWith('--')).map((n) => {
+      if (!pinSpec) return n;
+      const p = require('./pinexe.js').pinProgram(exeOf(n), pinSpec, opt('pin') !== undefined);
+      console.error('(--pin: ' + p.said + ')');
+      return p.path;
+    });
     if (!names.length) { console.error('usage: node tools/hwrunner.js <test>... --link=host:port [--delay=N] [--out=dir]'); process.exit(2); }
     let link, vc = null, savedRunner = null, savedStartFile = null;
     if (opt('link')) link = await socketLink(opt('link'));
