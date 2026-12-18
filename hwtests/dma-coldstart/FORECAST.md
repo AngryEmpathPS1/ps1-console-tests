@@ -82,3 +82,36 @@ Candidate shapes:
   pre 1 holds at n 0 and pre 0 does not.
 - (b) The block waits for a bus gap: S - N > 0 already at n 1.
 - (c) The block waits for the I-cache fills to stop (the CPU's fill run), not for time: as (a), but n* does not move with pre.
+
+## Part 4 read (four consoles alike): pre 0 - n 0 escapes (S 54 = N), n >= 1 waits to d 133-141 / D 197; pre 1 - S flat (d 124,
+D 188-193) at every n. The core: pre 0 flat 124 (n 0 too), pre 1 124 + n. Traced (scratch/spufz/itrace5.js), the core at pre 1
+gives the block the bus when the ALU line's fill ends, and the delay-slot line's fill waits 85 cycles behind it. The console's flat
+S says that fill went first: the block began only when the fills stopped, before the cached read.
+
+## Part 5 (frozen 2026-12-18 before its runs; this build runs part 5 alone, emu-forecast-p5.txt): fills back to back or with a gap
+The core at pre 1: S grows with n at every m (124 / 128 / 140 at n 0 / 4 / 16), m -1 included.
+- Fill run (the console keeps the bus across back-to-back fills): at pre 1, S is flat in n at m -1, and grows with n from some m
+  (the gap of m + 2 cached instructions that lets the block in).
+- Fixed start delay (the block can't start until store + T): S is flat in n wherever C2's fill ends before T, whatever m is.
+
+## Part 5 read (four consoles; the 3335 the cleanest): pre 1 - m -1 flat (124 / 124 / 124), m 0 nearly flat (126 / 126 / 131), m >= 1
+the core's 124 + n shape (125 / 129 / 141). Pre 0 - m -1: n 0 escapes (54), n 4 / 16 flat 133; m 0-3 flat 131-134; m >= 4 grows
+(131 / 135 / 147). The core: pre 0 m -1 / m 0 flat 120 / 122, m >= 1 grows; pre 1 grows at every m. So a fill asked within ~2 cycles
+of the last one goes ahead of a block already due (pre 1), as cd-dma3fill found for DMA3 (STATUS "cd-dma3fill on the SCPH-7001").
+And the pre 0 block (behind the three SPU stores) comes due later in absolute time.
+
+## Part 6 (frozen 2026-12-18 before its runs; this build runs part 6 alone, emu-forecast-p6.txt): the due time with no fill in the way
+All warm; a sled of n nops, then the read. The core: pre 0 S = N up to n 2, flat 114-118 from n 4; pre 1 S = N at n 0 only, flat
+108-111 from n 2. Where the console's step falls says how late the pre 0 block is due behind its SPU stores.
+
+## Part 6 read (four consoles): all warm, the console's step falls where the core's does (pre 0 between n 2 and 4, pre 1 at n 0 to
+2). The due time is right; the cold rows' differences are the order of fills against the block.
+
+## Round 10: the committed build (PARTS 3Fh, all six parts in one exe), four consoles (console-logs/2026-12-18-SCPH-*-dmacoldstart)
+A core run scores only against logs from the same exe: with the layout of this build part 6's warm rows sit ~15 cycles from round 9's
+(F 0/84 against round 9's logs, 77/84 against this round's). Scored with experiments/spuwgap/dcscore.js (the console median of four
+consoles x passes, within 3 cycles), next feec0a1822: 317/492 rows. The 9001 (port 3335) reads 5-8 cycles under the other three in
+most cold S rows; the 7001, 7501-u2 and 1001 agree. Candidates (knob cores, STATUS "DMA4's first block and the fills after its
+start"): experiments/_mkdmaff.js (a due block waits through back-to-back fills, loads / stores let it in) 330/492;
+experiments/_mkdmaff2.js SPUFFC (the CHCR store's block comes due after the run-into fill) 321/492, C / c rows 16.3 / 10.1 -> 2.3 /
+2.5 mean cycles off, the pre 0 n 0 escape (900012-37's case) matched.

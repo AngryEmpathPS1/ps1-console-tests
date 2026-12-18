@@ -682,7 +682,15 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-unststamp2-r6](2026-12-17-unststamp2-r6/) | 7 | 0 |
 | [2026-12-17-wqland2-a](2026-12-17-wqland2-a/) | 7 | 0 |
 | [2026-12-17-wqland2-b](2026-12-17-wqland2-b/) | 7 | 0 |
+| [2026-12-18-cddma3grid-r1](2026-12-18-cddma3grid-r1/) | 7 | 0 |
+| [2026-12-18-cddma3grid-r2](2026-12-18-cddma3grid-r2/) | 7 | 0 |
+| [2026-12-18-cddma3grid-r3](2026-12-18-cddma3grid-r3/) | 7 | 0 |
+| [2026-12-18-cddma3grid2-r1](2026-12-18-cddma3grid2-r1/) | 7 | 0 |
+| [2026-12-18-cddma3grid2-r2](2026-12-18-cddma3grid2-r2/) | 7 | 0 |
+| [2026-12-18-cddma3grid2-r3](2026-12-18-cddma3grid2-r3/) | 7 | 0 |
+| [2026-12-18-copymask1](2026-12-18-copymask1/) | 7 | 0 |
 | [2026-12-18-dmabs5](2026-12-18-dmabs5/) | 7 | 0 |
+| [2026-12-18-dmacoldstart](2026-12-18-dmacoldstart/) | 7 | 0 |
 | [2026-12-18-fifogrid-r1](2026-12-18-fifogrid-r1/) | 10 | 0 |
 | [2026-12-18-fifogrid2-r1](2026-12-18-fifogrid2-r1/) | 12 | 0 |
 | [2026-12-18-fifogrid3-r1](2026-12-18-fifogrid3-r1/) | 11 | 0 |
@@ -691,6 +699,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-headpath-r2](2026-12-18-headpath-r2/) | 8 | 0 |
 | [2026-12-18-initgetid-r1](2026-12-18-initgetid-r1/) | 7 | 0 |
 | [2026-12-18-initgetid-r2](2026-12-18-initgetid-r2/) | 7 | 0 |
+| [2026-12-18-initrate-r1](2026-12-18-initrate-r1/) | 7 | 0 |
+| [2026-12-18-initrate-r2](2026-12-18-initrate-r2/) | 7 | 0 |
+| [2026-12-18-initturn-r1](2026-12-18-initturn-r1/) | 7 | 0 |
+| [2026-12-18-initturn-r2](2026-12-18-initturn-r2/) | 7 | 0 |
 | [2026-12-18-jumpangle-r1](2026-12-18-jumpangle-r1/) | 8 | 0 |
 | [2026-12-18-jumpangle-r2](2026-12-18-jumpangle-r2/) | 8 | 0 |
 | [2026-12-18-jumpangle2x-r1](2026-12-18-jumpangle2x-r1/) | 8 | 0 |
@@ -711,6 +723,12 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-lwc2grid5-r1](2026-12-18-lwc2grid5-r1/) | 8 | 0 |
 | [2026-12-18-lwc2grid5-r2](2026-12-18-lwc2grid5-r2/) | 7 | 0 |
 | [2026-12-18-lwc2grid6-r1](2026-12-18-lwc2grid6-r1/) | 7 | 0 |
+| [2026-12-18-pathspread-r1](2026-12-18-pathspread-r1/) | 14 | 0 |
+| [2026-12-18-pathspread-r2](2026-12-18-pathspread-r2/) | 14 | 0 |
+| [2026-12-18-pathspread-r3](2026-12-18-pathspread-r3/) | 14 | 0 |
+| [2026-12-18-pathspread-r4](2026-12-18-pathspread-r4/) | 14 | 0 |
+| [2026-12-18-pathspread-r5](2026-12-18-pathspread-r5/) | 14 | 0 |
+| [2026-12-18-pathspread-r6](2026-12-18-pathspread-r6/) | 14 | 0 |
 | [2026-12-18-seekpath34-r1](2026-12-18-seekpath34-r1/) | 9 | 0 |
 | [2026-12-18-seekpath34-r2](2026-12-18-seekpath34-r2/) | 9 | 0 |
 | [2026-12-18-spuadpcm](2026-12-18-spuadpcm/) | 7 | 0 |
@@ -724,3 +742,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-spuoddstart](2026-12-18-spuoddstart/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r1](2026-12-18-spuoddstart-r1/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r4](2026-12-18-spuoddstart-r4/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r5](2026-12-18-spuoddstart-r5/) | 7 | 0 |

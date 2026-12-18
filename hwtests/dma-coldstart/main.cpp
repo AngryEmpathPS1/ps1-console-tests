@@ -128,8 +128,8 @@ static void trialM(int ch, int prev, uint32_t p, int pass) {
  * between two Timer 2 reads, run with the whole I-cache flushed (BIOS A0:44h, as the fuzz host does before a cold run) or warm. */
 static const uint32_t CASE37[19] = { 0x3c010000, 0x3421c000, 0xa6210daa, 0x240102e3, 0xa6210da6, 0x3c010000, 0x3421c020, 0xa6210daa,
     0x26010410, 0xae2100c0, 0x3c010001, 0x34210010, 0xae2100c4, 0x3c010100, 0x34210201, 0xae2100c8, 0x00a31827, 0x00200011, 0x000b5b03 };
-static const int PARTS = 0x10;   /* parts 1-4 (0x0F) and part 5 (0x10): rounds ran one build each (FORECAST.md names which) */
-static uint32_t cbuf[64] __attribute__((aligned(16)));
+static const int PARTS = 0x3F;   /* parts 1-4 (0x0F) and part 5 (0x10): rounds ran one build each (FORECAST.md names which) */
+static uint32_t cbuf[128] __attribute__((aligned(16)));
 static uint32_t cdata[0x140] __attribute__((aligned(16)));          /* s0: MADR = s0 + 410h */
 static void __attribute__((noinline)) flushI() {
     __asm__ volatile("li $9, 0x44\n\tli $8, 0xA0\n\tjalr $8\n\tnop" : : : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory");
@@ -236,6 +236,32 @@ static uint32_t __attribute__((noinline)) runcaseE(uint32_t t9) {
     return (uint16_t)(a - t0);
 }
 static uint32_t jto(const uint32_t *p) { return 0x08000000u | ((((uint32_t)p) >> 2) & 0x03FFFFFFu); }
+/* PART 6: when is the block due with no fill in the way? The case's words all warm (run once before, its DMA and FIFO done), the ALU
+ * line's j straight to a warm sled of n nops, then the read. S = N while the read comes before the block, S flat at the block's end
+ * after. pre as part 4. F ch pre n pass  A end (at 200931E1h). */
+static void trialF(int ch, int pre, int n, int pass) {
+    setMode(0);
+    mkcase(ch, 1);
+    uint32_t *S2 = cbuf + 40;
+    for (int i = 24; i < 128; i++) cbuf[i] = 0;
+    cbuf[20] = CASE37[16]; cbuf[21] = CASE37[17]; cbuf[22] = jto(S2); cbuf[23] = CASE37[18];
+    S2[n] = 0x96380120; S2[n + 1] = 0x03e00008; S2[n + 2] = 0;
+    if (pre) { for (int i = 0; i < 8; i++) cbuf[4 + i] = 0; }
+    flushI();
+    for (int w = 0; w < 2; w++) {                                    /* w 0: the warming run; w 1: the measured one */
+        setMode(0);
+        if (pre) { write16(SPU(0x1A6), 0x02E3); setMode(0x20); }
+        if (w) { edge(); idle(1000u); }
+        const uint32_t a = runcaseE(0);
+        clk = 0; lastT = read16(T2_COUNT);
+        for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+        const uint32_t tEnd = now();
+        if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+        if (w) printf("F %c %d %d %d  %u %u\n", "NS"[ch], pre, n, pass, (unsigned)a, (unsigned)tEnd);
+        clk = 0; lastT = read16(T2_COUNT);
+        idle(6000);
+    }
+}
 static void trialE(int ch, int pre, int m, int n, int pass) {
     setMode(0);
     mkcase(ch, 1);
@@ -322,6 +348,12 @@ int main() {
     for (int i = 0; i < 16; i++) buf[i] = (uint32_t)(2 * i) | ((uint32_t)(2 * i + 1) << 16);
     mklines();
     static const uint32_t D[] = { 0, 1, 2, 3, 4, 6, 8 };
+    if (PARTS & 0x20) {
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        for (int pre = 0; pre < 2; pre++) for (int n = 0; n <= 40; n += 2) for (int ch = 0; ch < 2; ch++)
+            for (int pass = 0; pass < 2; pass++) trialF(ch, pre, n, pass);
+    }
     if (PARTS & 0x10) {
         write32(0x1F801014u, 0x200931E1u);
         idle(20000);

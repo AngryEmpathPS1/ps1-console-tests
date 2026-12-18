@@ -338,6 +338,8 @@
 | [2026-12-13-mdec-y12pad](2026-12-13-mdec-y12pad/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad2](2026-12-13-mdec-y12pad2/) | 5 | 0 |
 | [2026-12-13-mdec-y12pad3](2026-12-13-mdec-y12pad3/) | 5 | 0 |
+| [2026-12-18-copymask1](2026-12-18-copymask1/) | 7 | 0 |
+| [2026-12-18-dmacoldstart](2026-12-18-dmacoldstart/) | 7 | 0 |
 | [2026-12-18-spuadpcm](2026-12-18-spuadpcm/) | 7 | 0 |
 | [2026-12-18-spuadpcm-boot1](2026-12-18-spuadpcm-boot1/) | 7 | 0 |
 | [2026-12-18-spuadpcm-boot2](2026-12-18-spuadpcm-boot2/) | 7 | 0 |
@@ -349,3 +351,5 @@
 | [2026-12-18-spuoddstart](2026-12-18-spuoddstart/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r1](2026-12-18-spuoddstart-r1/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r4](2026-12-18-spuoddstart-r4/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r5](2026-12-18-spuoddstart-r5/) | 7 | 0 |

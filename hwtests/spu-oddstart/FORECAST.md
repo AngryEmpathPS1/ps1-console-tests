@@ -35,3 +35,31 @@ two ways (emu-forecast.txt is the lander's; the base core's in brackets):
 - 201 0208 03: as 201 0208 27 (is the loop-start bit what matters?).
 - 201 1000 27 / 07 / 03 pm: ENDX at 6 (base 25), as round 1's 01 / 03 / 45 rows.
 The 34 old rows as round 2.
+
+## Round 4 (frozen 2026-12-18 before it ran): byte 8 as the first played halfword's header
+Round 3 left 4 rows open: an odd start with shift 4 / filter 1 in H0 or B8 differs from land_spuoddstart in the first two or three
+samples. The knob core experiments/_mkoddhdr.js (PSX_CB_ODDHDR) reads them all on every console (41/41; the 7501-u2 40, its key-on
+class row) when bytes 10-11, the first halfword played, decode with BYTE 8's shift / filter and 12-15 with block 0's (ODDHDR 1), and
+equally when the dropped bytes 8-9 decode with byte 8's too (ODDHDR 2). Decoding 10-15 all with byte 8's (3) reads 37, as the lander
+(0). Fifteen rows more (B9 70h gives bytes 8-9 data; flags 70h set nothing): filters 2-4 and shift 12 in byte 8, and two rows that
+split 1 from 2 (H0 00h B8 14h: 27 30 against 1c 2c; H0 0Ch B8 14h: 03 01 against 15 07). The forecasts: emu-forecast-r4-oddhdr0/1/2.txt
+(at the console's key-on class, PSX_VC_ENVPHASE=807). FORECAST: ODDHDR 1 or 2 on every row; which one, the two split rows say.
+
+## Round 4 read (four consoles, console-logs/2026-12-18-*-spuoddstart-r4; every console alike)
+ODDHDR 1 and 2 read 54 of 56 (the 7501-u2 53: its key-on class row), the lander 39: byte 8 gives bytes 10-11 their shift and
+filter, filters 2-4 and shift 12 included. Neither reads the two split rows: H0 00h B8 14h console 0b 26 (1: 27 30, 2: 1c 2c); H0 0Ch
+B8 14h console 16 07 (1: 03 01, 2: 15 07). ODDHDR 6 (bytes 10-11 predicted from the key-on's carried pair, SPU_KON_CARRY, not from
+bytes 8-9) reads H0 0Ch B8 14h exactly, 55 of 56; 7 and 8 (bytes 8-9 with block 0's header; or taking no decoder slot) read the same:
+bytes 8-9 reach no sample measured. The one row left, H0 00h B8 14h (6: 1e 2d), follows round 3's last row, a voice looping block 0
+from an odd start until its key-off: what it carries depends on where that loop stood at the next key-on.
+
+## Round 5 (frozen 2026-12-18 before it ran): the split rows behind a row that ends at an end + mute
+Each split row again, behind 200h F0 01h (block 0 to its end) or 200h F0 00h (blocks 0-2): the carried pair is then the same every run,
+and differs between the two. Forecasts emu-forecast-r5-oddhdr0/1/2/6.txt. FORECAST: ODDHDR 6 on every row (the first samples of the
+odd rows: 1e 2d, 14 29, 1b 09, 32 34, 32 34, f7 1f, fe 21, 1b 2c); 1 and 2 differ from it on 6 and 5 of the round's 32 lines.
+
+## Round 5 read (four consoles alike, console-logs/2026-12-18-*-spuoddstart-r5)
+Behind blocks 0-2 (F0 00h) every split row reads as ODDHDR 6 forecast (0014 14 29, 0010 32 34, 0034 fe 21, 0024 1b 2c). Behind block 0
+alone (F0 01h) 0010 does, but 0014, 0c14 and 0034 do not (consoles 14 29, 03 01, fe 21; forecast 1e 2d, 1b 09, f7 1f). The core enters
+them carrying 5000h, against 3000h behind blocks 0-2, and the consoles read 0014 and 0034 as the 3000h rows. What a voice ended in
+block 0 leaves for the next key-on's carry is the open question (SPU_KON_CARRY), not the odd start's rule.
