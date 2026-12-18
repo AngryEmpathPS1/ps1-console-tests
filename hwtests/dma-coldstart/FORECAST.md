@@ -69,3 +69,16 @@ That read is the wrapper's at 800167A4h, a line the wrapper ran before the case:
 ## Variants 8 / 9 (frozen 2026-12-18 before their runs): the closing read's line cached
 The core: c 8 124 / C 8 188 (it still waits), c 9 54. If the consoles read c 8 ~54-60, their block, due while the ALU line's fill
 has the bus, starts later than the cached read just behind the fill. The core starts it within a few cycles of the fill's end.
+
+## Variants 8 / 9 read (four consoles alike): c 8 54, C 8 54-59 - the same as without the start (c 9 54). The core: 124 / 188.
+The block holds a cold fill of the closing read's line (c 0 131-146) but not the cached read itself. Part 1's start store sits in
+cached code and holds a cached read behind 1-4 cold fills, so the difference is in what comes before the start here: it is the last
+word of a cold line, and the SPUCNT mode store (c020h) is two fills before it.
+
+## Part 4 (frozen 2026-12-18 before its runs): n cached nops ahead of the closing read; pre 1 = the mode set long before
+The core (emu-forecast.txt): S 124 at every n with pre 0, 124 + n with pre 1 (at 200931E1h); N 54 + n / 51 + n.
+Candidate shapes:
+- (a) A start delay that is fixed in time: S - N 0 up to some n*, then S flat at the block's end. A recent mode store sets n* if
+  pre 1 holds at n 0 and pre 0 does not.
+- (b) The block waits for a bus gap: S - N > 0 already at n 1.
+- (c) The block waits for the I-cache fills to stop (the CPU's fill run), not for time: as (a), but n* does not move with pre.

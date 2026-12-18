@@ -128,6 +128,7 @@ static void trialM(int ch, int prev, uint32_t p, int pass) {
  * between two Timer 2 reads, run with the whole I-cache flushed (BIOS A0:44h, as the fuzz host does before a cold run) or warm. */
 static const uint32_t CASE37[19] = { 0x3c010000, 0x3421c000, 0xa6210daa, 0x240102e3, 0xa6210da6, 0x3c010000, 0x3421c020, 0xa6210daa,
     0x26010410, 0xae2100c0, 0x3c010001, 0x34210010, 0xae2100c4, 0x3c010100, 0x34210201, 0xae2100c8, 0x00a31827, 0x00200011, 0x000b5b03 };
+static const int PARTS = 0x10;   /* parts 1-4 (0x0F) and part 5 (0x10): rounds ran one build each (FORECAST.md names which) */
 static uint32_t cbuf[64] __attribute__((aligned(16)));
 static uint32_t cdata[0x140] __attribute__((aligned(16)));          /* s0: MADR = s0 + 410h */
 static void __attribute__((noinline)) flushI() {
@@ -182,6 +183,85 @@ static void trialC(int v, int pass) {                                /* v: 0 col
     const uint32_t tEnd = now();
     if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
     printf("%c %d %d  %u %u\n", tagC, v, pass, (unsigned)a, (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+/* PART 4: when does the block start? Variant 8's layout with n cached nops ahead of the closing read (the sled at cbuf + 28 warmed,
+ * the case's lines cold), the mode store as in the case (pre 0: SPUCNT c000h, the address, c020h a few fills before the start) or
+ * long before (pre 1: those words nops, the mode set from C 2000 loops earlier). D ch pre n pass  A end. */
+static void mksled(int n) {
+    for (int i = 0; i < n; i++) cbuf[28 + i] = 0;
+    cbuf[28 + n] = 0x96380120; cbuf[29 + n] = 0x03e00008; cbuf[30 + n] = 0;
+}
+static char tagD = 'D';
+static void trialD(int ch, int pre, int n, int pass) {
+    setMode(0);
+    mkcase(ch, 1);
+    cbuf[23] = 0x08000000u | ((((uint32_t)(cbuf + 28)) >> 2) & 0x03FFFFFFu);
+    mksled(n);
+    if (pre) {
+        for (int i = 0; i < 8; i++) cbuf[4 + i] = 0;
+        write16(SPU(0x1A6), 0x02E3);
+        setMode(0x20);
+    }
+    flushI();
+    edge();
+    idle(1000u);
+    flushI();
+    warmline();
+    const uint32_t a = runcase();
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("%c %c %d %d %d  %u %u\n", tagD, "NS"[ch], pre, n, pass, (unsigned)a, (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+/* PART 5: does a block already due wait out back-to-back fills? The ALU line ends "j X; sra" (no delay-slot fill). X is either a
+ * second cold line C2 (m -1: the fills back to back) or a warm sled of m cached nops then "jr t9" to C2 (a gap of m + 2 cached
+ * instructions between the fills). C2 = "j S2; nop; nop; nop"; S2 = n warm nops, the closing read, jr ra. The core gives a due block
+ * the bus at the first fill's end, so C2's fill waits for it and S grows with n; if the console keeps the bus across back-to-back
+ * fills, S is flat in n at m -1. E ch pre m n pass  A end (at 200931E1h, the boot delay r3's consoles read). */
+static void __attribute__((noinline)) warmE(uint32_t s1addr, uint32_t s2addr) {
+    __asm__ volatile("move $17, %0\n\tmove $25, %1\n\tjalr %2\n\tnop" : : "r"(0x1F801000u), "r"(s2addr), "r"(s1addr) : "$17", "$24", "$25", "$31", "memory");
+}
+static uint32_t __attribute__((noinline)) runcaseE(uint32_t t9) {
+    uint32_t t0, a;
+    __asm__ volatile("move $16, %2\n\tmove $17, %3\n\tmove $25, %5\n\tjalr %4\n\tnop\n\tmove %0, $15\n\tmove %1, $24"
+        : "=r"(t0), "=r"(a) : "r"((uint32_t)cdata), "r"(0x1F801000u), "r"((uint32_t)(cbuf + 3)), "r"(t9)
+        : "$1", "$3", "$11", "$15", "$16", "$17", "$24", "$25", "$31", "hi", "lo", "memory");
+    return (uint16_t)(a - t0);
+}
+static uint32_t jto(const uint32_t *p) { return 0x08000000u | ((((uint32_t)p) >> 2) & 0x03FFFFFFu); }
+static void trialE(int ch, int pre, int m, int n, int pass) {
+    setMode(0);
+    mkcase(ch, 1);
+    uint32_t *S1 = cbuf + 24, *C2 = cbuf + 36, *S2 = cbuf + 40;
+    for (int i = 24; i < 64; i++) cbuf[i] = 0;
+    cbuf[20] = CASE37[16]; cbuf[21] = CASE37[17]; cbuf[22] = m < 0 ? jto(C2) : jto(S1); cbuf[23] = CASE37[18];
+    if (m >= 0) { for (int i = 0; i < m; i++) S1[i] = 0; S1[m] = 0x03200008u; S1[m + 1] = 0; }
+    C2[0] = jto(S2); C2[1] = C2[2] = C2[3] = 0;
+    for (int i = 0; i < n; i++) S2[i] = 0;
+    S2[n] = 0x96380120; S2[n + 1] = 0x03e00008; S2[n + 2] = 0;
+    if (pre) {
+        for (int i = 0; i < 8; i++) cbuf[4 + i] = 0;
+        write16(SPU(0x1A6), 0x02E3);
+        setMode(0x20);
+    }
+    flushI();
+    edge();
+    idle(1000u);
+    flushI();
+    if (m >= 0) warmE((uint32_t)S1, (uint32_t)S2); else warmE((uint32_t)S2, (uint32_t)S2);
+    const uint32_t a = runcaseE((uint32_t)C2);
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("E %c %d %d %d %d  %u %u\n", "NS"[ch], pre, m, n, pass, (unsigned)a, (unsigned)tEnd);
     clk = 0; lastT = read16(T2_COUNT);
     idle(6000);
 }
@@ -242,7 +322,14 @@ int main() {
     for (int i = 0; i < 16; i++) buf[i] = (uint32_t)(2 * i) | ((uint32_t)(2 * i + 1) << 16);
     mklines();
     static const uint32_t D[] = { 0, 1, 2, 3, 4, 6, 8 };
-    for (int dl = 0; dl < 2; dl++) {
+    if (PARTS & 0x10) {
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        static const int MS[8] = { -1, 0, 1, 2, 3, 4, 6, 8 }, NE[3] = { 0, 4, 16 };
+        for (int pre = 0; pre < 2; pre++) for (int mi = 0; mi < 8; mi++) for (int ni = 0; ni < 3; ni++) for (int ch = 0; ch < 2; ch++)
+            for (int pass = 0; pass < 2; pass++) trialE(ch, pre, MS[mi], NE[ni], pass);
+    }
+    for (int dl = 0; dl < 2 && (PARTS & 0x0F); dl++) {
     write32(0x1F801014u, dl ? 0x200931E1u : 0x220931E1u);            /* the SPU's bus delay: 220931E1h (DMA timing select set), then the boot value r3's consoles read */
     tagW = dl ? 'w' : 'W'; tagM = dl ? 'm' : 'M';
     idle(20000);
@@ -256,6 +343,9 @@ int main() {
                 for (int pass = 0; pass < 3; pass++) trialM(ch, prev, p, pass);
         tagC = dl ? 'c' : 'C';
         for (int v = 0; v < 10; v++) for (int pass = 0; pass < 3; pass++) trialC(v, pass);
+        tagD = dl ? 'd' : 'D';
+        static const int NS[11] = { 0, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32 };
+        for (int pre = 0; pre < 2; pre++) for (int j = 0; j < 11; j++) for (int ch = 0; ch < 2; ch++) for (int pass = 0; pass < 2; pass++) trialD(ch, pre, NS[j], pass);
     }
     write32(0x1F801014u, delay0);
     setMode(0);
