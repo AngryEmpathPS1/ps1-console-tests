@@ -27,6 +27,12 @@
 #include <psxapi.h>
 #include <io.h>
 
+/* JA_MODE: Setmode's byte - 20h single speed; hwtests/cd-jump-angle2x builds this source with A0h (double speed). */
+#ifndef JA_MODE
+#define JA_MODE 0x20
+#define JA_NAME "cd-jump-angle"
+#endif
+
 #define T2_COUNT 0x1F801120u
 #define T2_MODE  0x1F801124u
 #define MS(n) ((uint32_t)(n) * 33869u)
@@ -155,7 +161,7 @@ static void trial(uint32_t P, int B, int d, int j, int ph) {
 }
 
 int main() {
-    printf("\ncdrom/cd-jump-angle\n");
+    printf("\ncdrom/%s (Setmode %02Xh)\n", JA_NAME, JA_MODE);
     printf("A 40-track jump out and in from three places, started at twelve points over one turn: where each lands. About three minutes.\n\n");
     EnterCriticalSection();
     const uint16_t m2 = read16(T2_MODE);
@@ -164,7 +170,7 @@ int main() {
     idx(1); *CD2 = 0; ackAll(); drain();
 
     initDrive();
-    setmode(0x20);
+    setmode(JA_MODE);
     setloc(BASE[0]); ackAll(); command(0x06); take();
     uint32_t t1 = takeKind(1).t, tl = t1;
     for (int i = 0; i < 8; i++) tl = takeKind(1).t;
@@ -193,6 +199,6 @@ int main() {
 
     write16(T2_MODE, m2);
     ExitCriticalSection();
-    printf("\ncdrom/cd-jump-angle: Done.\n");
+    printf("\ncdrom/%s: Done.\n", JA_NAME);
     for (;;) VSync(0);
 }
