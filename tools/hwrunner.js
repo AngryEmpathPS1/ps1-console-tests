@@ -459,7 +459,7 @@ if (require.main === module) {
     const names = argv.filter((a) => !a.startsWith('--')).map((n) => {
       if (!pinSpec) return n;
       const p = require('./pinexe.js').pinProgram(exeOf(n), pinSpec, opt('pin') !== undefined);
-      console.error('(--pin: ' + p.said + ')');
+      console.error('(--pin: ' + p.said + ')' + (p.refD !== undefined ? ' [refresh phase only: video phase not held, +-1 cold possible]' : ''));
       return p.path;
     });
     if (!names.length) { console.error('usage: node tools/hwrunner.js <test>... --link=host:port [--delay=N] [--out=dir]'); process.exit(2); }

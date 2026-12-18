@@ -1,0 +1,81 @@
+
+cdrom/cd-init-getid
+Init's INT2 after nugget's prefix (P: Init, 10 ms, Setmode 0, GetID, GetTN) or Setmode alone (S), then an idle; 6 rounds. No assertions.
+
+Cycles at the system clock (1 ms = 33,869). INT3 from the command write, INT2 from the INT3.
+P idle    0 r0  INT3    90810 (02)   INT2   3547312 (02)   GetID INT2    19549
+P idle    0 r1  INT3    90343 (02)   INT2   3563947 (02)   GetID INT2    20090
+P idle    0 r2  INT3    71864 (02)   INT2   3541760 (02)   GetID INT2    20080
+P idle    0 r3  INT3    92742 (02)   INT2   3553812 (02)   GetID INT2    19529
+P idle    0 r4  INT3    92799 (02)   INT2   3576966 (02)   GetID INT2    19529
+P idle    0 r5  INT3    90345 (02)   INT2   3545442 (02)   GetID INT2    20082
+P idle  100 r0  INT3    64295 (02)   INT2    207840 (02)   GetID INT2    19527
+P idle  100 r1  INT3    65530 (02)   INT2    193536 (02)   GetID INT2    19590
+P idle  100 r2  INT3    85740 (02)   INT2    136448 (02)   GetID INT2    20087
+P idle  100 r3  INT3    69763 (02)   INT2    185788 (02)   GetID INT2    20082
+P idle  100 r4  INT3    65711 (02)   INT2    205751 (02)   GetID INT2    20102
+P idle  100 r5  INT3    78058 (02)   INT2    200160 (02)   GetID INT2    20097
+P idle  300 r0  INT3    61773 (02)   INT2   1983593 (02)   GetID INT2    20090
+P idle  300 r1  INT3    63987 (02)   INT2   1953041 (02)   GetID INT2    19595
+P idle  300 r2  INT3    66199 (02)   INT2   1969140 (02)   GetID INT2    19590
+P idle  300 r3  INT3    76589 (02)   INT2   1954401 (02)   GetID INT2    20090
+P idle  300 r4  INT3    65154 (02)   INT2   1953007 (02)   GetID INT2    20090
+P idle  300 r5  INT3    61961 (02)   INT2   1923628 (02)   GetID INT2    20078
+P idle  500 r0  INT3   120704 (02)   INT2   3663974 (02)   GetID INT2    20085
+P idle  500 r1  INT3   101777 (02)   INT2   3732102 (02)   GetID INT2    20090
+P idle  500 r2  INT3   145150 (02)   INT2   3677542 (02)   GetID INT2    20078
+P idle  500 r3  INT3   106442 (02)   INT2   3663173 (02)   GetID INT2    20151
+P idle  500 r4  INT3   146207 (02)   INT2   3661631 (02)   GetID INT2    19537
+P idle  500 r5  INT3   140547 (02)   INT2   3685181 (02)   GetID INT2    20078
+P idle  580 r0  INT3    70808 (02)   INT2   1050246 (02)   GetID INT2    19529
+P idle  580 r1  INT3    69884 (02)   INT2   1042022 (02)   GetID INT2    20143
+P idle  580 r2  INT3    79533 (02)   INT2   1001904 (02)   GetID INT2    20139
+P idle  580 r3  INT3    65963 (02)   INT2   1049705 (02)   GetID INT2    20097
+P idle  580 r4  INT3    67734 (02)   INT2   1028264 (02)   GetID INT2    19590
+P idle  580 r5  INT3    60424 (02)   INT2   1032185 (02)   GetID INT2    19541
+P idle  750 r0  INT3   221827 (02)   INT2   3667000 (02)   GetID INT2    19590
+P idle  750 r1  INT3   193565 (02)   INT2   3663913 (02)   GetID INT2    19590
+P idle  750 r2  INT3   173855 (02)   INT2   3738368 (02)   GetID INT2    19590
+P idle  750 r3  INT3   237437 (02)   INT2   3669677 (02)   GetID INT2    19595
+P idle  750 r4  INT3   150073 (02)   INT2   3738307 (02)   GetID INT2    20148
+P idle  750 r5  INT3    63202 (02)   INT2   3856764 (02)   GetID INT2    20078
+S idle    0 r0  INT3   242174 (02)   INT2   3653349 (02)
+S idle    0 r1  INT3   243262 (02)   INT2   3656238 (02)
+S idle    0 r2  INT3    71556 (02)   INT2   3633372 (02)
+S idle    0 r3  INT3   242164 (02)   INT2   3661938 (02)
+S idle    0 r4  INT3   243270 (02)   INT2   3657521 (02)
+S idle    0 r5  INT3   189330 (02)   INT2   3696340 (02)
+S idle  100 r0  INT3   117382 (02)   INT2    418416 (02)
+S idle  100 r1  INT3   112415 (02)   INT2    398241 (02)
+S idle  100 r2  INT3    96249 (02)   INT2    237032 (02)
+S idle  100 r3  INT3    83709 (02)   INT2    418767 (02)
+S idle  100 r4  INT3    99504 (02)   INT2    397812 (02)
+S idle  100 r5  INT3    92556 (02)   INT2    235922 (02)
+S idle  300 r0  INT3    65713 (02)   INT2   2095896 (02)
+S idle  300 r1  INT3    99070 (02)   INT2   2210109 (02)
+S idle  300 r2  INT3    84815 (02)   INT2   2218601 (02)
+S idle  300 r3  INT3    77382 (02)   INT2   2028388 (02)
+S idle  300 r4  INT3    75535 (02)   INT2   2032067 (02)
+S idle  300 r5  INT3    81747 (02)   INT2   2218094 (02)
+S idle  500 r0  INT3    60853 (02)   INT2   4010057 (02)
+S idle  500 r1  INT3    79051 (02)   INT2   4003730 (02)
+S idle  500 r2  INT3    66089 (02)   INT2   4025310 (02)
+S idle  500 r3  INT3    63865 (02)   INT2   4022406 (02)
+S idle  500 r4  INT3    71493 (02)   INT2   4025356 (02)
+S idle  500 r5  INT3    63741 (02)   INT2   4004035 (02)
+S idle  580 r0  INT3    64908 (02)   INT2   1163430 (02)
+S idle  580 r1  INT3    62391 (02)   INT2   1268370 (02)
+S idle  580 r2  INT3    73754 (02)   INT2   1300919 (02)
+S idle  580 r3  INT3    75536 (02)   INT2   1106034 (02)
+S idle  580 r4  INT3    66815 (02)   INT2   1301104 (02)
+S idle  580 r5  INT3    69642 (02)   INT2   1301533 (02)
+S idle  750 r0  INT3    63630 (02)   INT2   3925638 (02)
+S idle  750 r1  INT3    68961 (02)   INT2   4106540 (02)
+S idle  750 r2  INT3    61587 (02)   INT2   4101617 (02)
+S idle  750 r3  INT3    71237 (02)   INT2   4091282 (02)
+S idle  750 r4  INT3   108474 (02)   INT2   4064132 (02)
+S idle  750 r5  INT3    90656 (02)   INT2   4053187 (02)
+
+waits that ran out: 0
+
+cdrom/cd-init-getid: Done.

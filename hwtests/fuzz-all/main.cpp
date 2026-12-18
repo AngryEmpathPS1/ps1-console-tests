@@ -184,19 +184,41 @@ static void hflush(void) {
     hlen = 0;
 }
 static void hput(char c) { if (hlen >= HLINE_MAX - 1) hflush(); hline[hlen++] = c; if (c == 10) hflush(); }
+/* THE FIXED-COST HOST (hwtests/fuzz-all-fx, 2026-12-18; STATUS "A fixed-cost host"): built from this very file with FZ_FIXED_COST defined.
+ * A printed number is then a FIXED WIDTH where the start code asks for one (%5u, %8x), so what the host prints costs the same whatever the
+ * number: the default host's `%x` / `%u` print as many digits as the value has, every printed character is the BIOS's printf out SIO1, and a
+ * flags word of 0xf9c0 (pinned) against 0x80 (not) is two characters - about 1,100 cycles - which with the `% 49152` that only a pin ran put the
+ * case start a whole 1,536-cycle burn later (the refresh phase and the SPU pair kept, the video line, SIO1's baud timer and the rest not:
+ * --pin at shift 0 read cold 70 against 69 on lwc2grid5/lg_1.exe). Without the macro this file builds the default host byte for byte as
+ * before (every console log of r3, r4, r5 and the grids was recorded on it). */
+#ifdef FZ_FIXED_COST
+static void hnum(uint32_t v, uint32_t base, int neg, int width = 0) {
+#else
 static void hnum(uint32_t v, uint32_t base, int neg) {
+#endif
     char t[12]; int n = 0;
     if (neg) hput('-');
     do { const uint32_t d = v % base; t[n++] = (char)(d < 10 ? '0' + d : 'a' + d - 10); v /= base; } while (v);
+#ifdef FZ_FIXED_COST
+    while (n < width) t[n++] = '0';
+#endif
     while (n) hput(t[--n]);
 }
+#ifdef FZ_FIXED_COST
+#define HW_WIDTH , wd
+#else
+#define HW_WIDTH
+#endif
 static void hout(const char *f, ...) {   /* the host's formats only: %u %d %x %c %s */
     va_list ap; va_start(ap, f);
     for (; *f; f++) {
         if (*f != '%') { hput(*f); continue; }
+#ifdef FZ_FIXED_COST
+        int wd = 0; if (f[1] >= '1' && f[1] <= '9') { wd = f[1] - '0'; f++; }   /* %5u, %8x: zero-padded to that many digits */
+#endif
         const char k = *++f;
-        if (k == 'u') hnum(va_arg(ap, uint32_t), 10, 0);
-        else if (k == 'x') hnum(va_arg(ap, uint32_t), 16, 0);
+        if (k == 'u') hnum(va_arg(ap, uint32_t), 10, 0 HW_WIDTH);
+        else if (k == 'x') hnum(va_arg(ap, uint32_t), 16, 0 HW_WIDTH);
         else if (k == 'd') { const int v = va_arg(ap, int); hnum(v < 0 ? (uint32_t)-v : (uint32_t)v, 10, v < 0); }
         else if (k == 'c') hput((char)va_arg(ap, int));
         else if (k == 's') for (const char *s = va_arg(ap, const char *); *s; s++) hput(*s);
@@ -648,12 +670,26 @@ int main() {
     if (refOn) {
         probeRefresh();
         const uint32_t refD = ((uint32_t)e + 256u * 192u - refR0) & 0xFFu;
+#ifdef FZ_FIXED_COST
+        /* the pin's arithmetic runs whatever the flags say, and the result is taken or not without a branch: the start costs the same pinned at
+         * shift 0, pinned anywhere, or not pinned (the `% 49152` as one conditional subtract: e + 49152 - shift is in [48897, 98303]) */
+        { uint32_t v = (uint32_t)e + 49152u - ((refD - ((flags >> 8) & 0xFFu)) & 0xFFu);
+          v -= 49152u & (0u - (uint32_t)(v >= 49152u));
+          const uint32_t m = 0u - (uint32_t)((flags >> 6) & 1u);
+          eA = (v & m) | ((uint32_t)e & ~m); }
+        hout("RFR %3u %3u %5u\n", refR0, refD, eA);
+#else
         if (flags & 0x40) eA = ((uint32_t)e + 49152u - ((refD - ((flags >> 8) & 0xFFu)) & 0xFFu)) % 49152u;
         hout("RFR %u %u %u\n", refR0, refD, eA);
+#endif
         hout("RFT"); for (int i = 0; i < 256; i++) hout(" %u", tab[i]); hout("\n");
         hout("RFI"); for (int i = 0; i < 256; i++) hout(" %u", itab[i]); hout("\n");
     }
+#ifdef FZ_FIXED_COST
+    { uint32_t s = eA + phase; s -= 49152u & (0u - (uint32_t)(s >= 49152u)); CTX[1] = (uint16_t)s; }
+#else
     CTX[1] = (uint16_t)((eA + phase) % 49152);
+#endif
     dpcr0 = DPCR; dicr0 = DICR;
     /* THE CHANNELS THE CASES READ START AT 0 (2026-11-17): the console runner loads one program behind another with no reset, so
      * DMA0, 1, 4 and 6's MADR / BCR / CHCR held the LAST program's values until a case wrote them - fuzz 10301-8 read DMA6 MADR
@@ -705,7 +741,11 @@ int main() {
     GP0 = 0x01000000u;
     GP0 = 0xA0000000u; GP0 = (256u << 16) | 128u; GP0 = (64u << 16) | 128u;
     gpuDmaWords(TEXBUF, 4096);
+#ifdef FZ_FIXED_COST
+    hout("cases %u codeOff %x flags %8x\n", nCases, codeOff, flags);
+#else
     hout("cases %u codeOff %x flags %x\n", nCases, codeOff, flags);
+#endif
     hout("SETUP");   /* 1008 100C 1010 1014 1018 101C 1020, 1060, FFFE0130, DPCR, DICR, I_MASK, SR - as the boot path left them */
     for (int i = 0; i < 12; i++) hout(" %x", setup[i]);
     hout(" %x\n", sr0);

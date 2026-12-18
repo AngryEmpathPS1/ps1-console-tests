@@ -546,3 +546,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-10-llfill1](2026-12-10-llfill1/) | 5 | 0 |
 | [2026-12-11-iochain5](2026-12-11-iochain5/) | 6 | 0 |
 | [2026-12-11-ioramq1](2026-12-11-ioramq1/) | 6 | 0 |
+| [2026-12-18-spuadpcm](2026-12-18-spuadpcm/) | 7 | 0 |
+| [2026-12-18-spuadpcm-h](2026-12-18-spuadpcm-h/) | 7 | 0 |
+| [2026-12-18-spuadpcm-r2](2026-12-18-spuadpcm-r2/) | 7 | 0 |
+| [2026-12-18-spuadpcm-r3](2026-12-18-spuadpcm-r3/) | 7 | 0 |
+| [2026-12-18-spuadpcm-r4](2026-12-18-spuadpcm-r4/) | 7 | 0 |
+| [2026-12-18-spuadpcm-rho](2026-12-18-spuadpcm-rho/) | 8 | 0 |
+| [2026-12-18-spuoddstart](2026-12-18-spuoddstart/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r1](2026-12-18-spuoddstart-r1/) | 7 | 0 |

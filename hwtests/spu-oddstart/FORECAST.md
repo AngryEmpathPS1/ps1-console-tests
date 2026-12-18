@@ -1,0 +1,23 @@
+# spu-oddstart: forecast (frozen 2026-12-18 before any console run; spu-fuzz)
+
+THE CORE (next, stack fe78ebddea; emu-forecast.txt): an odd start plays exactly as the even one below it (start & ~1), every F0 / B9 /
+pitch: ENDX rises at sample 26 where block 0 ends (F0 01h / 03h / 45h) and at 82 where block 2's end + mute comes (F0 00h); ENVX
+7FFFh by sample 12 and 0000h after an end + mute; the ring from index 9.
+
+THE CONSOLES, from experiments/spuwgap/endxkon2.js on the 7001 (r3 900014-8's voice 18: start 291h, pitch 392h, its aligned header
+45h, the bytes at the odd half A9h 78h): keyed from the odd start the voice never sounded (ENVX 0 through 16 samples) and ENDX rose
+~6 samples after the KON; from 290h / 292h it played as the core. So the forecast for the four consoles:
+  - EVEN starts (200h): as the core, row for row (ENDX samples within one, the ring alike).
+  - ODD starts (201h): NOT as the core in at least the rows with F0 45h (the case's header) - ENDX within ~8 samples and ENVX 0.
+    Which of the other F0 / B9 rows end early, and whether the early end scales with the pitch (the 0400h / 0392h rows), is what
+    the test is for: no prediction is made for them.
+
+## Round 2: which byte gives an odd start its shift and filter (frozen 2026-12-18 before its runs)
+
+Round 1 on the 7001, 7501-u2, 9001 and 1001 (all alike, row for row): an odd start plays the block's LAST 12 samples (bytes 10-15),
+skipping bytes 8-9 as a header slot; its flags are block 0's own (F0 decides, B9 never does); with F0's end bit ENDX rises at
+sample 6 at every pitch and an end + mute silences it before its first output; even starts play as the core but ENDX rises 4
+samples earlier at 1000h (22 / 78 against 26 / 82) and ~20+ earlier at 392h (78 against over 96). The test now prints H0 / B8 too
+(rows as before with 00h 00h) and eight rows more: header shift 4 or filter 1 in block 0's own header (H0) or in byte 8 (B8).
+Forecast: the 26 old rows exactly as round 1. The new rows: even starts as the core (emu-forecast.txt). Odd starts: if the
+flags' byte is read, its neighbour is (one halfword): the H0 rows' last 12 samples scaled / filtered, the B8 rows not.
