@@ -21,3 +21,17 @@ samples earlier at 1000h (22 / 78 against 26 / 82) and ~20+ earlier at 392h (78 
 (rows as before with 00h 00h) and eight rows more: header shift 4 or filter 1 in block 0's own header (H0) or in byte 8 (B8).
 Forecast: the 26 old rows exactly as round 1. The new rows: even starts as the core (emu-forecast.txt). Odd starts: if the
 flags' byte is read, its neighbour is (one halfword): the H0 rows' last 12 samples scaled / filtered, the B8 rows not.
+
+## Round 3: an odd start at a low pitch, with loop start and PMON (frozen 2026-12-18 before its runs)
+
+Why: experiments/land_spuoddstart.js (30 of the test's 34 cases) makes r3's 900013-27 worse in its verbose run. Voice 15, keyed from
+341h (its block's header flags 27h: end + repeat + loop start), pitch 208h, PMON on it: the lander's ENDX rises a sample after the
+restart, and the warm run's ENDX read, about 30 samples after the cold run's KON, reads bit 15 set. The console reads it clear, and
+no key-on class gives the lander the console's 0020h (the core's class: 8020h; the other: 0000h). Seven rows more, each forecast
+two ways (emu-forecast.txt is the lander's; the base core's in brackets):
+- 201 0208 27; 201 0208 27 pm: ENDX at 6 (base: none within 96). If the console reads none here, then at a low pitch the odd
+  start's end is NOT read at once; if it reads none only with pm, PMON is what holds it.
+- 200 0208 27 pm: none within 96, both cores (an even start's end at 208h is ~200 samples on).
+- 201 0208 03: as 201 0208 27 (is the loop-start bit what matters?).
+- 201 1000 27 / 07 / 03 pm: ENDX at 6 (base 25), as round 1's 01 / 03 / 45 rows.
+The 34 old rows as round 2.

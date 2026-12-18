@@ -348,3 +348,4 @@
 | [2026-12-18-spuadpcm-r4](2026-12-18-spuadpcm-r4/) | 7 | 0 |
 | [2026-12-18-spuoddstart](2026-12-18-spuoddstart/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r1](2026-12-18-spuoddstart-r1/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |

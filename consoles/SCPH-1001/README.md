@@ -405,3 +405,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-spuadpcm-rho](2026-12-18-spuadpcm-rho/) | 8 | 0 |
 | [2026-12-18-spuoddstart](2026-12-18-spuoddstart/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r1](2026-12-18-spuoddstart-r1/) | 7 | 0 |
+| [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |

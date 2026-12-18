@@ -91,7 +91,7 @@ static void spuOn() {
 }
 
 #define POLL 96
-static void one(uint16_t start, uint16_t pitch, uint8_t f0, uint8_t b9, uint8_t h0 = 0, uint8_t b8 = 0) {
+static void one(uint16_t start, uint16_t pitch, uint8_t f0, uint8_t b9, uint8_t h0 = 0, uint8_t b8 = 0, int pm = 0) {
     build(f0, b9, h0, b8);
     allOff(); spuOn();
     spuDma(0x1000, (uint32_t*)stream, 32, true);
@@ -101,8 +101,9 @@ static void one(uint16_t start, uint16_t pitch, uint8_t f0, uint8_t b9, uint8_t 
     w16(0x016, start);
     w16(0x018, 0x000F); w16(0x01A, 0x0000);
     w16(0x01E, 0x1000 / 8);                                              /* repeat 1000h */
+    if (pm) w16(0x190, 0x0002);                                          /* PMON voice 1, by voice 0 (silent) */
     const uint32_t t0 = edge0();
-    if (!t0) { printf("E %03x %04x %02x %02x %02x %02x : timeout\n", start, pitch, f0, b9, h0, b8); return; }
+    if (!t0) { printf("E %03x %04x %02x %02x %02x %02x%s : timeout\n", start, pitch, f0, b9, h0, b8, pm ? " pm" : ""); return; }
     w16(0x188, 0x0002);                                                  /* KON voice 1 */
     int clr = -1, endx = -1; uint16_t ev[POLL];
     for (int n = 0; n < POLL; n++) {
@@ -115,8 +116,8 @@ static void one(uint16_t start, uint16_t pitch, uint8_t f0, uint8_t b9, uint8_t 
     w16(0x18C, 0x0002);
     int s = -1;
     for (int i = 0; i < 512; i++) if (ring[i]) { s = i; break; }
-    printf("E %03x %04x %02x %02x %02x %02x : %d %d %04x %04x %04x %04x %04x %04x %04x\n", start, pitch, f0, b9, h0, b8, clr, endx, ev[4], ev[8], ev[12], ev[16], ev[24], ev[32], ev[48]);
-    printf("S %03x %04x %02x %02x %02x %02x : %d :", start, pitch, f0, b9, h0, b8, s);
+    printf("E %03x %04x %02x %02x %02x %02x%s : %d %d %04x %04x %04x %04x %04x %04x %04x\n", start, pitch, f0, b9, h0, b8, pm ? " pm" : "", clr, endx, ev[4], ev[8], ev[12], ev[16], ev[24], ev[32], ev[48]);
+    printf("S %03x %04x %02x %02x %02x %02x%s : %d :", start, pitch, f0, b9, h0, b8, pm ? " pm" : "", s);
     for (int i = 0; i < 64; i++) printf(" %02x", s < 0 ? 0 : (ring[(s + i) & 511] >> 8) & 0xFF);
     printf("\n");
 }
@@ -144,6 +145,9 @@ int main() {
     /* which header byte gives an odd start its shift and filter: block 0's own (H0) or the byte at the odd half (B8) */
     for (int s = 0; s < 2; s++) { one((uint16_t)(0x200 + s), 0x1000, 0x00, 0x00, 0x04, 0x00); one((uint16_t)(0x200 + s), 0x1000, 0x00, 0x00, 0x00, 0x04);
                                   one((uint16_t)(0x200 + s), 0x1000, 0x00, 0x00, 0x10, 0x00); one((uint16_t)(0x200 + s), 0x1000, 0x00, 0x00, 0x00, 0x10); }
+    /* round 3 (r3 900013-27: voice 15 from 341h, its block flagged 27h, pitch 208h, PMON on): end + repeat + loop start, a low pitch, PMON */
+    one(0x201, 0x0208, 0x27, 0x00); one(0x201, 0x0208, 0x27, 0x00, 0, 0, 1); one(0x200, 0x0208, 0x27, 0x00, 0, 0, 1);
+    one(0x201, 0x0208, 0x03, 0x00); one(0x201, 0x1000, 0x27, 0x00); one(0x201, 0x1000, 0x07, 0x00); one(0x201, 0x1000, 0x03, 0x00, 0, 0, 1);
     printf("\nspu/spu-oddstart: Done.\n");
     (void)m2; (void)spuDelay;
     for (;;) VSync(0);

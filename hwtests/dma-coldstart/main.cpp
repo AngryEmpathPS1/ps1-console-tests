@@ -1,0 +1,266 @@
+/*
+ * dma/dma-coldstart - when does a DMA4 write's first block take the bus if cold line fills follow its start? (2026-12-18, the
+ * spu-fuzz session; STATUS "r3's DMA4-write SPU misses ... are WHEN the write's first block takes the bus", its open item 2)
+ * WHY. r3's 900012-37, shrunk on the SCPH-7001 to two ops - the SPU's DMA-write mode, MADR, BCR, a 16-word D4_CHCR start, then three ALU
+ * ops on a cold cache line - reads 59 cycles on the console and 130 here. This core starts the block 5 cycles after the start store
+ * (SPU_THRU_START, hwtests/dma-handback with the code cached), the line fill goes first, and the epilogue's Timer 2 read then waits for
+ * the whole block. dma-through says a Timer 2 read does wait for a DMA4 block. So on the console the block had not taken the bus ~20
+ * cycles after the store: with cold fills behind it, it starts later. This asks how much later, and on what.
+ * WHAT IT DOES. ONE event a trial, dma-through's frame (SPUSTAT bit 11's turn, a fixed wait, the timed shot after the same shot run once
+ * as channel N so its own lines are cached). The SPU is in DMA-write mode long before (as in the fuzz case: the THRU path). Timed: a
+ * Timer 2 read (t0), the start store, d cached nops (a sled), then k cold cache lines (each "j next; nop; nop; nop", put out of the
+ * cache before each trial by running their aliases 4096 on; the ninth, "jr ra", stays cached), then three Timer 2 reads A B C.
+ *   ch N: the store goes to the scratchpad (what d nops and k lines cost by themselves)
+ *   ch S: the store is D4_CHCR = 01000201h - a 16-word DMA4 write, one block
+ * READING IT. A Timer 2 read waits for a block that has the bus; a line fill waits too. S - N per (d, k): about the block's length where
+ * a read or fill came behind the block, about 0 where everything ran before it. end: stamps until D4_CHCR's busy bit reads clear.
+ *   W ch d k pass  A B C end
+ * Each (ch, d, k) three times running. Every wait is bounded. No assertions.
+ * PART 2 (added after part 1 read the core's ~130 on all four consoles): the fuzz case's own stores in the window - SPUCNT mode 0, the
+ * transfer address, SPUCNT DMA write, D4_CHCR - from a settled mode 0 or DMA write (prev 0 / 1), at eight places p in the sample
+ * (1000 + 96 p cycles after the bit-11 turn), then 32 cached nops and three Timer 2 reads. M ch prev p pass  A B C end. A small S - N: the block had
+ * not taken the bus by the read.
+ * PART 3: r3 900012-37's own shrunk words in RAM at the fuzz layout, two Timer 2 reads around them, after a whole-cache flush
+ * (BIOS A0:44h, the fuzz host's) or warm. C v pass  A end - v 0 cold, 1 cold with the CHCR store a nop, 2 warm, 3 warm without it,
+ * 8 / 9 as 0 / 1 with the closing read's own line cached (the fuzz wrapper's line is), 4 / 5 cold with the ALU words nops, 6 / 7 as 0 / 1 behind the host's 4 KB sound RAM DMA write (its busy waits, idle 4000, mode 0). The console read 59 for v 0 in the fuzz run, the core 130.
+ * ALL PARTS TWICE: at SPU delay 220931E1h (rows W, M) and at 200931E1h (rows w, m), the value r3's consoles booted with (its SETUP
+ * line): bit 29, DMA timing select, clear.
+ * THE RULE: run here first: `node hwtests/run.js dma-coldstart`.
+ */
+#include <common.h>
+#include <psxapi.h>
+#include <io.h>
+
+#define T2_COUNT 0x1F801120u
+#define T2_MODE  0x1F801124u
+#define SPU(o) (0x1F801C00u + (o))
+#define DPCR 0x1F8010F0u
+#define D4_MADR 0x1F8010C0u
+#define D4_BCR  0x1F8010C4u
+#define D4_CHCR 0x1F8010C8u
+
+static uint32_t clk; static uint16_t lastT;
+static inline uint32_t stamp(uint16_t t) { clk += (uint16_t)(t - lastT); lastT = t; return clk; }
+static uint32_t __attribute__((noinline)) now() { return stamp(read16(T2_COUNT)); }
+static void __attribute__((noinline)) idle(uint32_t c) { const uint32_t t0 = now(); while (now() - t0 < c) {} }
+
+static uint16_t cnt;
+static char tagW = 'W', tagM = 'M';                             /* lower case: SPU delay 200931E1h (the boot value; DMA timing select clear) */
+static uint32_t buf[16] __attribute__((aligned(16)));
+static volatile uint32_t vsa, vgo;                                   /* the store's address and value, read before t0 */
+static uint32_t pool[3 * 1024 + 64] __attribute__((aligned(16)));    /* the cold lines and their aliases */
+static uint32_t *lines;
+
+static void setMode(uint16_t m) {
+    cnt = (uint16_t)((cnt & ~0x30) | m); write16(SPU(0x1AA), cnt);
+    for (int i = 0; i < 100000 && (read16(SPU(0x1AE)) & 0x3F) != (cnt & 0x3F); i++) { now(); }
+}
+
+static void __attribute__((noinline)) edge() {                       /* SPUSTAT bit 11's turn: the sample clock's phase */
+    const uint32_t t0 = now();
+    const uint16_t s0 = read16(SPU(0x1AE)) & 0x0800;
+    for (;;) {
+        const uint16_t s = read16(SPU(0x1AE)) & 0x0800;
+        const uint32_t tb = now();
+        if (s != s0) return;
+        if (tb - t0 > 600000u) { printf("E timeout\n"); return; }
+    }
+}
+
+#define NOP __asm__ volatile("nop")
+static uint16_t rA, rB, rC, r0;
+
+static void __attribute__((noinline)) shot(uint32_t d, uint32_t k) {
+    static const void *const T[9] = { &&L0, &&L1, &&L2, &&L3, &&L4, &&L5, &&L6, &&L7, &&L8 };
+    const void *const tgt = T[d];
+    void (*const f)(void) = (void (*)(void))(lines + 4 * (8 - k));
+    volatile uint16_t *const t2 = (volatile uint16_t *)T2_COUNT;
+    volatile uint32_t *const sA = (volatile uint32_t *)vsa;
+    const uint32_t go = vgo;
+    const uint16_t t0 = *t2;
+    *sA = go;
+    goto *tgt;
+L8: NOP; L7: NOP; L6: NOP; L5: NOP; L4: NOP; L3: NOP; L2: NOP; L1: NOP; L0:
+    f();
+    { const uint16_t a = *t2, b = *t2, c = *t2; r0 = t0; rA = a; rB = b; rC = c; }
+}
+
+static volatile uint32_t vm0, vm2, vad;
+static void __attribute__((noinline)) shotM() {                     /* part 2: the fuzz case's own stores, then one Timer 2 read */
+    volatile uint16_t *const t2 = (volatile uint16_t *)T2_COUNT;
+    volatile uint16_t *const sc = (volatile uint16_t *)SPU(0x1AA);
+    volatile uint16_t *const st = (volatile uint16_t *)SPU(0x1A6);
+    volatile uint32_t *const sA = (volatile uint32_t *)vsa;
+    const uint16_t m0 = (uint16_t)vm0, m2 = (uint16_t)vm2, ad = (uint16_t)vad;
+    const uint32_t go = vgo;
+    const uint16_t t0 = *t2;
+    *sc = m0; *st = ad; *sc = m2; *sA = go;
+    NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;   /* 32 cached nops: a block on time has the bus by the read */
+    NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP; NOP;
+    { const uint16_t a = *t2, b = *t2, c = *t2; r0 = t0; rA = a; rB = b; rC = c; }
+}
+
+static void trialM(int ch, int prev, uint32_t p, int pass) {
+    setMode(0);
+    write16(SPU(0x1A6), 0x1000 / 8);
+    write32(D4_MADR, (uint32_t)buf & 0xFFFFFF);
+    write32(D4_BCR, (1u << 16) | 16);
+    setMode(prev ? 0x20 : 0);                                        /* the mode the stores find, settled */
+    idle(2000u);
+    vsa = 0x1F800010u; vgo = 0x01000201u; vm0 = cnt & ~0x30; vm2 = (cnt & ~0x30) | 0x20; vad = 0x1000 / 8;
+    if (ch == 1) vsa = D4_CHCR;
+    shotM();                                                         /* its lines into the cache: the store to CHCR too on S, so wait it out */
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    setMode(0); write32(D4_MADR, (uint32_t)buf & 0xFFFFFF); write32(D4_BCR, (1u << 16) | 16); setMode(prev ? 0x20 : 0);
+    edge();
+    idle(1000u + 96u * p);
+    shotM();
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("%c %c %d %u %d  %u %u %u %u\n", tagM, "NS"[ch], prev, (unsigned)p, pass, (unsigned)(uint16_t)(rA - r0), (unsigned)(uint16_t)(rB - r0), (unsigned)(uint16_t)(rC - r0), (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+/* PART 3: r3 900012-37's shrunk words themselves, laid out as the fuzz exe has them (the DMA op on four whole lines, the ALU line after),
+ * between two Timer 2 reads, run with the whole I-cache flushed (BIOS A0:44h, as the fuzz host does before a cold run) or warm. */
+static const uint32_t CASE37[19] = { 0x3c010000, 0x3421c000, 0xa6210daa, 0x240102e3, 0xa6210da6, 0x3c010000, 0x3421c020, 0xa6210daa,
+    0x26010410, 0xae2100c0, 0x3c010001, 0x34210010, 0xae2100c4, 0x3c010100, 0x34210201, 0xae2100c8, 0x00a31827, 0x00200011, 0x000b5b03 };
+static uint32_t cbuf[64] __attribute__((aligned(16)));
+static uint32_t cdata[0x140] __attribute__((aligned(16)));          /* s0: MADR = s0 + 410h */
+static void __attribute__((noinline)) flushI() {
+    __asm__ volatile("li $9, 0x44\n\tli $8, 0xA0\n\tjalr $8\n\tnop" : : : "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25", "$31", "memory");
+}
+static void mkcase(int chcr, int alu) {                              /* cbuf + 3: lhu t7 T2; the 16 DMA-op words (line-aligned at cbuf + 4); 3 ALU; j to cbuf + 28: lhu t8 T2; jr ra; nop */
+    cbuf[3] = 0x962f0120;
+    for (int i = 0; i < 16; i++) cbuf[4 + i] = CASE37[i];
+    if (!chcr) cbuf[4 + 15] = 0;
+    for (int i = 0; i < 3; i++) cbuf[20 + i] = alu ? CASE37[16 + i] : 0;
+    cbuf[23] = 0x08000000u | ((((uint32_t)(cbuf + 28)) >> 2) & 0x03FFFFFFu); cbuf[24] = 0;   /* the closing read on its own line, as the fuzz wrapper's is */
+    cbuf[28] = 0x96380120; cbuf[29] = 0x03e00008; cbuf[30] = 0;
+}
+static void __attribute__((noinline)) warmline() {                  /* the closing read's line (cbuf + 28: lhu t8 via s1; jr ra) run once, s1 set */
+    __asm__ volatile("move $17, %0\n\tjalr %1\n\tnop" : : "r"(0x1F801000u), "r"((uint32_t)(cbuf + 28)) : "$17", "$24", "$31", "memory");
+}
+static uint32_t __attribute__((noinline)) runcase() {
+    uint32_t t0, a;
+    __asm__ volatile("move $16, %2\n\tmove $17, %3\n\tjalr %4\n\tnop\n\tmove %0, $15\n\tmove %1, $24"
+        : "=r"(t0), "=r"(a) : "r"((uint32_t)cdata), "r"(0x1F801000u), "r"((uint32_t)(cbuf + 3))
+        : "$1", "$3", "$11", "$15", "$16", "$17", "$24", "$31", "hi", "lo", "memory");
+    return (uint16_t)(a - t0);
+}
+static char tagC = 'C';
+static uint32_t big[1024] __attribute__((aligned(16)));
+static void hostRewrite() {                                         /* the fuzz host's spuDma(0x1000, SPUBUF, 1024, true), as it runs before each cold run */
+    setMode(0);
+    write16(SPU(0x1A6), 0x1000 / 8);
+    setMode(0x20);
+    write32(D4_MADR, (uint32_t)big & 0xFFFFFF);
+    write32(D4_BCR, (64u << 16) | 16);
+    write32(D4_CHCR, 0x01000201u);
+    for (int i = 0; i < 200000 && (read32(D4_CHCR) & 0x01000000); i++) {}
+    for (int i = 0; i < 100000 && (read16(SPU(0x1AE)) & 0x0400); i++) {}
+    idle(4000);
+    setMode(0);
+}
+static void trialC(int v, int pass) {                                /* v: 0 cold S, 1 cold N, 2 warm S, 3 warm N, 4 cold S no ALU, 5 cold N no ALU, 6 / 7 as 0 / 1 behind the host's 4 KB rewrite */
+    const int chcr = !(v & 1), alu = v < 4 || v > 5, cold = v != 2 && v != 3;   /* 8 / 9: as 0 / 1 with the closing read's line cached (the fuzz wrapper's is) */
+    setMode(0);
+    mkcase(chcr, alu);
+    flushI();
+    if (!cold) { runcase(); for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); } idle(6000); setMode(0); }   /* warm: the same words once, their DMA and the FIFO done */
+    edge();
+    idle(1000u);
+    if (v == 6 || v == 7) hostRewrite();
+    if (cold) flushI();
+    if (v >= 8) warmline();                                          /* that line into the cache */
+    const uint32_t a = runcase();
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("%c %d %d  %u %u\n", tagC, v, pass, (unsigned)a, (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+static void mklines() {                                              /* lines 0-7: j next; nop x3. line 8: jr ra; nop. Aliases 4096 on: 0-6 j next, 7 jr ra */
+    const uint32_t want = ((uint32_t)&shot + 0x800u) & 0xFF0u;       /* half a cache away from the shot's own lines */
+    uint32_t a = (uint32_t)pool;
+    while ((a & 0xFF0u) != want) a += 16;
+    lines = (uint32_t *)a;
+    for (int i = 0; i < 9; i++) {
+        uint32_t *l = lines + 4 * i, *al = lines + 1024 + 4 * i;
+        l[0] = i < 8 ? (0x08000000u | ((((uint32_t)(l + 4)) >> 2) & 0x03FFFFFFu)) : 0x03E00008u; l[1] = l[2] = l[3] = 0;
+        if (i < 8) { al[0] = i < 7 ? (0x08000000u | ((((uint32_t)(al + 4)) >> 2) & 0x03FFFFFFu)) : 0x03E00008u; al[1] = al[2] = al[3] = 0; }
+    }
+}
+
+static void trial(int ch, uint32_t d, uint32_t k, int pass) {
+    setMode(0);
+    write16(SPU(0x1A6), 0x1000 / 8);
+    write32(D4_MADR, (uint32_t)buf & 0xFFFFFF);
+    write32(D4_BCR, (1u << 16) | 16);
+    setMode(0x20);                                                   /* DMA write, long before the start (the THRU path) */
+    idle(2000u);
+    vsa = 0x1F800010u; vgo = 0x01000201u;
+    shot(d, k);                                                      /* as channel N: the shot's own lines into the cache */
+    if (ch == 1) vsa = D4_CHCR;
+    ((void (*)(void))(lines + 1024))();                              /* the k lines out of the cache */
+    edge();
+    idle(1000u);
+    shot(d, k);
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) {
+        printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR));
+        write32(D4_CHCR, 0);
+    }
+    printf("%c %c %u %u %d  %u %u %u %u\n", tagW, "NS"[ch], (unsigned)d, (unsigned)k, pass, (unsigned)(uint16_t)(rA - r0), (unsigned)(uint16_t)(rB - r0), (unsigned)(uint16_t)(rC - r0), (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);                                                      /* the SPU's FIFO empties before the next trial */
+}
+
+int main() {
+    printf("\ndma/dma-coldstart\n");
+    printf("A DMA4 write's first block against cold line fills behind its start: W ch d k pass A B C end (three Timer 2 reads behind d cached nops and k cold lines, less t0). No assertions.\n\n");
+    EnterCriticalSection();
+    const uint16_t m2 = read16(T2_MODE);
+    write16(T2_MODE, 0);
+    lastT = read16(T2_COUNT); clk = 0;
+    write32(DPCR, read32(DPCR) | 0x00080000u);
+    const uint32_t delay0 = read32(0x1F801014u);
+    write16(SPU(0x180), 0); write16(SPU(0x182), 0);
+    write16(SPU(0x184), 0); write16(SPU(0x186), 0);
+    write16(SPU(0x1AC), 0x0004);
+    cnt = 0xC000;
+    write16(SPU(0x1AA), cnt);
+    idle(200000);
+    for (int i = 0; i < 16; i++) buf[i] = (uint32_t)(2 * i) | ((uint32_t)(2 * i + 1) << 16);
+    mklines();
+    static const uint32_t D[] = { 0, 1, 2, 3, 4, 6, 8 };
+    for (int dl = 0; dl < 2; dl++) {
+    write32(0x1F801014u, dl ? 0x200931E1u : 0x220931E1u);            /* the SPU's bus delay: 220931E1h (DMA timing select set), then the boot value r3's consoles read */
+    tagW = dl ? 'w' : 'W'; tagM = dl ? 'm' : 'M';
+    idle(20000);
+    for (int ch = 0; ch < 2; ch++)
+        for (int di = 0; di < 7; di++)
+            for (uint32_t k = 0; k <= 4; k++)
+                for (int pass = 0; pass < 3; pass++) trial(ch, D[di], k, pass);
+    for (int ch = 0; ch < 2; ch++)
+        for (int prev = 0; prev < 2; prev++)
+            for (uint32_t p = 0; p < 8; p++)
+                for (int pass = 0; pass < 3; pass++) trialM(ch, prev, p, pass);
+        tagC = dl ? 'c' : 'C';
+        for (int v = 0; v < 10; v++) for (int pass = 0; pass < 3; pass++) trialC(v, pass);
+    }
+    write32(0x1F801014u, delay0);
+    setMode(0);
+    write16(T2_MODE, m2);
+    ExitCriticalSection();
+    printf("\ndma/dma-coldstart: Done.\n");
+    for (;;) VSync(0);
+}
