@@ -641,6 +641,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-16-dma-otc-coldskip5-r3](2026-12-16-dma-otc-coldskip5-r3/) | 7 | 0 |
 | [2026-12-17-bootsteps-r1](2026-12-17-bootsteps-r1/) | 7 | 0 |
 | [2026-12-17-card-getid-r1](2026-12-17-card-getid-r1/) | 7 | 0 |
+| [2026-12-17-dmabs3](2026-12-17-dmabs3/) | 7 | 0 |
+| [2026-12-17-dmabs4](2026-12-17-dmabs4/) | 7 | 0 |
 | [2026-12-17-gteundef10](2026-12-17-gteundef10/) | 7 | 0 |
 | [2026-12-17-gteundef11](2026-12-17-gteundef11/) | 7 | 0 |
 | [2026-12-17-gteundef12-r1](2026-12-17-gteundef12-r1/) | 7 | 0 |
