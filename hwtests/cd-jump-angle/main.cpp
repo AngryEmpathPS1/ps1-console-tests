@@ -94,6 +94,7 @@ static void msf(int lba) { const int a = lba + 150; printf("%02d:%02d:%02d", a /
 
 /* The three starts, 40 tracks at each in sectors, and the twelve start points in hundredths of a sector (j / 12 of
  * The X-Files' turn at B: 9.47, 12.73 and 18.23 sectors - r0 24.8 mm, pitch 1.6 um, 1.24 m/s, cdservo.js GEOMETRY). */
+#ifndef JA_CUSTOM
 #define NB 3
 #define NJ 12
 static const int BASE[NB] = { 600, 60000, 200000 };
@@ -101,6 +102,7 @@ static const int DIST[NB] = { 379, 509, 729 };
 static const int PH[NB][NJ] = { { 0, 79, 158, 237, 316, 395, 474, 553, 632, 710, 789, 868 },
                                 { 0, 106, 212, 318, 424, 530, 636, 742, 848, 955, 1061, 1167 },
                                 { 0, 152, 304, 456, 608, 759, 911, 1063, 1215, 1367, 1519, 1671 } };
+#endif
 
 #define NT (NB * 2 * NJ)
 #define NP 16
@@ -162,7 +164,11 @@ static void trial(uint32_t P, int B, int d, int j, int ph) {
 
 int main() {
     printf("\ncdrom/%s (Setmode %02Xh)\n", JA_NAME, JA_MODE);
+#ifdef JA_CUSTOM
+    printf("Jumps of several sizes out and in, each started at twelve points over one turn: where each lands. About six minutes.\n\n");
+#else
     printf("A 40-track jump out and in from three places, started at twelve points over one turn: where each lands. About three minutes.\n\n");
+#endif
     EnterCriticalSection();
     const uint16_t m2 = read16(T2_MODE);
     write16(T2_MODE, 0);
@@ -189,7 +195,11 @@ int main() {
     printf("where GetlocP's sector changed:\n");
     for (int i = 0; i < ntr; i++) {
         const Trial &r = tr[i];
-        printf("B "); msf(r.B); printf(" %s %2d: from %d+%02u ", r.d > 0 ? "out" : "in ", (int)r.j, r.from, (unsigned)r.fr);
+        printf("B "); msf(r.B); printf(" %s %2d: ", r.d > 0 ? "out" : "in ", (int)r.j);
+#ifdef JA_CUSTOM
+        printf("d=%d ", r.d > 0 ? (int)r.d : -(int)r.d);   /* JA_CUSTOM: several distances at one start */
+#endif
+        printf("from %d+%02u ", r.from, (unsigned)r.fr);
         if (r.f1 == 1) { printf("INT1 %u.%02u=", (unsigned)(r.t1 / 1000000u), (unsigned)((r.t1 % 1000000u) / 10000u)); msf(r.s1); }
         else printf("INT%d", r.f1);
         printf(" :"); for (int jj = 0; jj < r.np; jj++) printf(" %u.%02u:%d", (unsigned)(r.pt[jj] / 1000000u), (unsigned)((r.pt[jj] % 1000000u) / 10000u), (int)r.ps[jj]);

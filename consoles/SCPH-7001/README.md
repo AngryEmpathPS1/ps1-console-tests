@@ -693,6 +693,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-jumpangle-r2](2026-12-18-jumpangle-r2/) | 8 | 0 |
 | [2026-12-18-jumpangle2x-r1](2026-12-18-jumpangle2x-r1/) | 8 | 0 |
 | [2026-12-18-jumpangle2x-r2](2026-12-18-jumpangle2x-r2/) | 8 | 0 |
+| [2026-12-18-jumpanglen-r1](2026-12-18-jumpanglen-r1/) | 8 | 0 |
+| [2026-12-18-jumpanglen-r2](2026-12-18-jumpanglen-r2/) | 8 | 0 |
 | [2026-12-18-jumpradius-r1](2026-12-18-jumpradius-r1/) | 8 | 0 |
 | [2026-12-18-jumpradius-r2](2026-12-18-jumpradius-r2/) | 8 | 0 |
 | [2026-12-18-lwc2grid-r1](2026-12-18-lwc2grid-r1/) | 11 | 0 |
