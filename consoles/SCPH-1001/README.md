@@ -396,3 +396,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-dmabs4](2026-12-17-dmabs4/) | 7 | 0 |
 | [2026-12-17-pad-ack-joint-r1](2026-12-17-pad-ack-joint-r1/) | 7 | 0 |
 | [2026-12-17-psoneds-hist](2026-12-17-psoneds-hist/) | 8 | 0 |
+| [2026-12-18-dmabs5](2026-12-18-dmabs5/) | 7 | 0 |

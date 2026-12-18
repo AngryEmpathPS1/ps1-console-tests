@@ -340,3 +340,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-irgbgrid3-r1](2026-12-17-irgbgrid3-r1/) | 11 | 0 |
 | [2026-12-17-unststamp2-r1](2026-12-17-unststamp2-r1/) | 7 | 0 |
 | [2026-12-17-unststamp2-r2](2026-12-17-unststamp2-r2/) | 7 | 0 |
+| [2026-12-18-lwc2grid-r1](2026-12-18-lwc2grid-r1/) | 11 | 0 |
+| [2026-12-18-lwc2grid2-r1](2026-12-18-lwc2grid2-r1/) | 8 | 0 |

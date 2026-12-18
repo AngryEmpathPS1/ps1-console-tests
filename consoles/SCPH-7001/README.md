@@ -682,7 +682,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-17-unststamp2-r6](2026-12-17-unststamp2-r6/) | 7 | 0 |
 | [2026-12-17-wqland2-a](2026-12-17-wqland2-a/) | 7 | 0 |
 | [2026-12-17-wqland2-b](2026-12-17-wqland2-b/) | 7 | 0 |
+| [2026-12-18-dmabs5](2026-12-18-dmabs5/) | 7 | 0 |
 | [2026-12-18-headpath-r1](2026-12-18-headpath-r1/) | 8 | 0 |
 | [2026-12-18-headpath-r2](2026-12-18-headpath-r2/) | 8 | 0 |
+| [2026-12-18-lwc2grid-r1](2026-12-18-lwc2grid-r1/) | 11 | 0 |
+| [2026-12-18-lwc2grid2-r1](2026-12-18-lwc2grid2-r1/) | 8 | 0 |
 | [2026-12-18-seekpath34-r1](2026-12-18-seekpath34-r1/) | 9 | 0 |
 | [2026-12-18-seekpath34-r2](2026-12-18-seekpath34-r2/) | 9 | 0 |
