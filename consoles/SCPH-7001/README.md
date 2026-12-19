@@ -688,6 +688,9 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-cddma3grid2-r1](2026-12-18-cddma3grid2-r1/) | 7 | 0 |
 | [2026-12-18-cddma3grid2-r2](2026-12-18-cddma3grid2-r2/) | 7 | 0 |
 | [2026-12-18-cddma3grid2-r3](2026-12-18-cddma3grid2-r3/) | 7 | 0 |
+| [2026-12-18-cddma3grid3-r1](2026-12-18-cddma3grid3-r1/) | 7 | 0 |
+| [2026-12-18-cddma3grid3-r2](2026-12-18-cddma3grid3-r2/) | 7 | 0 |
+| [2026-12-18-cddma3grid3-r3](2026-12-18-cddma3grid3-r3/) | 7 | 0 |
 | [2026-12-18-copymask1](2026-12-18-copymask1/) | 7 | 0 |
 | [2026-12-18-dmabs5](2026-12-18-dmabs5/) | 7 | 0 |
 | [2026-12-18-dmacoldstart](2026-12-18-dmacoldstart/) | 7 | 0 |
@@ -744,3 +747,15 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r4](2026-12-18-spuoddstart-r4/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r5](2026-12-18-spuoddstart-r5/) | 7 | 0 |
+| [2026-12-19-mthimul-r1](2026-12-19-mthimul-r1/) | 7 | 0 |
+| [2026-12-19-mthimul-r2](2026-12-19-mthimul-r2/) | 7 | 0 |
+| [2026-12-19-mthimul2-r1](2026-12-19-mthimul2-r1/) | 7 | 0 |
+| [2026-12-19-mthimul2-r2](2026-12-19-mthimul2-r2/) | 8 | 0 |
+| [2026-12-19-qdepth-r1](2026-12-19-qdepth-r1/) | 7 | 0 |
+| [2026-12-19-qdepth-r2](2026-12-19-qdepth-r2/) | 7 | 0 |
+| [2026-12-19-qdepth-r3](2026-12-19-qdepth-r3/) | 7 | 0 |
+| [2026-12-19-qdepth-r4](2026-12-19-qdepth-r4/) | 7 | 0 |
+| [2026-12-19-qdepth-r5](2026-12-19-qdepth-r5/) | 7 | 0 |
+| [2026-12-19-qdepth-r6](2026-12-19-qdepth-r6/) | 7 | 0 |
+| [2026-12-19-spu-reverb-edge](2026-12-19-spu-reverb-edge/) | 7 | 0 |
+| [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |

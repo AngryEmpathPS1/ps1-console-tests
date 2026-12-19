@@ -354,3 +354,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-lwc2grid5-r1](2026-12-18-lwc2grid5-r1/) | 8 | 0 |
 | [2026-12-18-lwc2grid5-r2](2026-12-18-lwc2grid5-r2/) | 7 | 0 |
 | [2026-12-18-lwc2grid6-r1](2026-12-18-lwc2grid6-r1/) | 7 | 0 |
+| [2026-12-19-mthimul-r1](2026-12-19-mthimul-r1/) | 7 | 0 |
+| [2026-12-19-mthimul-r2](2026-12-19-mthimul-r2/) | 7 | 0 |
+| [2026-12-19-mthimul2-r1](2026-12-19-mthimul2-r1/) | 7 | 0 |
+| [2026-12-19-mthimul2-r2](2026-12-19-mthimul2-r2/) | 8 | 0 |
+| [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |

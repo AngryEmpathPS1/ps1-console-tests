@@ -1,0 +1,37 @@
+
+timers/timer-edge
+a counter written above its target, and which MODE bit raises the wrap's IRQ. No assertions.
+
+ABOVE (T = 1000h, reset at target)
+=> sys T=1000 written 0fff: count 0045 mode 0c08  RESET
+=> sys T=1000 written 1000: count 002b mode 0c08  RESET
+=> sys T=1000 written 1001: count 3031 mode 0c08  RUNS-ON
+=> sys T=1000 written 1002: count 3033 mode 1c08  RUNS-ON
+=> sys T=1000 written 1003: count 3044 mode 1c08  RUNS-ON
+=> sys T=1000 written 1008: count 3049 mode 1c08  RUNS-ON
+=> /8  T=1000 written 0fff: count 0007 mode 1e08  RESET
+=> /8  T=1000 written 1000: count 0007 mode 0e08  RESET
+=> /8  T=1000 written 1001: count 3007 mode 0e08  RUNS-ON
+=> /8  T=1000 written 1002: count 300a mode 0608  RUNS-ON
+=> /8  T=1000 written 1003: count 300b mode 0608  RUNS-ON
+=> /8  T=1000 written 1008: count 300d mode 0608  RUNS-ON
+
+WRAP (written FFF0h, target 0100h)
+=> sys mode 0020 wrap: count 0078 mode-read 1420  IRQ yes
+=> sys mode 0010 wrap: count 0058 mode-read 1c10  IRQ no
+=> sys mode 0030 wrap: count 0062 mode-read 1c30  IRQ yes
+=> sys mode 0000 wrap: count 0058 mode-read 1c00  IRQ no
+=> sys mode 0028 wrap: count 005b mode-read 1c28  IRQ yes
+=> sys mode 0018 wrap: count 0058 mode-read 1c18  IRQ no
+=> sys mode 0038 wrap: count 005b mode-read 1c38  IRQ yes
+=> sys mode 0008 wrap: count 0062 mode-read 1c08  IRQ no
+=> /8  mode 0020 wrap: count 0029 mode-read 1e20  IRQ yes
+=> /8  mode 0010 wrap: count 002a mode-read 1e10  IRQ no
+=> /8  mode 0030 wrap: count 0029 mode-read 1e30  IRQ yes
+=> /8  mode 0000 wrap: count 0027 mode-read 1e00  IRQ no
+=> /8  mode 0028 wrap: count 0028 mode-read 1e28  IRQ yes
+=> /8  mode 0018 wrap: count 0029 mode-read 1e18  IRQ no
+=> /8  mode 0038 wrap: count 0029 mode-read 1e38  IRQ yes
+=> /8  mode 0008 wrap: count 0027 mode-read 1e08  IRQ no
+
+timers/timer-edge: Done.

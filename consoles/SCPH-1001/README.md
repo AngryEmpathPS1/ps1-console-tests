@@ -410,3 +410,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r4](2026-12-18-spuoddstart-r4/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r5](2026-12-18-spuoddstart-r5/) | 7 | 0 |
+| [2026-12-19-mthimul-r1](2026-12-19-mthimul-r1/) | 7 | 0 |
+| [2026-12-19-mthimul-r2](2026-12-19-mthimul-r2/) | 7 | 0 |
+| [2026-12-19-mthimul2-r1](2026-12-19-mthimul2-r1/) | 7 | 0 |
+| [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |

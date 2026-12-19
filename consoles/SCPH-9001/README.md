@@ -559,3 +559,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-spuoddstart-r3](2026-12-18-spuoddstart-r3/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r4](2026-12-18-spuoddstart-r4/) | 7 | 0 |
 | [2026-12-18-spuoddstart-r5](2026-12-18-spuoddstart-r5/) | 7 | 0 |
+| [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
