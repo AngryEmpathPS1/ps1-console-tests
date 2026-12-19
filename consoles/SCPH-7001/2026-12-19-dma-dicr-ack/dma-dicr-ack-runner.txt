@@ -1,0 +1,24 @@
+
+dma/dma-dicr-ack
+DICR flags 24-30 acknowledged by writing 1, one channel at a time. No assertions.
+
+1  DICR = 00C40000                           DICR 00c40000  I_STAT.3 0
+2  DMA6 done                                 DICR c0c40000  I_STAT.3 1
+3  I_STAT.3 cleared, DMA2 done               DICR c4c40000  I_STAT.3 0
+4  ack 30 only                               DICR 84c40000  I_STAT.3 0
+5  ack 26                                    DICR 00c40000  I_STAT.3 0
+6a both done                                 DICR c4c40000  I_STAT.3 1
+6b ack 30 and 26 in one write                DICR 00c40000  I_STAT.3 0
+7a a write with no ack bits                  DICR c4c40000  I_STAT.3 1
+7b ack both                                  DICR 00c40000  I_STAT.3 0
+7c ack of flags that are not set             DICR 00c40000  I_STAT.3 0
+8a master off, DMA6 done                     DICR 40440000  I_STAT.3 0
+8b master on, flag kept                      DICR c0c40000  I_STAT.3 1
+8c ack all                                   DICR 00c40000  I_STAT.3 0
+9  channel 6 enable off, DMA6 done           DICR 00840000  I_STAT.3 0
+10 flag 26 up, ack 30                        DICR 84c40000  I_STAT.3 1
+11a 00FF7FFF                                 DICR 00ff003f  I_STAT.3 0
+11b force: bit 15                            DICR 80008000  I_STAT.3 1
+11c bit 15 written back to 0                 DICR 00000000  I_STAT.3 0
+
+dma/dma-dicr-ack: Done.

@@ -128,7 +128,9 @@ static void trialM(int ch, int prev, uint32_t p, int pass) {
  * between two Timer 2 reads, run with the whole I-cache flushed (BIOS A0:44h, as the fuzz host does before a cold run) or warm. */
 static const uint32_t CASE37[19] = { 0x3c010000, 0x3421c000, 0xa6210daa, 0x240102e3, 0xa6210da6, 0x3c010000, 0x3421c020, 0xa6210daa,
     0x26010410, 0xae2100c0, 0x3c010001, 0x34210010, 0xae2100c4, 0x3c010100, 0x34210201, 0xae2100c8, 0x00a31827, 0x00200011, 0x000b5b03 };
-static const int PARTS = 0x3F;   /* parts 1-4 (0x0F) and part 5 (0x10): rounds ran one build each (FORECAST.md names which) */
+static const int PARTS = 0x2000; /* parts 1-4 (0x0F), 5 (0x10), 6 (0x20), 7 (0x40), 8 (0x80), 9 (0x100), 10 (0x200), 11 (0x400), 12 (0x800), 13 (0x1000), 14 (0x2000): rounds ran one build each (FORECAST.md names which) */
+static int kStores = 1;          /* part 12: SPU stores in a row after the block (sh zero, 1F801D90h after the first's 1F801D96h) */
+static int kGap = 0, kTgt = 0;   /* part 13: nops between the store and the closing T2 read; the store's target (0 SPU D96h, 1 RAM, 2 none) */
 static uint32_t cbuf[128] __attribute__((aligned(16)));
 static uint32_t cdata[0x140] __attribute__((aligned(16)));          /* s0: MADR = s0 + 410h */
 static void __attribute__((noinline)) flushI() {
@@ -292,6 +294,214 @@ static void trialE(int ch, int pre, int m, int n, int pass) {
     idle(6000);
 }
 
+/* PART 7 (2026-12-19, main's ask after r3 900013-0): HOW LONG IS A HELD BLOCK? The fuzz host's own shape - the case's DMA-op and ALU
+ * words, then (shape 0) a second cold line right behind (the fill pair), (1) no second line, or (2) everything warm (the case run once
+ * before, its DMA and FIFO done) - into a warm sled of n nops and the host's busy poll: lw D4_CHCR, and bit 24, bne back; then the
+ * closing Timer 2 read as soon as Busy reads clear. G ch pre shape n pass  A end: A = that read less t0, so S - N per row is how long the
+ * block kept Busy past where the CPU got to. The core with land_dmaff holds the block across the fill pair and gives it 168 cycles where
+ * the unheld one takes 181 (r3 900013-0's trace); this asks the console which. */
+static void mkpoll(uint32_t *S2, int n) {
+    for (int i = 0; i < n; i++) S2[i] = 0;
+    S2[n] = 0x3C030100u;                                             /* lui v1, 0100h */
+    S2[n + 1] = 0x8E2100C8u;                                         /* loop: lw at, C8h(s1)   (D4_CHCR) */
+    S2[n + 2] = 0;                                                   /* the load's delay slot */
+    S2[n + 3] = 0x00230824u;                                         /* and at, at, v1 */
+    S2[n + 4] = 0x1420FFFCu;                                         /* bne at, zero, loop */
+    S2[n + 5] = 0;
+    S2[n + 6] = 0x96380120u;                                         /* lhu t8, 120h(s1)   (Timer 2) */
+    S2[n + 7] = 0x03e00008u; S2[n + 8] = 0;
+}
+static void __attribute__((noinline)) warmG(uint32_t s2addr) {      /* the poll sled run once (it writes at and v1: warmE's list lacks them) */
+    __asm__ volatile("move $17, %0\n\tjalr %1\n\tnop" : : "r"(0x1F801000u), "r"(s2addr) : "$1", "$3", "$17", "$24", "$31", "memory");
+}
+static void trialG(int ch, int pre, int shape, int n, int pass) {
+    setMode(0);
+    mkcase(ch, 1);
+    uint32_t *C2 = cbuf + 36, *S2 = cbuf + 40;
+    for (int i = 24; i < 64; i++) cbuf[i] = 0;
+    cbuf[20] = CASE37[16]; cbuf[21] = CASE37[17]; cbuf[22] = shape == 0 ? jto(C2) : jto(S2); cbuf[23] = CASE37[18];
+    C2[0] = jto(S2); C2[1] = C2[2] = C2[3] = 0;
+    mkpoll(S2, n);
+    if (pre) { for (int i = 0; i < 8; i++) cbuf[4 + i] = 0; write16(SPU(0x1A6), 0x02E3); setMode(0x20); }
+    flushI();
+    if (shape == 2) {                                                /* warm: the same words once, their DMA and the FIFO done */
+        runcaseE((uint32_t)C2);
+        for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+        idle(6000);
+        setMode(0);
+        if (pre) { write16(SPU(0x1A6), 0x02E3); setMode(0x20); }
+    }
+    edge();
+    idle(1000u);
+    if (shape != 2) { flushI(); warmG((uint32_t)S2); }
+    const uint32_t a = runcaseE((uint32_t)C2);
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("G %c %d %d %d %d  %u %u\n", "NS"[ch], pre, shape, n, pass, (unsigned)a, (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+/* PART 8 (2026-12-19, main's ask after part 7): WHICH SPU STORES BEFORE THE START LENGTHEN IT? Part 7's fill pair read 135-147 on the
+ * SCPH-7001 with the case's own SPU stores (SPUCNT c000h, the transfer address, SPUCNT c020h) right before the DMA words, 130 with
+ * them long before - and both models read 133 / 129 flat. Here the case's words keep part 7 pre 1's layout (the SPU words nops, the
+ * fill pair, the poll at n 0) and a warm sled ahead of them makes the stores: v 0 none, 1 the address, 2 SPUCNT c020h, 3 the same
+ * twice, 4 four times, 5 c000h then c020h, 6 all three as the case has them; then k nops, then jr into the cold case words. The
+ * mode is DMA write (c020h) long before in every row. H ch v k pass  A end: A from the sled's own first Timer 2 read, so S - N is
+ * what the stores leave the block. */
+static uint32_t __attribute__((noinline)) runcaseP(uint32_t entry, uint32_t t9) {
+    uint32_t t0, a;
+    __asm__ volatile("move $16, %2\n\tmove $17, %3\n\tmove $25, %5\n\tjalr %4\n\tnop\n\tmove %0, $15\n\tmove %1, $24"
+        : "=r"(t0), "=r"(a) : "r"((uint32_t)cdata), "r"(0x1F801000u), "r"(entry), "r"(t9)
+        : "$1", "$3", "$11", "$15", "$16", "$17", "$24", "$25", "$31", "hi", "lo", "memory");
+    return (uint16_t)(a - t0);
+}
+static void __attribute__((noinline)) warmP(uint32_t entry, uint32_t stub) {   /* the sled run once (its stores too), back through a stub */
+    __asm__ volatile("move $17, %0\n\tmove $25, %1\n\tjalr %2\n\tnop" : : "r"(0x1F801000u), "r"(stub), "r"(entry) : "$1", "$3", "$15", "$17", "$24", "$25", "$31", "memory");
+}
+static void trialH(int ch, int v, int k, int pass) {
+    static const uint32_t ADDR[2] = { 0x240102e3, 0xa6210da6 }, C20[3] = { 0x3c010000, 0x3421c020, 0xa6210daa }, C00[3] = { 0x3c010000, 0x3421c000, 0xa6210daa };
+    setMode(0);
+    mkcase(ch, 1);
+    uint32_t *C2 = cbuf + 36, *S2 = cbuf + 40, *P = cbuf + 64, *stub = cbuf + 124;
+    for (int i = 24; i < 128; i++) cbuf[i] = 0;
+    for (int i = 0; i < 8; i++) cbuf[4 + i] = 0;                     /* the case's SPU words: nops (part 7 pre 1) */
+    cbuf[20] = CASE37[16]; cbuf[21] = CASE37[17]; cbuf[22] = jto(C2); cbuf[23] = CASE37[18];
+    C2[0] = jto(S2); C2[1] = C2[2] = C2[3] = 0;
+    mkpoll(S2, 0);
+    int j = 0;
+    P[j++] = 0x962f0120u;                                            /* lhu t7, 120h(s1): t0 */
+    if (v == 1 || v == 6) { if (v == 6) for (int i = 0; i < 3; i++) P[j++] = C00[i]; P[j++] = ADDR[0]; P[j++] = ADDR[1]; }
+    if (v == 5) for (int i = 0; i < 3; i++) P[j++] = C00[i];
+    const int nc = v == 2 || v == 5 || v == 6 ? 1 : v == 3 ? 2 : v == 4 ? 4 : 0;
+    for (int r = 0; r < nc; r++) for (int i = 0; i < 3; i++) P[j++] = C20[i];
+    for (int i = 0; i < k; i++) P[j++] = 0;
+    P[j++] = 0x03200008u; P[j++] = 0;                                /* jr t9; nop */
+    stub[0] = 0x03e00008u; stub[1] = 0;
+    write16(SPU(0x1A6), 0x02E3); setMode(0x20);                      /* DMA write long before */
+    flushI();
+    edge();
+    idle(1000u);
+    flushI();
+    warmP((uint32_t)P, (uint32_t)stub);
+    warmG((uint32_t)S2);
+    idle(200u);
+    const uint32_t a = runcaseP((uint32_t)P, (uint32_t)(cbuf + 4));
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("H %c %d %d %d  %u %u\n", "NS"[ch], v, k, pass, (unsigned)a, (unsigned)tEnd);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+/* PART 9 (2026-12-19, main's ask after part 8): THE STEP'S PERIOD. Part 8's S - N was 65 or a step of 70-74, identical over three
+ * boots, in every store variant. Part 8 v 0 k 0's layout (no store, the fill pair, the host's poll) started at 48 d cycles (idle) + f cached nops more after
+ * SPUSTAT bit 11's turn, d 0-17, f 0-44 by 4 (768 cycles: one SPU sample; three DRAM refresh periods of 256), each row printing dT, the sled's own
+ * first Timer 2 read less the read right after the turn. J ch d f  A end dT (f cached nops ahead of the start, d coarse steps of idle). Where S - N steps against dT gives the period: 256 (the
+ * refresh), 768 (the SPU's sample), or neither. */
+static uint16_t gT0;
+static uint32_t __attribute__((noinline)) runcaseQ(uint32_t entry, uint32_t t9) {
+    uint32_t t0, a;
+    __asm__ volatile("move $16, %2\n\tmove $17, %3\n\tmove $25, %5\n\tjalr %4\n\tnop\n\tmove %0, $15\n\tmove %1, $24"
+        : "=r"(t0), "=r"(a) : "r"((uint32_t)cdata), "r"(0x1F801000u), "r"(entry), "r"(t9)
+        : "$1", "$3", "$11", "$15", "$16", "$17", "$24", "$25", "$31", "hi", "lo", "memory");
+    gT0 = (uint16_t)t0;
+    return (uint16_t)(a - t0);
+}
+static void trialJ(int ch, int d, int f) {
+    setMode(0);
+    mkcase(ch, 1);
+    uint32_t *C2 = cbuf + 36, *S2 = cbuf + 40, *P = cbuf + 64, *stub = cbuf + 124;
+    for (int i = 24; i < 128; i++) cbuf[i] = 0;
+    for (int i = 0; i < 8; i++) cbuf[4 + i] = 0;
+    cbuf[20] = CASE37[16]; cbuf[21] = CASE37[17]; cbuf[22] = jto(C2); cbuf[23] = CASE37[18];
+    C2[0] = jto(S2); C2[1] = C2[2] = C2[3] = 0;
+    mkpoll(S2, 0);
+    for (int i = 0; i < f; i++) P[i] = 0;                            /* f cached nops: the fine step */
+    P[f] = 0x962f0120u; P[f + 1] = 0x03200008u; P[f + 2] = 0;        /* t0; jr t9; nop */
+    stub[0] = 0x03e00008u; stub[1] = 0;
+    write16(SPU(0x1A6), 0x02E3); setMode(0x20);
+    flushI();
+    warmP((uint32_t)P, (uint32_t)stub);
+    warmG((uint32_t)S2);
+    { volatile uint32_t *s = cbuf + 4; for (int i = 0; i < 20; i++) (void)s[i]; }
+    edge();
+    const uint16_t te = read16(T2_COUNT);
+    idle(1000u + 48u * (uint32_t)d);                                 /* the coarse step (idle's own loop moves ~45 cycles at a time) */
+    const uint32_t a = runcaseQ((uint32_t)P, (uint32_t)(cbuf + 4));
+    const uint16_t dT = (uint16_t)(gT0 - te);
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { now(); }
+    const uint32_t tEnd = now();
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    printf("J %c %d %d  %u %u %u\n", "NS"[ch], d, f, (unsigned)a, (unsigned)tEnd, (unsigned)dT);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
+/* PART 10 (2026-12-19, main's ask after r3 900013-0's --inside): DOES THE CODE STREAM SURVIVE A DMA4 BLOCK? In 900013-0 a 12-word
+ * DMA4 write comes due while the case's code streams in a line every ~5 cycles, and its first SPU store is the first word of the next
+ * line. land_dmaff fills that line first and runs the store at the block's end; v0.377.504 runs the block first, then fetches the line
+ * cold (store 28 later) - and the console's case time reads like v504. Here: lhu t7 T2; the case's DMA4 start (MADR, BCR 12 words,
+ * CHCR) on line 0; S lines of nops streaming in (S 0-8); a line whose word w (0 or 2) is sh zero -> 1F801D96h; lhu t8 T2; jr ra.
+ * d nops (0-11) after the CHCR store sweep the block's due point across the stream's fills; cold (the I-cache flushed), and a warm
+ * reference (the same code again, every line cached). K ch S w warm d  A (t8 - t7); ch N: the CHCR word a nop. */
+static uint32_t kbuf[160] __attribute__((aligned(16)));
+static uint32_t __attribute__((noinline)) runK() {
+    uint32_t t0, a;
+    __asm__ volatile("move $16, %2\n\tmove $17, %3\n\tjalr %4\n\tnop\n\tmove %0, $15\n\tmove %1, $24"
+        : "=r"(t0), "=r"(a) : "r"((uint32_t)cdata), "r"(0x1F801000u), "r"((uint32_t)kbuf)
+        : "$1", "$15", "$16", "$17", "$24", "$31", "memory");
+    return (uint16_t)(a - t0);
+}
+static void mkK(int ch, int S, int w, int d) {
+    const uint32_t m = (uint32_t)cdata + 0x410u;
+    for (int i = 0; i < 160; i++) kbuf[i] = 0;
+    uint32_t *p = kbuf;
+    *p++ = 0x962f0120u;                                              /* lhu t7, T2 */
+    const uint32_t r = ch == 2 ? 0xa0u : 0xc0u;                      /* part 11: ch 2 is DMA2 (GP0, 12 zero words: GPU nops) */
+    *p++ = 0x3c010000u | (m >> 16); *p++ = 0x34210000u | (m & 0xFFFFu); *p++ = 0xae210000u | r;   /* MADR */
+    *p++ = 0x3c010001u; *p++ = 0x3421000Cu; *p++ = 0xae210004u | r;  /* BCR: one block of 12 words (the case's) */
+    *p++ = 0x3c010100u; *p++ = 0x34210201u; *p++ = ch ? (0xae210008u | r) : 0;   /* CHCR 1000201h */
+    p += d;                                                          /* d nops: the block's due point against the stream's fills */
+    while (((uint32_t)(p - kbuf)) & 3) p++;                          /* to the next line: nops */
+    p += 4 * S;                                                      /* S lines of nops, streaming in */
+    p += w;
+    static const uint32_t RD[4] = { 0x96290d9cu, 0x96290daeu, 0x96290110u, 0x8e090010u };   /* part 14: lhu t1 SPU D9Ch / SPUSTAT / T1 count; lw t1 RAM */
+    *p++ = kTgt >= 3 ? RD[kTgt - 3] : kTgt == 1 ? 0xa6000010u : kTgt == 2 ? 0u : 0xa6200d96u;   /* sh zero, 1F801D96h (part 13: or sh zero, 10h(s0) to RAM, or a nop) */
+    for (int i = 1; i < kStores; i++) *p++ = 0xa6200d90u;            /* part 12: sh zero, 1F801D90h */
+    p += kGap;                                                       /* part 13: g nops before the closing read */
+    *p++ = 0x96380120u; *p++ = 0x03e00008u; *p++ = 0;                /* lhu t8, T2; jr ra; nop */
+}
+static void trialK(int ch, int S, int w, int warm, int d) {
+    setMode(0);
+    mkK(ch, S, w, d);
+    write16(SPU(0x1A6), 0x02E3); setMode(0x20);
+    flushI();
+    if (warm) {                                                      /* run once to cache every line; its DMA runs out first */
+        (void)runK();
+        for (int i = 0; i < 20000 && (read32(D4_CHCR) & 0x01000000); i++) { }
+        write16(SPU(0x1A6), 0x02E3);
+    }
+    { volatile uint32_t *s = cdata + 0x104; for (int i = 0; i < 12; i++) (void)s[i]; }
+    edge();
+    const uint32_t a = runK();
+    clk = 0; lastT = read16(T2_COUNT);
+    for (int i = 0; i < 20000 && ((read32(D4_CHCR) | read32(0x1F8010A8u)) & 0x01000000); i++) { now(); }
+    if (read32(D4_CHCR) & 0x01000000) { printf("T %x %x %x\n", (unsigned)read32(D4_CHCR), (unsigned)read32(D4_MADR), (unsigned)read32(D4_BCR)); write32(D4_CHCR, 0); }
+    if (read32(0x1F8010A8u) & 0x01000000) { printf("T2 %x\n", (unsigned)read32(0x1F8010A8u)); write32(0x1F8010A8u, 0); }
+    if (PARTS & 0x2000) printf("P %c %c %d %d  %u\n", "SRNDSTM"[kTgt], "NSG"[ch], S, d, (unsigned)a);
+    else if (PARTS & 0x1000) printf("M %c %d %d  %u\n", "SRN"[kTgt], w, kGap, (unsigned)a);
+    else if (PARTS & 0x800) printf("L %c %d %d %d  %u\n", "NSG"[ch], kStores, w, d, (unsigned)a);
+    else printf("K %c %d %d %d %d  %u\n", "NSG"[ch], S, w, warm, d, (unsigned)a);
+    clk = 0; lastT = read16(T2_COUNT);
+    idle(6000);
+}
+
 static void mklines() {                                              /* lines 0-7: j next; nop x3. line 8: jr ra; nop. Aliases 4096 on: 0-6 j next, 7 jr ra */
     const uint32_t want = ((uint32_t)&shot + 0x800u) & 0xFF0u;       /* half a cache away from the shot's own lines */
     uint32_t a = (uint32_t)pool;
@@ -348,6 +558,56 @@ int main() {
     for (int i = 0; i < 16; i++) buf[i] = (uint32_t)(2 * i) | ((uint32_t)(2 * i + 1) << 16);
     mklines();
     static const uint32_t D[] = { 0, 1, 2, 3, 4, 6, 8 };
+    if (PARTS & 0x2000) {                                            /* part 14: r3 900013-0's SPU read (lhu 1F801D9Ch) after the DMA4 start */
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        for (int pass = 0; pass < 2; pass++) for (int t = 3; t < 7; t++) for (int S = 0; S <= 4; S += 4) for (int d = 0; d <= 60; d += 4) for (int ch = 0; ch < 2; ch++) { kTgt = t; kGap = 0; trialK(ch, S, 0, 0, d); }
+    }
+    if (PARTS & 0x1000) {                                            /* part 13 (zero-reach's reading of part 10's N rows): the read behind a store in a cold line */
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        for (int pass = 0; pass < 3; pass++) for (int t = 0; t < 3; t++) for (int w = 0; w < 4; w++) for (int g = 0; g < 4; g++) { kTgt = t; kGap = g; trialK(0, 4, w, 0, 0); }
+    }
+    if (PARTS & 0x800) {                                             /* part 12: r3 900013-0's run of SPU stores right after the block */
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        static const int NS[5] = { 1, 2, 3, 4, 6 };
+        for (int pass = 0; pass < 2; pass++) for (int ni = 0; ni < 5; ni++) for (int d = 0; d < 12; d += 2) for (int w = 0; w <= 2; w += 2) for (int ch = 0; ch < 2; ch++) { kStores = NS[ni]; trialK(ch, 4, w, 0, d); }
+    }
+    if (PARTS & 0x400) {                                             /* part 11 (main's ask): part 10 with a DMA2 block beside the DMA4 one */
+        write32(0x1F801014u, 0x200931E1u);
+        write32(0x1F801814u, 0x04000002u);                           /* GP1(04h): DMA direction CPU -> GP0 */
+        write32(DPCR, read32(DPCR) | 0x00000800u);                   /* DMA2 enabled */
+        idle(20000);
+        static const int SS[2] = { 2, 4 };
+        for (int pass = 0; pass < 2; pass++) for (int si = 0; si < 2; si++) for (int d = 0; d < 12; d++) for (int w = 0; w <= 2; w += 2) for (int ch = 0; ch < 3; ch++) trialK(ch, SS[si], w, 0, d);
+    }
+    if (PARTS & 0x200) {
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        static const int SS[3] = { 2, 4, 6 };
+        for (int pass = 0; pass < 3; pass++) for (int si = 0; si < 3; si++) for (int d = 0; d < 12; d++) for (int w = 0; w <= 2; w += 2) for (int ch = 0; ch < 2; ch++) trialK(ch, SS[si], w, 0, d);
+        for (int pass = 0; pass < 2; pass++) for (int w = 0; w <= 2; w += 2) for (int ch = 0; ch < 2; ch++) trialK(ch, 4, w, 1, 0);   /* warm: the cached reference */
+    }
+    if (PARTS & 0x100) {
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        for (int d = 0; d < 18; d++) for (int f = 0; f < 48; f += 4) for (int ch = 0; ch < 2; ch++) trialJ(ch, d, f);
+    }
+    if (PARTS & 0x80) {
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        static const int KH[5] = { 0, 2, 4, 8, 16 };
+        for (int v = 0; v < 7; v++) for (int ki = 0; ki < 5; ki++) for (int ch = 0; ch < 2; ch++)
+            for (int pass = 0; pass < 3; pass++) trialH(ch, v, KH[ki], pass);
+    }
+    if (PARTS & 0x40) {
+        write32(0x1F801014u, 0x200931E1u);
+        idle(20000);
+        static const int NG[5] = { 0, 2, 4, 8, 16 };
+        for (int pre = 0; pre < 2; pre++) for (int shape = 0; shape < 3; shape++) for (int ni = 0; ni < 5; ni++) for (int ch = 0; ch < 2; ch++)
+            for (int pass = 0; pass < 3; pass++) trialG(ch, pre, shape, NG[ni], pass);
+    }
     if (PARTS & 0x20) {
         write32(0x1F801014u, 0x200931E1u);
         idle(20000);
