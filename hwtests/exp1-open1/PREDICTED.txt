@@ -1,0 +1,4 @@
+exp1-open1 - PREDICTED, written 2026-12-20 before any console run (the tooling session; mutation batch 4's mem-exp1-openbus)
+THE CORE (src v0.377.518, with its Unirom cart removed from the answer by the model's no-cart reading): every EXP1 read with nothing on the bus is all ones: lw FFFFFFFF, lhu FFFF, lbu FF, at 0, 4, 20h, 84h, 1000h, 7FFFCh; REG base=1F000000 delay=0013243F.
+THE CONSOLES (forecast): the same on a console with NO cartridge (SCPH-7502, 9001, 101: pulled-up bus, reads FFh; psx-spx and the 1F000084h pre-boot-ID note in STATUS read FFh with no cart). A console with a cart in the parallel port (GameShark, the Pico cart: 1001, 5501-u2, 7501-u2) answers from it, not FF. If an empty console reads anything else (the last bus value, 0), the core and psx-spx are wrong and mem-exp1-openbus's 0 is the console's.
+HAZARD: a read past the 512 KB window (1F080000h) is a bus error - the first draft hung on the core at 1F7FFFFCh. Nothing past 7FFFCh is read.

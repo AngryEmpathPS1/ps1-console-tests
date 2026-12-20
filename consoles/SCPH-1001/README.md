@@ -433,6 +433,9 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-19-y12ac-spread-r3](2026-12-19-y12ac-spread-r3/) | 7 | 0 |
 | [2026-12-19-y12ac-spread-r4](2026-12-19-y12ac-spread-r4/) | 7 | 0 |
 | [2026-12-19-y12ac-spread-r5](2026-12-19-y12ac-spread-r5/) | 7 | 0 |
+| [2026-12-20-batch4tests](2026-12-20-batch4tests/) | 9 | 0 |
+| [2026-12-20-getid1](2026-12-20-getid1/) | 7 | 0 |
+| [2026-12-20-gpustatfield1](2026-12-20-gpustatfield1/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r2](2026-12-20-ramstrd4-r2/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r3](2026-12-20-ramstrd4-r3/) | 7 | 0 |
@@ -440,4 +443,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-20-rdrow1](2026-12-20-rdrow1/) | 7 | 0 |
 | [2026-12-20-rdrow1-r2](2026-12-20-rdrow1-r2/) | 7 | 0 |
 | [2026-12-20-rdrow1-r3](2026-12-20-rdrow1-r3/) | 7 | 0 |
+| [2026-12-20-sio0par-r1](2026-12-20-sio0par-r1/) | 7 | 0 |
+| [2026-12-20-sio0par-r2](2026-12-20-sio0par-r2/) | 7 | 0 |
+| [2026-12-20-sio0par-r3](2026-12-20-sio0par-r3/) | 7 | 0 |
+| [2026-12-20-sio0par-r4](2026-12-20-sio0par-r4/) | 7 | 0 |
+| [2026-12-20-sio0par-r5](2026-12-20-sio0par-r5/) | 7 | 0 |
+| [2026-12-20-sio0par-r6](2026-12-20-sio0par-r6/) | 7 | 0 |
 | [2026-12-20-thru3-var2b](2026-12-20-thru3-var2b/) | 7 | 0 |

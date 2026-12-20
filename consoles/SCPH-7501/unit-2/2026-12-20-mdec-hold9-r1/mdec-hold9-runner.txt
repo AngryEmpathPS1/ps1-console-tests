@@ -1,0 +1,16 @@
+
+mdec/mdec-hold9
+A held 8 bpp block's release by reader, feed and control bits: bit 27 polled after 16 + 1 words. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012564, color=1)... ok
+mdec_idctTable(addr=0x800125e4)... ok
+H1 cpufeed b29 cpu: 35 18 18 18
+H2 cpufeed b29+30 cpu: 18 18 18 18
+H3 dma0feed cpu: 18 18 18 18
+H4 dma0feed dma1 bs8: 18 18 18 18
+H5 cpufeed dma1 bs8: 18 18 18 18
+H6 dma0feed dma1 bs1: 18 18 18 18
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-hold9: Done.

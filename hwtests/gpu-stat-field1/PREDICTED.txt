@@ -1,0 +1,16 @@
+gpu-stat-field1 - PREDICTED, written 2026-12-20 before any console run of THIS program (the tooling session)
+
+WHAT IS ASKED. Mutation batch 4's survivor gpu-stat-odd-line-bit13 (GPUSTAT bit 13 = field, not its inverse) was killed afterwards by a gate row on
+hwtests/gpustat31's 480i lines (tools/gpuvaluetest.js, 44 new-GPU logs + 7 old-GPU logs, measured 2026-10-05 on). THIS program adds what gpustat31
+does not print: bit 13 at three points in each frame (VBlank + 2.5k, 18k, 48k Timer 2 ticks of 8 cycles) in five display modes, and WHERE in
+the frame the field flips (FLIP rows, ticks from the VBlank edge).
+
+THE CORE (src v0.377.518, node tools/hwrunner.js gpu-stat-field1 --emu --lock):
+ - P240 (08h=01h), P480 (05h): bit 13 = 1 on every sample (not interlaced); VBL bit 31 = 0.
+ - I480 (25h), I240 (21h), I480W (27h): bit 13 constant through a frame at v1 / m / e and alternating frame to frame; VBL bit 31 = 0.
+ - FLIP in I480 / I480W: the field changes 1,611 or 1,881 ticks (12.9k / 15.0k cycles, about line 6) after the VBlank edge, the two values
+   alternating by field (a line's length apart: 270 ticks = 2,160 cycles).
+THE CONSOLES (forecast): a NEW GPU (7001) alike on the rows above except the FLIP time, which is the question (a flip at the VBlank edge reads
+~0, at the first visible line ~ 6,000 ticks); the OLD GPU (1001): bit 13 = 0 on every sample in every mode (all six gpustat31 logs read it so), VBL 0.
+Which frame of a run reads 1 first is not forecast: it differs between runs (1 of 53 gpustat31 logs is the other way round).
+A flip time that differs from the core's is a finding for the GPU session (the field's place in the frame), not a gate row.

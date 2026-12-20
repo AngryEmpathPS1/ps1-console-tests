@@ -1,0 +1,18 @@
+
+mdec/mdec-phgate13
+A control write during the phantom decode, then DMA0. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012464, color=1)... ok
+mdec_idctTable(addr=0x800124e4)... ok
+B: st e604ffff dma 200000 st2 6e01ffff n 640
+B: st e604ffff dma 200000 st2 6e01ffff n 640
+A: st e604ffff dma 200000 st2 6e01ffff n 640
+A: st e604ffff dma 200000 st2 6e01ffff n 640
+C: st e604ffff dma 200000 st2 6e01ffff n 640
+C: st e604ffff dma 200000 st2 6e01ffff n 640
+D: st e604ffff dma 200000 st2 6601ffff n 640
+D: st e604ffff dma 200000 st2 6601ffff n 640
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-phgate13: Done.

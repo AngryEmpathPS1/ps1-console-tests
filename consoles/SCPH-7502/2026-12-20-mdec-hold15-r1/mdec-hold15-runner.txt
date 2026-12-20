@@ -1,0 +1,14 @@
+
+mdec/mdec-hold15
+The released block's second step by feed and DMA0 enable: bit 27 after 24 words. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012484, color=1)... ok
+mdec_idctTable(addr=0x80012504)... ok
+F1 cpufeed b29: 169 202 202 202
+F2 cpufeed b29+30: 202 202 202 202
+F3 dma0feed b29+30: 202 202 202 202
+F4 dma0feed then b29: 202 202 202 202
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-hold15: Done.

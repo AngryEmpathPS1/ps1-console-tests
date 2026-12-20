@@ -1,0 +1,18 @@
+
+mdec/mdec-phgate10
+Phantoms after a word that leaves a block open. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x800123c4, color=1)... ok
+mdec_idctTable(addr=0x80012444)... ok
+m8 A: st e204ffff n 512 b2b2b2b2 bfbfbfbf
+m8 B: st e204ffff n 496 b6b6b6b6 bfbfbfbf
+m8 C: st e204ffff n 496 b7b7b8b8 bfbfbfbf
+m8 D: st e204ffff n 512 afb4b0b2 bfbfbfbf
+c15 A: st e604ffff n 640 45994599 7e3f7e3f
+c15 B: st e604ffff n 640 499a499a 7e3f7e3f
+c15 C: st e604ffff n 640 499b499b 7e3f7e3f
+c15 D: st e604ffff n 640 45994599 7e3f7e3f
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-phgate10: Done.

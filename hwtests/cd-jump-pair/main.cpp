@@ -10,17 +10,19 @@
  *
  * WHAT IT DOES. cd-seek-far's framework (interrupts off, the CD polled psx-spx's way, every wait bounded, Timer 2 at
  * sysclock/8 unwrapped). Per cell (radius, second direction, wait W): SeekL to the origin O and 300 ms still (the lens centred);
- * SeekL O -> O+D (one N 40h jump and a step: D ~135 tracks, 1,400 sectors at 05:00, 2,700 at OUT = FAR less 9,000), polled
- * (GetlocP every quarter sector from its INT3, the path kept where the sector jumps); from its INT2 W ms, then the second
- * SeekL, polled the same: to O+2D (SAME direction) or back to O (REVERSE). W = 0, 5, 10, 20, 50, 100, 300 ms. Single speed.
- * Three times. Needs a disc of 51 minutes or more (FAR as cd-seek-far's).
+ * SeekL O -> O+D (one N 40h jump and a step: D ~135 tracks, 1,400 sectors at 05:00, 2,700 at OUT = FAR less 9,000), NOT
+ * polled (a polled SeekL never gets its INT2: GetlocP holds the drive 7 sectors short, cd-seek-far's paths, consoles and core
+ * alike); from its INT2 W ms, then the second SeekL, polled (GetlocP every quarter sector from its INT3 for 2 s, the path kept
+ * where the sector jumps; its first point is seek 1's landing): to O+2D (SAME direction) or back to O (REVERSE).
+ * W = 0, 5, 10, 20, 50, 100, 300 ms. Single speed. Three times. Needs a disc of 51 minutes or more (FAR as cd-seek-far's).
  *
- * READ IT LIKE THIS. Per cell: "IN|OUT S|R w<W> : <seek 1> || <seek 2>", each seek "<INT2 M cycles> :" and its path,
- * time(M):sector-less-target. A jump is a path step of 100 sectors or more toward the target; its tracks by the disc's spiral
- * (experiments/jr/pairhops.js). The prediction (the lens candidate): seek 1's jump ~exact; seek 2's short in S at small W,
- * exact again by some W (the decay); in R over, not short. No assertions.
+ * READ IT LIKE THIS. Per cell: "IN|OUT S|R w<W> : <seek 1's INT2> : || <seek 2's INT2, 0: none> : <seek 2's path>", times M
+ * cycles, the path time(M):sector-less-target. A jump is a path step of 100 sectors or more toward the target
+ * (experiments/jr/pairhops.js). JUDGE IT AGAINST THE CORE, not against 2N: the program's N is not half the tracks to go (on
+ * the exact core the 05:00 jump reads 17.8 "short" by that rule, the console's 17.7). The prediction (the lens candidate):
+ * seek 2's jump shorter than the core's in S at small W, as the core's by some W (the decay); in R longer. No assertions.
  *
- * THE RULE: run it here first: `node hwtests/run.js cd-jump-pair --disc=<a long disc> --frames=20000 --quiet=10000`.
+ * THE RULE: run it here first: `node hwtests/run.js cd-jump-pair --disc=<a long disc> --settle=600 --frames=30000 --quiet=10000`.
  */
 #define CDSEEKFAR_NO_MAIN
 #include "../cd-jump-ctx/main.cpp"
@@ -62,8 +64,10 @@ int main() {
             const int32_t O = r ? far - 9000 : 5 * 60 * 75 - 150, D = r ? 2700 : 1400;
             const int32_t A = O + D, B = dir ? O : O + 2 * D;
             seekTo((uint32_t)O); getlocP(); waitCyc(300u * ms);
-            t1 = seekPath((uint32_t)A, quarter);
-            n1 = np; for (int i = 0; i < np; i++) { p1T[i] = pathT[i]; p1S[i] = pathS[i]; }
+            /* seek 1 NOT polled: a polled SeekL never gets its INT2 (GetlocP holds the drive 7 sectors short; cd-seek-far, on the
+             * consoles and here), so W would start 2 s late. Its landing is seek 2's first path point. */
+            t1 = seekTo((uint32_t)A);
+            n1 = 0;
             waitCyc(WMS[w] * ms);
             const uint32_t t2 = seekPath((uint32_t)B, quarter);
             printf("%s %s w%u :", r ? "OUT" : "IN", dir ? "R" : "S", (unsigned)WMS[w]);

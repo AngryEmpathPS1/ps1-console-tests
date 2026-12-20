@@ -1,0 +1,11 @@
+
+cdrom/cd-getid1
+Init, then GetID twice: the first response and the second, byte for byte. No assertions.
+
+INIT first INT3 (1 bytes)
+INIT second INT2 (1 bytes)
+GETID 1 INT3 00
+GETID 1 INT5 08 40 00 00 00 00 00 00
+GETID 2 INT3 00
+GETID 2 INT5 08 40 00 00 00 00 00 00
+cdrom/cd-getid1: Done.

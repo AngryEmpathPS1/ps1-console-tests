@@ -362,4 +362,12 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-copymask1](2026-12-18-copymask1/) | 7 | 0 |
 | [2026-12-19-dma-dicr-ack](2026-12-19-dma-dicr-ack/) | 7 | 0 |
 | [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
+| [2026-12-20-batch4tests](2026-12-20-batch4tests/) | 9 | 0 |
+| [2026-12-20-getid1](2026-12-20-getid1/) | 7 | 0 |
 | [2026-12-20-rdrow1](2026-12-20-rdrow1/) | 7 | 0 |
+| [2026-12-20-sio0par-r1](2026-12-20-sio0par-r1/) | 7 | 0 |
+| [2026-12-20-sio0par-r2](2026-12-20-sio0par-r2/) | 7 | 0 |
+| [2026-12-20-sio0par-r3](2026-12-20-sio0par-r3/) | 7 | 0 |
+| [2026-12-20-sio0par-r4](2026-12-20-sio0par-r4/) | 7 | 0 |
+| [2026-12-20-sio0par-r5](2026-12-20-sio0par-r5/) | 7 | 0 |
+| [2026-12-20-sio0par-r6](2026-12-20-sio0par-r6/) | 7 | 0 |
