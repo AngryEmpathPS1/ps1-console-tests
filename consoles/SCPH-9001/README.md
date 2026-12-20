@@ -568,3 +568,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
 | [2026-12-20-ramstrd5-r1](2026-12-20-ramstrd5-r1/) | 7 | 0 |
+| [2026-12-20-rdrow1](2026-12-20-rdrow1/) | 7 | 0 |
+| [2026-12-20-thru3-var2b](2026-12-20-thru3-var2b/) | 7 | 0 |
+| [2026-12-20-thru3-var3](2026-12-20-thru3-var3/) | 7 | 0 |
+| [2026-12-20-thru3-var4](2026-12-20-thru3-var4/) | 7 | 0 |

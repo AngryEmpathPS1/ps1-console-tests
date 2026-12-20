@@ -193,3 +193,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-11-25-u3-spuwqread](2026-11-25-u3-spuwqread/) | 5 | 0 |
 | [2026-11-25-u3-spuwqread2](2026-11-25-u3-spuwqread2/) | 8 | 0 |
 | [2026-12-20-u3-ramstrd4-r1](2026-12-20-u3-ramstrd4-r1/) | 7 | 0 |
+| [2026-12-20-u3-rdrow1](2026-12-20-u3-rdrow1/) | 7 | 0 |

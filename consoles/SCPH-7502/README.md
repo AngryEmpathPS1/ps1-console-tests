@@ -389,3 +389,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-20-ramstrd4-r2](2026-12-20-ramstrd4-r2/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r3](2026-12-20-ramstrd4-r3/) | 7 | 0 |
 | [2026-12-20-ramstrd5-r1](2026-12-20-ramstrd5-r1/) | 7 | 0 |
+| [2026-12-20-rdrow1](2026-12-20-rdrow1/) | 7 | 0 |
