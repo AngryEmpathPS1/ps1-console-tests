@@ -561,7 +561,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-spuoddstart-r5](2026-12-18-spuoddstart-r5/) | 7 | 0 |
 | [2026-12-19-dma-dicr-ack](2026-12-19-dma-dicr-ack/) | 7 | 0 |
 | [2026-12-19-nugreading](2026-12-19-nugreading/) | 2 | 0 |
+| [2026-12-19-slededges](2026-12-19-slededges/) | 2 | 0 |
 | [2026-12-19-spu-reverb-edge](2026-12-19-spu-reverb-edge/) | 7 | 0 |
 | [2026-12-19-tie-gpu-dma-rowend](2026-12-19-tie-gpu-dma-rowend/) | 7 | 0 |
 | [2026-12-19-tie-mdec-mono-dma](2026-12-19-tie-mdec-mono-dma/) | 7 | 0 |
 | [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
+| [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
+| [2026-12-20-ramstrd5-r1](2026-12-20-ramstrd5-r1/) | 7 | 0 |

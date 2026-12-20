@@ -861,3 +861,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-copymask1](2026-12-18-copymask1/) | 7 | 0 |
 | [2026-12-19-dma-dicr-ack](2026-12-19-dma-dicr-ack/) | 7 | 0 |
 | [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
+| [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |

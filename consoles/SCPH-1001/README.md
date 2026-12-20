@@ -420,6 +420,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-19-mthimul2-r1](2026-12-19-mthimul2-r1/) | 7 | 0 |
 | [2026-12-19-mthimul2-r2](2026-12-19-mthimul2-r2/) | 8 | 0 |
 | [2026-12-19-mthimul2-r3](2026-12-19-mthimul2-r3/) | 7 | 0 |
+| [2026-12-19-ramstrd1-r1](2026-12-19-ramstrd1-r1/) | 7 | 0 |
+| [2026-12-19-ramstrd1-r2](2026-12-19-ramstrd1-r2/) | 7 | 0 |
+| [2026-12-19-ramstrd2-r1](2026-12-19-ramstrd2-r1/) | 7 | 0 |
+| [2026-12-19-ramstrd2-r2](2026-12-19-ramstrd2-r2/) | 7 | 0 |
+| [2026-12-19-ramstrd3-r1](2026-12-19-ramstrd3-r1/) | 7 | 0 |
 | [2026-12-19-tie-gpu-dma-rowend](2026-12-19-tie-gpu-dma-rowend/) | 7 | 0 |
 | [2026-12-19-tie-mdec-mono-dma](2026-12-19-tie-mdec-mono-dma/) | 7 | 0 |
 | [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
@@ -428,3 +433,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-19-y12ac-spread-r3](2026-12-19-y12ac-spread-r3/) | 7 | 0 |
 | [2026-12-19-y12ac-spread-r4](2026-12-19-y12ac-spread-r4/) | 7 | 0 |
 | [2026-12-19-y12ac-spread-r5](2026-12-19-y12ac-spread-r5/) | 7 | 0 |
+| [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
+| [2026-12-20-ramstrd4-r2](2026-12-20-ramstrd4-r2/) | 7 | 0 |
+| [2026-12-20-ramstrd4-r3](2026-12-20-ramstrd4-r3/) | 7 | 0 |
+| [2026-12-20-ramstrd5-r1](2026-12-20-ramstrd5-r1/) | 7 | 0 |

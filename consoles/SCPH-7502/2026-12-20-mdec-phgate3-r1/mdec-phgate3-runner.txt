@@ -1,0 +1,29 @@
+
+mdec/mdec-phgate3
+One prep decode after the tables, then one bs 8 decode read at a fixed delay: T:words. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80012a64, color=1)... ok
+mdec_idctTable(addr=0x80012ae4)... ok
+d1 857 d2 1553
+P - n4 2631:40 2631:40 2631:40
+P n1p0 n4 2631:40 2631:40 2631:40
+P n2p0 n4 2631:40 2631:40 2631:40
+P n4p0 n4 2631:40 2631:40 2631:40
+P n4p4 n4 2631:64 2631:64 2631:64
+P n4p28 n4 2631:64 2631:64 2631:64
+P n8p0 n4 2631:40 2631:40 2631:40
+P n4p0x2 n4 2631:40 2631:40 2631:40
+P fe32 n4 2631:64 2631:64 2631:64
+P - n8 4723:128 4723:128 4729:128
+P n1p0 n8 4723:128 4723:128 4723:128
+P n2p0 n8 4723:128 4723:128 4723:128
+P n4p0 n8 4723:128 4723:128 4723:128
+P n4p4 n8 4723:128 4728:128 4723:128
+P n4p28 n8 4723:128 4723:128 4733:128
+P n8p0 n8 4723:128 4723:128 4723:128
+P n4p0x2 n8 4723:128 4723:128 4723:128
+P fe32 n8 4723:128 4723:128 4723:128
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-phgate3: Done.

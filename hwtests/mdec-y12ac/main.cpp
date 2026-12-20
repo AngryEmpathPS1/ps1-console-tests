@@ -22,7 +22,8 @@
  * READ IT LIKE THIS. With bs 32: E4xx (bit 31, FIFO empty) between a block's start and the quadrant's end = words taken as made; 6Cxx /
  * 64xx through a quadrant until 32 are out = whole blocks. No assertions - compare against your emulator.
  *
- * THE RULE: run it here first: `node hwtests/run.js mdec-y12ac --raw`.
+ * THE RULE: run it here first: `node hwtests/run.js mdec-y12ac --raw --frames=6000 --quiet=3000`. (The default 400 quiet frames end a run after 13 rows: the
+ * program waits silently between rows, and a scan cut there never saw the ac62 rows - zero-reach, 2026-12-19. About two minutes.)
  */
 #include <common.h>
 #include <psxapi.h>

@@ -362,3 +362,8 @@
 | [2026-12-19-y12ac-spread-r3](2026-12-19-y12ac-spread-r3/) | 7 | 0 |
 | [2026-12-19-y12ac-spread-r4](2026-12-19-y12ac-spread-r4/) | 7 | 0 |
 | [2026-12-19-y12ac-spread-r5](2026-12-19-y12ac-spread-r5/) | 7 | 0 |
+| [2026-12-20-mdec-dma1late2-r1](2026-12-20-mdec-dma1late2-r1/) | 7 | 0 |
+| [2026-12-20-mdec-dma1late2-r2](2026-12-20-mdec-dma1late2-r2/) | 7 | 0 |
+| [2026-12-20-mdec-phgate-r1](2026-12-20-mdec-phgate-r1/) | 7 | 0 |
+| [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
+| [2026-12-20-ramstrd5-r1](2026-12-20-ramstrd5-r1/) | 7 | 0 |
