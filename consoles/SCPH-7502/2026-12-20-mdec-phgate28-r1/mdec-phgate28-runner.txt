@@ -1,0 +1,20 @@
+
+mdec/mdec-phgate28
+A colour command with no whole macroblock behind it. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x8001255c, color=1)... ok
+mdec_idctTable(addr=0x800125dc)... ok
+C n 0: 45=e784ffff 315=a784ffff 889=a785ffff | out 0:
+C n 0: 20=e784ffff 293=a784ffff 892=a785ffff | out 0:
+C n 2: 20=e784ffff 563=a784ffff 890=a785ffff 1385=a780ffff | out 0:
+C n 2: 20=e784ffff 563=a784ffff 890=a785ffff 1383=a780ffff | out 0:
+C n 4: 20=e784ffff 890=e785ffff 1379=e780ffff 1549=6780ffff 1579=2780ffff 1906=2781ffff | out 64: b95bb95b bd9cbd9c
+C n 4: 20=e784ffff 888=e785ffff 1404=e780ffff 1547=6780ffff 1604=2780ffff 1904=2781ffff | out 64: b95bb95b bd9cbd9c
+C n 5: 20=e784ffff 887=e785ffff 1403=e780ffff 1541=6780ffff 1896=6781ffff 2115=2781ffff | out 96: b95bb95b bd9cbd9c bc0fbc0f
+C n 5: 20=e784ffff 887=e785ffff 1403=e780ffff 1546=6780ffff 1900=6781ffff 2098=2781ffff | out 96: b95bb95b bd9cbd9c bc0fbc0f
+M n 0: 20=e204ffff 303=a204ffff 636=2204ffff | out 16: fafafafa
+M n 0: 20=e204ffff 293=a204ffff 647=2204ffff | out 16: fafafafa
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-phgate28: Done.

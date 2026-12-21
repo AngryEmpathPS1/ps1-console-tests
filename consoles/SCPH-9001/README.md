@@ -567,6 +567,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-19-tie-mdec-mono-dma](2026-12-19-tie-mdec-mono-dma/) | 7 | 0 |
 | [2026-12-19-timer-edge](2026-12-19-timer-edge/) | 7 | 0 |
 | [2026-12-20-batch4tests](2026-12-20-batch4tests/) | 9 | 0 |
+| [2026-12-20-fillgrid](2026-12-20-fillgrid/) | 7 | 0 |
 | [2026-12-20-getid1](2026-12-20-getid1/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
 | [2026-12-20-ramstrd5-r1](2026-12-20-ramstrd5-r1/) | 7 | 0 |
@@ -582,3 +583,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-20-thru3-var4](2026-12-20-thru3-var4/) | 7 | 0 |
 | [2026-12-20-thru3-var5](2026-12-20-thru3-var5/) | 7 | 0 |
 | [2026-12-20-thru3-var6](2026-12-20-thru3-var6/) | 7 | 0 |
+| [2026-12-20-thru3-var7](2026-12-20-thru3-var7/) | 7 | 0 |
