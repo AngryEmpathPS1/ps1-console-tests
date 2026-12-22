@@ -441,3 +441,5 @@
 | [2026-12-22-mdec-phgate49-r1](2026-12-22-mdec-phgate49-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate50-r1](2026-12-22-mdec-phgate50-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate51-r1](2026-12-22-mdec-phgate51-r1/) | 7 | 0 |
+| [2026-12-22-mdec-phgate52-r1](2026-12-22-mdec-phgate52-r1/) | 7 | 0 |
+| [2026-12-22-mdec-phgate53-r1](2026-12-22-mdec-phgate53-r1/) | 7 | 0 |

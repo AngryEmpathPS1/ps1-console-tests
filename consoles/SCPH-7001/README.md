@@ -908,6 +908,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-batch5second](2026-12-21-batch5second/) | 9 | 0 |
 | [2026-12-21-batch5sioc](2026-12-21-batch5sioc/) | 6 | 0 |
 | [2026-12-21-batch5tests](2026-12-21-batch5tests/) | 8 | 0 |
+| [2026-12-21-jumppair](2026-12-21-jumppair/) | 2 | 0 |
 | [2026-12-21-mdec-phgate41-r1](2026-12-21-mdec-phgate41-r1/) | 7 | 0 |
 | [2026-12-21-mdec-phgate42-r1](2026-12-21-mdec-phgate42-r1/) | 7 | 0 |
 | [2026-12-21-mdec-phgate43-r1](2026-12-21-mdec-phgate43-r1/) | 7 | 0 |
@@ -921,6 +922,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-mdec-phgate49-r1](2026-12-22-mdec-phgate49-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate50-r1](2026-12-22-mdec-phgate50-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate51-r1](2026-12-22-mdec-phgate51-r1/) | 7 | 0 |
+| [2026-12-22-mdec-phgate52-r1](2026-12-22-mdec-phgate52-r1/) | 7 | 0 |
+| [2026-12-22-mdec-phgate53-r1](2026-12-22-mdec-phgate53-r1/) | 7 | 0 |
+| [2026-12-22-overmix1-r1](2026-12-22-overmix1-r1/) | 7 | 0 |
+| [2026-12-22-overmix1-r2](2026-12-22-overmix1-r2/) | 7 | 0 |
 | [2026-12-22-unststamp10a-r1](2026-12-22-unststamp10a-r1/) | 7 | 0 |
 | [2026-12-22-unststamp10b-r1](2026-12-22-unststamp10b-r1/) | 7 | 0 |
 | [2026-12-22-unststamp11a-r1](2026-12-22-unststamp11a-r1/) | 7 | 0 |
@@ -928,6 +933,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-unststamp12-r1](2026-12-22-unststamp12-r1/) | 7 | 0 |
 | [2026-12-22-unststamp13-L128](2026-12-22-unststamp13-L128/) | 7 | 0 |
 | [2026-12-22-unststamp13-L24](2026-12-22-unststamp13-L24/) | 7 | 0 |
+| [2026-12-22-unststamp13-boot1](2026-12-22-unststamp13-boot1/) | 7 | 0 |
+| [2026-12-22-unststamp13-boot2](2026-12-22-unststamp13-boot2/) | 7 | 0 |
 | [2026-12-22-unststamp13-r1](2026-12-22-unststamp13-r1/) | 7 | 0 |
 | [2026-12-22-unststamp13-r2](2026-12-22-unststamp13-r2/) | 7 | 0 |
 | [2026-12-22-unststamp13-r3](2026-12-22-unststamp13-r3/) | 7 | 0 |
