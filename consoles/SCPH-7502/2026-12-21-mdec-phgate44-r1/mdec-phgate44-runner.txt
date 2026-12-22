@@ -1,0 +1,80 @@
+
+mdec/mdec-phgate44
+Do ignored FE00h halfwords count toward a decode command? No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x800124ec, color=1)... ok
+mdec_idctTable(addr=0x8001256c)... ok
+A 0 28000008: a2040007
+A 1 fe00fe00: a2040006
+A 2 fe00fe00: a2040005
+A 3 fe00fe00: a2040004
+A 4 fe00fe00: a2040003
+A 5 fe00fe00: a2040002
+A 6 fe00fe00: a2040001
+A 7 fe00fe00: a2040000
+A 8 fe00fe00: e204ffff
+A 9 fe00fe00: 8784fe00
+A 10 fe00fe00: 8784fe00
+A 11 fe00fe00: 8784fe00
+A 12 fe00fe00: 8784fe00
+A end: 8784fe00 | out 0
+B 0 28000008: a2040007
+B 1 fe000005: a2040006
+B 2 fe00fe00: a2040005
+B 3 fe00fe00: a2040004
+B 4 fe00fe00: a2040003
+B 5 fe00fe00: a2040002
+B 6 fe00fe00: a2040001
+B 7 fe00fe00: a2040000
+B 8 fe00fe00: e204ffff
+B 9 fe00fe00: 2204ffff
+B 10 fe00fe00: 2204ffff
+B 11 fe00fe00: 2204ffff
+B 12 fe00fe00: 2204ffff
+B end: 2204ffff | out 16
+C 0 28000008: a2040007
+C 1 fe00fe00: a2040006
+C 2 fe000005: a2040005
+C 3 fe00fe00: a2040004
+C 4 fe00fe00: a2040003
+C 5 fe00fe00: a2040002
+C 6 fe00fe00: a2040001
+C 7 fe00fe00: a2040000
+C 8 fe00fe00: e204ffff
+C 9 fe00fe00: 2204ffff
+C 10 fe00fe00: 2204ffff
+C 11 fe00fe00: 2204ffff
+C 12 fe00fe00: 2204ffff
+C end: 2204ffff | out 16
+D 0 38000008: a6040007
+D 1 fe00fe00: a6040006
+D 2 fe00fe00: a6040005
+D 3 fe00fe00: a6040004
+D 4 fe00fe00: a6040003
+D 5 fe00fe00: a6040002
+D 6 fe00fe00: a6040001
+D 7 fe00fe00: a6040000
+D 8 fe00fe00: e604ffff
+D 9 fe00fe00: 8784fe00
+D 10 fe00fe00: 8784fe00
+D 11 fe00fe00: 8784fe00
+D 12 fe00fe00: 8784fe00
+D end: 8784fe00 | out 0
+E 0 28000008: a2040007
+E 1 00050005: a2040006
+E 2 00050005: a2040005
+E 3 00050005: a2040004
+E 4 00050005: a2040003
+E 5 00050005: a2040002
+E 6 00050005: a2040001
+E 7 00050005: a2040000
+E 8 00050005: e204ffff
+E 9 00050005: 2204ffff
+E 10 00050005: 2204ffff
+E 11 00050005: 2204ffff
+E 12 00050005: 2204ffff
+E end: 2204ffff | out 16
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-phgate44: Done.

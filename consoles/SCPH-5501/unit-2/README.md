@@ -867,3 +867,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-20-rdrow1](2026-12-20-rdrow1/) | 7 | 0 |
 | [2026-12-20-rdrow1-r2](2026-12-20-rdrow1-r2/) | 7 | 0 |
 | [2026-12-20-rdrow1-r3](2026-12-20-rdrow1-r3/) | 7 | 0 |
+| [2026-12-21-batch5noise](2026-12-21-batch5noise/) | 7 | 0 |
+| [2026-12-21-batch5rgb2](2026-12-21-batch5rgb2/) | 7 | 0 |
+| [2026-12-21-batch5sio](2026-12-21-batch5sio/) | 7 | 0 |
+| [2026-12-21-batch5tests](2026-12-21-batch5tests/) | 8 | 0 |

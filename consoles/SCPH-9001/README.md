@@ -584,3 +584,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-20-thru3-var5](2026-12-20-thru3-var5/) | 7 | 0 |
 | [2026-12-20-thru3-var6](2026-12-20-thru3-var6/) | 7 | 0 |
 | [2026-12-20-thru3-var7](2026-12-20-thru3-var7/) | 7 | 0 |
+| [2026-12-21-batch5ctrl2](2026-12-21-batch5ctrl2/) | 7 | 0 |
+| [2026-12-21-batch5ctrl2b](2026-12-21-batch5ctrl2b/) | 7 | 0 |
+| [2026-12-21-batch5ctrl3](2026-12-21-batch5ctrl3/) | 7 | 0 |
+| [2026-12-21-batch5ctrl4](2026-12-21-batch5ctrl4/) | 7 | 0 |
+| [2026-12-21-batch5noise](2026-12-21-batch5noise/) | 7 | 0 |
+| [2026-12-21-batch5rgb2](2026-12-21-batch5rgb2/) | 7 | 0 |
+| [2026-12-21-batch5second](2026-12-21-batch5second/) | 9 | 0 |
+| [2026-12-21-batch5tests](2026-12-21-batch5tests/) | 8 | 0 |

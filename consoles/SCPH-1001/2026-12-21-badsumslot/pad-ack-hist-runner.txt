@@ -1,0 +1,24 @@
+
+sio/pad-ack-hist
+Port 1's controller, 01 42 00 00: cycles from each byte's write to /ACK and to RX, 256 polls each, 8-cycle bins.
+No assertions - compare against your emulator, and say which controller was in port 1.
+
+/ACK byte 1: 256 polls, mean 1742.50
+  1664:1 1728:14 1736:24 1744:217
+/ACK byte 2: 256 polls, mean 1730.91
+  1656:1 1720:12 1728:220 1736:8 1744:15
+/ACK byte 3: 256 polls, mean 1746.71
+  1728:8 1736:3 1744:192 1752:53
+/ACK byte 4: 256 polls, mean 1740.07
+  1720:5 1728:100 1736:1 1744:123 1752:27
+
+RX byte 1: 256 polls, mean 1422.28
+  1368:1 1416:234 1424:21
+RX byte 2: 256 polls, mean 1440.00
+  1424:16 1432:167 1448:73
+RX byte 3: 256 polls, mean 1449.80
+  1432:5 1440:16 1448:228 1464:7
+RX byte 4: 256 polls, mean 1451.01
+  1432:3 1440:8 1448:220 1456:15 1464:10
+
+sio/pad-ack-hist: Done.

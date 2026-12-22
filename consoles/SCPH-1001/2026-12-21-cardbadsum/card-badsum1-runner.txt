@@ -1,0 +1,22 @@
+
+card-badsum1
+memory card writes the card refuses: the end byte (the card's own bytes are sent back, nothing can change)
+
+CB frame=63 bad=00 write rc=0 end=47 (readend=47) same=1
+CB frame=63 bad=01 write rc=0 end=4e (readend=47) same=1
+CB frame=63 bad=80 write rc=0 end=4e (readend=47) same=1
+CB frame=63 bad=ff write rc=0 end=4e (readend=47) same=1
+CB frame=1023 bad=00 write rc=0 end=47 (readend=47) same=1
+CB frame=1023 bad=01 write rc=0 end=4e (readend=47) same=1
+CB frame=1023 bad=80 write rc=0 end=4e (readend=47) same=1
+CB frame=1023 bad=ff write rc=0 end=4e (readend=47) same=1
+CB frame=1024 bad=00 write rc=0 end=ff (readend=ffffffff) same=-1
+CB frame=1024 bad=01 write rc=0 end=4e (readend=ffffffff) same=-1
+CB frame=1024 bad=80 write rc=0 end=4e (readend=ffffffff) same=-1
+CB frame=1024 bad=ff write rc=0 end=4e (readend=ffffffff) same=-1
+CB frame=65535 bad=00 write rc=0 end=ff (readend=ffffffff) same=-1
+CB frame=65535 bad=01 write rc=0 end=4e (readend=ffffffff) same=-1
+CB frame=65535 bad=80 write rc=0 end=4e (readend=ffffffff) same=-1
+CB frame=65535 bad=ff write rc=0 end=4e (readend=ffffffff) same=-1
+
+card-badsum1: Done.

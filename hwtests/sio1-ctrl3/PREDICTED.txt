@@ -1,0 +1,5 @@
+FORECAST, written after sio1-ctrl2 (7001 / 7502 / 9001 alike: bit 7 reads only with MODE's factor non-zero) and before sio1-ctrl3 ran (queue session, 2026-12-21).
+Two candidates, from psx-spx's "read/write-able when FACTOR non-zero (otherwise always zero)": (W) the write stores bit 7 only with a non-zero factor; (R) bit 7 is stored always and masked at the read.
+ W: a=0000  b=0080  c=0080  d=0080 (a write of 0 with the factor 0 ... see e)  -> W predicts: a 0000, b 0080, c 0080, d 0000 (the write of 0 clears), e 0080 (bit 7 is kept: the write's bit 7 is 0 and the factor is 0 - W stores nothing new)... if the write replaces the whole register, e reads 0004: W' = a 0000, b 0080, c 0080, d 0000, e 0004.
+ R: a=0080 (stored at the write, read with the factor 1), b=0000, c=0080, d=0000, e=0004 (any write replaces the register).
+The two split on a (W 0000, R 0080) and b (W 0080, R 0000). The core (mask 1FAFh at the write, no factor): a 0080, b 0080, c 0080: it is neither.

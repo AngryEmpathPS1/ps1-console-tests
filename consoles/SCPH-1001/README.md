@@ -450,3 +450,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-20-sio0par-r5](2026-12-20-sio0par-r5/) | 7 | 0 |
 | [2026-12-20-sio0par-r6](2026-12-20-sio0par-r6/) | 7 | 0 |
 | [2026-12-20-thru3-var2b](2026-12-20-thru3-var2b/) | 7 | 0 |
+| [2026-12-21-badsumslot](2026-12-21-badsumslot/) | 9 | 0 |
+| [2026-12-21-batch5c1](2026-12-21-batch5c1/) | 5 | 0 |
+| [2026-12-21-batch5c2](2026-12-21-batch5c2/) | 5 | 0 |
+| [2026-12-21-batch5noise](2026-12-21-batch5noise/) | 7 | 0 |
+| [2026-12-21-batch5rgb2](2026-12-21-batch5rgb2/) | 7 | 0 |
+| [2026-12-21-batch5sio](2026-12-21-batch5sio/) | 7 | 0 |
+| [2026-12-21-batch5tests](2026-12-21-batch5tests/) | 8 | 0 |
+| [2026-12-21-cardbadsum](2026-12-21-cardbadsum/) | 9 | 0 |

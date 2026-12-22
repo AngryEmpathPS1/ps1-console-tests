@@ -1,0 +1,4 @@
+FORECAST, written before any console ran it (queue session, 2026-12-21; the shape step: the relation, not the value; one independent unit = one console, 7 of them).
+BIT15 15bpp: on == off | 80008000h in all 128 words, on == off in 0 words, on EVERY console (bit 25 only adds bit 15 to a 15bpp pixel). The words' VALUES differ per console (the tables the MDEC kept: 7db27db2 on the four consoles measured by mdec-ptab; 42104210 on the core) and are not compared.
+BIT15 24bpp and 8bpp: on == off in all words (bit 25 is a 15bpp flag). If a console differs, the core's outputBit15 (it ignores bit 25 outside 15bpp) is wrong there: a finding.
+Mutant mdec-15bpp-bit15-mask (sets bit 14, not bit 15): on==off|8000 = 0 -> the row fails.

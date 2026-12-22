@@ -1,0 +1,3 @@
+FORECAST, written before any console ran it (queue session, 2026-12-21; one independent unit = one console).
+PRM n: bit 4 (PRMWRDY) = 1 for n = 0..15 (idx 38 empty at 0, 30 after), 0 at n = 16 (idx 20), and 1 again after the clear. psx-spx: "Parameter fifo not full"; the FIFO is 16 deep. The mutant (< 15) reads 0 at n = 15.
+GP 0: INT3 02 <mode> 00 00 00 right after Init (mode 20h on the core: the BIOS's setmode is not run; a console may read 00 or 20), GP 1: INT3 02 80 00 00 00 after Setmode 80h, GP 2: 02 00 00 00 00. The byte order stat, mode, 00, file, channel is psx-spx's. A console that disagrees on file / channel bytes is a finding.

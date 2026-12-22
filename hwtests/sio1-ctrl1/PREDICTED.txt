@@ -1,0 +1,3 @@
+FORECAST, written before any console ran it (queue session, 2026-12-21).
+CTRL: the mask 1FAFh of M202 (nocash's DIAG test): CTRL = FFFFh writes bit 6 (RESET), so it reads back 0000h; 0010h (ACK) and 0040h (RESET) read 0000h; bits 13-15 read 0; 1FAFh reads 1FAFh; 1FBFh reads 1FAFh (the mutant's mask would read 1FBFh back). Single bits 0-3, 5, 7-12 read themselves.
+MODE: 8 bits only (FFFFh reads 00FFh, 0100h reads 0000h); BAUD: all 16 bits (FFFFh reads FFFFh). The core's values; a console that differs is a finding.
