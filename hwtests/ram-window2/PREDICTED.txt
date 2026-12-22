@@ -1,0 +1,4 @@
+FORECAST, written after ram-window1 (seven consoles alike) and before ram-window2 ran (queue session, 2026-12-22).
+(E) The edges are where ram-window1's sampling says, on whole megabytes: up = dn everywhere; w2 answers through MB 4 and w6 / w7 through MB 8 by the same amount (a limit compare that lets some of the next block in).
+(A) An artefact of the read before (a decode or a DRAM row held over): up and dn differ at those edges, and only there.
+Between them: within E, how far past the edge the answer goes (one 256 KB block, or the whole MB) is the open number. w0 L from 1 MB, w1 and w3 as psx-spx, w4 L from 2 MB, w5 L from 8 MB. The core: w4 "01234567" then L; every other window "01234567" x 4 then L.

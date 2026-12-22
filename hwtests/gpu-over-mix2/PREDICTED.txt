@@ -1,0 +1,83 @@
+gpu-over-mix2 - FROZEN FORECAST, written before any console run (2026-12-22, gpu-timing-2). SCPH-7001, locked start 0.
+
+v0.377.536 (one read of a CPU-fed polygon's words; 24h never):
+24 s 0 r : 0-318 aa50
+24 s 0 g : 0-318 aa50
+24 s 0 b : 0-318 aa50
+24 s 1 x : 0-318 aa50
+24 s 1 y : 0-318 aa50
+24 s 2 u : 0-318 aa50
+24 s 2 v : 0-318 aa50
+24 s 2 h : 0-318 aa50
+24 s 3 x : 0-318 aa50
+24 s 3 y : 0-318 aa50
+24 s 4 u : 0-318 aa50
+24 s 4 v : 0-318 aa50
+24 s 4 h : 0-318 aa50
+24 s 5 x : 0-318 aa50
+24 s 5 y : 0-318 aa50
+24 s 6 u : 0-318 aa50
+24 s 6 v : 0-318 aa50
+24 s 6 h : 0-318 aa50
+30 s 0 r : 0-120 e1da 122-318 6a91
+30 s 0 g : 0-120 4ab 122-318 6a91
+30 s 0 b : 0-120 2d4c 122-318 6a91
+30 s 1 x : 0-118 81c2 120-318 6a91
+30 s 1 y : 0-118 3dbe 120-318 6a91
+30 s 2 r : 0-118 972b 120-318 6a91
+30 s 2 g : 0-118 2ab 120-318 6a91
+30 s 2 b : 0-118 c1c5 120-318 6a91
+30 s 3 x : 0-116 c69c 118-318 6a91
+30 s 3 y : 0-318 6a91
+30 s 4 r : 0-116 1e71 118-318 6a91
+30 s 4 g : 0-116 454f 118-318 6a91
+30 s 4 b : 0-116 680b 118-318 6a91
+30 s 5 x : 0-114 fc0a 116-318 6a91
+30 s 5 y : 0-318 6a91
+34 s 0 r : 0-96 841 98-318 35a0
+34 s 0 g : 0-96 1563 98-318 35a0
+34 s 0 b : 0-96 86f5 98-318 35a0
+34 s 1 x : 0-220 51a0 222-318 35a0
+34 s 1 y : 0-220 9e68 222-318 35a0
+34 s 2 u : 0-218 5579 220-318 35a0
+34 s 2 v : 0-218 a8e8 220-318 35a0
+34 s 2 h : 0-218 d391 220-318 35a0
+34 s 3 r : 0-92 a37d 94-318 35a0
+34 s 3 g : 0-92 b099 94-318 35a0
+34 s 3 b : 0-92 123 94-318 35a0
+34 s 4 x : 0-216 fb33 218-318 35a0
+34 s 4 y : 0-318 35a0
+34 s 5 u : 0-216 66d4 218-318 35a0
+34 s 5 v : 0-216 5d5c 218-318 35a0
+34 s 5 h : 0-216 af51 218-318 35a0
+34 s 6 r : 0-90 4dbe 92-318 35a0
+34 s 6 g : 0-90 43e7 92-318 35a0
+34 s 6 b : 0-90 1538 92-318 35a0
+34 s 7 x : 0-214 2093 216-318 35a0
+34 s 7 y : 0-318 35a0
+34 s 8 u : 0-212 418c 214-318 35a0
+34 s 8 v : 0-212 4626 214-318 35a0
+34 s 8 h : 0-318 35a0
+
+experiments/gpureach/ovrmix.patch, the 18 rows it prints differently:
+24 s 1 x : 0-72 66a0 74-318 aa50
+24 s 1 y : 0-72 e485 74-318 aa50
+24 s 2 u : 0-70 491b 72-318 aa50
+24 s 2 v : 0-70 7cb6 72-318 aa50
+24 s 2 h : 0-70 b49f 72-318 aa50
+24 s 3 x : 0-70 72aa 72-318 aa50
+24 s 3 y : 0-70 8a19 72-318 aa50
+24 s 4 u : 0-68 a4c9 70-318 aa50
+24 s 4 v : 0-68 5c6b 70-318 aa50
+24 s 4 h : 0-68 6509 70-318 aa50
+24 s 5 x : 0-68 59a8 70-318 aa50
+24 s 5 y : 0-68 f38f 70-318 aa50
+24 s 6 u : 0-66 5c7a 68-318 aa50
+24 s 6 v : 0-66 7b6 68-318 aa50
+30 s 3 y : 0-116 403b 118-318 6a91
+30 s 5 y : 0-114 26fa 116-318 6a91
+34 s 4 y : 0-216 8f61 218-318 35a0
+34 s 7 y : 0-214 344b 216-318 35a0
+
+Expected of the console instead (STATUS 'The GPU's polygon set-up works out its slopes one at a time'): more than one edge on a vertex row, a colour byte's read in the order
+r, g, b (red first is a guess: gpu-over-mix1 could not see it), then u, v, then the position.

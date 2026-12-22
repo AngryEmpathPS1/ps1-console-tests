@@ -592,5 +592,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-batch5rgb2](2026-12-21-batch5rgb2/) | 7 | 0 |
 | [2026-12-21-batch5second](2026-12-21-batch5second/) | 9 | 0 |
 | [2026-12-21-batch5tests](2026-12-21-batch5tests/) | 8 | 0 |
+| [2026-12-22-batch6ramwin](2026-12-22-batch6ramwin/) | 7 | 0 |
+| [2026-12-22-batch6ramwinb](2026-12-22-batch6ramwinb/) | 7 | 0 |
 | [2026-12-22-jumppair](2026-12-22-jumppair/) | 2 | 0 |
 | [2026-12-22-jumppair2](2026-12-22-jumppair2/) | 3 | 0 |
+| [2026-12-22-jumppair2x](2026-12-22-jumppair2x/) | 2 | 0 |

@@ -919,6 +919,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-mdec-phgate48-r1](2026-12-21-mdec-phgate48-r1/) | 7 | 0 |
 | [2026-12-21-unststamp4-r1](2026-12-21-unststamp4-r1/) | 7 | 0 |
 | [2026-12-21-unststamp5-r1](2026-12-21-unststamp5-r1/) | 7 | 0 |
+| [2026-12-22-batch6ramwin](2026-12-22-batch6ramwin/) | 7 | 0 |
+| [2026-12-22-batch6ramwinb](2026-12-22-batch6ramwinb/) | 7 | 0 |
 | [2026-12-22-mdec-phgate49-r1](2026-12-22-mdec-phgate49-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate50-r1](2026-12-22-mdec-phgate50-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate51-r1](2026-12-22-mdec-phgate51-r1/) | 7 | 0 |
@@ -926,6 +928,15 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-mdec-phgate53-r1](2026-12-22-mdec-phgate53-r1/) | 7 | 0 |
 | [2026-12-22-overmix1-r1](2026-12-22-overmix1-r1/) | 7 | 0 |
 | [2026-12-22-overmix1-r2](2026-12-22-overmix1-r2/) | 7 | 0 |
+| [2026-12-22-overmix2-r1](2026-12-22-overmix2-r1/) | 7 | 0 |
+| [2026-12-22-overmix2-r2](2026-12-22-overmix2-r2/) | 7 | 0 |
+| [2026-12-22-overmix3-r1](2026-12-22-overmix3-r1/) | 7 | 0 |
+| [2026-12-22-overmix34-r2](2026-12-22-overmix34-r2/) | 8 | 0 |
+| [2026-12-22-overmix4-r1](2026-12-22-overmix4-r1/) | 7 | 0 |
+| [2026-12-22-overmix5-r1](2026-12-22-overmix5-r1/) | 7 | 0 |
+| [2026-12-22-overmix6-r1](2026-12-22-overmix6-r1/) | 7 | 0 |
+| [2026-12-22-overmix7-r1](2026-12-22-overmix7-r1/) | 7 | 0 |
+| [2026-12-22-overmix8-r1](2026-12-22-overmix8-r1/) | 7 | 0 |
 | [2026-12-22-unststamp10a-r1](2026-12-22-unststamp10a-r1/) | 7 | 0 |
 | [2026-12-22-unststamp10b-r1](2026-12-22-unststamp10b-r1/) | 7 | 0 |
 | [2026-12-22-unststamp11a-r1](2026-12-22-unststamp11a-r1/) | 7 | 0 |

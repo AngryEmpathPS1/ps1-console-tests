@@ -458,3 +458,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-batch5sio](2026-12-21-batch5sio/) | 7 | 0 |
 | [2026-12-21-batch5tests](2026-12-21-batch5tests/) | 8 | 0 |
 | [2026-12-21-cardbadsum](2026-12-21-cardbadsum/) | 9 | 0 |
+| [2026-12-22-batch6ramwin](2026-12-22-batch6ramwin/) | 7 | 0 |
+| [2026-12-22-batch6ramwinb](2026-12-22-batch6ramwinb/) | 7 | 0 |

@@ -1,0 +1,6 @@
+FORECAST, written before ram-window1 ran on any console (queue session, 2026-12-22).
+psx-spx "RAM_SIZE" (vendored copy, lines 39346-39375): M = mapped (the 2 MB repeating: even MB A5000000, odd MB A5000001), Z = HighZ (FFFFFFFF), L = locked (exception 07, a data bus error). MB 0..8:
+  w0 M L L L L L L L L   w1 M M M M L L L L L   w2 M Z L L L L L L L   w3 M M M M Z Z Z Z L
+  w4 M M L L L L L L L   w5 M M M M M M M M L   w6 M M Z Z L L L L L   w7 M M M M M M M M L
+The core: w4 as above, every other window as w5. If the consoles follow psx-spx the core is wrong in windows 0, 1, 2, 3 and 6. Unsure: whether a 2 MB console repeats its RAM in the 4 MB windows (w1, w3) or drives
+nothing in MB 2-3, and whether HighZ reads FFFFFFFF or the bus's last word. The mutant (window 6 as the 2 MB one) differs from the core at w4 and w6, MB 2-7.

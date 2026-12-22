@@ -1,0 +1,10 @@
+gpu-over-mix8 - FROZEN FORECAST, written before any console run (2026-12-22, gpu-timing-2). SCPH-7001, locked start 0.
+
+Two rules for the one edge read again at the end of a triangle's set-up, alike on every point of gpu-over-mix2 / -mix3 / -mix7:
+  STORED: the edge from the second to the third vertex, in the order they were stored.
+  HEIGHT: the edge from the middle vertex to the bottom one, by height as taken in; the two edges at the top vertex keep their intake slopes.
+Run through both cores they differ on 3501 to 3596 of the 34560 points, all in the 30h rows, about 290 a storage order; H 0 O 0, H 1 O 2 and H 2 O 2 are the
+orders where the two name the same edge (at most 4 points apart, or 47 by the row range below).
+FORECAST: HEIGHT. One fuzz case (900010-109: the leftmost vertex stored second) is the only evidence: 857 words from the console by HEIGHT, 1287 by STORED.
+Not decided, no forecast: whether the triangle's rows follow the bottom vertex's late y only, or the middle's too (H 1 rows, 47 to 49 points an order).
+The 20h rows say nothing about either rule: its set-up is over before the first late store (every candidate and v0.377.536 alike).

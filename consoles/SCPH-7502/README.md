@@ -466,6 +466,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-mdec-phgate46-r1](2026-12-21-mdec-phgate46-r1/) | 7 | 0 |
 | [2026-12-21-mdec-phgate47-r1](2026-12-21-mdec-phgate47-r1/) | 7 | 0 |
 | [2026-12-21-mdec-phgate48-r1](2026-12-21-mdec-phgate48-r1/) | 7 | 0 |
+| [2026-12-22-batch6ramwin](2026-12-22-batch6ramwin/) | 7 | 0 |
+| [2026-12-22-batch6ramwinb](2026-12-22-batch6ramwinb/) | 7 | 0 |
 | [2026-12-22-mdec-phgate49-r1](2026-12-22-mdec-phgate49-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate50-r1](2026-12-22-mdec-phgate50-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate51-r1](2026-12-22-mdec-phgate51-r1/) | 7 | 0 |
