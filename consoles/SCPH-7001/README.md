@@ -921,11 +921,18 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-unststamp5-r1](2026-12-21-unststamp5-r1/) | 7 | 0 |
 | [2026-12-22-batch6ramwin](2026-12-22-batch6ramwin/) | 7 | 0 |
 | [2026-12-22-batch6ramwinb](2026-12-22-batch6ramwinb/) | 7 | 0 |
+| [2026-12-22-cop0vals1](2026-12-22-cop0vals1/) | 7 | 0 |
+| [2026-12-22-drift3](2026-12-22-drift3/) | 7 | 0 |
+| [2026-12-22-iblksz1](2026-12-22-iblksz1/) | 7 | 0 |
+| [2026-12-22-jumpinner](2026-12-22-jumpinner/) | 2 | 0 |
+| [2026-12-22-jumplean](2026-12-22-jumplean/) | 2 | 0 |
 | [2026-12-22-mdec-phgate49-r1](2026-12-22-mdec-phgate49-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate50-r1](2026-12-22-mdec-phgate50-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate51-r1](2026-12-22-mdec-phgate51-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate52-r1](2026-12-22-mdec-phgate52-r1/) | 7 | 0 |
 | [2026-12-22-mdec-phgate53-r1](2026-12-22-mdec-phgate53-r1/) | 7 | 0 |
+| [2026-12-22-mdec-phgate54-r1](2026-12-22-mdec-phgate54-r1/) | 7 | 0 |
+| [2026-12-22-mdec-phgate55-r1](2026-12-22-mdec-phgate55-r1/) | 7 | 0 |
 | [2026-12-22-overmix1-r1](2026-12-22-overmix1-r1/) | 7 | 0 |
 | [2026-12-22-overmix1-r2](2026-12-22-overmix1-r2/) | 7 | 0 |
 | [2026-12-22-overmix2-r1](2026-12-22-overmix2-r1/) | 7 | 0 |
@@ -937,6 +944,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-overmix6-r1](2026-12-22-overmix6-r1/) | 7 | 0 |
 | [2026-12-22-overmix7-r1](2026-12-22-overmix7-r1/) | 7 | 0 |
 | [2026-12-22-overmix8-r1](2026-12-22-overmix8-r1/) | 7 | 0 |
+| [2026-12-22-sio0regs1](2026-12-22-sio0regs1/) | 7 | 0 |
+| [2026-12-22-stpoll](2026-12-22-stpoll/) | 7 | 0 |
 | [2026-12-22-unststamp10a-r1](2026-12-22-unststamp10a-r1/) | 7 | 0 |
 | [2026-12-22-unststamp10b-r1](2026-12-22-unststamp10b-r1/) | 7 | 0 |
 | [2026-12-22-unststamp11a-r1](2026-12-22-unststamp11a-r1/) | 7 | 0 |
@@ -953,3 +962,4 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-unststamp7-r1](2026-12-22-unststamp7-r1/) | 7 | 0 |
 | [2026-12-22-unststamp8-r1](2026-12-22-unststamp8-r1/) | 7 | 0 |
 | [2026-12-22-unststamp9-r1](2026-12-22-unststamp9-r1/) | 7 | 0 |
+| [2026-12-23-sledapproach](2026-12-23-sledapproach/) | 2 | 0 |

@@ -460,3 +460,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-21-cardbadsum](2026-12-21-cardbadsum/) | 9 | 0 |
 | [2026-12-22-batch6ramwin](2026-12-22-batch6ramwin/) | 7 | 0 |
 | [2026-12-22-batch6ramwinb](2026-12-22-batch6ramwinb/) | 7 | 0 |
+| [2026-12-22-cop0vals1](2026-12-22-cop0vals1/) | 7 | 0 |
+| [2026-12-22-drift3](2026-12-22-drift3/) | 7 | 0 |
+| [2026-12-22-iblksz1](2026-12-22-iblksz1/) | 7 | 0 |
+| [2026-12-22-sio0regs1](2026-12-22-sio0regs1/) | 7 | 0 |
+| [2026-12-22-stpoll](2026-12-22-stpoll/) | 7 | 0 |

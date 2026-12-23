@@ -1,0 +1,46 @@
+
+cpu/cop0-vals1
+COP0 registers, CAUSE's writable bits, BadVaddr, COM_DELAY's bits, the scratchpad's size. No assertions.
+
+MFC0 r0 exc=0a
+MFC0 r1 exc=0a
+MFC0 r2 exc=0a
+MFC0 r3 exc=--
+MFC0 r4 exc=0a
+MFC0 r5 exc=--
+MFC0 r6 exc=--
+MFC0 r7 exc=--
+MFC0 r8 exc=--
+MFC0 r9 exc=--
+MFC0 r10 exc=0a
+MFC0 r11 exc=--
+MFC0 r12 exc=--
+MFC0 r13 exc=--
+MFC0 r14 exc=--
+MFC0 r15 exc=--
+ADDR lw+1 exc=04 badv=+1
+ADDR lw+2 exc=04 badv=+2
+ADDR lh+5 exc=04 badv=+5
+ADDR lhu+7 exc=04 badv=+7
+ADDR sw+9 exc=05 badv=+9
+ADDR sw+10 exc=05 badv=+10
+ADDR sh+13 exc=05 badv=+13
+ADDR sh+15 exc=05 badv=+15
+ADDR then a reserved mfc0 exc=0a badv=+15
+CAUSE w=00000000 r=0000
+CAUSE w=00000100 r=0100
+CAUSE w=00000200 r=0200
+CAUSE w=00000300 r=0300
+CAUSE w=ffffffff r=0300
+CAUSE w=fffffcff r=0000
+COMD w=00010000 r=00010000
+COMD w=00020000 r=00020000
+COMD w=00030000 r=00030000
+COMD w=00040000 r=00000000
+COMD w=fffc0000 r=00000000
+COMD w=0000ffff r=0000ffff
+COMD w=ffffffff r=0003ffff
+SPAD wrong=0 first=fff
+SPAD past the end exc=07
+
+cpu/cop0-vals1: Done.

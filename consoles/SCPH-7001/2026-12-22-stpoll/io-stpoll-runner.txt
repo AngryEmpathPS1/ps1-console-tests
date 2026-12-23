@@ -1,0 +1,22 @@
+
+cpu/io-stpoll
+A poll loop of L instructions on Timer 2 entered right behind a store S, N passes: the last pass's sample (s) and the end (e),
+N 1 2 3 4, min..max over 16 warm runs. No assertions - compare against your emulator.
+
+  S none L 4  s 8 15 22 29  e 14 21 28 35
+  S none L 5  s 8 15 22 29  e 15 22 29 36
+  S none L 6  s 8 16 24 32  e 16 24 32 40
+  S none L 7  s 8 17 26 35  e 17 26 35 44
+  S none L 8  s 8 18 28 38  e 18 28 38 48
+  S mask L 4  s 9 16 23 30  e 15 22 29 36
+  S mask L 5  s 9 16 23 30  e 15 23 30 37
+  S mask L 6  s 9 16 24 32  e 16 24 32 40
+  S mask L 7  s 9 17 26 35  e 17 26 35 44
+  S mask L 8  s 9 18 28 38  e 18 28 38 48
+  S targ L 4  s 9 16 23 30  e 15 22 29 36
+  S targ L 5  s 9 16 23 30  e 15 23 30 37
+  S targ L 6  s 9 16 24 32  e 16 24 32 40
+  S targ L 7  s 9 17 26 35  e 17 26 35 44
+  S targ L 8  s 9 18 28 38  e 18 28 38 48
+
+cpu/io-stpoll: Done.
