@@ -1,0 +1,23 @@
+
+cpu/io-stnrd
+K on-die stores S back to back, the load R, G no-ops, Timer 2: cycles, K 0..4, G 0 1 2 3, min..max over 12 warm runs.
+No assertions - compare against your emulator.
+
+  S mem R mem  k0 13 15 15 15  k1 15 17 17 17  k2 17 19 19 19  k3 19 21 21 21  k4 21 23 23 23
+  S mem R dma  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 17 19 19 19
+  S mem R ist  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 17 19 19 19
+  S mem R non  k0 10 11 12 13  k1 11 12 13 14  k2 13 13 14 15  k3 13 15 15 16  k4 15 15 17 17
+  S dma R mem  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 17 19 19 19
+  S dma R dma  k0 13 15 15 15  k1 15 17 17 17  k2 17 19 19 19  k3 19 21 21 21  k4 21 23 23 23
+  S dma R ist  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 17 19 19 19
+  S dma R non  k0 10 11 12 13  k1 11 12 13 14  k2 13 13 14 15  k3 13 15 15 16  k4 15 15 17 17
+  S tim R mem  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 19 19 19 19
+  S tim R dma  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 19 19 19 19
+  S tim R ist  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 19 19 19 19
+  S tim R non  k0 10 11 12 13  k1 11 12 13 14  k2 13 13 14 15  k3 15 15 15 16  k4 17 17 17 17
+  S mix R mem  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 19 21 21 21  k4 19 21 21 21
+  S mix R dma  k0 13 15 15 15  k1 15 17 17 17  k2 17 19 19 19  k3 17 19 19 19  k4 21 23 23 23
+  S mix R ist  k0 13 15 15 15  k1 15 17 17 17  k2 15 17 17 17  k3 17 19 19 19  k4 17 19 19 19
+  S mix R non  k0 10 11 12 13  k1 11 12 13 14  k2 13 13 14 15  k3 13 15 15 16  k4 15 15 17 17
+
+cpu/io-stnrd: Done.

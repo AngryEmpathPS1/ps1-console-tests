@@ -1,0 +1,121 @@
+
+cpu/io-stnrd2
+On-die stores behind a RAM load, RAM accesses behind on-die stores, Timer 2: cycles, G 0 1, min..max over 12 warm runs.
+No assertions - compare against your emulator.
+
+  A P 0 Q 0 S mem R ist  k1 21..26 23  k2 21 23..25  k3 23 25  k4 23..29 25
+  A P 0 Q 0 S mem R mem  k1 21 23  k2 23 25  k3 25 27  k4 27 29
+  A P 0 Q 0 S mem R non  k1 17 18..19  k2 19 19  k3 19 21..27  k4 21 21
+  A P 0 Q 0 S tim R ist  k1 21..26 23..26  k2 21 23  k3 23 25  k4 25 25
+  A P 0 Q 0 S tim R mem  k1 21 23  k2 21..26 23  k3 23..24 25  k4 25 25
+  A P 0 Q 0 S tim R non  k1 17 18..21  k2 19..25 19  k3 21 21  k4 23 23
+  A P 0 Q 1 S mem R ist  k1 23 25  k2 23..24 25..26  k3 25 27  k4 25 27..30
+  A P 0 Q 1 S mem R mem  k1 23 25  k2 25..29 27  k3 27 29  k4 29 31..32
+  A P 0 Q 1 S mem R non  k1 19..21 20  k2 21 21..26  k3 21 23  k4 23 23
+  A P 0 Q 1 S tim R ist  k1 23..29 25  k2 23 25  k3 25 27  k4 27 27..28
+  A P 0 Q 1 S tim R mem  k1 23..29 25  k2 23 25  k3 25..31 27  k4 27 27
+  A P 0 Q 1 S tim R non  k1 19 20  k2 21 21..27  k3 23 23..28  k4 25 25
+  A P 0 Q 2 S mem R ist  k1 23 25  k2 23..26 25..31  k3 25..27 27..32  k4 25 27
+  A P 0 Q 2 S mem R mem  k1 23 25  k2 25 27  k3 27 29  k4 29 31
+  A P 0 Q 2 S mem R non  k1 19 20  k2 21..22 21  k3 21..26 23  k4 23 23
+  A P 0 Q 2 S tim R ist  k1 23 25  k2 23 25  k3 25 27  k4 27 27
+  A P 0 Q 2 S tim R mem  k1 23 25  k2 23 25  k3 25 27  k4 27 27..32
+  A P 0 Q 2 S tim R non  k1 19 20..22  k2 21 21..23  k3 23 23  k4 25 25..28
+  A P 0 Q 3 S mem R ist  k1 23 25..30  k2 23 25  k3 25 27  k4 25 27
+  A P 0 Q 3 S mem R mem  k1 23..26 25..28  k2 25 27  k3 27 29  k4 29 31
+  A P 0 Q 3 S mem R non  k1 19 20  k2 21 21..26  k3 21..22 23  k4 23 23
+  A P 0 Q 3 S tim R ist  k1 23 25..30  k2 23 25  k3 25 27  k4 27..33 27
+  A P 0 Q 3 S tim R mem  k1 23 25  k2 23..28 25  k3 25 27  k4 27..28 27..29
+  A P 0 Q 3 S tim R non  k1 19..25 20  k2 21 21..27  k3 23 23..24  k4 25..26 25
+  A P 0 Q 4 S mem R ist  k1 23 25  k2 23..28 25  k3 25..27 27  k4 25 27
+  A P 0 Q 4 S mem R mem  k1 23 25  k2 25 27  k3 27 29  k4 29 31..36
+  A P 0 Q 4 S mem R non  k1 19..20 20..23  k2 21 21  k3 21 23  k4 23..25 23
+  A P 0 Q 4 S tim R ist  k1 23 25  k2 23 25  k3 25..31 27  k4 27 27
+  A P 0 Q 4 S tim R mem  k1 23 25  k2 23..29 25  k3 25..31 27  k4 27 27
+  A P 0 Q 4 S tim R non  k1 19 20..21  k2 21 21  k3 23 23..27  k4 25 25
+  A P 0 Q 5 S mem R ist  k1 23..27 25..31  k2 23 25  k3 25 27  k4 25 27
+  A P 0 Q 5 S mem R mem  k1 23 25..30  k2 25..29 27  k3 27 29..34  k4 29 31..36
+  A P 0 Q 5 S mem R non  k1 19 20..26  k2 21..23 21  k3 21 23  k4 23 23..26
+  A P 0 Q 5 S tim R ist  k1 23..25 25  k2 23 25  k3 25 27  k4 27 27
+  A P 0 Q 5 S tim R mem  k1 23 25  k2 23 25  k3 25 27  k4 27..31 27
+  A P 0 Q 5 S tim R non  k1 19 20..24  k2 21..23 21  k3 23 23  k4 25..30 25
+  A P 1 Q 0 S mem R ist  k1 24 26  k2 24 26  k3 26..28 28  k4 26 28
+  A P 1 Q 0 S mem R mem  k1 24 26  k2 26 28..29  k3 28 30..33  k4 30 32
+  A P 1 Q 0 S mem R non  k1 20 21..25  k2 22 22..24  k3 22 24  k4 24 24
+  A P 1 Q 0 S tim R ist  k1 24 26  k2 24 26  k3 26..30 28  k4 28 28
+  A P 1 Q 0 S tim R mem  k1 24 26..32  k2 24..29 26  k3 26 28  k4 28 28..30
+  A P 1 Q 0 S tim R non  k1 20..23 21  k2 22 22  k3 24 24..30  k4 26 26
+  A P 1 Q 1 S mem R ist  k1 25 27  k2 25..28 27  k3 27..31 29  k4 27 29
+  A P 1 Q 1 S mem R mem  k1 25 27  k2 27 29  k3 29 31  k4 31..36 33
+  A P 1 Q 1 S mem R non  k1 21 22..25  k2 23..24 23..29  k3 23 25  k4 25 25
+  A P 1 Q 1 S tim R ist  k1 25 27..31  k2 25 27  k3 27..31 29  k4 29 29
+  A P 1 Q 1 S tim R mem  k1 25..27 27..31  k2 25 27  k3 27 29  k4 29 29
+  A P 1 Q 1 S tim R non  k1 21 22  k2 23 23..29  k3 25..31 25..29  k4 27..32 27
+  A P 1 Q 2 S mem R ist  k1 26 28  k2 26 28  k3 28 30  k4 28 30
+  A P 1 Q 2 S mem R mem  k1 26 28  k2 28 30  k3 30..34 32..33  k4 32 34..37
+  A P 1 Q 2 S mem R non  k1 22..26 23  k2 24 24  k3 24..25 26  k4 26 26..30
+  A P 1 Q 2 S tim R ist  k1 26 28  k2 26..32 28  k3 28 30..33  k4 30 30
+  A P 1 Q 2 S tim R mem  k1 26 28..31  k2 26 28  k3 28..31 30  k4 30 30..36
+  A P 1 Q 2 S tim R non  k1 22..25 23  k2 24 24  k3 26 26  k4 28 28
+  A P 1 Q 3 S mem R ist  k1 27 29  k2 27 29..32  k3 29 31..37  k4 29 31
+  A P 1 Q 3 S mem R mem  k1 27 29  k2 29 31  k3 31 33  k4 33 35
+  A P 1 Q 3 S mem R non  k1 23 24  k2 25 25  k3 25..30 27  k4 27 27
+  A P 1 Q 3 S tim R ist  k1 27 29  k2 27 29  k3 29 31..34  k4 31 31..35
+  A P 1 Q 3 S tim R mem  k1 27..31 29  k2 27 29  k3 29 31  k4 31..36 31
+  A P 1 Q 3 S tim R non  k1 23 24  k2 25 25  k3 27 27  k4 29 29
+  A P 1 Q 4 S mem R ist  k1 28 30..33  k2 28..29 30  k3 30 32  k4 30 32..33
+  A P 1 Q 4 S mem R mem  k1 28 30  k2 30 32  k3 32 34  k4 34 36..40
+  A P 1 Q 4 S mem R non  k1 24 25..30  k2 26 26  k3 26 28  k4 28 28
+  A P 1 Q 4 S tim R ist  k1 28..32 30  k2 28 30  k3 30 32..33  k4 32 32
+  A P 1 Q 4 S tim R mem  k1 28 30  k2 28..29 30  k3 30 32  k4 32 32
+  A P 1 Q 4 S tim R non  k1 24 25..30  k2 26 26  k3 28..29 28  k4 30 30
+  A P 1 Q 5 S mem R ist  k1 29 31..33  k2 29 31..36  k3 31..37 33..36  k4 31..34 33
+  A P 1 Q 5 S mem R mem  k1 29 31  k2 31..32 33..38  k3 33 35  k4 35 37..38
+  A P 1 Q 5 S mem R non  k1 25 26  k2 27 27  k3 27..28 29  k4 29 29
+  A P 1 Q 5 S tim R ist  k1 29 31  k2 29 31  k3 31 33  k4 33 33
+  A P 1 Q 5 S tim R mem  k1 29 31..33  k2 29 31  k3 31..35 33  k4 33 33
+  A P 1 Q 5 S tim R non  k1 25 26..32  k2 27..29 27  k3 29 29..33  k4 31..35 31
+  B X - R ist  k0 13 15  k1 15 17  k2 15 17  k3 17 19  k4 17 19
+  B X - R mem  k0 13 15  k1 15 17  k2 17 19  k3 19 21  k4 21 23
+  B X - R non  k0 10 11  k1 11 12  k2 13 13  k3 13 15  k4 15 15
+  B X L R ist  k0 19..22 21  k1 21 23  k2 21 23  k3 23 25..27  k4 23 25
+  B X L R mem  k0 19 21  k1 21..25 23  k2 21..24 23  k3 23 25  k4 25 27
+  B X L R non  k0 17..23 17  k1 19 19..22  k2 19 19  k3 21 21  k4 21 21
+  B X W R ist  k0 16 18  k1 16..20 17  k2 18..24 19  k3 17 20..23  k4 19 22
+  B X W R mem  k0 16 18  k1 16..17 17  k2 18 19  k3 20..30 21  k4 22 23
+  B X W R non  k0 12..14 12  k1 14 14  k2 13 16  k3 15 15  k4 15 17
+  B X LW R ist  k0 22..27 24..28  k1 24..29 26  k2 24..29 26..31  k3 26 28  k4 26 27
+  B X LW R mem  k0 22 24..28  k1 24 26..31  k2 24 26..31  k3 26..32 28..30  k4 26..27 27..30
+  B X LW R non  k0 18 18..23  k1 20 20  k2 20 20..25  k3 22 22..23  k4 21 24
+  B X WL R ist  k0 25..30 27..32  k1 27 29  k2 29 31..36  k3 31 33  k4 33 35
+  B X WL R mem  k0 25..30 27  k1 27..30 29  k2 29 31  k3 31 33  k4 33 35..40
+  B X WL R non  k0 23..26 23..28  k1 25 25  k2 27..33 27..32  k3 29 29  k4 31..37 31
+  B X WW R ist  k0 18 20..23  k1 20 22..28  k2 20 20  k3 22..24 22  k4 19 24..34
+  B X WW R mem  k0 18 20  k1 20..30 22..24  k2 20..25 20  k3 22 22  k4 24 24
+  B X WW R non  k0 14..16 14  k1 16 16..20  k2 18 18  k3 15 20..24  k4 17 17
+  C N 1 S mem R ist  k1 19 21  k2 19 21  k3 21 23  k4 21 23
+  C N 1 S mem R mem  k1 19 21  k2 21 23  k3 23 25  k4 25 27
+  C N 1 S mem R non  k1 15 16  k2 17 17  k3 17 19  k4 19 19
+  C N 1 S tim R ist  k1 19 21  k2 19 21  k3 21 23  k4 23 23
+  C N 1 S tim R mem  k1 19 21  k2 19 21  k3 21 23  k4 23 23
+  C N 1 S tim R non  k1 15 16  k2 17 17  k3 19 19  k4 21 21
+  C N 2 S mem R ist  k1 24 26  k2 24 26  k3 26 28  k4 26 28
+  C N 2 S mem R mem  k1 24 26  k2 26 28  k3 28 30  k4 30 32
+  C N 2 S mem R non  k1 20 21  k2 22 22  k3 22 24  k4 24 24
+  C N 2 S tim R ist  k1 24 26  k2 24 26  k3 26 28  k4 28 28
+  C N 2 S tim R mem  k1 24 26  k2 24 26  k3 26 28  k4 28 28
+  C N 2 S tim R non  k1 20 21  k2 22 22  k3 24 24  k4 26 26
+  C N 3 S mem R ist  k1 29 31  k2 29 31  k3 31 33  k4 31 33
+  C N 3 S mem R mem  k1 29 31  k2 31 33  k3 33 35  k4 35 37
+  C N 3 S mem R non  k1 25 26  k2 27 27  k3 27 29  k4 29 29
+  C N 3 S tim R ist  k1 29 31  k2 29 31  k3 31 33  k4 33 33
+  C N 3 S tim R mem  k1 29 31  k2 29 31  k3 31 33  k4 33 33
+  C N 3 S tim R non  k1 25 26  k2 27 27  k3 29 29  k4 31 31
+  C N 4 S mem R ist  k1 34 36  k2 34 36  k3 36 38  k4 36 38
+  C N 4 S mem R mem  k1 34 36  k2 36 38  k3 38 40  k4 40 42
+  C N 4 S mem R non  k1 30 31  k2 32 32  k3 32 34  k4 34 34
+  C N 4 S tim R ist  k1 34 36  k2 34 36  k3 36 38  k4 38 38
+  C N 4 S tim R mem  k1 34 36  k2 34 36  k3 36 38  k4 38 38
+  C N 4 S tim R non  k1 30 31  k2 32 32  k3 34 34  k4 36 36
+
+cpu/io-stnrd2: Done.

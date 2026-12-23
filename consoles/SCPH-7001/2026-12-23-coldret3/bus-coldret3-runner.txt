@@ -1,0 +1,47 @@
+
+bus/bus-coldret3
+A cached caller's second lap: F, S (the start), G (a pause in F), D (a whole call first), X at the line's last word; cycles to a Timer 2 read at the next line's word E 0 1 2, least[/commonest] of 10 runs.
+No assertions - compare against your emulator.
+
+  F cold S c8  G 0 D 0 X -- 24 25 26
+  F cold S c8  G 0 D 0 X sw 36 26 26
+  F cold S c8  G 0 D 1 X -- 24 25 26
+  F cold S c8  G 0 D 1 X sw 26 26 26
+  F cold S c8  G 40 D 0 X -- 24 25 26
+  F cold S c8  G 40 D 0 X sw 36 26 26
+  F cold S c8  G 40 D 1 X -- 24 25 26
+  F cold S c8  G 40 D 1 X sw 26 26 26
+  F cold S c16 G 0 D 0 X -- 8 9 10
+  F cold S c16 G 0 D 0 X sw 20 10 10
+  F cold S c16 G 0 D 1 X -- 8 9 10
+  F cold S c16 G 0 D 1 X sw 10 10 10
+  F cold S c16 G 40 D 0 X -- 8 9 10
+  F cold S c16 G 40 D 0 X sw 20 10 10
+  F cold S c16 G 40 D 1 X -- 8 9 10
+  F cold S c16 G 40 D 1 X sw 10 10 10
+  F cold S s5  G 0 D 0 X -- 42 43 44
+  F cold S s5  G 0 D 0 X sw 54 44 44
+  F cold S s5  G 0 D 1 X -- 42 43 44
+  F cold S s5  G 0 D 1 X sw 44 44 44
+  F cold S s5  G 40 D 0 X -- 126 127 128
+  F cold S s5  G 40 D 0 X sw 138 128 128
+  F cold S s5  G 40 D 1 X -- 126 127 128
+  F cold S s5  G 40 D 1 X sw 128 127/128 128
+  F cold S s6  G 0 D 0 X -- 6 6 6
+  F cold S s6  G 0 D 0 X sw 17 7 7
+  F cold S s6  G 0 D 1 X -- 6 6 6
+  F cold S s6  G 0 D 1 X sw 7 7 7
+  F cold S s6  G 40 D 0 X -- 6 6 6
+  F cold S s6  G 40 D 0 X sw 17 7 7
+  F cold S s6  G 40 D 1 X -- 6 6 6
+  F cold S s6  G 40 D 1 X sw 7 7 7
+  F hot  S s5  G 0 D 0 X -- 7 8 9
+  F hot  S s5  G 0 D 0 X sw 19 9 9
+  F hot  S s5  G 0 D 1 X -- 7 8 9
+  F hot  S s5  G 0 D 1 X sw 9 9 9
+  F hot  S s6  G 0 D 0 X -- 6 6 6
+  F hot  S s6  G 0 D 0 X sw 17 7 7
+  F hot  S s6  G 0 D 1 X -- 6 6 6
+  F hot  S s6  G 0 D 1 X sw 7 7 7
+
+bus/bus-coldret3: Done.

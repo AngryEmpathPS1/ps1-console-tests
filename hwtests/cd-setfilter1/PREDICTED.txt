@@ -1,0 +1,21 @@
+FORECAST, before cd-setfilter1 ran on a console (queue session, 2026-12-22), from the drive program SC430934 on v0.377.543. The SCPH-101 and 5501 have no disc in, the 9001, 7001, 7501 and 1001 one.
+
+WITH A DISC (the first INIT byte may be 02 or 12, by whether the motor turned before):
+INIT 3 02  then 2 02
+SF 01 05  INT3 02  GP INT3 02 20 00 01 05
+SF A5 3C  INT3 02  GP INT3 02 20 00 A5 3C
+SF 00 00  INT3 02  GP INT3 02 20 00 00 00
+SM 08  INT3 02  GP INT3 02 08 00 00 00
+SM 20  INT3 02  GP INT3 02 20 00 00 00
+DM INT3 02
+
+WITHOUT:
+INIT 3 00  then 2 00
+SF 01 05  INT5 01 80  GP INT3 00 20 00 00 00
+SF A5 3C  INT5 01 80  GP INT3 00 20 00 00 00
+SF 00 00  INT5 01 80  GP INT3 00 20 00 00 00
+SM 08  INT3 00  GP INT3 00 08 00 00 00
+SM 20  INT3 00  GP INT3 00 20 00 00 00
+DM INT5 01 80
+
+The core's planner (no drive program) is wrong in both: Getparam's last two bytes always 00, and without a disc Setfilter and Demute taken (INT3) and the motor bit set after Init.

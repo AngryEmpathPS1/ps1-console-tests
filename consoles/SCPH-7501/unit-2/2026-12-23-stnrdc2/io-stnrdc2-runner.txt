@@ -1,0 +1,39 @@
+
+cpu/io-stnrdc2
+K on-die stores S, then a Timer 2 read at word W, cold; N 1: the next line cached. s: the read, e: the next line's read, K 0 1 2 3.
+No assertions - compare against your emulator.
+
+  S own N 0 W 0  s 27 36 38 39  e 36 42 44 45
+  S own N 0 W 1  s 28 36 38 40  e 37 42 44 46
+  S own N 0 W 2  s 36 37 38 40  e 42 43 44 46
+  S own N 0 W 3  s 36 38 39 40  e 40 42 43 44
+  S own N 1 W 0  s 27 29 31 32  e 33 35 37 38
+  S own N 1 W 1  s 28 29 31 33  e 34 35 37 39
+  S own N 1 W 2  s 29 30 31 33  e 35 36 37 39
+  S own N 1 W 3  s 30 31 32 33  e 34 35 36 37
+  S dmo N 0 W 0  s 27 36 38 39  e 36 42 44 45
+  S dmo N 0 W 1  s 28 36 38 40  e 37 42 44 46
+  S dmo N 0 W 2  s 36 37 38 40  e 42 43 44 46
+  S dmo N 0 W 3  s 36 38 39 40  e 40 42 43 44
+  S dmo N 1 W 0  s 27 29 31 32  e 33 35 37 38
+  S dmo N 1 W 1  s 28 29 31 33  e 34 35 37 39
+  S dmo N 1 W 2  s 29 30 31 33  e 35 36 37 39
+  S dmo N 1 W 3  s 30 31 32 33  e 34 35 36 37
+  S meo N 0 W 0  s 27 36 38 39  e 36 42 44 45
+  S meo N 0 W 1  s 28 36 38 40  e 37 42 44 46
+  S meo N 0 W 2  s 36 37 38 40  e 42 43 44 46
+  S meo N 0 W 3  s 36 38 39 40  e 40 42 43 44
+  S meo N 1 W 0  s 27 29 31 32  e 33 35 37 38
+  S meo N 1 W 1  s 28 29 31 33  e 34 35 37 39
+  S meo N 1 W 2  s 29 30 31 33  e 35 36 37 39
+  S meo N 1 W 3  s 30 31 32 33  e 34 35 36 37
+  S odm N 0 W 0  s 27 36 36 28  e 36 42 42 37
+  S odm N 0 W 1  s 28 36 36 36  e 37 42 42 42
+  S odm N 0 W 2  s 36 37 36 36  e 42 43 42 42
+  S odm N 0 W 3  s 36 38 37 36  e 40 42 41 40
+  S odm N 1 W 0  s 27 29 29 28  e 33 35 35 34
+  S odm N 1 W 1  s 28 29 29 29  e 34 35 35 35
+  S odm N 1 W 2  s 29 30 29 29  e 35 36 35 35
+  S odm N 1 W 3  s 30 31 30 31  e 34 35 34 35
+
+cpu/io-stnrdc2: Done.

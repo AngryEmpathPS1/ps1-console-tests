@@ -8,7 +8,8 @@
  * measures theta itself.
  *
  * WHAT IT DOES. cd-seek-far's framework (interrupts off, the CD polled psx-spx's way, every wait bounded). Single speed, at IN (05:00)
- * and OUT (FAR less 9,000; FAR is 40 s short of the lead-out), D = one N 40h jump and a step (1,400 / 2,700 sectors, ~110 tracks).
+ * and OUT (FAR less 15,000 since 2026-12-23: from 9,000 less, k4 S aimed 1,500 sectors PAST the lead-out and k3 S 1,200 short of it - the
+ * 7001's x5 of 2026-12-22, whose k3 and k4 cells at OUT scatter; FAR is 40 s short of the lead-out), D = one N 40h jump and a step (1,400 / 2,700 sectors, ~110 tracks).
  *   A  "k<K> S|R": SeekL to the origin, 300 ms; K SeekLs of D outward, 100 ms after each; then the measured SeekL, D on (S) or back (R).
  *   B  "n<tracks> S": SeekL to origin + D, then to the origin (one jump INWARD: the lens leans in), 100 ms; a SeekL n tracks outward
  *      (none for n 0), 100 ms; then the measured SeekL, D outward.
@@ -57,11 +58,11 @@ int main() {
     if (waitInt(3) == 3) { uint8_t r[4]; int n = 0; while (hasResp() && n < 4) r[n++] = resp(); if (n >= 3) leadout = (unbcd(r[1]) * 60 + unbcd(r[2])) * 75 - 150; }
     drain(); ackAll();
     const int32_t far = leadout - 40 * 75;
-    printf("lead-out %d (GetTD), FAR %d\n", (int)leadout, (int)far);
+    printf("lead-out %d (GetTD), FAR %d, OUT %d\n", (int)leadout, (int)far, (int)(far - 15000));
     if (far < 50 * 60 * 75) { printf("disc too short for FAR (needs 51 minutes)\n"); restoreTimer(2, prev); ExitCriticalSection(); printf("\ncdrom/cd-jump-lean: Done.\n"); for (;;) VSync(0); }
     setmode(0x00);
     for (int r = 0; r < 2; r++) {
-        const int32_t O = r ? far - 9000 : 5 * 60 * 75 - 150, D = r ? 2700 : 1400;
+        const int32_t O = r ? far - 15000 : 5 * 60 * 75 - 150, D = r ? 2700 : 1400;
         const uint32_t rad = radius(O), turn = rad * 5027u / 1000000u, spt100 = rad * 377u / 10000u;   /* ms a turn; sectors a turn x 100 */
         for (int q = 0; q < 4; q++) {
             const uint32_t w = turn * q / 4;

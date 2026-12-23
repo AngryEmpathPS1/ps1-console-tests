@@ -1,0 +1,62 @@
+
+cpu/io-late1
+T: a timer read, a store to it, G 0 1 2 3 4 6 no-ops, the timer read. S: a late Timer 2 read, A no-ops, a branch B, N 0 1 2 3 4 5 no-ops, Timer 2.
+No assertions - compare against your emulator.
+
+  T 0 W non  10 11 12 13 14 16
+  T 0 W own  11 11 12 13 14 16
+  T 0 W oth  11 11 12 13 14 16
+  T 0 W cnt  0 0 1 2 3 5
+  T 0 W mod  0 0 1 2 3 5
+  T 1 W non  10 11 12 13 14 16
+  T 1 W own  11 11 12 13 14 16
+  T 1 W oth  11 11 12 13 14 16
+  T 1 W cnt  0 0 1 2 3 5
+  T 1 W mod  0 0 1 2 3 5
+  T 2 W non  10 11 12 13 14 16
+  T 2 W own  11 11 12 13 14 16
+  T 2 W oth  11 11 12 13 14 16
+  T 2 W cnt  0 0 1 2 3 5
+  T 2 W mod  0 0 1 2 3 5
+  S non B non A 0  16 16 17 18 19 20
+  S non B non A 1  16 17 18 19 20 21
+  S non B non A 2  17 18 19 20 21 22
+  S non B non A 3  18 19 20 21 22 23
+  S non B bnt A 0  16 16 17 18 19 20
+  S non B bnt A 1  16 17 18 19 20 21
+  S non B bnt A 2  17 18 19 20 21 22
+  S non B bnt A 3  18 19 20 21 22 23
+  S non B bnx A 0  16 16 17 18 19 20
+  S non B bnx A 1  16 17 18 19 20 21
+  S non B bnx A 2  17 18 19 20 21 22
+  S non B bnx A 3  18 19 20 21 22 23
+  S non B bsk A 0  16 16 17 18 19 20
+  S non B bsk A 1  16 17 18 19 20 21
+  S non B bsk A 2  17 18 19 20 21 22
+  S non B bsk A 3  18 19 20 21 22 23
+  S non B jsk A 0  16 16 17 18 19 20
+  S non B jsk A 1  16 17 18 19 20 21
+  S non B jsk A 2  17 18 19 20 21 22
+  S non B jsk A 3  18 19 20 21 22 23
+  S dma B non A 0  17 17 17 18 19 20
+  S dma B non A 1  17 17 18 19 20 21
+  S dma B non A 2  17 18 19 20 21 22
+  S dma B non A 3  18 19 20 21 22 23
+  S dma B bnt A 0  17 17 17 18 19 20
+  S dma B bnt A 1  17 17 18 19 20 21
+  S dma B bnt A 2  17 18 19 20 21 22
+  S dma B bnt A 3  18 19 20 21 22 23
+  S dma B bnx A 0  17 17 17 18 19 20
+  S dma B bnx A 1  17 17 18 19 20 21
+  S dma B bnx A 2  17 18 19 20 21 22
+  S dma B bnx A 3  18 19 20 21 22 23
+  S dma B bsk A 0  17 17 17 18 19 20
+  S dma B bsk A 1  17 17 18 19 20 21
+  S dma B bsk A 2  17 18 19 20 21 22
+  S dma B bsk A 3  18 19 20 21 22 23
+  S dma B jsk A 0  17 17 17 18 19 20
+  S dma B jsk A 1  17 17 18 19 20 21
+  S dma B jsk A 2  17 18 19 20 21 22
+  S dma B jsk A 3  18 19 20 21 22 23
+
+cpu/io-late1: Done.

@@ -1,0 +1,79 @@
+
+cpu/io-stpoll2
+A poll loop on Timer 2 right behind a store S; B a second on-die read, J a jump, P no-ops; N 1 2 3 4 passes: the last sample (s), the end (e).
+No assertions - compare against your emulator.
+
+  S non B non J 0 P 0  s 10 17 24 31  e 16 23 30 37
+  S non B non J 0 P 1  s 10 17 24 31  e 17 24 31 38
+  S non B non J 0 P 2  s 10 18 26 34  e 18 26 34 42
+  S non B non J 0 P 3  s 10 19 28 37  e 19 28 37 46
+  S non B non J 0 P 4  s 10 20 30 40  e 20 30 40 50
+  S non B non J 0 P 5  s 10 21 32 43  e 21 32 43 54
+  S non B non J 1 P 0  s 10 18 26 34  e 18 26 34 42
+  S non B non J 1 P 1  s 10 19 28 37  e 19 28 37 46
+  S non B non J 1 P 2  s 10 20 30 40  e 20 30 40 50
+  S non B non J 1 P 3  s 10 21 32 43  e 21 32 43 54
+  S non B non J 1 P 4  s 10 22 34 46  e 22 34 46 58
+  S non B non J 1 P 5  s 10 23 36 49  e 23 36 49 62
+  S non B dma J 0 P 0  s 10 20 30 40  e 20 30 40 50
+  S non B dma J 0 P 1  s 10 21 32 43  e 21 32 43 54
+  S non B dma J 0 P 2  s 10 22 34 46  e 22 34 46 58
+  S non B dma J 0 P 3  s 10 23 36 49  e 23 36 49 62
+  S non B dma J 0 P 4  s 10 24 38 52  e 24 38 52 66
+  S non B dma J 0 P 5  s 10 25 40 55  e 25 40 55 70
+  S non B dma J 1 P 0  s 10 22 34 46  e 22 34 46 58
+  S non B dma J 1 P 1  s 10 23 36 49  e 23 36 49 62
+  S non B dma J 1 P 2  s 10 24 38 52  e 24 38 52 66
+  S non B dma J 1 P 3  s 10 25 40 55  e 25 40 55 70
+  S non B dma J 1 P 4  s 10 26 42 58  e 26 42 58 74
+  S non B dma J 1 P 5  s 10 27 44 61  e 27 44 61 78
+  S dma B non J 0 P 0  s 11 18 25 32  e 17 24 31 38
+  S dma B non J 0 P 1  s 11 18 25 32  e 17 25 32 39
+  S dma B non J 0 P 2  s 11 18 26 34  e 18 26 34 42
+  S dma B non J 0 P 3  s 11 19 28 37  e 19 28 37 46
+  S dma B non J 0 P 4  s 11 20 30 40  e 20 30 40 50
+  S dma B non J 0 P 5  s 11 21 32 43  e 21 32 43 54
+  S dma B non J 1 P 0  s 11 18 26 34  e 18 26 34 42
+  S dma B non J 1 P 1  s 11 19 28 37  e 19 28 37 46
+  S dma B non J 1 P 2  s 11 20 30 40  e 20 30 40 50
+  S dma B non J 1 P 3  s 11 21 32 43  e 21 32 43 54
+  S dma B non J 1 P 4  s 11 22 34 46  e 22 34 46 58
+  S dma B non J 1 P 5  s 11 23 36 49  e 23 36 49 62
+  S dma B dma J 0 P 0  s 11 21 31 41  e 21 31 41 51
+  S dma B dma J 0 P 1  s 11 22 33 44  e 22 33 44 55
+  S dma B dma J 0 P 2  s 11 23 35 47  e 23 35 47 59
+  S dma B dma J 0 P 3  s 11 24 37 50  e 24 37 50 63
+  S dma B dma J 0 P 4  s 11 25 39 53  e 25 39 53 67
+  S dma B dma J 0 P 5  s 11 26 41 56  e 26 41 56 71
+  S dma B dma J 1 P 0  s 11 23 35 47  e 23 35 47 59
+  S dma B dma J 1 P 1  s 11 24 37 50  e 24 37 50 63
+  S dma B dma J 1 P 2  s 11 25 39 53  e 25 39 53 67
+  S dma B dma J 1 P 3  s 11 26 41 56  e 26 41 56 71
+  S dma B dma J 1 P 4  s 11 27 43 59  e 27 43 59 75
+  S dma B dma J 1 P 5  s 11 28 45 62  e 28 45 62 79
+  S own B non J 0 P 0  s 11 18 25 32  e 17 24 31 38
+  S own B non J 0 P 1  s 11 18 25 32  e 17 25 32 39
+  S own B non J 0 P 2  s 11 18 26 34  e 18 26 34 42
+  S own B non J 0 P 3  s 11 19 28 37  e 19 28 37 46
+  S own B non J 0 P 4  s 11 20 30 40  e 20 30 40 50
+  S own B non J 0 P 5  s 11 21 32 43  e 21 32 43 54
+  S own B non J 1 P 0  s 11 18 26 34  e 18 26 34 42
+  S own B non J 1 P 1  s 11 19 28 37  e 19 28 37 46
+  S own B non J 1 P 2  s 11 20 30 40  e 20 30 40 50
+  S own B non J 1 P 3  s 11 21 32 43  e 21 32 43 54
+  S own B non J 1 P 4  s 11 22 34 46  e 22 34 46 58
+  S own B non J 1 P 5  s 11 23 36 49  e 23 36 49 62
+  S own B dma J 0 P 0  s 11 21 31 41  e 21 31 41 51
+  S own B dma J 0 P 1  s 11 22 33 44  e 22 33 44 55
+  S own B dma J 0 P 2  s 11 23 35 47  e 23 35 47 59
+  S own B dma J 0 P 3  s 11 24 37 50  e 24 37 50 63
+  S own B dma J 0 P 4  s 11 25 39 53  e 25 39 53 67
+  S own B dma J 0 P 5  s 11 26 41 56  e 26 41 56 71
+  S own B dma J 1 P 0  s 11 23 35 47  e 23 35 47 59
+  S own B dma J 1 P 1  s 11 24 37 50  e 24 37 50 63
+  S own B dma J 1 P 2  s 11 25 39 53  e 25 39 53 67
+  S own B dma J 1 P 3  s 11 26 41 56  e 26 41 56 71
+  S own B dma J 1 P 4  s 11 27 43 59  e 27 43 59 75
+  S own B dma J 1 P 5  s 11 28 45 62  e 28 45 62 79
+
+cpu/io-stpoll2: Done.

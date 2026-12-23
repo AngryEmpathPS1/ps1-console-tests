@@ -1,0 +1,33 @@
+
+bus/bus-float
+A BIOS ROM byte, G no-ops, X, Timer 2, with COM_DELAY's floating field F: cycles for G 0 1 2 3 4 6 8 10 12 14, min..max over 8 warm runs.
+No assertions - compare against your emulator.
+
+COM_DELAY 00031125, after 00031125
+  S F1 X none  17 19 19 19 19 19 20 22 24 26
+  S F1 X ist   21 23 23 23 23 23 24 26 28 30
+  S F1 X mad   19 21 21 21 21 21 22 24 26 28
+  S F1 X ram   23 25 25 25 25 25 26 28..34 30..33 32
+  S F1 X cop   18 20 20 20 20 20 21 23 25 27
+  S F4 X none  17 19 19 19 19 19 20 22 24 26
+  S F4 X ist   21 23 23 23 23 23 24 26 28 30
+  S F4 X mad   19 21 21 21 21 21 22 24 26 28
+  S F4 X ram   23 25 25 25..27 25 25 26 28 30 32..37
+  S F4 X cop   18 20 20 20 20 20 21 23 25 27
+  S F8 X none  17 19 19 19 19 19 20 22 24 26
+  S F8 X ist   21 23 23 23 23 23 24 26 28 30
+  S F8 X mad   19 21 21 21 21 21 22 24 26 28
+  S F8 X ram   23 25 25 25 25 25 26 28 30..34 32
+  S F8 X cop   18 20 20 20 20 20 21 23 25 27
+  S F12 X none  17 19 19 19 19 19 20 22 24 26
+  S F12 X ist   21 23 23 23 23 23 24 26 28 30
+  S F12 X mad   19 21 21 21 21 21 22 24 26 28
+  S F12 X ram   23..26 25 25 25..27 25 25 26..29 28 30 32
+  S F12 X cop   18 20 20 20 20 20 21 23 25 27
+  S F15 X none  17 19 19 19 19 19 20 22 24 26
+  S F15 X ist   21 23 23 23 23 23 24 26 28 30
+  S F15 X mad   19 21 21 21 21 21 22 24 26 28
+  S F15 X ram   23..28 25 25 25 25..30 25 26..29 28 30 32
+  S F15 X cop   18 20 20 20 20 20 21 23 25 27
+
+bus/bus-float: Done.

@@ -1,0 +1,19 @@
+
+cdrom/cd-nodisc1
+Each command that does not move the head, once, with no disc in. No assertions.
+
+C 0A  INT3 00  then INT2 00
+C 01  INT3 00
+C 02 00 02 00  INT5 01 80
+C 0B  INT5 01 80
+C 0C  INT5 01 80
+C 0D 01 05  INT5 01 80
+C 0E 20  INT3 00
+C 0F  INT3 00 20 00 00 00
+C 10  INT5 01 80
+C 11  INT5 01 80
+C 13  INT5 01 80
+C 14 01  INT5 01 80
+C 1A  INT3 00  then INT5 08 40 00 00 53 43 45 41
+C 01  INT3 00
+cdrom/cd-nodisc1: Done.

@@ -1,0 +1,33 @@
+
+cpu/io-late2
+A late Timer 2 read, Q 3 4 5 6 7 instructions by the path P, a second one into the same register or another.
+No assertions - compare against your emulator.
+
+  S non P str R dif  C 0  16 17 18 19 20
+  S non P str R dif  C 1  16 17 18 19 20
+  S non P str R same C 0  17 17 18 19 20
+  S non P str R same C 1  17 17 18 19 20
+  S non P fwd R dif  C 0  16 17 18 19 20
+  S non P fwd R dif  C 1  16 17 18 19 20
+  S non P fwd R same C 0  17 17 18 19 20
+  S non P fwd R same C 1  17 17 18 19 20
+  S non P bak R dif  C 0  16 17 18 19 20
+  S non P bak R dif  C 1  16 17 18 19 20
+  S non P bak R same C 0  17 17 18 19 20
+  S non P bak R same C 1  17 17 18 19 20
+  S non P lop R same C 1  17 17 18 19 20
+  S dma P str R dif  C 0  17 17 18 19 20
+  S dma P str R dif  C 1  17 17 18 19 20
+  S dma P str R same C 0  18 18 18 19 20
+  S dma P str R same C 1  18 18 18 19 20
+  S dma P fwd R dif  C 0  17 17 18 19 20
+  S dma P fwd R dif  C 1  17 17 18 19 20
+  S dma P fwd R same C 0  18 18 18 19 20
+  S dma P fwd R same C 1  18 18 18 19 20
+  S dma P bak R dif  C 0  17 17 18 19 20
+  S dma P bak R dif  C 1  17 17 18 19 20
+  S dma P bak R same C 0  18 18 18 19 20
+  S dma P bak R same C 1  18 18 18 19 20
+  S dma P lop R same C 1  18 18 18 19 20
+
+cpu/io-late2: Done.

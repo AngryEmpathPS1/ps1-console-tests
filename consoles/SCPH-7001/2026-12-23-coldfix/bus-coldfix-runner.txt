@@ -1,0 +1,56 @@
+
+bus/bus-coldfix
+A cold function with Timer 2 at word 8 and a read K at word 16 + W, P no-ops, jr ra; the caller: Q no-ops, X, Timer 2. Frame A: the caller's first Timer 2 read right before the call; B: 6 no-ops between.
+For W 0 1 2 3: the sample inside / the closing one, less the caller's first; cold, the least of 10 runs. No assertions - compare against your emulator.
+dummy at 920, pool at 000
+
+  A K ist X --  P 0 Q 0  27 52  27 52  27 61  27 61 
+  A K ist X --  P 0 Q 2  27 54  27 53  27 63  27 63 
+  A K ist X --  P 2 Q 0  27 59  27 60  27 61  27 60 
+  A K ist X --  P 2 Q 2  27 61  27 62  27 63  27 62 
+  A K ist X use P 0 Q 0  27 53  27 54  27 62  27 62 
+  A K ist X use P 0 Q 2  27 55  27 54  27 64  27 64 
+  A K ist X use P 2 Q 0  27 60  27 61  27 62  27 62 
+  A K ist X use P 2 Q 2  27 62  27 63  27 64  27 63 
+  A K ram X --  P 0 Q 0  27 54  27 54  27 63  27 63 
+  A K ram X --  P 0 Q 2  27 54  27 54  27 63  27 63 
+  A K ram X --  P 2 Q 0  27 63  27 63  27 63  27 63 
+  A K ram X --  P 2 Q 2  27 65  27 65  27 63  27 63 
+  A K ram X use P 0 Q 0  27 56  27 56  27 65  27 65 
+  A K ram X use P 0 Q 2  27 56  27 56  27 65  27 65 
+  A K ram X use P 2 Q 0  27 64  27 64  27 65  27 65 
+  A K ram X use P 2 Q 2  27 66  27 66  27 65  27 65 
+  A K cd  X --  P 0 Q 0  27 56  27 57  27 65  27 65 
+  A K cd  X --  P 0 Q 2  27 56  27 57  27 65  27 65 
+  A K cd  X --  P 2 Q 0  27 64  27 65  27 65  27 65 
+  A K cd  X --  P 2 Q 2  27 66  27 67  27 65  27 65 
+  A K cd  X use P 0 Q 0  27 58  27 59  27 67  27 67 
+  A K cd  X use P 0 Q 2  27 58  27 59  27 67  27 67 
+  A K cd  X use P 2 Q 0  27 65  27 66  27 67  27 67 
+  A K cd  X use P 2 Q 2  27 67  27 68  27 67  27 67 
+  B K ist X --  P 0 Q 0  34 59  34 59  34 68  34 68 
+  B K ist X --  P 0 Q 2  34 61  34 60  34 70  34 70 
+  B K ist X --  P 2 Q 0  34 66  34 67  34 68  34 67 
+  B K ist X --  P 2 Q 2  34 68  34 69  34 70  34 69 
+  B K ist X use P 0 Q 0  34 60  34 61  34 69  34 69 
+  B K ist X use P 0 Q 2  34 62  34 61  34 71  34 71 
+  B K ist X use P 2 Q 0  34 67  34 68  34 69  34 69 
+  B K ist X use P 2 Q 2  34 69  34 70  34 71  34 70 
+  B K ram X --  P 0 Q 0  34 61  34 61  34 70  34 70 
+  B K ram X --  P 0 Q 2  34 61  34 61  34 70  34 70 
+  B K ram X --  P 2 Q 0  34 70  34 70  34 70  34 70 
+  B K ram X --  P 2 Q 2  34 72  34 72  34 70  34 70 
+  B K ram X use P 0 Q 0  34 63  34 63  34 72  34 72 
+  B K ram X use P 0 Q 2  34 63  34 63  34 72  34 72 
+  B K ram X use P 2 Q 0  34 71  34 71  34 72  34 72 
+  B K ram X use P 2 Q 2  34 73  34 73  34 72  34 72 
+  B K cd  X --  P 0 Q 0  34 63  34 64  34 72  34 72 
+  B K cd  X --  P 0 Q 2  34 63  34 64  34 72  34 72 
+  B K cd  X --  P 2 Q 0  34 71  34 72  34 72  34 72 
+  B K cd  X --  P 2 Q 2  34 73  34 74  34 72  34 72 
+  B K cd  X use P 0 Q 0  34 65  34 66  34 74  34 74 
+  B K cd  X use P 0 Q 2  34 65  34 66  34 74  34 74 
+  B K cd  X use P 2 Q 0  34 72  34 73  34 74  34 74 
+  B K cd  X use P 2 Q 2  34 74  34 75  34 74  34 74 
+
+bus/bus-coldfix: Done.

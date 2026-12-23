@@ -483,3 +483,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-rdword](2026-12-22-rdword/) | 7 | 0 |
 | [2026-12-22-rdword2](2026-12-22-rdword2/) | 7 | 0 |
 | [2026-12-22-sio0regs1](2026-12-22-sio0regs1/) | 7 | 0 |
+| [2026-12-23-marks](2026-12-23-marks/) | 2 | 0 |
+| [2026-12-23-mdec-phgate56-r1](2026-12-23-mdec-phgate56-r1/) | 7 | 0 |

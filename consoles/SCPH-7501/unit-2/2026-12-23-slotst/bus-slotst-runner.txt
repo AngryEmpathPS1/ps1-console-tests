@@ -1,0 +1,73 @@
+
+bus/bus-slotst
+A store K at place P round a taken branch, D no-ops, A and its reader, all cached: cycles at D 0 1 2 3 4, least[/commonest] of 8. L rows: 32 turns of the same as a loop.
+No assertions - compare against your emulator.
+
+  O A --  K --  P slot  19 20 21 22 23
+  O A --  K sw  P slot  19 20 21 22 23
+  O A --  K sw  P bef   19 20 21 22 23
+  O A --  K sw  P str   19 20 21 22 23
+  O A --  K swt P slot  19 20 21 22 23
+  O A --  K swt P bef   19 20 21 22 23
+  O A --  K swt P str   19 20 21 22 23
+  O A --  K gp0 P slot  19 20 21 22 23
+  O A --  K gp0 P bef   19 20 21 22 23
+  O A --  K gp0 P str   19 20 21 22 23
+  O A --  K sws P slot  19 20 21 22 23
+  O A --  K sws P bef   19 20 21 22 23
+  O A --  K sws P str   19 20 21 22 23
+  O A ram K --  P slot  25 26 27 28 29
+  O A ram K sw  P slot  30 30 30 30 30
+  O A ram K sw  P bef   28 28 28 28 29
+  O A ram K sw  P str   30 30 30 30 30
+  O A ram K swt P slot  26 26 27 28 29
+  O A ram K swt P bef   25 26 27 28 29
+  O A ram K swt P str   26 26 27 28 29
+  O A ram K gp0 P slot  26 26 27 28 29
+  O A ram K gp0 P bef   25 26 27 28 29
+  O A ram K gp0 P str   26 26 27 28 29
+  O A ram K sws P slot  25 26 27 28 29
+  O A ram K sws P bef   25 26 27 28 29
+  O A ram K sws P str   25 26 27 28 29
+  O A ist K --  P slot  23 24 25 26 27
+  O A ist K sw  P slot  25 25 25 26 27
+  O A ist K sw  P bef   23 24 25 26 27
+  O A ist K sw  P str   25 25 25 26 27
+  O A ist K swt P slot  24 24 25 26 27
+  O A ist K swt P bef   23 24 25 26 27
+  O A ist K swt P str   24 24 25 26 27
+  O A ist K gp0 P slot  24 24 25 26 27
+  O A ist K gp0 P bef   23 24 25 26 27
+  O A ist K gp0 P str   24 24 25 26 27
+  O A ist K sws P slot  23 24 25 26 27
+  O A ist K sws P bef   23 24 25 26 27
+  O A ist K sws P str   23 24 25 26 27
+  L A --  K --  P slot  274 306 338 370 402
+  L A --  K sw  P slot  274 306 338 370 402
+  L A --  K sw  P bef   274 306 338 370 402
+  L A --  K swt P slot  274 306 338 370 402
+  L A --  K swt P bef   274 306 338 370 402
+  L A --  K gp0 P slot  274 306 338 370 402
+  L A --  K gp0 P bef   274 306 338 370 402
+  L A --  K sws P slot  274 306 338 370 402
+  L A --  K sws P bef   274 306 338 370 402
+  L A ram K --  P slot  466 498 530 562 594
+  L A ram K sw  P slot  625/627 653/660 685/695 719/722 749
+  L A ram K sw  P bef   559 594/602 628 655/662 688
+  L A ram K swt P slot  497 529 561 593 625
+  L A ram K swt P bef   466 498 530 562 594
+  L A ram K gp0 P slot  497 529 561 593 625/630
+  L A ram K gp0 P bef   466 498 530 562 594
+  L A ram K sws P slot  466 498 530 562 594
+  L A ram K sws P bef   466 498 530 562 594
+  L A ist K --  P slot  402 434 466 498 530
+  L A ist K sw  P slot  464 496 528 560 592
+  L A ist K sw  P bef   402/406 434/435 466/472 498 530
+  L A ist K swt P slot  433 465 497 529 561
+  L A ist K swt P bef   402 434 466 498 530
+  L A ist K gp0 P slot  433 465 497 529 561
+  L A ist K gp0 P bef   402 434 466 498 530
+  L A ist K sws P slot  402 434 466 498 530
+  L A ist K sws P bef   402 434 466 498 530
+
+bus/bus-slotst: Done.

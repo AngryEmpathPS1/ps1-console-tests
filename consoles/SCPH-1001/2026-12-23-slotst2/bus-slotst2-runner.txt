@@ -1,0 +1,31 @@
+
+bus/bus-slotst2
+lw, N no-ops, a taken branch with a RAM store K at P, all cached: cycles at N 0 1 2 3 4 5 6, least[/commonest] of 8. L rows: 32 turns.
+No assertions - compare against your emulator.
+
+  O S 0 K zr P slot  34 34 34 34 34 35 36
+  O S 0 K zr P bef   32 34 34 34 34 34 35
+  O S 0 K zr P str   34 34 34 34 34 35 36
+  O S 0 K ld P slot  34 35 35 35 35 35 36
+  O S 0 K ld P bef   33 34 35 35 35 35 35
+  O S 0 K ld P str   34 35 35 35 35 35 36
+  O S 0 K us P slot  34 36 37 37 37 37 37
+  O S 0 K us P bef   34 35 36 36 36 36 36
+  O S 0 K us P str   34 36 37 37 37 37 37
+  O S 1 K zr P slot  39 39 39 39 39 39 39
+  O S 1 K zr P bef   37 39 39 39 39 39 39
+  O S 1 K zr P str   39 39 39 39 39 39 39
+  O S 1 K ld P slot  39 40 40 40 40 40 40
+  O S 1 K ld P bef   38 39 40 40 40 40 40
+  O S 1 K ld P str   39 40 40 40 40 40 40
+  O S 1 K us P slot  39 41 42 42 42 42 42
+  O S 1 K us P bef   39 40 41 41 41 41 41
+  O S 1 K us P str   39 41 42 42 42 42 42
+  L S 0 K zr P slot  465/470 463/471 464/471 463/471 467 467/473 466/474
+  L S 0 K zr P bef   465/473 465/472 467 467 467 469/474 469
+  L S 0 K ld P slot  495/504 495/498 495 494/498 495 495/496 496/502
+  L S 0 K ld P bef   469 496/501 496/506 497 497 497/504 498/501
+  L S 0 K us P slot  525 557 557/559 557 557/561 557/561 558
+  L S 0 K us P bef   497/501 527 527/535 527 527 527 528
+
+bus/bus-slotst2: Done.

@@ -1,0 +1,22 @@
+FORECAST, before cd-nodisc2 ran on a console (queue session, 2026-12-22), for a drive with no disc in: as the drive program SC430934 on v0.377.543 (SC430930 the same but for the
+scanline counts, 20-25 and 33-37): the count of parameters is checked first (20h), then the disc (80h), then the values (10h); Init completes within a millisecond of its acknowledge.
+
+INIT 0  ack=24 INT3 00  second=37 INT2 00
+INIT 1  ack=21 INT3 00  second=35 INT2 00
+INIT 2  ack=20 INT3 00  second=34 INT2 00
+P 02 FF FF FF  INT5 01 80
+P 02 00  INT5 01 20
+P 0D  INT5 01 20
+P 14 FF  INT5 01 80
+P 0B 00  INT5 01 20
+
+The planner is expected to be wrong: 10h for Setloc FF FF FF, the motor bit on, and Init's INT2 two seconds after the first acknowledge (a spin-up of a disc that is not there):
+
+INIT 0  ack=48 INT3 00  second=31332 INT2 02
+INIT 1  ack=33 INT3 02  second=1164 INT2 02
+INIT 2  ack=33 INT3 02  second=1375 INT2 02
+P 02 FF FF FF  INT5 03 10
+P 02 00  INT5 03 20
+P 0D  INT5 03 20
+P 14 FF  INT5 03 80
+P 0B 00  INT5 03 20

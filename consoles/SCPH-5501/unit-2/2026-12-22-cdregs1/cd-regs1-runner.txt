@@ -1,0 +1,27 @@
+
+cdrom/cd-regs1
+The CD interrupt enable read back; which enables pass an INT5; Setfilter's file and channel through Getparam. No assertions.
+
+IRQEN w=00 r=E0
+IRQEN w=01 r=E1
+IRQEN w=02 r=E2
+IRQEN w=04 r=E4
+IRQEN w=08 r=E8
+IRQEN w=10 r=F0
+IRQEN w=18 r=F8
+IRQEN w=1F r=FF
+IRQEN w=E0 r=E0
+IRQEN w=FF r=FF
+INT5 m=1F i=5 s=1
+INT5 m=07 i=5 s=1
+INT5 m=05 i=5 s=1
+INT5 m=04 i=5 s=1
+INT5 m=02 i=5 s=0
+INT5 m=01 i=5 s=1
+INT5 m=18 i=5 s=0
+INT5 m=00 i=5 s=0
+SETF f=01 c=05 INT3 00 20 00 00 00
+SETF f=05 c=01 INT3 00 20 00 00 00
+SETF f=A5 c=3C INT3 00 20 00 00 00
+SETF f=00 c=00 INT3 00 20 00 00 00
+cdrom/cd-regs1: Done.

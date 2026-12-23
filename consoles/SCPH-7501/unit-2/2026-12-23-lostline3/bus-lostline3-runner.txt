@@ -1,0 +1,48 @@
+
+bus/bus-lostline3
+F N times from an empty cache (X at a cached line's last word 7, Y at the next line's word 8), then words 5 - 11 marked in RAM and F entered at word 5 6 7 8: the words that came from RAM (bits)/cycles.
+No assertions - compare against your emulator.
+
+  X --  Y nop N 1  000/15 000/14 000/13 000/12
+  X sw  Y nop N 1  000/15 000/14 000/13 000/12
+  X sb  Y nop N 1  000/15 000/14 000/13 000/12
+  X sws Y nop N 1  000/15 000/14 000/13 000/12
+  X lw  Y nop N 1  000/17 000/16 000/15 000/12
+  X --  Y t2  N 1  000/17 000/16 000/15 000/14
+  X sw  Y t2  N 1  000/17 000/16 000/15 000/14
+  X sb  Y t2  N 1  000/17 000/16 000/15 000/14
+  X sws Y t2  N 1  000/17 000/16 000/15 000/14
+  X lw  Y t2  N 1  000/22 000/21 000/20 000/14
+  X --  Y ram N 1  000/17 000/16 000/15 000/14
+  X sw  Y ram N 1  000/22 000/21 000/20 000/14
+  X sb  Y ram N 1  000/22 000/21 000/20 000/14
+  X sws Y ram N 1  000/17 000/16 000/15 000/14
+  X lw  Y ram N 1  000/22 000/21 000/20 000/14
+  X --  Y sw  N 1  000/15 000/14 000/13 000/12
+  X sw  Y sw  N 1  000/15 000/14 000/13 000/12
+  X sb  Y sw  N 1  000/15 000/14 000/13 000/12
+  X sws Y sw  N 1  000/15 000/14 000/13 000/12
+  X lw  Y sw  N 1  000/20 000/19 000/18 000/12
+  X --  Y nop N 2  000/15 000/14 000/13 000/12
+  X sw  Y nop N 2  000/15 000/14 000/13 000/12
+  X sb  Y nop N 2  000/15 000/14 000/13 000/12
+  X sws Y nop N 2  000/15 000/14 000/13 000/12
+  X lw  Y nop N 2  000/17 000/16 000/15 000/12
+  X --  Y t2  N 2  000/17 000/16 000/15 000/14
+  X sw  Y t2  N 2  000/17 000/16 000/15 000/14
+  X sb  Y t2  N 2  000/17 000/16 000/15 000/14
+  X sws Y t2  N 2  000/17 000/16 000/15 000/14
+  X lw  Y t2  N 2  000/22 000/21 000/20 000/14
+  X --  Y ram N 2  000/17 000/16 000/15 000/14
+  X sw  Y ram N 2  000/22 000/21 000/20 000/14
+  X sb  Y ram N 2  000/22 000/21 000/20 000/14
+  X sws Y ram N 2  000/17 000/16 000/15 000/14
+  X lw  Y ram N 2  000/22 000/21 000/20 000/14
+  X --  Y sw  N 2  000/15 000/14 000/13 000/12
+  X sw  Y sw  N 2  000/15 000/14 000/13 000/12
+  X sb  Y sw  N 2  000/15 000/14 000/13 000/12
+  X sws Y sw  N 2  000/15 000/14 000/13 000/12
+  X lw  Y sw  N 2  000/20 000/19 000/18 000/12
+  X --  Y nop N 3  fe0/31 fc0/30 f80/29 f00/23
+
+bus/bus-lostline3: Done.

@@ -1,0 +1,33 @@
+FORECAST, before cd-nodisc1 ran on a console (queue session, 2026-12-22), for a drive with no disc in: the three drive programs SC430916, SC430930 and SC430934 on v0.377.543 all print
+
+C 0A  INT3 00  then INT2 00
+C 01  INT3 00
+C 02 00 02 00  INT5 01 80
+C 0B  INT5 01 80
+C 0C  INT5 01 80
+C 0D 01 05  INT5 01 80
+C 0E 20  INT3 00
+C 0F  INT3 00 20 00 00 00
+C 10  INT5 01 80
+C 11  INT5 01 80
+C 13  INT5 01 80
+C 14 01  INT5 01 80
+C 1A  INT3 00  then INT5 08 40 00 00 00 00 00 00
+C 01  INT3 00
+
+The core's planner (no drive program) is expected to be the wrong one: it shows the motor bit after Init and takes Setloc, Mute, Demute and Setfilter:
+
+C 0A  INT3 00  then INT2 02
+C 01  INT3 02
+C 02 00 02 00  INT3 02
+C 0B  INT3 02
+C 0C  INT3 02
+C 0D 01 05  INT3 02
+C 0E 20  INT3 02
+C 0F  INT3 02 20 00 00 00
+C 10  INT5 03 80
+C 11  INT5 03 80
+C 13  INT5 03 80
+C 14 01  INT5 03 80
+C 1A  INT3 02  then INT5 08 40 00 00 00 00 00 00
+C 01  INT3 02

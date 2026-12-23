@@ -1,0 +1,3 @@
+TARGET = io-stnrdc2.elf
+
+include ../../common-test.mk

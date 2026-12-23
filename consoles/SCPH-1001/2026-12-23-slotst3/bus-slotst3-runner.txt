@@ -1,0 +1,55 @@
+
+bus/bus-slotst3
+lw, M, N no-ops, a RAM store K, G no-ops, lw, all cached: cycles at N 1 2 3 5 6 7 9, least[/commonest] of 8. L rows: 32 turns.
+No assertions - compare against your emulator.
+
+  O F ram M --  K zr G 0  33 33 33 33 34 35 37
+  O F ram M --  K zr G 1  33 33 33 33 34 35 37
+  O F ram M --  K zr G 2  33 33 33 33 34 35 37
+  O F ram M --  K zr G 3  33 33 33 33 34 35 37
+  O F ram M --  K ld G 0  33 34 34 34 34 35 37
+  O F ram M --  K ld G 1  33 34 34 34 34 35 37
+  O F ram M --  K ld G 2  33 34 34 34 34 35 37
+  O F ram M --  K ld G 3  33 34 34 34 34 35 37
+  O F ram M use K zr G 1  33 33 33 34 35 36 38
+  O F ram M lw2 K zr G 1  39 39 39 39 40 41 43
+  O F ram M mov K zr G 1  35 36 37 39 40 41 43
+  O F ram M use K ld G 1  34 34 34 34 35 36 38
+  O F ram M lw2 K ld G 1  39 39 39 39 40 41 43
+  O F ram M mov K ld G 1  35 36 37 39 40 41 43
+  O F ram M --  K lh G 1  33 34 34 34 34 35 37
+  O F ram M use K lh G 1  34 34 34 34 35 36 38
+  O F ram M lw2 K lh G 1  39 39 39 39 40 41 43
+  O F ram M mov K lh G 1  35 36 37 39 40 41 43
+  O F ram M --  K l2 G 1  35 36 36 36 36 37 39
+  O F ram M use K l2 G 1  36 36 36 36 37 38 40
+  O F ram M lw2 K l2 G 1  41 41 41 41 42 43 45
+  O F ram M mov K l2 G 1  37 38 39 41 42 43 45
+  O F ist M --  K zr G 1  31 31 31 33 34 35 37
+  O F ist M --  K ld G 1  31 32 32 33 34 35 37
+  O F spd M --  K zr G 1  27 28 29 31 32 33 35
+  O F spd M --  K ld G 1  27 28 29 31 32 33 35
+  L F ram M --  K zr G 0  465 464/468 464 466/472 467 466/469 468/475
+  L F ram M --  K zr G 1  465/469 466/478 466/469 466/468 468/472 467 498
+  L F ram M --  K zr G 2  467/474 468/472 466/472 468/473 467/475 468/481 530
+  L F ram M --  K zr G 3  468/470 471/475 469/475 467 471/472 498/501 562
+  L F ram M --  K ld G 0  495/497 495/497 495/503 495/497 495/497 496/497 498/499
+  L F ram M --  K ld G 1  466/468 496/497 496/497 496/497 496/497 497/498 500
+  L F ram M --  K ld G 2  467/474 497/501 498 497/498 498 498/499 531
+  L F ram M --  K ld G 3  471/475 499/508 498/506 498/508 499/508 500 562
+  L F ram M use K zr G 1  467/473 465/472 466/473 466/470 467 469/471 533
+  L F ram M lw2 K zr G 1  662 662/666 661/662 663/664 689/699 724/726 788
+  L F ram M mov K zr G 1  527/536 559 591/601 655/663 687/693 724 788
+  L F ram M use K ld G 1  496/497 497 497 497 497/498 498/499 530
+  L F ram M lw2 K ld G 1  661/664 661/664 661 661/664 690/693 723/730 788/793
+  L F ram M mov K ld G 1  529/535 559 591/601 655/660 689/695 724 788
+  L F ram M --  K lh G 1  466/473 496/497 497 497 496/497 497/498 500
+  L F ram M use K lh G 1  496/497 496/497 497 497/498 497/498 498/501 530
+  L F ram M lw2 K lh G 1  661/664 661 661/663 661 693 724/726 788
+  L F ram M mov K lh G 1  527 559 592/601 655/660 687/699 724 788
+  L F ist M --  K zr G 1  308 308 308 370 402 434/435 498
+  L F ist M --  K ld G 1  308 339 339 370 402 434 498
+  L F spd M --  K zr G 1  178 210 242 306 338 370 434
+  L F spd M --  K ld G 1  178 210 242 306 338 370 434
+
+bus/bus-slotst3: Done.

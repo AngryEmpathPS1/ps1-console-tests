@@ -1,0 +1,82 @@
+mdec-rules on v0.377.547 + land_mdecarith + land_mdscbase, SCPH-7001, before any console run (2026-12-23)
+F d3 words 8 r1: bit 27 up at 1964 (delay 643) status 6e01ffff, below: 0 0 0 0 1 1 1 1 1
+F d3 words 16 r1: bit 27 up at 1971 (delay 642) status 6e01ffff, below: 0 0 0 0 1 1 1 1 1
+F d3 words 32 r1: bit 27 up at 1972 (delay 644) status 6e01ffff, below: 0 0 0 0 1 1 1 1 1
+F d3 words 64 r1: bit 27 up at 1969 (delay 642) status 6e01001f, below: 0 0 0 0 1 1 1 1 1
+F d2 words 8 r1: bit 27 up at 1775 (delay 580) status 6c00ffff, below: 0 0 0 0 1 1 1 1 1
+F d2 words 32 r1: bit 27 up at 1804 (delay 588) status 6c00ffff, below: 0 0 0 0 1 1 1 1 1
+S words 8 status r1: at 1942 (delay 625) status 6401ffff madr +62
+S words 8 data r1: at 2207 (delay 699) status 6401ffff madr +34
+S words 32 status r1: at 1942 (delay 617) status 6401ffff madr +62
+S words 32 data r1: at 2204 (delay 690) status 6401ffff madr +34
+G gap 0 r1: rest at 133, words 1 33 65 97 at 1590 2756 3878 5027, got 97
+G gap 4000 r1: rest at 4022, words 1 33 65 97 at 1552 4022 5209 6358, got 97
+G gap 6000 r1: rest at 6010, words 1 33 65 97 at 1552 6010 7197 8346, got 97
+K d3 k0 r1: words 0 status 8604ffff
+K d3 k1 r1: words 0 status a605ffff
+K d3 k2 r1: words 0 status a600ffff
+K d3 k3 r1: words 32 status 8601ffff
+K d3 k4 r1: words 64 status 8602ffff
+K d3 k5 r1: words 96 status 8603ffff
+K d3 k6 r1: words 128 status 8604ffff
+K d1 k0 r1: words 0 status 8204ffff
+K d1 k1 r1: words 16 status 8204ffff
+K d1 k2 r1: words 32 status 8204ffff
+Z dc 0 r1: words 336 hash ce0b0723
+Z dc 100 r1: words 336 hash 63d82551
+Z dc -100 r1: words 336 hash bb97ab2d
+P read 0 r1: got 0 sum 00000000, DMA1 done madr +110 status a603ffff left 32 at 56535653 5a745a74 56535653 5a745a74 62966296 a5a5a5a5 62966296 a5a5a5a5 map 0+68 72+4 80+4 88+4 96+4 104+4 112+4 120+4 runs 8 words 96 nonzero 96
+P read 1 r1: got 1 sum 56535653, DMA1 done madr +0 status 6e01ffff left 127 at 00000000 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 map 0+1 runs 1 words 1 nonzero 0
+P read 4 r1: got 4 sum 594d594c, DMA1 done madr +0 status 6e01ffff left 124 at 00000000 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 map 0+1 runs 1 words 1 nonzero 0
+P read 32 r1: got 32 sum ca6aca60, DMA1 done madr +110 status 8604ffff left 0 at 5a745a74 62966296 5a745a74 62966296 66b766b7 a5a5a5a5 66b766b7 a5a5a5a5 map 0+68 72+4 80+4 88+4 96+4 104+4 112+4 120+4 runs 8 words 96 nonzero 96
+P read 40 r1: got 40 sum 9e0d9e00, DMA1 done madr +0 status 6e02ffff left 88 at 00000000 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 map 0+1 runs 1 words 1 nonzero 0
+O d3 mb1 bs32x5 r1: WAITS madr +200 status 8604ffff map 0+128 runs 1 words 128 nonzero 128
+O d3 mb1 bs24x6 r1: done madr +2200 status 8604ffff map 0+129 256+1 384+1 512+1 640+1 768+1 896+1 1024+1 runs 16 words 144 nonzero 128
+O d2 mb1 bs64x5 r1: done madr +3300 status 0404ffff map 0+193 384+1 576+1 768+1 960+1 1152+1 1344+1 1536+1 runs 16 words 208 nonzero 192
+O d2 mb4 bs48x16 r1: done madr +12798 status 6402ffff map 0+193 384+1 576+1 768+1 960+1 1152+1 1344+1 1536+1 runs 104 words 624 nonzero 528
+E d0 r1: enable off 2004ffff waiting, on WAITS status 2804ffff map runs 0 words 0 nonzero 0
+E d3 r1: enable off 6601ffff waiting, on WAITS status 6e01ffff map runs 0 words 0 nonzero 0
+T luma 32 words r1: done status 84041010, scale 32 done status 8004ffff
+T luma 16 words r1: done status 8004ffff, scale 32 done status b004000f
+W r1: after the command a6047fff, 8 words sent: words 0 status a6047fff
+F d3 words 8 r2: bit 27 up at 1964 (delay 643) status 6e01ffff, below: 0 0 0 0 1 1 1 1 1
+F d3 words 16 r2: bit 27 up at 1969 (delay 642) status 6e01ffff, below: 0 0 0 0 1 1 1 1 1
+F d3 words 32 r2: bit 27 up at 1972 (delay 644) status 6e01ffff, below: 0 0 0 0 1 1 1 1 1
+F d3 words 64 r2: bit 27 up at 1969 (delay 642) status 6e01001f, below: 0 0 0 0 1 1 1 1 1
+F d2 words 8 r2: bit 27 up at 1775 (delay 580) status 6c00ffff, below: 0 0 0 0 1 1 1 1 1
+F d2 words 32 r2: bit 27 up at 1810 (delay 588) status 6c00ffff, below: 0 0 0 0 1 1 1 1 1
+S words 8 status r2: at 1942 (delay 625) status 6401ffff madr +62
+S words 8 data r2: at 2207 (delay 699) status 6401ffff madr +34
+S words 32 status r2: at 1942 (delay 617) status 6401ffff madr +62
+S words 32 data r2: at 2204 (delay 690) status 6401ffff madr +34
+G gap 0 r2: rest at 133, words 1 33 65 97 at 1590 2756 3878 5027, got 97
+G gap 4000 r2: rest at 4022, words 1 33 65 97 at 1552 4022 5209 6358, got 97
+G gap 6000 r2: rest at 6010, words 1 33 65 97 at 1552 6010 7197 8346, got 97
+K d3 k0 r2: words 0 status 8604ffff
+K d3 k1 r2: words 0 status a605ffff
+K d3 k2 r2: words 0 status a600ffff
+K d3 k3 r2: words 32 status 8601ffff
+K d3 k4 r2: words 64 status 8602ffff
+K d3 k5 r2: words 96 status 8603ffff
+K d3 k6 r2: words 128 status 8604ffff
+K d1 k0 r2: words 0 status 8204ffff
+K d1 k1 r2: words 16 status 8204ffff
+K d1 k2 r2: words 32 status 8204ffff
+Z dc 0 r2: words 336 hash ce0b0723
+Z dc 100 r2: words 336 hash 63d82551
+Z dc -100 r2: words 336 hash bb97ab2d
+P read 0 r2: got 0 sum 00000000, DMA1 done madr +110 status a603ffff left 32 at 56535653 5a745a74 56535653 5a745a74 62966296 a5a5a5a5 62966296 a5a5a5a5 map 0+68 72+4 80+4 88+4 96+4 104+4 112+4 120+4 runs 8 words 96 nonzero 96
+P read 1 r2: got 1 sum 56535653, DMA1 done madr +0 status 6e01ffff left 127 at 00000000 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 map 0+1 runs 1 words 1 nonzero 0
+P read 4 r2: got 4 sum 594d594c, DMA1 done madr +0 status 6e01ffff left 124 at 00000000 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 map 0+1 runs 1 words 1 nonzero 0
+P read 32 r2: got 32 sum ca6aca60, DMA1 done madr +110 status 8604ffff left 0 at 5a745a74 62966296 5a745a74 62966296 66b766b7 a5a5a5a5 66b766b7 a5a5a5a5 map 0+68 72+4 80+4 88+4 96+4 104+4 112+4 120+4 runs 8 words 96 nonzero 96
+P read 40 r2: got 40 sum 9e0d9e00, DMA1 done madr +0 status 6e02ffff left 88 at 00000000 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 a5a5a5a5 map 0+1 runs 1 words 1 nonzero 0
+O d3 mb1 bs32x5 r2: WAITS madr +200 status 8604ffff map 0+128 runs 1 words 128 nonzero 128
+O d3 mb1 bs24x6 r2: done madr +2200 status 8604ffff map 0+129 256+1 384+1 512+1 640+1 768+1 896+1 1024+1 runs 16 words 144 nonzero 128
+O d2 mb1 bs64x5 r2: done madr +3300 status 0404ffff map 0+193 384+1 576+1 768+1 960+1 1152+1 1344+1 1536+1 runs 16 words 208 nonzero 192
+O d2 mb4 bs48x16 r2: done madr +12798 status 6402ffff map 0+193 384+1 576+1 768+1 960+1 1152+1 1344+1 1536+1 runs 104 words 624 nonzero 528
+E d0 r2: enable off 2004ffff waiting, on WAITS status 2804ffff map runs 0 words 0 nonzero 0
+E d3 r2: enable off 6601ffff waiting, on WAITS status 6e01ffff map runs 0 words 0 nonzero 0
+T luma 32 words r2: done status 84041010, scale 32 done status 8004ffff
+T luma 16 words r2: done status 8004ffff, scale 32 done status b004000f
+W r2: after the command a6047fff, 8 words sent: words 0 status a6047fff
+mdec/mdec-rules: Done.

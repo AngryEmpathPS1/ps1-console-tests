@@ -1,0 +1,55 @@
+
+bus/bus-lostline2
+F once from an empty cache: a return into cached line 1, X at its last word, line 2 = Y filled behind it. Then line 2 timed from its word J 0 1 2 3, and line 3 (4); least[/commonest] of 8 runs.
+No assertions - compare against your emulator.
+
+  Y nop  X --   12 11 10 9 8
+  Y nop  X sw   12 11 10 9 8
+  Y nop  X sws  12 11 10 9 8
+  Y nop  X lw   12 11 10 9 8
+  Y t0   X --   14 11 10 9 8
+  Y t0   X sw   14 11 10 9 8
+  Y t0   X sws  14 11 10 9 8
+  Y t0   X lw   14 11 10 9 8
+  Y t1   X --   14 13 10 9 8
+  Y t1   X sw   14 13 10 9 8
+  Y t1   X sws  14 13 10 9 8
+  Y t1   X lw   14 13 10 9 8
+  Y r0   X --   14 11 10 9 8
+  Y r0   X sw   14 11 10 9 8
+  Y r0   X sws  14 11 10 9 8
+  Y r0   X lw   14 11 10 9 8
+  Y b0   X --   10 19 18 15 14
+  Y b0   X sw   10 19 18 15 14
+  Y b0   X sws  10 19 18 15 14
+  Y b0   X lw   10 19 18 15 14
+  Y b1   X --   11 10 18 15 14
+  Y b1   X sw   11 10 18 15 14
+  Y b1   X sws  11 10 18 15 14
+  Y b1   X lw   11 10 18 15 14
+  Y b2   X --   12 11 10 15 14
+  Y b2   X sw   12 11 10 15 14
+  Y b2   X sws  12 11 10 15 14
+  Y b2   X lw   12 11 10 15 14
+  Y t0b1 X --   13 10 18 15 14
+  Y t0b1 X sw   13 10 18 15 14
+  Y t0b1 X sws  13 10 18 15 14
+  Y t0b1 X lw   13 10 18 15 14
+  Y t0b2 X --   14 11 10 15 14
+  Y t0b2 X sw   14 11 10 15 14
+  Y t0b2 X sws  14 11 10 15 14
+  Y t0b2 X lw   14 11 10 15 14
+  Y t1b2 X --   14 13 10 15 14
+  Y t1b2 X sw   14 13 10 15 14
+  Y t1b2 X sws  14 13 10 15 14
+  Y t1b2 X lw   14 13 10 15 14
+  Y r0b2 X --   14 11 10 15 14
+  Y r0b2 X sw   14 11 10 15 14
+  Y r0b2 X sws  14 11 10 15 14
+  Y r0b2 X lw   14 11 10 15 14
+  Y t0f2 X --   14 11 10 9 8
+  Y t0f2 X sw   14 11 10 9 8
+  Y t0f2 X sws  14 11 10 9 8
+  Y t0f2 X lw   14 11 10 9 8
+
+bus/bus-lostline2: Done.

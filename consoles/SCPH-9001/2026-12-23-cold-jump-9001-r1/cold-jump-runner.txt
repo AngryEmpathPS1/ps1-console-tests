@@ -1,0 +1,508 @@
+
+cpu/cold-jump
+caller at 470 and 3f0, block at 680. Taken jumps out of and into cold lines; the most common of 160. No assertions - compare against your emulator.
+
+F beq CC b0 t0 -- 25 26 34 34 34
+F beq CC b0 t0 lA 32 34 41 38 38
+F beq CC b0 t1 -- 25 33 33 33 34
+F beq CC b0 t1 lA 31 40 37 37 38
+F beq CC b0 t2 -- 32 32 32 33 34
+F beq CC b0 t2 lA 37 36 36 37 38
+F beq CC b0 t3 -- 31 31 32 33 34
+F beq CC b0 t3 lA 38 40 40 40 40
+F beq CC b1 t0 -- 25 26 34 34 34
+F beq CC b1 t0 lA 32 34 41 38 38
+F beq CC b1 t1 -- 25 33 33 33 34
+F beq CC b1 t1 lA 31 40 37 37 38
+F beq CC b1 t2 -- 32 32 32 33 34
+F beq CC b1 t2 lA 37 36 36 37 38
+F beq CC b1 t3 -- 31 31 32 33 34
+F beq CC b1 t3 lA 38 40 40 40 40
+F beq CC b2 t0 -- 24 25 33 33 33
+F beq CC b2 t0 lA 31 33 40 37 37
+F beq CC b2 t1 -- 24 32 32 32 33
+F beq CC b2 t1 lA 30 39 36 36 37
+F beq CC b2 t2 -- 31 31 31 32 33
+F beq CC b2 t2 lA 36 35 35 36 37
+F beq CC b2 t3 -- 30 30 31 32 33
+F beq CC b2 t3 lA 37 39 39 39 39
+F beq CC b3 t0 -- 34 35 43 43 43
+F beq CC b3 t0 lA 41 43 50 47 47
+F beq CC b3 t1 -- 34 42 42 42 43
+F beq CC b3 t1 lA 40 49 46 46 47
+F beq CC b3 t2 -- 41 41 41 42 43
+F beq CC b3 t2 lA 46 45 45 46 47
+F beq CC b3 t3 -- 40 40 41 42 43
+F beq CC b3 t3 lA 47 49 49 49 49
+F beq CW b0 t0 -- 20 21 22 23 24
+F beq CW b0 t0 lA 25 27 27 27 27
+F beq CW b0 t1 -- 20 21 22 23 24
+F beq CW b0 t1 lA 25 27 27 27 27
+F beq CW b0 t2 -- 20 21 22 23 24
+F beq CW b0 t2 lA 25 27 27 27 27
+F beq CW b0 t3 -- 20 21 22 23 24
+F beq CW b0 t3 lA 25 27 27 27 27
+F beq CW b1 t0 -- 20 21 22 23 24
+F beq CW b1 t0 lA 25 27 27 27 27
+F beq CW b1 t1 -- 20 21 22 23 24
+F beq CW b1 t1 lA 25 27 27 27 27
+F beq CW b1 t2 -- 20 21 22 23 24
+F beq CW b1 t2 lA 25 27 27 27 27
+F beq CW b1 t3 -- 20 21 22 23 24
+F beq CW b1 t3 lA 25 27 27 27 27
+F beq CW b2 t0 -- 19 20 21 22 23
+F beq CW b2 t0 lA 24 26 26 26 26
+F beq CW b2 t1 -- 19 20 21 22 23
+F beq CW b2 t1 lA 24 26 26 26 26
+F beq CW b2 t2 -- 19 20 21 22 23
+F beq CW b2 t2 lA 24 26 26 26 26
+F beq CW b2 t3 -- 19 20 21 22 23
+F beq CW b2 t3 lA 24 26 26 26 26
+F beq CW b3 t0 -- 29 30 31 32 33
+F beq CW b3 t0 lA 34 36 36 36 36
+F beq CW b3 t1 -- 29 30 31 32 33
+F beq CW b3 t1 lA 34 36 36 36 36
+F beq CW b3 t2 -- 29 30 31 32 33
+F beq CW b3 t2 lA 34 36 36 36 36
+F beq CW b3 t3 -- 29 30 31 32 33
+F beq CW b3 t3 lA 34 36 36 36 36
+F beq WC b0 t0 -- 17 18 26 26 26
+F beq WC b0 t0 lA 24 26 33 30 30
+F beq WC b0 t1 -- 17 25 25 25 26
+F beq WC b0 t1 lA 23 32 29 29 30
+F beq WC b0 t2 -- 24 24 24 25 26
+F beq WC b0 t2 lA 29 28 28 29 30
+F beq WC b0 t3 -- 23 23 24 25 26
+F beq WC b0 t3 lA 30 32 32 32 32
+F beq WC b1 t0 -- 18 19 27 27 27
+F beq WC b1 t0 lA 25 27 34 31 31
+F beq WC b1 t1 -- 18 26 26 26 27
+F beq WC b1 t1 lA 24 33 30 30 31
+F beq WC b1 t2 -- 25 25 25 26 27
+F beq WC b1 t2 lA 30 29 29 30 31
+F beq WC b1 t3 -- 24 24 25 26 27
+F beq WC b1 t3 lA 31 33 33 33 33
+F beq WC b2 t0 -- 19 20 28 28 28
+F beq WC b2 t0 lA 26 28 35 32 32
+F beq WC b2 t1 -- 19 27 27 27 28
+F beq WC b2 t1 lA 25 34 31 31 32
+F beq WC b2 t2 -- 26 26 26 27 28
+F beq WC b2 t2 lA 31 30 30 31 32
+F beq WC b2 t3 -- 25 25 26 27 28
+F beq WC b2 t3 lA 32 34 34 34 34
+F beq WC b3 t0 -- 20 21 29 29 29
+F beq WC b3 t0 lA 27 29 36 33 33
+F beq WC b3 t1 -- 20 28 28 28 29
+F beq WC b3 t1 lA 26 35 32 32 33
+F beq WC b3 t2 -- 27 27 27 28 29
+F beq WC b3 t2 lA 32 31 31 32 33
+F beq WC b3 t3 -- 26 26 27 28 29
+F beq WC b3 t3 lA 33 35 35 35 35
+F beq WW b0 t0 -- 12 13 14 15 16
+F beq WW b0 t0 lA 17 19 19 19 19
+F beq WW b0 t1 -- 12 13 14 15 16
+F beq WW b0 t1 lA 17 19 19 19 19
+F beq WW b0 t2 -- 12 13 14 15 16
+F beq WW b0 t2 lA 17 19 19 19 19
+F beq WW b0 t3 -- 12 13 14 15 16
+F beq WW b0 t3 lA 17 19 19 19 19
+F beq WW b1 t0 -- 13 14 15 16 17
+F beq WW b1 t0 lA 18 20 20 20 20
+F beq WW b1 t1 -- 13 14 15 16 17
+F beq WW b1 t1 lA 18 20 20 20 20
+F beq WW b1 t2 -- 13 14 15 16 17
+F beq WW b1 t2 lA 18 20 20 20 20
+F beq WW b1 t3 -- 13 14 15 16 17
+F beq WW b1 t3 lA 18 20 20 20 20
+F beq WW b2 t0 -- 14 15 16 17 18
+F beq WW b2 t0 lA 19 21 21 21 21
+F beq WW b2 t1 -- 14 15 16 17 18
+F beq WW b2 t1 lA 19 21 21 21 21
+F beq WW b2 t2 -- 14 15 16 17 18
+F beq WW b2 t2 lA 19 21 21 21 21
+F beq WW b2 t3 -- 14 15 16 17 18
+F beq WW b2 t3 lA 19 21 21 21 21
+F beq WW b3 t0 -- 15 16 17 18 19
+F beq WW b3 t0 lA 20 22 22 22 22
+F beq WW b3 t1 -- 15 16 17 18 19
+F beq WW b3 t1 lA 20 22 22 22 22
+F beq WW b3 t2 -- 15 16 17 18 19
+F beq WW b3 t2 lA 20 22 22 22 22
+F beq WW b3 t3 -- 15 16 17 18 19
+F beq WW b3 t3 lA 20 22 22 22 22
+F jr CC b0 t0 -- 25 26 34 34 34
+F jr CC b0 t0 lA 32 34 41 38 38
+F jr CC b0 t1 -- 25 33 33 33 34
+F jr CC b0 t1 lA 31 40 37 37 38
+F jr CC b0 t2 -- 32 32 32 33 34
+F jr CC b0 t2 lA 37 36 36 37 38
+F jr CC b0 t3 -- 31 31 32 33 34
+F jr CC b0 t3 lA 38 40 40 40 40
+F jr CC b1 t0 -- 25 26 34 34 34
+F jr CC b1 t0 lA 32 34 41 38 38
+F jr CC b1 t1 -- 25 33 33 33 34
+F jr CC b1 t1 lA 31 40 37 37 38
+F jr CC b1 t2 -- 32 32 32 33 34
+F jr CC b1 t2 lA 37 36 36 37 38
+F jr CC b1 t3 -- 31 31 32 33 34
+F jr CC b1 t3 lA 38 40 40 40 40
+F jr CC b2 t0 -- 24 25 33 33 33
+F jr CC b2 t0 lA 31 33 40 37 37
+F jr CC b2 t1 -- 24 32 32 32 33
+F jr CC b2 t1 lA 30 39 36 36 37
+F jr CC b2 t2 -- 31 31 31 32 33
+F jr CC b2 t2 lA 36 35 35 36 37
+F jr CC b2 t3 -- 30 30 31 32 33
+F jr CC b2 t3 lA 37 39 39 39 39
+F jr CC b3 t0 -- 34 35 43 43 43
+F jr CC b3 t0 lA 41 43 50 47 47
+F jr CC b3 t1 -- 34 42 42 42 43
+F jr CC b3 t1 lA 40 49 46 46 47
+F jr CC b3 t2 -- 41 41 41 42 43
+F jr CC b3 t2 lA 46 45 45 46 47
+F jr CC b3 t3 -- 40 40 41 42 43
+F jr CC b3 t3 lA 47 49 49 49 49
+F jr CW b0 t0 -- 20 21 22 23 24
+F jr CW b0 t0 lA 25 27 27 27 27
+F jr CW b0 t1 -- 20 21 22 23 24
+F jr CW b0 t1 lA 25 27 27 27 27
+F jr CW b0 t2 -- 20 21 22 23 24
+F jr CW b0 t2 lA 25 27 27 27 27
+F jr CW b0 t3 -- 20 21 22 23 24
+F jr CW b0 t3 lA 25 27 27 27 27
+F jr CW b1 t0 -- 20 21 22 23 24
+F jr CW b1 t0 lA 25 27 27 27 27
+F jr CW b1 t1 -- 20 21 22 23 24
+F jr CW b1 t1 lA 25 27 27 27 27
+F jr CW b1 t2 -- 20 21 22 23 24
+F jr CW b1 t2 lA 25 27 27 27 27
+F jr CW b1 t3 -- 20 21 22 23 24
+F jr CW b1 t3 lA 25 27 27 27 27
+F jr CW b2 t0 -- 19 20 21 22 23
+F jr CW b2 t0 lA 24 26 26 26 26
+F jr CW b2 t1 -- 19 20 21 22 23
+F jr CW b2 t1 lA 24 26 26 26 26
+F jr CW b2 t2 -- 19 20 21 22 23
+F jr CW b2 t2 lA 24 26 26 26 26
+F jr CW b2 t3 -- 19 20 21 22 23
+F jr CW b2 t3 lA 24 26 26 26 26
+F jr CW b3 t0 -- 29 30 31 32 33
+F jr CW b3 t0 lA 34 36 36 36 36
+F jr CW b3 t1 -- 29 30 31 32 33
+F jr CW b3 t1 lA 34 36 36 36 36
+F jr CW b3 t2 -- 29 30 31 32 33
+F jr CW b3 t2 lA 34 36 36 36 36
+F jr CW b3 t3 -- 29 30 31 32 33
+F jr CW b3 t3 lA 34 36 36 36 36
+F jr WC b0 t0 -- 17 18 26 26 26
+F jr WC b0 t0 lA 24 26 33 30 30
+F jr WC b0 t1 -- 17 25 25 25 26
+F jr WC b0 t1 lA 23 32 29 29 30
+F jr WC b0 t2 -- 24 24 24 25 26
+F jr WC b0 t2 lA 29 28 28 29 30
+F jr WC b0 t3 -- 23 23 24 25 26
+F jr WC b0 t3 lA 30 32 32 32 32
+F jr WC b1 t0 -- 18 19 27 27 27
+F jr WC b1 t0 lA 25 27 34 31 31
+F jr WC b1 t1 -- 18 26 26 26 27
+F jr WC b1 t1 lA 24 33 30 30 31
+F jr WC b1 t2 -- 25 25 25 26 27
+F jr WC b1 t2 lA 30 29 29 30 31
+F jr WC b1 t3 -- 24 24 25 26 27
+F jr WC b1 t3 lA 31 33 33 33 33
+F jr WC b2 t0 -- 19 20 28 28 28
+F jr WC b2 t0 lA 26 28 35 32 32
+F jr WC b2 t1 -- 19 27 27 27 28
+F jr WC b2 t1 lA 25 34 31 31 32
+F jr WC b2 t2 -- 26 26 26 27 28
+F jr WC b2 t2 lA 31 30 30 31 32
+F jr WC b2 t3 -- 25 25 26 27 28
+F jr WC b2 t3 lA 32 34 34 34 34
+F jr WC b3 t0 -- 20 21 29 29 29
+F jr WC b3 t0 lA 27 29 36 33 33
+F jr WC b3 t1 -- 20 28 28 28 29
+F jr WC b3 t1 lA 26 35 32 32 33
+F jr WC b3 t2 -- 27 27 27 28 29
+F jr WC b3 t2 lA 32 31 31 32 33
+F jr WC b3 t3 -- 26 26 27 28 29
+F jr WC b3 t3 lA 33 35 35 35 35
+F jr WW b0 t0 -- 12 13 14 15 16
+F jr WW b0 t0 lA 17 19 19 19 19
+F jr WW b0 t1 -- 12 13 14 15 16
+F jr WW b0 t1 lA 17 19 19 19 19
+F jr WW b0 t2 -- 12 13 14 15 16
+F jr WW b0 t2 lA 17 19 19 19 19
+F jr WW b0 t3 -- 12 13 14 15 16
+F jr WW b0 t3 lA 17 19 19 19 19
+F jr WW b1 t0 -- 13 14 15 16 17
+F jr WW b1 t0 lA 18 20 20 20 20
+F jr WW b1 t1 -- 13 14 15 16 17
+F jr WW b1 t1 lA 18 20 20 20 20
+F jr WW b1 t2 -- 13 14 15 16 17
+F jr WW b1 t2 lA 18 20 20 20 20
+F jr WW b1 t3 -- 13 14 15 16 17
+F jr WW b1 t3 lA 18 20 20 20 20
+F jr WW b2 t0 -- 14 15 16 17 18
+F jr WW b2 t0 lA 19 21 21 21 21
+F jr WW b2 t1 -- 14 15 16 17 18
+F jr WW b2 t1 lA 19 21 21 21 21
+F jr WW b2 t2 -- 14 15 16 17 18
+F jr WW b2 t2 lA 19 21 21 21 21
+F jr WW b2 t3 -- 14 15 16 17 18
+F jr WW b2 t3 lA 19 21 21 21 21
+F jr WW b3 t0 -- 15 16 17 18 19
+F jr WW b3 t0 lA 20 22 22 22 22
+F jr WW b3 t1 -- 15 16 17 18 19
+F jr WW b3 t1 lA 20 22 22 22 22
+F jr WW b3 t2 -- 15 16 17 18 19
+F jr WW b3 t2 lA 20 22 22 22 22
+F jr WW b3 t3 -- 15 16 17 18 19
+F jr WW b3 t3 lA 20 22 22 22 22
+S C b0 d2 -- 27 27 27 28
+S C b0 d2 lA 32 31 31 32
+S C b0 d2 sA 32 32 32 33
+S C b0 d3 -- 26 26 27 28
+S C b0 d3 lA 33 35 35 35
+S C b0 d3 sA 26 26 30 30
+S C b0 d4 -- 25 26 27 28
+S C b0 d4 lA 32 34 34 34
+S C b0 d4 sA 25 29 29 29
+S C b0 d5 -- 25 26 27 28
+S C b0 d5 lA 31 33 33 33
+S C b0 d5 sA 28 28 28 28
+S C b1 d2 -- 26 26 27 28
+S C b1 d2 lA 33 35 35 35
+S C b1 d2 sA 26 26 30 30
+S C b1 d3 -- 25 26 27 28
+S C b1 d3 lA 32 34 34 34
+S C b1 d3 sA 25 29 29 29
+S C b1 d4 -- 25 26 27 28
+S C b1 d4 lA 31 33 33 33
+S C b1 d4 sA 28 28 28 28
+S C b1 d5 -- 25 26 27 28
+S C b1 d5 lA 30 32 32 32
+S C b1 d5 sA 27 27 27 28
+S C b2 d2 -- 24 25 26 27
+S C b2 d2 lA 31 33 33 33
+S C b2 d2 sA 24 28 28 28
+S C b2 d3 -- 24 25 26 27
+S C b2 d3 lA 30 32 32 32
+S C b2 d3 sA 27 27 27 27
+S C b2 d4 -- 24 25 26 27
+S C b2 d4 lA 29 31 31 31
+S C b2 d4 sA 26 26 26 27
+S C b2 d5 -- 24 25 26 27
+S C b2 d5 lA 29 31 31 31
+S C b2 d5 sA 26 26 26 27
+S C b3 d2 -- 29 30 31 32
+S C b3 d2 lA 34 36 36 36
+S C b3 d2 sA 31 31 31 32
+S C b3 d3 -- 29 30 31 32
+S C b3 d3 lA 34 36 36 36
+S C b3 d3 sA 31 31 31 32
+S C b3 d4 -- 29 30 31 32
+S C b3 d4 lA 34 36 36 36
+S C b3 d4 sA 31 31 31 32
+S C b3 d5 -- 29 30 31 32
+S C b3 d5 lA 34 36 36 36
+S C b3 d5 sA 31 31 31 32
+S W b0 d2 -- 20 21 22 23
+S W b0 d2 lA 25 27 27 27
+S W b0 d2 sA 22 22 22 23
+S W b0 d3 -- 20 21 22 23
+S W b0 d3 lA 25 27 27 27
+S W b0 d3 sA 22 22 22 23
+S W b0 d4 -- 20 21 22 23
+S W b0 d4 lA 25 27 27 27
+S W b0 d4 sA 22 22 22 23
+S W b0 d5 -- 20 21 22 23
+S W b0 d5 lA 25 27 27 27
+S W b0 d5 sA 22 22 22 23
+S W b1 d2 -- 20 21 22 23
+S W b1 d2 lA 25 27 27 27
+S W b1 d2 sA 22 22 22 23
+S W b1 d3 -- 20 21 22 23
+S W b1 d3 lA 25 27 27 27
+S W b1 d3 sA 22 22 22 23
+S W b1 d4 -- 20 21 22 23
+S W b1 d4 lA 25 27 27 27
+S W b1 d4 sA 22 22 22 23
+S W b1 d5 -- 20 21 22 23
+S W b1 d5 lA 25 27 27 27
+S W b1 d5 sA 22 22 22 23
+S W b2 d2 -- 19 20 21 22
+S W b2 d2 lA 24 26 26 26
+S W b2 d2 sA 21 21 21 22
+S W b2 d3 -- 19 20 21 22
+S W b2 d3 lA 24 26 26 26
+S W b2 d3 sA 21 21 21 22
+S W b2 d4 -- 19 20 21 22
+S W b2 d4 lA 24 26 26 26
+S W b2 d4 sA 21 21 21 22
+S W b2 d5 -- 19 20 21 22
+S W b2 d5 lA 24 26 26 26
+S W b2 d5 sA 21 21 21 22
+S W b3 d2 -- 20 21 22 23
+S W b3 d2 lA 25 27 27 27
+S W b3 d2 sA 22 22 22 23
+S W b3 d3 -- 20 21 22 23
+S W b3 d3 lA 25 27 27 27
+S W b3 d3 sA 22 22 22 23
+S W b3 d4 -- 20 21 22 23
+S W b3 d4 lA 25 27 27 27
+S W b3 d4 sA 22 22 22 23
+S W b3 d5 -- 20 21 22 23
+S W b3 d5 lA 25 27 27 27
+S W b3 d5 sA 22 22 22 23
+R W w0 k0 -- W 18 18 18 18
+R W w0 k0 -- C 22 23 31 31
+R W w0 k0 -- nx 18 18 18 18
+R W w0 k0 l6 W 25 25 25 25
+R W w0 k0 l6 C 29 30 38 38
+R W w0 k0 l6 nx 25 25 25 25
+R W w0 k1 -- W 20 21 22 23
+R W w0 k1 -- C 25 26 34 34
+R W w0 k1 -- nx 20 21 22 23
+R W w0 k1 l6 W 24 24 24 25
+R W w0 k1 l6 C 28 29 37 37
+R W w0 k1 l6 nx 24 24 24 25
+R W w0 k2 -- W 21 22 23 24
+R W w0 k2 -- C 26 27 35 35
+R W w0 k2 -- nx 21 22 23 24
+R W w0 k2 l6 W 24 24 25 26
+R W w0 k2 l6 C 28 29 37 37
+R W w0 k2 l6 nx 24 24 25 26
+R W w0 k3 -- W 21 22 23 24
+R W w0 k3 -- C 26 27 35 35
+R W w0 k3 -- nx 21 22 23 24
+R W w0 k3 l6 W 24 25 26 27
+R W w0 k3 l6 C 28 29 37 37
+R W w0 k3 l6 nx 24 25 26 27
+R W w0 k4 -- W 21 22 23 24
+R W w0 k4 -- C 26 27 35 35
+R W w0 k4 -- nx 21 22 23 24
+R W w0 k4 l6 W 25 26 27 28
+R W w0 k4 l6 C 28 29 37 37
+R W w0 k4 l6 nx 25 26 27 28
+R C w0 k0 -- W 24 24 24 25
+R C w0 k0 -- C 28 29 37 37
+R C w0 k0 -- nx 28 28 29 37
+R C w0 k0 l6 W 31 31 31 31
+R C w0 k0 l6 C 35 36 44 44
+R C w0 k0 l6 nx 35 36 44 44
+R C w0 k1 -- W 26 27 28 29
+R C w0 k1 -- C 31 32 40 40
+R C w0 k1 -- nx 31 32 40 40
+R C w0 k1 l6 W 39 40 41 42
+R C w0 k1 l6 C 44 45 53 53
+R C w0 k1 l6 nx 39 47 47 47
+R C w0 k2 -- W 36 37 38 39
+R C w0 k2 -- C 41 42 50 50
+R C w0 k2 -- nx 36 44 44 44
+R C w0 k2 l6 W 39 40 41 42
+R C w0 k2 l6 C 44 45 53 53
+R C w0 k2 l6 nx 46 46 46 47
+R C w0 k3 -- W 33 34 35 36
+R C w0 k3 -- C 38 39 47 47
+R C w0 k3 -- nx 40 40 40 41
+R C w0 k3 l6 W 39 40 41 42
+R C w0 k3 l6 C 44 45 53 53
+R C w0 k3 l6 nx 45 45 46 54
+R C w0 k4 -- W 33 34 35 36
+R C w0 k4 -- C 38 39 47 47
+R C w0 k4 -- nx 39 39 40 48
+R C w0 k4 l6 W 38 39 40 41
+R C w0 k4 l6 C 43 44 52 52
+R C w0 k4 l6 nx 43 44 52 52
+R C w1 k0 -- W 24 24 24 24
+R C w1 k0 -- C 28 29 37 37
+R C w1 k0 -- nx 28 29 37 37
+R C w1 k0 l6 W 39 39 39 40
+R C w1 k0 l6 C 43 44 52 52
+R C w1 k0 l6 nx 39 46 43 43
+R C w1 k1 -- W 35 36 37 38
+R C w1 k1 -- C 40 41 49 49
+R C w1 k1 -- nx 35 43 43 43
+R C w1 k1 l6 W 38 38 38 39
+R C w1 k1 l6 C 42 43 51 51
+R C w1 k1 l6 nx 45 42 42 43
+R C w1 k2 -- W 33 34 35 36
+R C w1 k2 -- C 38 39 47 47
+R C w1 k2 -- nx 40 40 40 41
+R C w1 k2 l6 W 38 38 38 39
+R C w1 k2 l6 C 42 43 51 51
+R C w1 k2 l6 nx 42 42 43 51
+R C w1 k3 -- W 33 34 35 36
+R C w1 k3 -- C 38 39 47 47
+R C w1 k3 -- nx 39 39 40 48
+R C w1 k3 l6 W 38 38 38 38
+R C w1 k3 l6 C 42 43 51 51
+R C w1 k3 l6 nx 42 43 51 51
+R C w1 k4 -- W 32 33 34 35
+R C w1 k4 -- C 37 38 46 46
+R C w1 k4 -- nx 37 38 46 46
+R C w1 k4 l6 W 47 48 49 50
+R C w1 k4 l6 C 52 53 61 61
+R C w1 k4 l6 nx 47 55 55 55
+R C w2 k0 -- W 33 33 33 34
+R C w2 k0 -- C 37 38 46 46
+R C w2 k0 -- nx 33 40 37 37
+R C w2 k0 l6 W 39 39 39 39
+R C w2 k0 l6 C 43 44 52 52
+R C w2 k0 l6 nx 46 43 43 44
+R C w2 k1 -- W 35 36 37 38
+R C w2 k1 -- C 40 41 49 49
+R C w2 k1 -- nx 42 42 42 43
+R C w2 k1 l6 W 39 39 39 40
+R C w2 k1 l6 C 43 44 52 52
+R C w2 k1 l6 nx 43 43 44 52
+R C w2 k2 -- W 36 37 38 39
+R C w2 k2 -- C 41 42 50 50
+R C w2 k2 -- nx 42 42 43 51
+R C w2 k2 l6 W 39 39 40 41
+R C w2 k2 l6 C 43 44 52 52
+R C w2 k2 l6 nx 43 44 52 52
+R C w2 k3 -- W 36 37 38 39
+R C w2 k3 -- C 41 42 50 50
+R C w2 k3 -- nx 41 42 50 50
+R C w2 k3 l6 W 48 49 50 51
+R C w2 k3 l6 C 53 54 62 62
+R C w2 k3 l6 nx 48 56 56 56
+R C w2 k4 -- W 45 46 47 48
+R C w2 k4 -- C 50 51 59 59
+R C w2 k4 -- nx 45 53 53 53
+R C w2 k4 l6 W 48 49 50 51
+R C w2 k4 l6 C 53 54 62 62
+R C w2 k4 l6 nx 55 55 55 56
+R C w3 k0 -- W 33 33 33 34
+R C w3 k0 -- C 37 38 46 46
+R C w3 k0 -- nx 40 37 37 38
+R C w3 k0 l6 W 40 40 40 40
+R C w3 k0 l6 C 44 45 53 53
+R C w3 k0 l6 nx 44 44 45 53
+R C w3 k1 -- W 35 36 37 38
+R C w3 k1 -- C 40 41 49 49
+R C w3 k1 -- nx 41 41 42 50
+R C w3 k1 l6 W 39 39 39 40
+R C w3 k1 l6 C 43 44 52 52
+R C w3 k1 l6 nx 43 44 52 52
+R C w3 k2 -- W 36 37 38 39
+R C w3 k2 -- C 41 42 50 50
+R C w3 k2 -- nx 41 42 50 50
+R C w3 k2 l6 W 48 49 50 51
+R C w3 k2 l6 C 53 54 62 62
+R C w3 k2 l6 nx 48 56 56 56
+R C w3 k3 -- W 45 46 47 48
+R C w3 k3 -- C 50 51 59 59
+R C w3 k3 -- nx 45 53 53 53
+R C w3 k3 l6 W 48 49 50 51
+R C w3 k3 l6 C 53 54 62 62
+R C w3 k3 l6 nx 55 55 55 56
+R C w3 k4 -- W 42 43 44 45
+R C w3 k4 -- C 47 48 56 56
+R C w3 k4 -- nx 49 49 49 50
+R C w3 k4 l6 W 48 49 50 51
+R C w3 k4 l6 C 53 54 62 62
+R C w3 k4 l6 nx 54 54 55 56
+
+cpu/cold-jump: Done.

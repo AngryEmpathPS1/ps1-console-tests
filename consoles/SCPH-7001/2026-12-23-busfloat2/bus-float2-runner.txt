@@ -1,0 +1,33 @@
+
+bus/bus-float2
+A BIOS ROM byte, G no-ops, X, Timer 2, with COM_DELAY's floating field F: cycles for G 0 1 2 3 4 6 8 10 12 14, min..max over 8 warm runs.
+No assertions - compare against your emulator.
+
+COM_DELAY 00031125, after 00031125
+  S F1 X none  17 19 19 19 19 19 20 22 24 26
+  S F1 X lcd   21 23 23 23 23 23 24 26 28 30
+  S F1 X scd   19 21 21 21 21 21 22 24 26 28
+  S F1 X sco   19 21 21 21 21 21 22 24 26 28
+  S F1 X skr   19 21 21 21 21 21 22 24 26 28
+  S F4 X none  17 19 19 19 19 19 20 22 24 26
+  S F4 X lcd   23 23 23 23 23 23 24 26 28 30
+  S F4 X scd   21 21 21 21 21 21 22 24 26 28
+  S F4 X sco   21 21 21 21 21 21 22 24 26 28
+  S F4 X skr   21 21 21 21 21 21 22 24 26 28
+  S F8 X none  17 19 19 19 19 19 20 22 24 26
+  S F8 X lcd   27 27 27 27 27 27 27 27 28 30
+  S F8 X scd   25 25 25 25 25 25 25 25 26 28
+  S F8 X sco   25 25 25 25 25 25 25 25 26 28
+  S F8 X skr   25 25 25 25 25 25 25 25 26 28
+  S F12 X none  17 19 19 19 19 19 20 22 24 26
+  S F12 X lcd   31 31 31 31 31 31 31 31 31 31
+  S F12 X scd   29 29 29 29 29 29 29 29 29 29
+  S F12 X sco   29 29 29 29 29 29 29 29 29 29
+  S F12 X skr   29 29 29 29 29 29 29 29 29 29
+  S F15 X none  17 19 19 19 19 19 20 22 24 26
+  S F15 X lcd   34 34 34 34 34 34 34 34 34 34
+  S F15 X scd   32 32 32 32 32 32 32 32 32 32
+  S F15 X sco   32 32 32 32 32 32 32 32 32 32
+  S F15 X skr   32 32 32 32 32 32 32 32 32 32
+
+bus/bus-float2: Done.

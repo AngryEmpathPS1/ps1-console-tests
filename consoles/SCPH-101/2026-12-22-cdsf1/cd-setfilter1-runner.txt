@@ -1,0 +1,12 @@
+
+cdrom/cd-setfilter1
+Setfilter's answer, and what Getparam says after it. No assertions.
+
+INIT 3 00  then 2 00
+SF 01 05  INT5 01 80  GP INT3 00 20 00 00 00
+SF A5 3C  INT5 01 80  GP INT3 00 20 00 00 00
+SF 00 00  INT5 01 80  GP INT3 00 20 00 00 00
+SM 08  INT3 00  GP INT3 00 08 00 00 00
+SM 20  INT3 00  GP INT3 00 20 00 00 00
+DM INT5 01 80
+cdrom/cd-setfilter1: Done.
