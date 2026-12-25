@@ -270,7 +270,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cd-boot-steps |  |  | 7 |  | 2 | 7 | 7 | 3 |  | 8 | 10 | 7 | 2 | 7 | 3 |
 | cd-cmds |  |  | 7 |  | 2 | 7 | 13 | 3 |  | 7 | 16 | 7 | 2 | 10 | 3 |
 | cd-da-capture |  |  | 1 |  |  |  | 1 |  |  | 2 | 1 |  | 2 | 1 |  |
-| cd-discid |  |  | 50 | 2 | 32 | 15 |  | 72 | 3 | 77 | 2 | 32 | 23 | 67 |  |
+| cd-discid |  |  | 50 | 2 | 32 | 15 |  | 74 | 3 | 79 | 2 | 32 | 23 | 69 |  |
 | cd-dma3dpcr10 |  |  |  |  |  |  |  |  |  | 3 |  |  | 3 |  |  |
 | cd-dma3dpcr9 |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |
 | cd-dma3grid-ea6b4692 | a build of cd-dma3grid |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |
@@ -397,6 +397,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cd-setmode-race |  |  | 2 |  | 2 |  |  | 9 |  | 2 |  |  |  |  |  |
 | cd-sled |  |  | 3 |  | 2 | 2 | 3 | 3 |  | 2 | 7 | 6 | 7 | 7 |  |
 | cd-sled-approach |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |
+| cd-sled-arrive |  |  |  |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
 | cd-sled-edges |  |  |  |  | 2 |  |  | 2 |  |  |  | 2 | 2 | 6 |  |
 | cd-sled-park |  |  |  |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | cd-sled-phase |  |  |  |  | 1 |  |  | 1 |  |  |  | 1 | 1 | 1 |  |

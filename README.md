@@ -8,7 +8,7 @@ What does a real PlayStation do, exactly? This repository holds 1,682 small test
 
 - While the disc turns, the laser never rests. When the drive is idle it plays about one turn of the disc, jumps back and plays it again, over and over. ([CD 24](emulator-research/cd.md#24-the-idle-head-plays-a-stretch-of-about-one-turn-over-and-over))
 - The same seek does not always take the same time. Its times fall into separate groups, about one turn of the disc apart. ([CD 23](emulator-research/cd.md#23-the-same-seek-takes-one-of-a-few-separate-times-sectors-and-disc-turns-apart))
-- After a change between normal and double speed, a read or a seek is only finished about 0.6 to 0.7 seconds later, whenever in the first 0.4 seconds it was sent. ([CD 35](emulator-research/cd.md#35-a-read-or-seek-sent-soon-after-a-speed-change-completes-at-a-fixed-time-after-the-setmode-not-after-its-usual-time))
+- After a change between normal and double speed, a read or a seek near the start of the disc is only finished about 0.6 to 0.7 seconds later, whenever in the first 0.4 seconds it was sent. ([CD 35](emulator-research/cd.md#35-a-read-or-seek-sent-soon-after-a-speed-change-completes-at-a-fixed-time-after-the-setmode-not-after-its-usual-time))
 
 ## Where to go
 
@@ -28,11 +28,11 @@ What does a real PlayStation do, exactly? This repository holds 1,682 small test
 | [SCPH-1000](emulator-research/consoles/SCPH-1000.md) | 1 | 661 | Its CD drive is dead and reads no disc, so nothing that needs a disc was measured on it. |
 | [SCPH-1001](emulator-research/consoles/SCPH-1001.md) | 2 | 2,309 | Unit 2: Its CD drive is dead, so nothing that needs a disc was measured on it. |
 | [SCPH-5000](emulator-research/consoles/SCPH-5000.md) | 1 | 1,706 | A Japanese console. |
-| [SCPH-5501](emulator-research/consoles/SCPH-5501.md) | 3 | 5,055 | Unit 1: Its CD drive is worn: some of its seeks and speed changes take much longer than the second unit's. Unit 3: Its CD drive finds no disc. |
-| [SCPH-7001](emulator-research/consoles/SCPH-7001.md) | 1 | 3,759 |  |
+| [SCPH-5501](emulator-research/consoles/SCPH-5501.md) | 3 | 5,059 | Unit 1: Its CD drive is worn: some of its seeks and speed changes take much longer than the second unit's. Unit 3: Its CD drive finds no disc. |
+| [SCPH-7001](emulator-research/consoles/SCPH-7001.md) | 1 | 3,763 |  |
 | [SCPH-7501](emulator-research/consoles/SCPH-7501.md) | 2 | 4,369 |  |
 | [SCPH-7502](emulator-research/consoles/SCPH-7502.md) | 1 | 1,744 | A European (PAL) console. |
-| [SCPH-9001](emulator-research/consoles/SCPH-9001.md) | 2 | 2,942 | One of the two was borrowed: one day of tests. |
+| [SCPH-9001](emulator-research/consoles/SCPH-9001.md) | 2 | 2,946 | One of the two was borrowed: one day of tests. |
 | [SCPH-101](emulator-research/consoles/SCPH-101.md) | 1 | 1,441 | The small, redesigned console, the PSone. |
 
 What each one says about itself, and how the chips differ, is on [its own page](emulator-research/consoles/README.md). The disc for the CD tests was The X-Files (USA) Disc 1 unless a test says otherwise. Discs and BIOS images are not here.

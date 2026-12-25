@@ -1,8 +1,8 @@
 // Checks every number of a findings chapter against the public console logs.
 //
-//   node check.js [cd] [gpu] [spu] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
+//   node check.js [cd] [gpu] [spu] [cpu] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
 //
-// Needs beside it: cd.json, cd.md, gpu.json, gpu.md, spu.json, spu.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, gpu/ for the drawing chapter, spu/ for the sound chapter.
+// Needs beside it: cd.json, cd.md, gpu.json, gpu.md, spu.json, spu.md, cpu.json, cpu.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, gpu/ for the drawing chapter, spu/ for the sound chapter, cpu/ for the CPU chapter.
 // Prints WRONG / MISSING / NOTE lines and a table of counts (--all prints the OK ones too). Exit code 1 if anything is WRONG or MISSING.
 //
 // The kinds of number in a chapter's json, and what is checked:
@@ -18,6 +18,7 @@
 //   plain line Every finding has a line in everyday words (`plain`; not in every chapter yet), and the consoles its `differs` names have logs in it. The words themselves are not checked.
 //   by console  Each finding console by console (spu.json only): units, logs and tests counted again, and each unit's own numbers taken out of its logs again.
 //   setting    A setting, limit or definition typed by hand. Not a measurement. Looked up in the test's source and logs; what is not there is printed as NOTE.
+//   param       A count somebody made by hand (cpu.json only). Listed, not checked here.
 //   old page / emulator source   Quoted from the page of 2026-11-19, or read in an emulator's source. Listed, not checked here.
 // NEW: a log of a test the page cites that was added to the checkout after the page was written. It is counted and not used (--all lists them).
 // NOTE: a setting typed by hand that the test's source and first logs do not hold in that form. Not an error.
@@ -28,7 +29,7 @@
 //   units / not     only / without these consoles ('5501 #2' is the second unit); disc: only logs that ran on this disc; path / notpath: a regular expression on the log's path
 //   re, g, all      the regular expression on a line, which group(s) hold the value, whether it may match several times in one line
 //   hdr, sec, same  only lines in the section whose heading matches sec (headings match hdr, or start in column 1); same: the heading line counts too
-//   calc, a         instead of re: the named reader in calc.js (gpu/calc.js, spu/calc.js) and its arguments
+//   calc, a         instead of re: the named reader in calc.js (gpu/calc.js, spu/calc.js, cpu/calc.js) and its arguments
 //   keep            only values in [lo, hi]
 //   agg             min max mean median sd sum count, count>X count=X, pct>X (percent of the values), qNN (value at NN percent), runs, units, step (gpu only: the runs' lists side by side, largest less smallest at each place, then the mean),
 //                   fitA fitB fitrms fitmax fitn: least squares of turn^2 = A + B x LBA
@@ -39,9 +40,9 @@ const ALL = process.argv.includes('--all'), given = process.argv.slice(2).filter
 const chapters = given.filter(isChapter), args = [chapters[0], given.find((x) => !isChapter(x))];
 if (args[1] && !fs.existsSync(path.join(args[1], 'consoles'))) { console.log(args[1] + ': neither a chapter in this folder nor a checkout (a folder with consoles/ in it)'); process.exit(1); }
 if (!fs.existsSync(path.join(args[1] || process.env.PS1_CONSOLE_TESTS || path.join(__dirname, '..'), 'consoles'))) { console.log('The logs are not here: this script needs the whole repository around it, with the folder consoles/ beside the folder it lies in. Or give it the path of a checkout: node check.js <path>'); process.exit(1); }
-if (!chapters.length && !['cd', 'gpu', 'spu'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json.'); process.exit(1); }
+if (!chapters.length && !['cd', 'gpu', 'spu', 'cpu'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json, no cpu.json.'); process.exit(1); }
 if (chapters.length !== 1) { // one process a chapter: they share no state
-  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu'].filter(isChapter); let code = 0;
+  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu', 'cpu'].filter(isChapter); let code = 0;
   for (const c of all) { const r = require('child_process').spawnSync(process.execPath, [__filename, c, ...(args[1] ? [args[1]] : []), ...(ALL ? ['--all'] : [])], { stdio: 'inherit' }); if (r.status !== 0) code = 1; }
   process.exit(code);
 }
@@ -86,7 +87,7 @@ const inTest = (t, tests) => { const n = String(num(t)); if (n === 'NaN') return
 { const known = new Set(Object.values(J.logsets).flat()), fresh = new Set(); for (const f of J.findings) for (const t of f.tests) for (const p of [...E.logs(t), ...E.logs(t, { units: ['5501 #3'] })]) if (!known.has(p)) fresh.add(p); E.only(known); for (const p of fresh) say('log', 'NEW', p); }
 for (const id of Object.keys(J.logsets)) for (const p of J.logsets[id]) if (!fs.existsSync(path.join(E.ROOT, 'consoles', p))) say('log', 'MISSING', id + ' ' + p); else say('log', 'OK', p);
 for (const f of J.findings) {
-  for (const t of f.tests) say('test', fs.existsSync(path.join(E.ROOT, 'hwtests', t)) || (NAME === 'cd' ? !/^cd-/.test(t) : t === 'runner-lock') || fs.existsSync(path.join(E.ROOT, 'hwtests', t.replace(/(-r\d)?-[0-9a-f]{8}$/, ''))) ? 'OK' : 'MISSING', f.id + ' the test ' + t);
+  for (const t of f.tests) say('test', fs.existsSync(path.join(E.ROOT, 'hwtests', t)) || (NAME === 'cd' ? !/^cd-/.test(t) : NAME === 'cpu' ? /^cpu_/.test(t) /* ps1-tests' own */ : t === 'runner-lock') || fs.existsSync(path.join(E.ROOT, 'hwtests', t.replace(/(-r\d)?-[0-9a-f]{8}$/, ''))) ? 'OK' : 'MISSING', f.id + ' the test ' + t);
   const ev = new Set();
   { const used = new Set(), left = new Set(); for (const n of f.numbers) if (n.logs && n.kind !== 'runs') for (const p of J.logsets[n.logs]) used.add(p); for (const o of f.omitted || []) { const L = J.logsets[o.logs]; if (L.length !== o.count || !o.reason) say('omitted', 'WRONG', f.id + ' ' + JSON.stringify(o.of)); for (const p of L) { left.add(p); if (used.has(p)) say('omitted', 'WRONG', f.id + ': used and left out: ' + p); } }
     for (const t of f.tests) for (const p of [...E.logs(t), ...E.logs(t, { units: ['5501 #3'] })]) say('omitted', used.has(p) || left.has(p) ? 'OK' : 'WRONG', 'finding ' + f.id + ': ' + p + ' is neither used nor listed as left out'); }

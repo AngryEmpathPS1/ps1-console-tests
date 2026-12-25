@@ -21,7 +21,7 @@ function index() {
       if (f.name === 'lock.json' && CHAPTER === 'spu') { (IDX['runner-lock'] ??= []).push(r); continue; }
       if (!f.name.endsWith('.txt')) continue;
       let b = f.name.replace(/\.txt$/, '').replace(/-(SCPH-\d+|runner|unirom).*$/, '');
-      if (CHAPTER === 'gpu') b = b.replace(/-again$/, '');
+      if (CHAPTER === 'gpu' || CHAPTER === 'cpu') b = b.replace(/-again$/, '');
       if (CHAPTER === 'spu') b = b.replace(/-again$/, '').replace(/^(spu-(?:path|curvol|unk-1dbc|unk-kill))-\d$/, '$1').replace(/^dma-rates-1-1$/, 'dma-rates').replace(/^spu-bootprobe-log.*$/, 'spu-bootprobe');
       (IDX[b] ??= []).push(r);
       if (/^cd/.test(b)) { const m = leadOf(text(r)); if (m) (DISC[rel] ??= new Set()).add(m); }
@@ -43,10 +43,12 @@ function discOf(p) {
   return day < '2026-11-01' ? 'xfiles' : 'unrecorded';
 }
 let ONLY = null; const only = (set) => { ONLY = set; };   // check.js: the logs the page knows; runs added to the checkout later are counted as NEW, not used
+// graphics chapter: a log made with GP0(03h) left set (finding 73) counts only when a selector asks for it by its path
+const SLOW = /slowvram|2026-11-01-wh|l00-slow-wh/;
 function logs(test, o = {}) {
   if (CHAPTER === 'gpu') { const G = require('./gpu/groups.js')[test]; if (G) return G.flatMap((t) => logs(t, o)); }   // G:name, several tests read as one
   const L = (index()[test] || []).filter((p) => {
-    if (ONLY && !ONLY.has(p)) return false;
+    if (ONLY && !ONLY.has(p)) return false; if (CHAPTER === 'gpu' && !o.path && SLOW.test(p)) return false;
     const u = unitOf(p); if (u === '5501 #3' && CHAPTER === 'cd' && !(o.units && o.units.includes(u))) return false;
     if (o.units && !o.units.includes(u)) return false; if (o.not && o.not.includes(u)) return false;
     if (o.path && !new RegExp(o.path).test(p)) return false; if (o.notpath && new RegExp(o.notpath).test(p)) return false;
@@ -61,7 +63,7 @@ const S = {
   sd: (a) => { const m = S.mean(a); return Math.sqrt(S.mean(a.map((x) => (x - m) ** 2)) * a.length / (a.length - 1)); }, count: (a) => a.length,
 };
 // the samples of a recipe: [{ v, unit, p, line, src }]
-const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : require('./calc.js'))[n];
+const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : CHAPTER === 'cpu' ? require('./cpu/calc.js') : require('./calc.js'))[n];
 function samples(r) {
   const out = [];
   for (const p of logs(r.test, r)) {
@@ -104,5 +106,5 @@ function compute(r) {
   at = s.find((x) => x.v === v) || null;
   return { v: v / (r.div || 1) + (r.add || 0), n: s.length, logs: [...new Set(s.map((x) => x.p))], at };
 }
-function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
+function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu' || CHAPTER === 'cpu') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
 module.exports = { as, only, ROOT, index, logs, discOf, unitOf, text, samples: get, compute, show, agg, S };

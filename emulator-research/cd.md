@@ -8,7 +8,7 @@ Each finding names its tests (`hwtests/<name>`) and its logs (`consoles/<model>/
 
 ## How this page was checked
 
-**This check is not finished.** A program checks every number against its log (below). That does not check what a number is called. So on 2026-12-25 two separate AIs, neither of which had seen the work, each drew 15 of the 71 findings by lot, 30 in all, and worked them out again from the logs and the tests' sources. Nearly all the arithmetic held. But the first draw found a real fault in 6 of 15 (5, 28, 33, 58, 63 and 70), and the second in 4 to 6 of 15 (19, 21, 25 and 37, and in a narrower way 10 and 46). Mostly a number was said to measure something else than it does. Those are fixed. **So expect faults of this kind in the other 41 findings too: they are still being checked,** each by a reader who has not seen it. A changed claim says "Corrected". No person has checked the page line by line.
+A program checks every number against its log (below). That does not check what a number is called. So on 2026-12-25 every one of the 71 findings was worked out again, from the logs and the tests' sources, by an AI that had never seen this work. Four of them did it. The first two drew 15 findings each by lot. The other two took the rest one by one. Nearly all the arithmetic held. What a number was said to measure often did not: a real fault was in 6 of the first 15, in 4 to 6 of the second 15, in 5 of the next 21 and in 13 of the last 20. (The last count takes in narrow ones, such as a wrong title.) All of these are corrected, and a changed claim says "Corrected". A few objections did not hold against the logs, and there the page stands. Then two of those readers, who had not written the corrections, checked them against the logs. They found faults in six of them, and those are corrected as well (findings 5, 28, 43, 50, 61 and 71). These last ones have been checked by nobody but the reader who found them and the writer. No person has checked the page line by line.
 
 ## How to check
 
@@ -24,18 +24,18 @@ The fifteen rules that matter most. Each number is a finding with its table, its
 
 1. **Answer times have a floor and a tail.** A first response takes at least about 18,400 cycles, about 40,000 on average, and now and then more than 100,000. (2)
 2. **One interrupt at a time.** While one is pending, the drive raises no other and does not look at a new command. A command written meanwhile is timed from the acknowledge. The work of an Init or a Pause goes on behind its held INT3, and its INT2 comes mostly 0.2 to 1.1 ms after the acknowledge. (9, 12, 13, 44)
-3. **A command and a sector race.** A command written 100,000 cycles before a sector is due is answered first, one written 20,000 before comes after the sector's INT1. Half win at about 46,000. (11)
+3. **A command and a sector race.** A Getstat written 100,000 cycles before a sector is due is answered first, one written 20,000 before comes after the sector's INT1. Half win at about 46,000. (11)
 4. **Eight sector slots.** After a silence INT1 shows the slot after the last one read, then the newest sector. GetlocL gives the newest. (14, 15)
 5. **Sectors come on a steady clock.** Put the jitter on each sector's own time, not on the interval. (10)
 6. **One turn holds sqrt(89.73 + 0.0012058 x LBA) sectors.** Seeks, Pause, Init and spin-up all move in turns. (43, 23, 32)
 7. **The head never stands still.** After a SeekL it reads on to the target + 2, falls back one turn and repeats that. On about one spin-up in eight it falls back at the target. GetlocP shows it. (47, 24, 46)
 8. **A short seek ends when the target comes round:** d - 1.2 sector times plus whole turns at 1x, where d is the distance from the head at the command. On a disc with the long lead (rule 13) take d - 0.2. If the head has to jump, it needs at least about 5.2 sector times, on the 1001 and 5501 about 6.2. A target that comes sooner costs one or two sectors more, or two turns. (48, 22)
-9. **A long seek is a sled move, then hops of 100 to 125 tracks,** each about 34 ms. The sled's own time is not known; take the totals from the table. (50, 49, 26)
+9. **Up to about 790 tracks a seek is only hops of 100 to 125 tracks. From about 840 on it is one sled move, which lands off the target, then hops.** Outward from the start of the disc it mostly lands past, inward and outward from the middle mostly short, and beyond 15,700 tracks nearly always short. A hop takes about 34 ms at 1x and 25 ms at 2x. The sled's own time is not known; take the totals from the table. (50, 49, 26)
 10. **A Pause takes one turn less 1 to 1.8 sectors,** less 3.5 or 4.6 right after a read's first INT1. It is longer farther out. Before a ReadN's first INT1 or a SeekL's INT2 it is refused with INT5, 80h. (19, 8)
 11. **A command during a SeekL cancels the seek's INT2.** The seek itself goes on. (7)
-12. **After a speed change the next move waits for the disc:** about 0.7 s after the Setmode to 2x, 0.62 s to 1x, counted from the Setmode, not from the move. (35, 51)
+12. **After a speed change the next move waits for the disc:** about 0.7 s after the Setmode to 2x, 0.62 s to 1x, counted from the Setmode, not from the move. That is near the start of the disc. Farther out the change is shorter. (35, 51)
 13. **GetlocP runs ahead of the data** by about 1.5 or 2.6 sectors, by disc. Once a read has delivered a sector, GetlocL during a SeekL is refused with 80h, also after Pause and Init. After a restart of the disc it may be answered. (45, 29)
-14. **Spin-up takes 1.2 to 2.2 s by console after a Stop at 1x, and ReadTOC up to 9.0 s by place.** After a Stop made at 2x the 1001 takes 2.25 s and the 5000 2.71 s. An Init on a turning disc takes about a turn, or a few ms, only near the start of the disc. From 10:00 it takes about 0.5 s, from 50:00 about 1.0 s. (30, 31, 27, 33, 34)
+14. **Spin-up takes 1.2 to 2.2 s by console after a Stop at 1x, and ReadTOC up to 9.0 s by place.** After a Stop made at 2x the 1001 takes 2.25 s and the 5000 2.71 s. On a disc turning at its start, and if nothing moved the head in between, an Init ends at the next whole turn after its INT3, counted from the end of the Init before. After 1 s of rest 65 of 282 missed that turn and came about one later. From 10:00 it takes about 0.5 s, from 50:00 about 1.0 s. (30, 31, 27, 33, 34)
 15. **With no disc in, Init completes in about 2.2 ms,** and GetID gives INT3, then INT5 with 08h 40h. (56)
 
 
@@ -61,19 +61,19 @@ The fifteen rules that matter most. Each number is a finding with its table, its
   - 60: A store to a CD register costs the CPU nothing until the write queue is full
 - **Sector delivery and the buffer**
   - 10: Sectors arrive on a steady clock with up to about ±34,000 cycles of jitter per interval, at both speeds
-  - 11: A command written just before a sector is due beats it only if it is early enough
+  - 11: A Getstat written just before a sector is due beats it only if it is early enough
   - 12: A sector that waited behind a command's INT3 is announced about 16,000 cycles later
   - 13: A sector that is already due follows a command's INT3 at once, if the INT3 is acknowledged within about 2,500 cycles
   - 17: After a long-held INT1 is acknowledged, the next one follows about 32,000 cycles later, with a wide spread
   - 14: The buffer holds eight sectors; INT1 shows the slot after the last one read, then the newest sector
   - 15: GetlocL after a delay reports the newest sector, not the one whose INT1 is pending
-  - 16: Reading only part of a sector does not change which sectors come next
+  - 16: How much of a sector is read, 3 bytes or most of it, does not change which sectors come next
   - 58: A sector left half-read stays in front of the next one, even across an Init
   - 64: A Setmode and a ReadS without waiting for the answer
 - **Pause and the read after it**
   - 19: A Pause takes one turn of the disc less a fixed number of sectors, so it is longer farther out
   - 8: A Pause is refused until the read's first sector or the seek's INT2 has come: INT5, error 80h
-  - 65: GetlocP is answered slowly after a Pause while the head jumps: up to 7.3 ms
+  - 65: GetlocP is answered slowly at several moments after a Pause, before the head jumps back: up to 7.3 ms
   - 20: A ReadN after a Pause resumes one sector before the last one, except in one state after a hand start
   - 21: A new read started a few sectors ahead of a reading drive arrives when the sector comes round, or a turn later if it was just missed
 - **The disc and the head**
@@ -88,7 +88,7 @@ The fifteen rules that matter most. Each number is a finding with its table, its
   - 23: The same seek takes one of a few separate times, sectors and disc turns apart
   - 49: SeekL times by distance, speed and place
   - 26: Long seeks take 0.2 to 1.6 s and repeat only loosely
-  - 50: A long seek is one sled move that lands short or past, then hops of 100 to 125 tracks
+  - 50: A seek of up to about 790 tracks is hops only, a longer one a sled move that lands short or past, then hops of 100 to 125 tracks
   - 25: Where the first jump of a medium seek lands depends on the unit and, on most units, on a long seek made before
   - 52: Where a 40-track jump lands swings by several tracks with the angle of the disc
   - 7: A command written during a SeekL cancels the SeekL's INT2
@@ -102,13 +102,13 @@ The fifteen rules that matter most. Each number is a finding with its table, its
   - 31: After a Stop made at double speed, the 1001 and 5000 take 1.7 to 1.8 times as long to spin up again
   - 32: Spin-up times fall in clusters one disc turn apart
   - 33: An Init sent right after another Init takes about 124 ms, right after a read or a seek longer, and after a Stop the spin-up time
-  - 34: Init after one second idle takes either 5 - 9 ms or 107 - 161 ms, and a run mostly keeps to one of the two
+  - 34: An Init's INT2 comes about a whole number of turns after the last Init's INT2; after one second idle that is either 5 - 9 ms or 107 - 161 ms
 - **The lid**
   - 36: Lid open and shut: the motor stops within half a second, and the drive answers again 6.4 to 6.6 s after the lid shuts
   - 37: After the lid shuts the first position comes at 6.1 to 7.8 s, and a byte of the drive's RAM shows a stage before it
   - 38: A European console with an American disc took 14 to 15 s to answer after the lid shut
 - **Table of contents, region, licence strings**
-  - 27: ReadTOC takes 0.6 s from the start of the disc and up to 9.0 s from 90% of the way out
+  - 27: ReadTOC takes 0.6 s from the start of the disc and up to 9.0 s from 90% of the way out, with a foreign disc more than 10 s
   - 53: A foreign disc costs the PAL console about 6 s nearly each time the table of contents is read, and GetID then refuses it
   - 39: The licence strings match only with the head near the start of the disc, and how near depends on the disc
   - 40: Test 19h,04h / 05h behave two ways, by drive family
@@ -126,7 +126,7 @@ The fifteen rules that matter most. Each number is a finding with its table, its
   - 66: DMA3 starts about four instructions after its CHCR store; a timer read before that goes first
   - 67: Turning the channel off in DPCR right after the CHCR store freezes the transfer
 - **Whole sequences, to test a drive model against**
-  - 68: A file search: Pause, SeekL two to five sectors on, ReadN, Pause
+  - 68: A file search: Pause, SeekL one to four sectors on, ReadN, Pause
   - 69: Reading a few sectors back
   - 70: Doom's menu and level loads
 - **Per-console summary**
@@ -182,8 +182,8 @@ Evidence: machine-id (1000 ×4, 1001 ×12, 1001 #2 ×3, 5000 ×13, 5501 ×27, 55
 | 1001 #2 | 2,005,548 | 2,005,234 - 2,005,718 | 4.011 |
 | 5000 | 2,002,157 | 2,002,086 - 2,002,314 | 4.004 |
 
-The two 1001s differ by 3,700 ppm, and the first runs 6,500 ppm fast for 4 MHz. One unit's readings lie within 290 ppm of each other. Explanation: quartz crystals do not differ that much, so these are probably ceramic resonators. An emulator can take any value in this range.
-The difference shows in every wait. Getstat's fastest answer is 19,328 / 19,474 on the 1001 / 5000 against 18,392 - 18,789 on the others. A sector held behind an INT3 follows after 16,648 / 16,768 or more, on the others after 15,872 or more (finding 12).
+The two 1001s differ by 3,700 ppm, and the first runs 6,500 ppm fast for 4 MHz. One unit's readings lie within 290 ppm of each other, which is mostly the step of the counter that was read. Explanation: quartz crystals do not differ that much, so these are probably ceramic resonators. An emulator can take any value in this range.
+The difference shows in the waits measured on the 1001 and the 5000; the 1000 ran none of those tests. Getstat's fastest answer is 19,328 / 19,474 on the 1001 / 5000 against 18,392 - 18,789 on the others. A sector held behind an INT3 follows after 16,648 / 16,768 or more, on the others after 15,872 or more (finding 12).
 Extended 2026-12-25: this closes the old finding's open point. The oscillator had not been read then.
 psx-spx: gives 4.0 MHz on early boards and 4.2336 MHz (CPU clock / 8) from PU-18 on. The first half is confirmed here. The second fits the ratio but was not read directly.
 Noticed by: long timing tests only. An emulator that derives the old drive from the CPU clock keeps a fixed phase between the two that a console does not have.
@@ -192,7 +192,7 @@ Evidence: cd-hc05-clock (1000 ×3, 1001 ×3, 1001 #2 ×3, 5000 ×3); cd-ack-time
 
 ### 42. The drive's tick counter (RAM 60h) runs at 839 to 1,008 a second
 
-**Read with Test 19h,60h against the console's timer, 5 s idle, then 5 s reading:**
+**Read with Test 19h,60h every 20 ms against the console's timer: 5 s idle straight after an Init, then 5 s reading at 1x from 00:15:25:**
 
 | Console | idle, a second | reading, a second |
 |---|---|---|
@@ -211,7 +211,7 @@ Evidence: cd-hc05-clock (1000 ×3, 1001 ×3, 1001 #2 ×3, 5000 ×3); cd-ack-time
 Reading costs 3 to 5% of the ticks on every unit that read. The SCPH-1000 read no disc in this test and its motor was off, so its "idle" is another state than the others' (motor on, head holding), and it has no reading value.
 Corrected 2026-12-25: the SCPH-1000's "reading" value is out. The test does not check that sectors come. On the same day the same console showed the motor off and refused ReadTOC and GetTN (cd-spinprobe).
 Extended 2026-12-25: the SCPH-1000, the SCPH-101 and the second 7501.
-psx-spx: says this counter "increments at circa 16Hz or so". It is about 56 times faster here. nocash may mean another byte of it.
+psx-spx: says this counter "increments at circa 16Hz or so (or other rate when spinning)". It is about 56 times faster here. nocash may mean another byte of it.
 Noticed by: nothing but a test that reads the drive's RAM.
 Sure: 11 units, 41 logs.
 Evidence: cd-hc05-tick (1000 ×3, 1001 ×3, 5000 ×2, 5501 ×4, 5501 #2 ×3, 7001 ×4, 7501 ×7, 7501 #2 ×6, 7502 ×4, 9001 ×3, 101 ×2).
@@ -250,7 +250,7 @@ Evidence: cd-ack-times (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 75
 
 ### 4. Second responses come at fixed delays after the first
 
-**GetID's INT2 follows its INT3 by about 19,850 cycles, a Pause on a paused drive by about 8,150, a Stop on a stopped drive by about 8,300. On the 1001 and 5000 add 4 to 6%.**
+**GetID's INT2 follows its INT3 by about 19,850 cycles, a Pause on a paused drive by about 8,150, a Stop on a stopped drive by 8,035 to 8,435. On the 1001 and 5000 GetID and Pause take about 6% longer, the Stop 8,655 and 8,687.**
 
 | Console | GetID, mean | fastest - slowest | Pause (paused), mean | Stop (stopped), mean |
 |---|---|---|---|---|
@@ -267,6 +267,7 @@ Evidence: cd-ack-times (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 75
 | 101 | 19,846 | 19,515 - 20,497 | 8,121 | 8,433 |
 
 psx-spx: 18,944 for GetID, 7,666 for Pause and 7,547 for Stop. The consoles here take 5 to 15% longer.
+The Stop is shorter on the 5501s and the 7001 (8,035 to 8,070) than on the later consoles (8,287 to 8,435).
 Extended 2026-12-25: three more units.
 Noticed by: timing tests; a program that polls with a short timeout.
 Sure: 11 units, 118 logs.
@@ -291,7 +292,7 @@ Evidence: cd-ack-times (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 75
 
 ### 44. A second response held behind a late acknowledge comes 0.16 to 5.7 ms after the acknowledge, not at once
 
-**The drive holds an INT2 (or the second INT5) while the INT3 is not acknowledged. After the acknowledge it takes at least 5,384 cycles more before the second response shows. After an Init the middle 80% took 7,525 to 37,764.** The INT3 was acknowledged 200 or 500 ms late, long after the work was done:
+**The drive holds an INT2 (or the second INT5) while the INT3 is not acknowledged. After the acknowledge it takes at least 5,384 cycles more before the second response shows. After an Init the middle 80% took 7,525 to 37,764.** A Pause acknowledged after 50 ms once took 5,305. In the table the INT3 was acknowledged 200 or 500 ms late, long after the work was done:
 
 | Console | Init, median (fastest - slowest) | GetID | Pause, paused |
 |---|---|---|---|
@@ -331,7 +332,8 @@ Evidence: cd-irq-glitch (1000 ×1, 1001 ×1, 5000 ×1, 5501 ×2, 5501 #2 ×2, 70
 
 **Init with four parameters gives INT5 with 20h every time: 18,176 of 18,176 trials.** The INT5 came 26,624 - 28,440 cycles after the write at fastest. 429 of these INT5s took longer than 3.5 ms, which is 2.4%.
 A Getstat sent at once after the INT5 took longer than 3.5 ms in 324 trials. No INT5 took longer than 6.9 ms.
-Noticed by: nugget's `cdlInitWithArgs` test (`tests/cdrom/cdlinit.c`, version `2cc446f6`). It wants the INT5 within 7 ms and the INT3 of the Getstat after it within 3.5 ms. Both times count from the start of the test, so the two answers together have 3.5 ms. A slow INT5 alone makes at least one attempt in 42 fail on a console. How many more fail through the sum cannot be read from this test, which prints the two answers apart.
+Corrected 2026-12-25, after a fresh reading: nugget's limit for the two answers together is 5 ms in that version, not 3.5 ms. The share of failures follows from that.
+Noticed by: nugget's `cdlInitWithArgs` test (`tests/cdrom/cdlinit.c`, version `2cc446f6`). It wants the INT5 within 7 ms and the INT3 of the Getstat after it within 5 ms (3.5 ms before the change `fce0152` of 2026-09-30). Both times count from the start of the test, so the two answers together have 5 ms. 95 to 140 of the INT5s here took longer than 5 ms by themselves (the test prints classes, not each time). So at least one attempt in 191 fails on a console. How many more fail through the sum cannot be read from this test, which prints the two answers apart.
 Corrected 2026-12-25: the old text gave the 3.5 ms to the INT5.
 Sure: 11 units, 71 logs.
 Evidence: cd-init-args (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×13, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2); 256 trials a run.
@@ -349,7 +351,7 @@ Evidence: cd-cmds (1001 ×7, 5000 ×7, 5501 ×13, 5501 #2 ×3, 7001 ×7, 7501 ×
 
 **Every unit that ran a test gave the same. The FIFO was read on seven units, the enable register on six, the filter on four:**
 - The parameter FIFO holds 16 bytes. Status bit 4 (not full) reads 1 after 15 writes and 0 after 16 (7 of 7 units).
-- The interrupt enable register (1F801802h.Index1) reads back its low 5 bits with the top three set: write 00h, read E0h.
+- The interrupt enable register, written at 1F801802h.Index1 and read at 1F801803h.Index0, reads back its low 5 bits with the top three set: write 00h, read E0h.
 - The enable bits mask the bits of the interrupt's number, not the number. INT5 (101b) raises an interrupt with the mask 1Fh, 07h, 05h, 04h or 01h, and none with 02h, 18h or 00h (6 of 6 units for 02h, 6 of 6 for 01h). The flag register shows the INT5 in every case.
 - Getparam returns stat, mode, 00h, file, channel. Setmode, Stop and Init do not change the filter. After Init the mode is 20h.
 psx-spx: agrees where it says something. Its Getparam text is the same.
@@ -380,9 +382,9 @@ Sure: 11 units, 70 logs.
 Evidence: cd-int1-spread (1001 ×7, 5000 ×7, 5501 ×9, 5501 #2 ×3, 7001 ×7, 7501 ×13, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2); 300 intervals a speed a run, each sector acknowledged about 1,900 cycles after its interrupt shows.
 Left out: cd-int1-spread 5501 ×1 (got no sectors); the 5501's logs that lack one speed count for the other.
 
-### 11. A command written just before a sector is due beats it only if it is early enough
+### 11. A Getstat written just before a sector is due beats it only if it is early enough
 
-**D is how long before the sector's due time the Getstat is written. Half of the commands win at a D of about 46,000 cycles (1.4 ms), on the 1001 and 5000 about 50,000. At 20,000 the sector always came first, at 100,000 the command.** Share of trials where the command's INT3 came before the sector's INT1, %, both speeds together:
+**D is how long before the sector's due time the Getstat is written. Half of the commands win at a D of about 46,000 cycles (1.4 ms), on the 1001 and 5000 about 50,000. At 20,000 the sector always came first, at 100,000 the Getstat.** Other commands were not tried. Those that take longer to answer (finding 2) should need a longer start. Share of trials where the command's INT3 came before the sector's INT1, %, both speeds together:
 
 | D (cycles) | all but the 1001 and 5000 | 1001 and 5000 |
 |---|---|---|
@@ -399,6 +401,7 @@ Left out: cd-int1-spread 5501 ×1 (got no sectors); the 5501's logs that lack on
 | 100k | 100 | 100 |
 
 1x and 2x are alike within the scatter (62 and 68% at 50,000, all units). The due time is the last INT1 plus one sector period. The real INT1 comes some thousand cycles sooner or later (finding 10), and that is part of the spread. A fixed order in either direction is wrong on one side of this.
+One run of the first 5501 read no sectors at 1x, so a cell has 3 trials less there.
 Extended 2026-12-25: the 1001 and 5000 stand apart, as their slower controller does (finding 3). 339 trials a cell on the others, 84 on these two.
 Corrected 2026-12-25, after the second random check: the half-way point was typed as 47,000. It is now taken from the table.
 Noticed by: games that send Getstat or GetlocP during a read.
@@ -407,7 +410,7 @@ Evidence: cd-race (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×
 
 ### 12. A sector that waited behind a command's INT3 is announced about 16,000 cycles later
 
-**When the sector is already due and the INT3 is acknowledged at once, its INT1 follows the INT3 by 15,928 - 16,432 cycles (median by unit), on the 1001 and 5000 by 16,712 - 16,808.** The shortest was 15,872. In 14 of 681 trials, all on the 1001 and the two 5501s, no sector was waiting and the INT1 came 2.1M cycles or more later, as if a sector had been lost and read again. Those are not in the figures of the clusters. On the newer consoles the values fall in two clusters, near 15,928 and 16,424.
+**When the sector is already due and the INT3 is acknowledged at once, its INT1 follows the INT3 by 15,928 - 16,432 cycles (median by unit), on the 1001 and 5000 by 16,712 - 16,808.** The shortest was 15,872. In 14 of 681 trials, all on the 1001 and the two 5501s, no sector was waiting and the INT1 came 2.1M cycles or more later, as if a sector had been lost and read again. Those are not in the figures of the clusters. On the newer consoles the values fall in two clusters, near 15,928 and 16,424. The 1001 and 5000 have two as well: near 16,712 and 17,280, and near 16,800 and 17,392.
 Corrected 2026-12-25, after the second random check: the lost sectors are named.
 Noticed by: games that send a command at every sector. It sets how late the sector's handler runs.
 Sure: 11 units, 71 logs.
@@ -440,7 +443,7 @@ Left out: 4,991 of the 32,736 trials, whose sector's INT1 came before the comman
 
 ### 17. After a long-held INT1 is acknowledged, the next one follows about 32,000 cycles later, with a wide spread
 
-**At 2x, an INT1 left alone for 500 ms: the next INT1 came 25,512 - 35,652 cycles after the acknowledge (median by unit). The middle 80% of all 1,488 trials lie between 16,632 and 79,040, the ends at 13,072 - 212,728.** A Pause written at once then answered INT3 44,808 - 139,784 cycles after its write and INT2 2.42M to 3.48M cycles after its write.
+**A read at 2x from 20:00:00 whose first INT1 is left alone until 500 ms after the ReadN's INT3: the next INT1 came 25,512 - 35,652 cycles after the acknowledge (median by unit). The middle 80% of all 1,488 trials lie between 16,632 and 79,040, the ends at 13,072 - 212,728.** A Pause written at once then answered INT3 44,808 - 139,784 cycles after its write and INT2 2.42M to 3.48M cycles after its write.
 Corrected 2026-12-25: more units; the old text counted the INT2 from the INT3, it is from the write.
 Noticed by: nugget's `simpleReadingWithoutAck`, which is this sequence.
 Sure: 11 units, 62 logs.
@@ -448,7 +451,7 @@ Evidence: cd-reann (1001 ×7, 5000 ×7, 5501 ×7, 5501 #2 ×3, 7001 ×7, 7501 ×
 
 ### 14. The buffer holds eight sectors; INT1 shows the slot after the last one read, then the newest sector
 
-**If the host does not acknowledge for a few sectors, the next INT1 shows the sector in the slot after the one it had. The INT1 after that jumps to the newest sector, and the sectors between are lost to the host. A new sector goes into the next of eight slots, whether the old one was read or not.** This is nocash's queueing test (psx-spx "Response/Data Queueing"). Sectors shown by four INT1s in a row, counted from the first. The first was taken and acknowledged at once. Then the host did nothing for a while and took the next three:
+**If the host does not acknowledge for a few sectors, the next INT1 shows the sector in the slot after the one it had. The INT1 after that jumps to the newest sector, and the sectors between are lost to the host. A new sector goes into the next of eight slots, whether the old one was read or not.** This is nocash's queueing test (psx-spx "Response/Data Queueing"): one read from 00:02:00 at 1x, whole-sector mode. Sectors shown by four INT1s in a row, counted from the first. The first was taken and acknowledged at once. Then the host did nothing for a while and took the next three:
 
 | Host silent after the first INT1, sectors | sectors shown | in | else | in |
 |---|---|---|---|---|
@@ -461,7 +464,7 @@ Evidence: cd-reann (1001 ×7, 5000 ×7, 5501 ×7, 5501 #2 ×3, 7001 ×7, 7501 ×
 
 In slots, with sector n in slot n modulo 8: the host had slot 0, so slot 1 is next. Up to eight sectors it holds sector 1. After that it holds sector 9, written over it. Then the drive goes to the slot written last. After 8.6 sectors that is slot 0 with sector 8, so the third INT1 goes back by one, and the fourth shows sector 9 again.
 Explanation for 8.6: sector 9 is still coming in then. Its header is already in the slot when the host reads it.
-Why whole runs show the other order is not known. Those after 6.3 sectors come from one session each on the 1001, 5501, 7001 and 7501.
+The other orders are what the same rule gives if the read lost its place after the first sector and went on about eight sectors late: nothing newer had come yet, or after 12.6 sectors only sector 4. This is an explanation, but some of the same runs show it: a GetlocL named a sector before the read's first one (finding 15). Those after 6.3 sectors come from one session each on the 1001, 5501, 7001 and 7501.
 Extended 2026-12-25: more units, and the order after eight sectors.
 Corrected 2026-12-25, after the random check: the first INT1 was taken at once and the silence came after it. The table's heading said that the first was left alone.
 Noticed by: a loader with interrupts off for a long time. It loses sectors in the middle, not at the end, and must check the header.
@@ -470,23 +473,24 @@ Evidence: cd-queue (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 �
 
 ### 15. GetlocL after a delay reports the newest sector, not the one whose INT1 is pending
 
-**GetlocL answers from the sector read last. After a silence of 4.3 to 6.3 sectors its header was the sector of one of the INT1s delivered around it, and newer than the oldest waiting sector, in 201 of 213 trials.** The rest returned a header from before the read's first sector, in the runs that gave finding 14's exceptions.
+**GetlocL answers from the sector read last. After a silence of 4.3 to 6.3 sectors its header was the sector of one of the INT1s delivered around it, and newer than the oldest waiting sector, in 201 of 213 trials.** The rest returned a header from before the read's first sector. 11 of those 12 runs also show one of finding 14's exceptions.
 psx-spx: says the same (GetlocL returns the "<newest>" sector).
 Noticed by: streaming code that asks GetlocL where it is. The answer is ahead of the sector in the buffer.
 Sure: 11 units, 71 logs.
 Evidence: cd-queue (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×13, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2), case E.
 
-### 16. Reading only part of a sector does not change which sectors come next
+### 16. How much of a sector is read, 3 bytes or most of it, does not change which sectors come next
 
-**After a silence of 4.3 to 6.3 sectors the third INT1 is the newest sector (finding 14), whether the host had read the second one whole, only 3 bytes of it, or 2,060 of its 2,340 bytes, and acknowledged it with the data request still up.** The newest sector came in:
+**After a silence of 4.3 to 6.3 sectors the third INT1 is the newest sector (finding 14), whether the host had read 3 bytes of the second one or 2,060 of its 2,340, and whether it dropped the data request before the acknowledge or after it.** A sector read to its end was not tried. The newest sector came in:
 
-| Host silent for | read whole | 3 bytes | 2,060 bytes |
+| Host silent for | 3 bytes, request dropped before the acknowledge | 3 bytes, dropped after it | 2,060 bytes, dropped after it |
 |---|---|---|---|
 | 4.3 sectors | 71 of 71 | 70 of 71 | 65 of 71 |
 | 5.3 sectors | 70 of 71 | 71 of 71 | 71 of 71 |
 | 6.3 sectors | 59 of 71 | 71 of 71 | 71 of 71 |
 
 The others showed 00:02:02, the next one. They are too few and too uneven to say that the part-read caused them. The unread rest stays in front of the next data: see finding 58.
+Corrected 2026-12-25, after a fresh reading: the first column was called "read whole". No case of this test reads a whole sector.
 Noticed by: loaders that read only a header.
 Sure: 11 units, 71 logs.
 Evidence: cd-queue (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×13, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2), cases B, O and P.
@@ -511,8 +515,9 @@ Evidence: cd-firstread2 (1001 ×4, 5501 #2 ×4, 7501 #2 ×6, 7502 ×4, 101 ×2).
 
 ### 64. A Setmode and a ReadS without waiting for the answer
 
-**A ReadS written after a Setmode without looking for its answer: about 104,000 cycles after it if no interrupt had come by then, about 118,000 if one had and was acknowledged, as the game's timing has it. The ReadS read in 957 of 960 trials and never got an INT5.** In 9 trials the Setmode was not yet answered when the ReadS was written. In 3 neither a sector nor an error came.
+**A ReadS written after a Setmode without looking for its answer: about 104,000 cycles after it if no interrupt had come by then, about 118,000 if one had and was acknowledged, as the game's timing has it. When the Setmode had been answered by then, the ReadS read in 951 of 951 trials. In 9 trials it had not. There the ReadS read in 6, and in 3 neither a sector nor an error came within 1.5 s.** An INT5 never came. So a ReadS written over an unanswered Setmode can be lost.
 Corrected 2026-12-25, after the random check: the ReadS did not always go out after the same time.
+Corrected 2026-12-25, after a fresh reading: the three failures were not told apart. All three are among the trials with an unanswered Setmode.
 Noticed by: GameShark Lite, whose commands these are.
 Sure: 4 units, 15 logs; 64 trials a run.
 Evidence: cd-setmode-race (1001 ×2, 5501 #2 ×9, 7001 ×2, 101 ×2).
@@ -573,17 +578,20 @@ Evidence: cd-pause (1001 ×13, 5000 ×7, 5501 ×12, 5501 #2 ×12, 7001 ×7, 7501
 | it had come | 32 of 32 | 74 of 74 |
 
 The accepted ones are from 14 and 20 logs. So the refusal lasts as long as the move does. In this test no move was over within 80 ms. The test stops at 150 ms. By then some moves were over on the 7001, 7501, 7502, 9001 and 101, not in every run, and none on the 1001, 5000 and 5501.
-In the middle of a longer seek the same: a Pause 0.2M or 2M cycles into a SeekL of 95,000 or of 6 sectors got INT5 in 344 of 344 trials, and it cancelled the seek's INT2 as well (finding 7).
+During other seeks the same: a Pause 0.2M or 2M cycles into a SeekL of 94,388 or of 6 sectors got INT5 in 344 of 344 trials, and it cancelled the seek's INT2 as well (finding 7).
 Corrected 2026-12-25: the old finding gave a fixed time and called the difference between the consoles one of model. It is only whether the move was over.
+psx-spx: says the same, "during certain phases of a seek operation", and that this holds for the seek at the beginning of a ReadN, ReadS or Play as well. Its development text says that the error stops when the drive has found the target. That fits these numbers.
 Noticed by: a game that stops a read right after starting it. It must send the Pause again.
 Sure: 11 units, 114 logs.
 Evidence: cd-ack-times (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×13, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2); cd-seek-pause (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); 3 trials a delay a run.
 
-### 65. GetlocP is answered slowly after a Pause while the head jumps: up to 7.3 ms
+### 65. GetlocP is answered slowly at several moments after a Pause, before the head jumps back: up to 7.3 ms
 
-**After a Pause's INT2 the drive jumps back a turn. At 2x GetlocP first shows it 677k cycles after the INT2 (median; 610k to 1,104k). A GetlocP that falls into the work around the jump waits (no other command was tried). Of 15 to 19 GetlocPs sent back to back in 1.2M cycles, 6 waited more than 70,000 cycles at 2x and 4 at 1x. The longest wait was 246k cycles.**
+**After a Pause's INT2 the drive jumps back a turn. At 2x GetlocP first shows it 677k cycles after the INT2 (median; 610k to 1,104k). Before that some GetlocPs wait long for their answer (no other command was tried). Sent back to back for 1.2M cycles after the INT2 of a Pause at 05:00:00, 14 to 17 fit in at 2x and 18 to 20 at 1x. Of these 6 waited more than 70,000 cycles at 2x and 4 at 1x (medians).**
+The longest wait of a row was 157k to 246k cycles at 2x and 157k to 221k at 1x. Its answer came 340k cycles after the INT2 at 2x (median; 254k to 829k) and 544k at 1x (523k to 1,055k). That was before the first answer that shows the jump in 313 of the 313 rows that show one. The answer that shows it had itself waited 102k to 132k.
 At 1x this test does not give the jump's time. It stops sending at 1.2M cycles, and where a jump shows (142 of 171 rows) it is in the very last answer. So at 1x the jump comes at about 1.2M cycles or later.
 Corrected 2026-12-25, after the random check: only GetlocP was tried, not every command.
+Corrected 2026-12-25, after a fresh reading: the text had the longest waits at the jump itself. They end well before the jump shows.
 Noticed by: a program that measures or assumes a command's answer time right after a Pause.
 Sure: 5 units, 57 logs. Discs: The X-Files and Doom; both are in the numbers. The jump at 1x shows in 55 logs.
 Evidence: cd-pausewin (5501 #2 ×25, 7501 ×6, 7501 #2 ×6, 7502 ×4, 101 ×16).
@@ -594,7 +602,7 @@ Evidence: cd-pausewin (5501 #2 ×25, 7501 ×6, 7501 #2 ×6, 7502 ×4, 101 ×16).
 - 01,02 (one sector before the last) in 62 runs, on every unit.
 - 02,03 (the last sector again), as nocash recorded, in 15 runs: the ones of 2026-10-05 and 2026-10-06, on the 5501, 7501 and 9001, when each test was loaded by hand.
 Open: what in the drive differs between the two kinds of start.
-psx-spx: its older text says the last sector, its later text one sector before. Both happen.
+psx-spx: nocash's text and the published site (branch stable) say the last sector again. The development text (branch master) says one sector before. Both happen.
 Noticed by: a program that pauses and goes on reading without a new Setloc. It must read the header, not count sectors.
 Sure: 11 units, 77 logs.
 Evidence: cd-cmds (1001 ×7, 5000 ×7, 5501 ×13, 5501 #2 ×3, 7001 ×7, 7501 ×16, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2), rows N.
@@ -634,7 +642,7 @@ Late trials at k = 2, 3 and 11, by unit:
 | 9001 #2 | 2 of 6 | 0 of 6 | 0 of 6 |
 | 101 | 0 of 4 | 0 of 4 | 1 of 4 |
 
-The test reads from LBA 30,000, where a turn holds 11.2 sectors (finding 43). So the late reads at k = 1, 2 and 3 are about one turn late. Those at k = 11 are two, four or six turns late. Why k = 11 does this and k = 10 and 12 never did is not known.
+The test reads from LBA 30,000, where a turn holds 11.2 sectors (finding 43). So the late reads at k = 1, 2 and 3 are about one turn late, but for 1 of the 142 at k = 1, which was three turns late. Those at k = 11 are two, four or six turns late. Why k = 11 does this and k = 10 and 12 never did is not known.
 Corrected 2026-12-25: more units, and the rows k = 5 to 11. The late reads at k = 11 were not in the old text.
 Corrected 2026-12-25, after the second random check: the text gave the turn at the start of the disc, 9.5 sectors, and explained the late reads at k = 11 with it. That explanation is withdrawn.
 Noticed by: Lagnacure Legend (Japan), whose commands and spacing the test uses; any loader that reads a chain of small files.
@@ -661,7 +669,7 @@ Left out: one trial at k = 5 that gave no sector.
 | 9001 | 204 | 89.76 | 0.0012055 | 0.013 |
 | 101 | 66 | 89.73 | 0.0012063 | 0.010 |
 
-Other pressings give nearly the same line (cd-sled-edges, out to LBA 314,759, cd-seek-coast, and cd-seek-long for Duke Nukem):
+Other pressings give nearly the same line (cd-sled-edges, out to LBA 314,759, and cd-seek-coast):
 
 | Disc | turns timed | A | B | turn at LBA 0 |
 |---|---|---|---|---|
@@ -669,12 +677,14 @@ Other pressings give nearly the same line (cd-sled-edges, out to LBA 314,759, cd
 | Final Fantasy VII (Japan) Disc 3 | 64 | 89.51 | 0.0012066 | 9.461 |
 | Final Fantasy VII (USA) Disc 1 | 115 | 89.78 | 0.0012068 | 9.475 |
 | NFL GameDay 2001 | 30 | 89.75 | 0.0012039 | 9.474 |
-| Duke Nukem: Total Meltdown (one run) | 8 | 88.16 | 0.0012102 | 9.389 |
 
+Duke Nukem: Total Meltdown (cd-seek-long, one run) was timed at four places only: LBA 0, 130,414, 134,839 and 224,836. Its turns seem a little shorter. Counted over three turns or more in a row, 12 of 13 holds lie below the line above: -0.05 sectors in the median, -0.10 to 0.03, the lowest at LBA 0. The middle 90% of The X-Files' 386 in the same test lie -0.02 to 0.03 off it. One run at four places is too few for constants of its own.
+"Turns timed" counts holds. Each is a mean over several turns at one place.
 In the first table the 5000's row is Final Fantasy VII (Japan) Disc 3. The rest are The X-Files: pooled A = 89.73, B = 0.0012058, worst single error 0.075 sectors. A second test on the same disc gave 89.65 and 0.0012066 from 308 other turns, a third 89.73 and 0.0012059 from 1,355.
 Tracks between two places: (2 / B) x (turn(b) - turn(a)). From the start to 57:47 that is about 17,600 tracks.
-Explanation: a spiral with a constant pitch read at a constant linear speed gives exactly this shape. The first four pressings here agree within 0.3% in A. Duke Nukem's A is 1.8% lower than the highest, from few turns. So another disc may be pressed at another linear speed or pitch. A CD-R of 74 or 80 minutes will have other constants. This was not measured.
+Explanation: a spiral with a constant pitch read at a constant linear speed gives exactly this shape. The four pressings of the table agree within 0.3% in A. Another disc may be pressed at another linear speed or pitch. A CD-R of 74 or 80 minutes will have other constants. This was not measured.
 psx-spx: says the amount of data per turn grows outward and gives no numbers.
+Corrected 2026-12-25, after a fresh reading: the constants given for Duke Nukem are out. One run at four places does not carry them.
 Noticed by: the length of every Pause, of every wait after a jump, and the short seeks where a wait turns into a jump back (finding 22).
 Sure: 10 units, 152 logs. Fitted to one test, then found again by others.
 Evidence: cd-seek-coast (1001 ×7, 5000 ×2, 5501 ×6, 5501 #2 ×3, 7001 ×6, 7501 ×8, 7501 #2 ×6, 7502 ×7, 9001 ×6, 101 ×2); cd-seek-long (1001 ×3, 5501 ×3, 5501 #2 ×3, 7001 ×2, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×3); cd-seek-mid (1001 ×8, 5501 ×3, 5501 #2 ×3, 7001 ×7, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-sled-edges (7501 #2 ×2, 9001 ×6).
@@ -723,7 +733,7 @@ Left out: cd-qlag 9001 ×1 (read no sector); cd-lagdip 1001 ×2, 7001 ×1 (read 
 | after SeekL 00:30:00 (offset from 00:02:00) | 134,838 | 134,852 | 15 |
 | after reading to 00:02:31 and a Pause (offset from 00:02:00) | 24 | 32 | 9 |
 
-After Init the head circles from about 00:01:67 to 00:01:74, inside the lead-in. At 20 ms a poll and 13 ms a sector the first or the last sector of a lap can be missed. Finding 47 polls every quarter sector and gives the exact rule after a SeekL.
+After Init the head circles from about 00:01:67 to 00:01:74, in the pregap of track 1, just before LBA 0. On the 5000, whose disc has the longer lead of finding 45, the laps after the SeekL and the Pause lie one sector farther on. At 20 ms a poll and 13 ms a sector the first or the last sector of a lap can be missed. Finding 47 polls every quarter sector and gives the exact rule after a SeekL.
 Corrected 2026-12-25: the lap length was open. It is one turn less the time the jump takes, so it grows from 8 or 9 sectors at the start of the disc to 18 at 50:00 (finding 47). The 16-sector laps the old text found after SeekL 00:02:16 fit two jumps in a row.
 Noticed by: any program that reads GetlocP while the drive is idle.
 Sure: 11 units, 73 logs.
@@ -731,7 +741,7 @@ Evidence: cd-head (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×9, 7501 ×
 
 ### 47. The hold after a SeekL: the head reads to target + 2, or on some spin-ups only to the target, then jumps back one turn
 
-**A finished SeekL leaves the head reading. At a fixed place the head jumps back one turn, reads up to that place again, and repeats this for ever. The place is target + 2 as GetlocP shows it. After about one spin-up in eight it is the target itself (now and then target + 1), and with few exceptions it stays so until the disc is stopped and started again.**
+**A finished SeekL leaves the head reading. At a fixed place the head jumps back one turn, reads up to that place again, and repeats this for ever. The place is target + 2 as GetlocP shows it. After about one spin-up in eight it is the target itself (now and then target + 1), until the disc is stopped and started again.** A drive in the first state never turned early. In the second state about one seek in eight still turns at target + 2.
 The sequence that shows it (cd-spinup-state): sixteen times Stop, 1 s, Init, then a SeekL to 10:00 and one to 29:01, each watched with GetlocP until the jump. Spin-ups by where the two seeks turned:
 
 | Console | both at target + 2 or higher | both at target or + 1 | one of each |
@@ -747,7 +757,7 @@ The sequence that shows it (cd-spinup-state): sixteen times Stop, 1 s, Init, the
 | 9001 | 97 | 10 | 5 |
 | 101 | 24 | 6 | 2 |
 
-Without the 5000 that is 550, 83 and 23 of 656 spin-ups: the two seeks of one spin-up nearly always agree. The 5000's disc has the longer subchannel lead of finding 45 and turns at target + 3.
+Without the 5000 that is 550, 83 and 23 of 656 spin-ups: the two seeks of one spin-up mostly agree. The 5000's disc has the longer subchannel lead of finding 45 and turns at target + 3.
 The other two tests send one Init and never stop the disc, and a run of them keeps its kind too. The 1001 turned at 0 (median) in all three runs of cd-hold-after and at 2 in all three of cd-hold-loc. The 7001 did the opposite: 2 and 0. So it is a state, not a trait of a unit. On the other units single jumps of cd-hold-loc run from 0 to 2, on the 5000 always 3.
 Either way the jump has the same length. Sectors from the highest one shown to the first one after the jump, median (middle 90%):
 
@@ -755,9 +765,10 @@ Either way the jump has the same length. Sectors from the highest one shown to t
 |---|---|---|---|
 | LBA 1,000 | 9.5 | 8 (8 to 8) | 7 (5 to 7) |
 | LBA 130,462 | 15.7 | 14 (14 to 14) | 13 (13 to 14) |
-| LBA 224,850 | 19.0 | 18 (18 to 18) | 17 (16 to 17) |
+| LBA 224,850 | 19.0 | 17 (17 to 18) | 17 (16 to 17) |
 
-That is the turn less the 1 to 2 sectors the jump takes at 1x, and about 1 more at 2x. Sometimes the head jumps back twice in a row and shows a lap two turns down.
+That is the turn less the 1 to 2 sectors the jump takes at 1x, and about 1 more at 2x at the two inner places. Sometimes the head jumps back twice in a row and shows a lap two turns down.
+Corrected 2026-12-25, after a fresh reading: the jump at LBA 224,850 was read from only 14 of its jumps, and gave 18. The exceptions belong to the second state only.
 Noticed by: a program that polls GetlocP after a seek. The value is within a turn below the target, not at the target.
 Sure: 10 units, 129 logs. What in the spin-up sets the state is not known.
 Evidence: cd-spinup-state (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-hold-after (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-hold-loc (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2).
@@ -883,13 +894,13 @@ Left out: the seeks back and those over 16 sectors; finding 48 checks its rule o
 
 **The same seek from the same place does not spread smoothly. Its times fall into groups about a disc turn apart, and inside a group they crowd at steps of one sector.** A 640-sector SeekL from LBA 19 at 1x, with the drive idle for 0, 1 or 2 s before it. In half of the rows the head had come back to LBA 19 from far out, in half from near by (finding 25). INT2 in M cycles, all units that read The X-Files:
 
-| Idle before | under 6.6M | 6.6M to 9M | 9M to 10.35M | 10.35M to 11.7M | longer |
+| Idle before | first group (under 9M) | its median | a turn later (9M to 13M) | its median | longer |
 |---|---|---|---|---|---|
-| 0 s | 96 (median 6.02) | 2 | 46 | 1 | 0 |
-| 1 s | 81 (median 6.32) | 3 | 3 | 55 | 2 |
-| 2 s | 30 (median 5.81) | 35 | 1 | 75 | 3 |
+| 0 s | 98 | 6.02 | 46 | 10.32 | 0 |
+| 1 s | 84 | 6.32 | 58 | 10.66 | 2 |
+| 2 s | 65 | 6.69 | 76 | 11.02 | 3 |
 
-One turn at that place is 4.30M. How long the drive was idle moves the times from one group to another: with no wait after the seek back to LBA 19, two seeks in three were in the first group; after 2 s one in five was, and more than half were a turn longer.
+One turn at that place is 4.30M. How long the drive was idle moves the times from one group to another: with no wait after the seek back to LBA 19, two seeks in three were in the first group, after 2 s fewer than half. Each group also comes a little later the longer the drive was idle, about 0.3M cycles for a second.
 The 5000 read another disc, whose turn is the same there (finding 43). It shows the same groups about one sector later. 16 seeks for each wait:
 
 | Idle before | under 7.5M | 7.5M to 11.7M | longer |
@@ -899,6 +910,7 @@ The 5000 read another disc, whose turn is the same there (finding 43). It shows 
 | 2 s | 8 | 7 | 1 |
 
 Corrected 2026-12-25: more units and all three waits. The old text had single values.
+Corrected 2026-12-25, after a fresh reading: the table cut the first group in two at 6.6M cycles, so the text said that only one seek in five was in it after 2 s. One seek was counted twice.
 Noticed by: a game that needs a seek to vary. Some games only get out of a retry loop because it does.
 Sure: 10 units, 80 logs.
 Evidence: cd-seek-path6 (1001 ×8, 5000 ×8, 5501 ×8, 5501 #2 ×8, 7001 ×14, 7501 ×8, 7501 #2 ×6, 7502 ×10, 9001 ×8, 101 ×2), the seek timed without polling.
@@ -962,26 +974,43 @@ Left out: the 5000's seeks from the middle of its own disc.
 | 9001 | 0.33 / 0.40 | 0.62 / 0.64 | 1.07 / 0.91 | 0.84 - 1.36 |
 | 101 | 0.33 / 0.39 | 0.61 / 0.62 | 1.33 / 0.95 | 1.06 - 1.36 |
 
-Near the end of a full disc it is longer still: 00:02 to 40 s before the lead-out took 1.0 s (median) and up to 1.6 s.
+Near the end of a disc it takes hardly longer. To 57:19 it took 1.01 s (median; 0.85 - 1.35 on the 1001, 7001 and 7502), and to 69:59 on a longer disc 1.09 to 1.63 s, four seeks on the 9001.
+The first 5501 is left out of the title's range. Single seeks on it took up to 2.83 s, and three gave no INT2.
 Extended 2026-12-25: more units and the seek to the disc's end.
+Corrected 2026-12-25, after a fresh reading: the text said that seeks to the end of a full disc take longer still. They do not.
 Noticed by: load times.
 Sure: 10 units, 50 logs.
 Evidence: cd-sled (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×2, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-seek-far (1001 ×2, 7001 ×2, 7502 ×2, 9001 ×2).
 
-### 50. A long seek is one sled move that lands short or past, then hops of 100 to 125 tracks
+### 50. A seek of up to about 790 tracks is hops only, a longer one a sled move that lands short or past, then hops of 100 to 125 tracks
 
-**The sled's move lands off the target: short of it in two seeks of three, past it in most of the others. The head then closes in with jumps about 1.0M to 1.4M cycles apart, until it is near the target. On the way out a hop moves about 102 tracks, on the way in about 111. Back in after an outward move that went past, it is about 125.** The sled's own time is not known: no test timed it, and there is no rule for it here. Where the sled landed, in tracks (positive: short of the target), and the tracks a hop moved the head, median (middle 80%), from GetlocP polled during the seek and the geometry of finding 43:
+**Up to about 790 tracks the head goes all the way in hops of 100 to 125 tracks. From about 840 tracks on the sled moves first, once. It lands off the target, and on which side depends on the seek: outward from the start of the disc mostly past it, inward and outward from the middle mostly short of it, and in the longest seeks short. Hops close the gap.** No polled seek had a distance between the two. The first hop shows 1.4M cycles after the command at 1x and 1.2M at 2x. After that a hop comes every 1.14M cycles at 1x (middle 80%: 0.95M to 1.34M) and every 0.83M at 2x (0.71M to 1.03M). On the way out it moves the head about 102 tracks, on the way in about 111. Back in after an outward move that went past, it is about 125.
+
+In sectors: from LBA 1,000 outward 7,168 sectors went in hops and 8,192 with the sled, from LBA 130,462 up to 12,288 sectors either way in hops. Of the seeks of up to 800 tracks the first place GetlocP showed was more than 200 tracks away in 25 of 1,378 (cd-seek-coast) and 1 of 624 (cd-seek-mid), often far outside the seek, so the head had slipped there. Of the longer ones it was in 1,479 of 1,484 and 1,245 of 1,248.
+
+The sled's own time is not known: no test timed it, and there is no rule for it here. Where the sled landed, in tracks (positive: short of the target), and the tracks a hop moved the head, median (middle 80%), from GetlocP polled during the seek and the geometry of finding 43. The first three columns are only from seeks with a sled move:
 
 | Test | landed: median (middle 80%) | short by over 20 | past by over 20 | hop outward | hop inward | back after going past, outward seek |
 |---|---|---|---|---|---|---|
-| cd-seek-coast | 117 (-255 to 320) | 1,915 of 2,862 | 859 | 102 (89 to 128), 2,183 hops | 111 (92 to 136), 1,777 hops | 125 (103 to 144), 505 hops |
-| cd-seek-mid | 78 (-245 to 248) | 1,210 of 1,872 | 590 | 104 (85 to 128), 983 hops | 107 (92 to 129), 808 hops | 123 (103 to 139), 437 hops |
+| cd-seek-coast | -58 (-346 to 263) | 587 of 1,479 | 820 | 102 (89 to 128), 2,183 hops | 111 (92 to 136), 1,777 hops | 125 (103 to 144), 505 hops |
+| cd-seek-mid | 1 (-314 to 279) | 585 of 1,245 | 590 | 104 (85 to 128), 983 hops | 107 (92 to 129), 808 hops | 123 (103 to 139), 437 hops |
 | cd-seek-long | 138 (-133 to 469) | 584 of 851 | 210 | 106 (96 to 117), 184 hops | 108 (96 to 122), 531 hops | 119 (105 to 136), 67 hops |
 | cd-seek-far | 472 (302 to 640) | 114 of 114 | 0 | 102 (92 to 119), 255 hops | 106 (95 to 124), 119 hops | - |
 
+The side it lands on, short by over 20 tracks / past by over 20 / all, by seek:
+
+| Test | outward from LBA 0 or 1,000, up to 10,700 tracks | outward from LBA 130,462 or farther | inward, up to 10,700 tracks | 15,700 tracks and more, both ways |
+|---|---|---|---|---|
+| cd-seek-coast | 106 / 701 / 843 | 98 / 3 / 106 | 383 / 116 / 530 | - |
+| cd-seek-mid | 91 / 508 / 622 | 310 / 61 / 416 | 184 / 21 / 207 | - |
+| cd-seek-long | 24 / 130 / 172 | - | 161 / 0 / 172 | 329 / 0 / 335 |
+| cd-seek-far | - | 8 / 0 / 8 | - | 106 / 0 / 106 |
+
+One seek of cd-seek-long, outward from LBA 44,850 to 130,425, was about even: 70 short and 80 past of 172. No seek of 10,700 to 15,700 tracks was polled.
 By unit the outward hop's median runs from 90 to 116 tracks in cd-seek-coast. After an inward move that went past there are too few hops to say (55 and 16).
 One such seek, on a 9001 (M cycles : sectors from the target): 24.85 : -13,732, then -11,705, -9,715, -7,548, -5,203, -2,872, -946, -316, -97, -7.
-So the time of a long seek is the sled's time plus about 34 ms for every hop the sled was off by, plus the wait for the sector.
+So the time of a long seek is the sled's time, plus about 34 ms at 1x or 25 ms at 2x for every hop the sled was off by, plus the wait for the sector.
+Corrected 2026-12-25, after a fresh reading: seeks without any sled move were counted in the landing columns, which made two of three land short. And the time between hops was only the one at 1x. After a second reading: the side is given by seek. Over all of them it looks even, and that is only the mix of seeks tried.
 Noticed by: the shape of the seek-time table (finding 49), and a program that polls GetlocP during a seek: it sees these places.
 Sure: 10 units, 156 logs. The tracks are computed through finding 43. One log of cd-seek-long, on the 101, ran on Duke Nukem: Total Meltdown. Counted as hops: moves of 40 to 170 tracks, 0.6M to 1.6M cycles after the last one, from a place more than 180 tracks from the target, and towards it.
 Evidence: cd-seek-coast (1001 ×7, 5000 ×2, 5501 ×6, 5501 #2 ×3, 7001 ×6, 7501 ×8, 7501 #2 ×6, 7502 ×7, 9001 ×6, 101 ×2); cd-seek-mid (1001 ×8, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×7, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-seek-long (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×2, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×3); cd-seek-far (1001 ×2, 7001 ×2, 7502 ×2, 9001 ×2).
@@ -1023,14 +1052,15 @@ Evidence: cd-jump-angle (7001 ×2); cd-jump-angle2x (7001 ×2).
 
 ### 7. A command written during a SeekL cancels the SeekL's INT2
 
-**The command gets its own answer. The seek's INT2 never comes, although the head goes on and holds at the target.** This held for 1,892 of 1,892 trials: Getstat, Setloc, Mute, Demute, Setmode, Setfilter, GetlocL, GetlocP, GetTN, GetTD, Test 20h and Pause (which is itself refused with INT5), sent 0.2M and 2M cycles into a seek. 172 of 172 seeks without a command gave their INT2. A second test sent Getstat 5 to 300 ms into a seek and GetlocP at 50 ms, then waited 3 s: no INT2 in 126 of 126 trials.
+**The command gets its own answer. The seek's INT2 never comes, although the head goes on and holds at the target.** This held for 1,892 of 1,892 trials: Getstat, Setloc, Mute, Demute, Setmode, Setfilter, GetlocL, GetlocP, GetTN, GetTD and Test 20h, each 172 times, sent 0.2M and 2M cycles into a seek at 1x. A Pause does the same, though it is itself refused with INT5: no INT2 in 344 of 344 trials of another test (finding 8). 172 of 172 seeks without a command gave their INT2. A second test sent Getstat 5 to 300 ms into a seek and GetlocP at 50 ms, then waited 3 s: no INT2 in 126 of 126 trials.
 GetID gives its own INT3 and its own second response (144 INT2, 28 INT5). The seek's INT2 does not come. The INT5s are all the 7502's: it refuses the American disc (finding 53).
 Not tried: Play, ReadN, ReadS, SeekL, SeekP, Stop, Init, MotorOn and ReadTOC during a SeekL, and any command during a SeekP.
 Extended 2026-12-25: a second test, more units, and the 7502's INT5 explained.
 psx-spx: says only that GetlocP "does work during Seek". It does, but the seek then never answers.
-Noticed by: any program that polls Getstat or GetlocP while it waits for a seek. On a console it has to watch the seek bit, not wait for the INT2.
-Sure: 10 units, 107 logs.
-Evidence: cd-seek-cmd (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-seek-cancel (1001 ×3, 5501 ×1, 7501 ×6, 7501 #2 ×6, 7502 ×3, 101 ×2); cd-seek-path (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2) (cd-seek-path polls GetlocP during a seek: no INT2 comes, and the head reaches the target).
+Corrected 2026-12-25, after a fresh reading: the 1,892 trials hold no Pause. Its trials come from cd-seek-pause and are counted by themselves.
+Noticed by: any program that polls Getstat or GetlocP while it waits for a seek. On a console it has to watch the seek bit, not wait for the INT2. It must first see the bit set: of 21 Getstats sent 5 ms after the SeekL, the 3 answered at once still read 02h, the 18 answered 10 to 14 ms after the SeekL read 42h.
+Sure: 10 units, 150 logs.
+Evidence: cd-seek-cmd (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-seek-cancel (1001 ×3, 5501 ×1, 7501 ×6, 7501 #2 ×6, 7502 ×3, 101 ×2); cd-seek-path (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-seek-pause (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2) (cd-seek-path polls GetlocP during a seek, at both speeds: no INT2 comes, and the head reaches the target).
 
 ### 29. Whether GetlocL is answered during a SeekL is a state of the drive: a read turns it off, some restarts of the disc turn it on
 
@@ -1104,9 +1134,10 @@ Evidence: cd-locl-arm (5501 #2 ×3, 7001 ×3, 7501 #2 ×3, 9001 ×3, 101 ×3); c
 
 ### 28. The lead-out of pressed discs can be sought far past the end the table of contents gives
 
-**SeekP into the lead-out completed with INT2 in 185 of 186 steps, on five discs, from 30 s to 15 minutes past the end but never beyond 74:00:00. The one failure was 74:00:00 on Championship Motocross, whose lead-out starts at 69:06: INT5, 16h 10h.** Steps by disc: The X-Files 117, Moto Racer World Tour 32, NFL GameDay 2001 27, Final Fantasy VII (Japan) Disc 3 6, Championship Motocross 4. GetlocP reports track AAh, index 01 there.
-SeekL into the lead-out needs data sectors. On The X-Files and Final Fantasy VII, which are data to the end, it completed every time (84 rows). On Moto Racer World Tour, which ends in audio tracks, it failed every time after 8.40 to 8.60 s: INT5 with 06h 04h (20 rows) or 16h 04h (4 rows, all of one run on the 1001). These 24 rows come from 4 logs.
+**SeekP into the lead-out completed with INT2 in 185 of 186 steps, on five discs, from 30 s to 15 minutes past the end but never beyond 74:00:00. The one failure was 74:00:00 on Championship Motocross, whose lead-out starts at 69:06: INT5, 16h 10h.** These are from cd-leadout. The SeekPs past the end in cd-pastend completed too (18 of 18). Steps by disc in cd-leadout: The X-Files 117, Moto Racer World Tour 32, NFL GameDay 2001 27, Final Fantasy VII (Japan) Disc 3 6, Championship Motocross 4. GetlocP reports track AAh, index 01 there.
+SeekL into the lead-out needs data sectors. On The X-Files and Final Fantasy VII, which are data to the end, it completed every time (84 rows). On Moto Racer World Tour, which ends in audio tracks, it failed every time after 8.40 to 8.60 s: INT5 with 06h 04h (20 rows) or 16h 04h (4 rows: the first SeekL of a run, one each on the 1001, 5501, 7501 and 9001). In those the INT3 already had stat 12h, so the shell-open bit (10h) was still set from before. These 24 rows come from 4 logs.
 Corrected 2026-12-25: the discs are counted and named, and the second form of the error is new.
+Corrected 2026-12-25, after a fresh reading: the 16h 04h rows were said to be all of one run on the 1001.
 Noticed by: copy protections and disc tests that look past the end. Known cases: none.
 Sure: 10 units, 40 logs.
 Evidence: cd-leadout (1001 ×4, 5000 ×1, 5501 ×4, 5501 #2 ×1, 7001 ×1, 7501 ×5, 7501 #2 ×1, 7502 ×1, 9001 ×3, 101 ×1); cd-pastend (1001 ×2, 5000 ×1, 5501 ×3, 5501 #2 ×1, 7001 ×1, 7501 ×4, 7501 #2 ×1, 7502 ×1, 9001 ×3, 101 ×1).
@@ -1115,37 +1146,39 @@ Evidence: cd-leadout (1001 ×4, 5000 ×1, 5501 ×4, 5501 #2 ×1, 7001 ×1, 7501 
 
 ### 35. A read or seek sent soon after a speed change completes at a fixed time after the Setmode, not after its usual time
 
-**The move waits for the disc. A SeekL or ReadN sent up to 400 ms after a Setmode that changes speed completes about 0.7 s after that Setmode going to 2x and about 0.62 s going to 1x, however late it was sent. Sent after a second, it takes its usual time.** Completion after the Setmode's INT3 (the SeekL's INT2, the ReadN's first INT1), ms, median of all and lowest - highest median of a unit:
+**The move waits for the disc. A SeekL or ReadN sent up to 400 ms after a Setmode that changes speed completes about 0.7 s after that Setmode going to 2x and about 0.62 s going to 1x, however late it was sent. Sent after a second, it takes its usual time.** That is near the start of the disc: the head goes 300 sectors on from 00:02:16. Completion after the Setmode's INT3 (the SeekL's INT2, the ReadN's first INT1), ms, median of all and lowest - highest median of a unit:
 
 | Sent after, ms | SeekL, 1x to 2x | SeekL, 2x to 1x | ReadN, 1x to 2x | ReadN, 2x to 1x |
 |---|---|---|---|---|
 | 50 | 697 (572 - 807) | 621 (536 - 779) | 725 (596 - 807) | 632 (546 - 933) |
-| 100 | 685 (573 - 806) | 621 (535 - 822) | - | - |
-| 150 | 700 (569 - 805) | 614 (531 - 780) | - | - |
-| 200 | 700 (583 - 1,236) | 619 (541 - 830) | 715 (598 - 826) | 631 (555 - 797) |
+| 100 | 685 (573 - 806) | 623 (535 - 858) | - | - |
+| 150 | 700 (569 - 805) | 617 (531 - 1,132) | - | - |
+| 200 | 700 (583 - 1,427) | 621 (541 - 780) | 715 (598 - 826) | 633 (555 - 797) |
 | 300 | 676 (576 - 804) | 632 (536 - 774) | - | - |
-| 400 | 698 (591 - 898) | 608 (541 - 730) | 722 (587 - 820) | 667 (561 - 811) |
+| 400 | 698 (591 - 898) | 610 (541 - 771) | 722 (587 - 820) | 667 (561 - 811) |
 | 500 | 701 (587 - 904) | 665 (624 - 1,170) | - | - |
-| 600 | 766 (700 - 951) | 905 (746 - 937) | - | - |
-| 700 | 817 (763 - 895) | 1,017 (798 - 1,283) | 812 (776 - 909) | 1,024 (800 - 1,063) |
-| 800 | 930 (880 - 983) | 953 (910 - 1,154) | - | - |
-| 1,000 | 1,096 (1,055 - 1,235) | 1,165 (1,109 - 1,293) | - | - |
-| 1,500 | 1,602 (1,570 - 1,736) | 1,669 (1,609 - 1,808) | - | - |
+| 600 | 766 (700 - 951) | 906 (746 - 965) | - | - |
+| 700 | 817 (763 - 895) | 1,016 (798 - 1,280) | 812 (776 - 909) | 1,027 (800 - 1,063) |
+| 800 | 930 (880 - 983) | 958 (910 - 1,154) | - | - |
+| 1,000 | 1,097 (1,055 - 1,297) | 1,165 (1,109 - 1,293) | - | - |
+| 1,500 | 1,602 (1,570 - 1,791) | 1,670 (1,609 - 1,808) | - | - |
 
-The highest medians are the first 5501's. Its SeekLs that ended in INT5 are not in the medians. Without it a SeekL sent after 200 ms completes at 583 - 811 ms (to 2x) and 541 - 776 ms (to 1x) by unit.
+Farther out the change itself is shorter (finding 51), and a move after it was not timed there.
+Most of the highest medians are the first 5501's. 35 of its SeekLs and 10 of its ReadNs ended in INT5, 6 and 1 had no answer within 5 s. Those are not in the medians. No other unit had one. Without it a SeekL sent after 200 ms completes at 583 - 811 ms (to 2x) and 541 - 776 ms (to 1x) by unit.
 The same seek without a speed change took 0.24 s at 1x and 0.07 s at 2x (median of the units).
-The BIOS does this at every boot. In a test that repeats its commands a ReadN right after Setmode 80h gave its first sector after 0.74 s (median, 0.51 - 3.55), against 0.03 s without the change.
+The BIOS does this at every boot. In a test that repeats its commands a ReadN right after Setmode 80h gave its first sector after 0.74 s (median, 0.51 - 3.55), against 0.03 s without the change. 7 of the 306 ReadNs after the change gave no sector within the 4 s the test waits and are not in this.
 Worms Armageddon (Europe) sends Setmode 80h, a Pause 55 ms later, then Setmode A0h, Setloc 00:02:16 and ReadN. In a test that repeats this (Pause 50 or 55 ms after the Setmode) the first sector came 0.62 s after the ReadN (median, 0.45 - 2.67) and came at all in 1,407 of 1,410 tries.
 The disc is at its final speed when the first sector comes. In cd-spinramp the sectors after a change to 2x came 223,296 to 227,313 cycles apart (means over 0.1 s, one unit), from the first 0.1 s on.
 Corrected 2026-12-25: more units and delays, and the boot sequence.
 Corrected 2026-12-25, after the random check: Worms sends its Pause 50 to 55 ms after the Setmode, not at once.
+Corrected 2026-12-25, after a fresh reading: the text did not say that all of this is near the start of the disc. And where one try of a pair failed, the other had been left out, which changed medians of the first 5501.
 Noticed by: every boot; any game that switches speed before it loads, such as Worms Armageddon.
 Sure: 11 units, 133 logs.
 Evidence: cd-speed (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×5, 7001 ×4, 7501 ×8, 7501 #2 ×4, 7502 ×4, 9001 ×6, 9001 #2 ×2, 101 ×1); cd-boot-read (1001 ×4, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×3, 7501 ×6, 7501 #2 ×6, 7502 ×2, 9001 ×3, 101 ×2); cd-speedpause (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×2, 7001 ×4, 7501 ×8, 7501 #2 ×4, 7502 ×4, 9001 ×6, 9001 #2 ×2, 101 ×1); cd-spinramp (5501 #2 ×2).
 
 ### 51. After Setmode changes the speed, GetlocP stands still until the disc has reached it: 0.2 to 0.6 s
 
-**During a speed change the drive reads nothing. GetlocP answers with the last position until the disc turns at the new speed, then shows a place many sectors on, because the head kept following the track.** The longest stretch without a new position, seconds after the Setmode's INT3, median:
+**During a speed change the drive reads nothing. GetlocP answers with the last position until the disc turns at the new speed, then shows a place many sectors on, because the head kept following the track.** When the longest stretch without a new position ended, seconds after the Setmode's INT3, median:
 
 | Console | 00:02 to 1x / 2x | 14:00 to 1x / 2x | 26:30 to 1x / 2x | 42:00 to 1x / 2x | 56:00 to 1x / 2x |
 |---|---|---|---|---|---|
@@ -1157,6 +1190,7 @@ Evidence: cd-speed (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×5, 7001 ×4, 7501 ×
 | 9001 | 0.38 / 0.47 | 0.30 / 0.35 | 0.27 / 0.28 | - | - |
 | 101 | 0.42 / 0.52 | 0.33 / 0.37 | 0.30 / 0.31 | 0.26 / 0.28 | 0.25 / 0.26 |
 
+Discs: The X-Files, but 17 of the 61 logs are Doom's (all of the 9001's among them) and 5, on the second 5501, an audio disc's of 76 minutes. On that one it was 0.23 s to 1x and 0.29 s to 2x at 70:00.
 It gets shorter outward because the disc turns more slowly there and has less speed to gain or lose (explanation).
 Noticed by: every read after a Setmode that changes speed (finding 35).
 Sure: 7 units, 61 logs.
@@ -1189,7 +1223,7 @@ Left out: cd-2x-burned 1001 ×1, 7001 ×1, 7502 ×2 (the test's own disc check f
 
 ### 30. Spin-up time differs by model, from 1.2 s to 2.2 s
 
-**MotorOn from a stopped disc to its INT2. The 1001 and 5000 are fastest, all later models take about two seconds. Two units of the 5501 and two of the 7501 are alike.** Stop is from an idle disc. Init is from a stopped one.
+**MotorOn from a stopped disc to its INT2. The 1001 and 5000 are fastest, all later models take about two seconds. Two units of the 5501 and two of the 7501 are alike.** Everything starts with the head at the start of the disc. Stop is from an idle disc, Init from a stopped one. The first column is a mean of all spin-ups; the Stop and Init columns are medians of a few values each.
 
 | Console | Spin-up, mean ± sd, s | range, s | Stop from 1x, s | Stop from 2x, s | Init after a 1x stop, s | Init after a 2x stop, s |
 |---|---|---|---|---|---|---|
@@ -1213,7 +1247,7 @@ Evidence: cd-spinup-trend (1001 ×3, 5000 ×3, 5501 ×3, 5501 #2 ×3, 7001 ×3, 
 
 ### 31. After a Stop made at double speed, the 1001 and 5000 take 1.7 to 1.8 times as long to spin up again
 
-**Init after a stop made at 2x: 2.25 s (1001) and 2.71 s (5000), against 1.22 and 1.59 s after a stop made at 1x. On the other units the two are within 0.13 s of each other (finding 30's table).**
+**Init after a stop made at 2x: 2.25 s (1001) and 2.71 s (5000), against 1.22 and 1.59 s after a stop made at 1x. On the other units the two are within 0.13 s of each other (finding 30's table).** The mode is still A0h when that Init is written, so the test cannot tell the speed at the Stop from the speed set at the start.
 Noticed by: a game that stops a disc running at 2x and starts it again.
 Sure: two units, 10 logs, against 9 units that do not do it.
 Evidence: cd-init (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×2, 7001 ×4, 7501 ×8, 7501 #2 ×4, 7502 ×4, 9001 ×6, 9001 #2 ×2, 101 ×1).
@@ -1277,9 +1311,10 @@ Noticed by: the length of a boot. Famitsu Wave's discs send an Init after a Paus
 Sure: 11 units, 163 logs.
 Evidence: cd-init (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×2, 7001 ×4, 7501 ×8, 7501 #2 ×4, 7502 ×4, 9001 ×6, 9001 #2 ×2, 101 ×1); cd-init-far (1001 ×3, 5000 ×2, 5501 ×3, 5501 #2 ×3, 7001 ×5, 7501 ×7, 7501 #2 ×6, 7502 ×7, 9001 ×7, 101 ×2); cd-init-after (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×13, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2).
 
-### 34. Init after one second idle takes either 5 - 9 ms or 107 - 161 ms, and a run mostly keeps to one of the two
+### 34. An Init's INT2 comes about a whole number of turns after the last Init's INT2; after one second idle that is either 5 - 9 ms or 107 - 161 ms
 
-**On an idle disc at the start, some Inits find the head where they want it and finish at once. The others wait about a turn.** A run sends six, each after 1 s idle. Runs by how many of the six were fast (under 1M cycles):
+**On a disc that turns at the start, count from the INT2 of the Init before. The next Init's INT2 comes at the next whole turn after its INT3 (one turn is 126 ms there), or about one turn after that.** One turn after another Init (finding 33). After 1 s idle the INT3 comes at 7.93 to 7.95 turns. 217 of 282 INT2s then came at 7.98 to 8.00 turns, after a few ms. The other 65 came at 8.8 to 9.2.
+Explanation of the second case: the drive misses the first chance by a little. Most runs keep to one of the two. A run sends six, each after 1 s idle. Runs by how many of the six were fast (under 1M cycles):
 
 | Console | all six | some | none | fast, ms | slow, ms |
 |---|---|---|---|---|---|
@@ -1296,8 +1331,21 @@ Evidence: cd-init (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×2, 7001 ×4, 7501 ×8
 | 101 | 0 | 1 | 0 | 7.0 - 8.2 | 135 |
 
 On the 1001, the first 5501 and the 7001 it changes between runs and inside a run. So there it is a state of the drive. The other units were fast nearly every time and the second 5501 never, but in few runs each, which does not prove a trait of theirs.
-How soon the second Init follows decides much of it. On the 7001 an Init sent 0, 100, 300, 500, 580 and 750 ms after GetID / GetTN took 105, 6, 58, 108, 31 and 109 ms, almost the same every time. Added up, the INT2s come 105, 106, 358, 608, 611 and 859 ms after the last activity: a grid of about 251 ms, or of half that. These waits cannot tell the two apart. Half of it, 126 ms, is one turn of the disc there. (One unit for this.)
-Corrected 2026-12-25: more units, the shares by run, and the grid. The old text gave the shares as a trait of each unit.
+cd-init-getid shows the turns between, on the 7001. It sends Init, waits 10 ms, sends Setmode, in half of the rows also GetID and GetTN, and waits 0 to 750 ms before the next Init. INT2 at, in turns after the INT2 before (the answers of the commands between, about 1 to 4 ms, are not printed and not counted):
+
+| Idle | the Init's INT3 | its INT2 | INT2 - INT3, median, ms, with GetID / GetTN |
+|---|---|---|---|
+| 0 ms | 0.10 | 0.92 to 0.99 | 105 |
+| 100 ms | 0.89 | 0.92 to 1.00 | 6 |
+| 300 ms | 2.47 | 2.92 to 3.00 | 58 |
+| 500 ms | 4.06 | 4.92 to 5.00 | 108 |
+| 580 ms | 4.69 | 4.92 to 4.99 | 31 |
+| 750 ms | 6.04 | 6.92 to 6.99 | 109 |
+
+So all 144 of 144 came at the next whole turn.
+Explanation: Init ends at a fixed place of the disc, and the drive waits for it to come round.
+Corrected 2026-12-25: more units and the shares by run. The old text gave the shares as a trait of each unit.
+Corrected 2026-12-25, after a fresh reading: the times were counted from the last command, which gave a grid of two turns. Counted from the INT2 of the last Init they lie on whole turns.
 Noticed by: nugget's `cdlInit` test (version `2cc446f6`). It wants 50 to 150 ms from the INT3 to the INT2, so a fast Init fails it.
 Sure: 11 units, 49 logs.
 Evidence: cd-init (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×2, 7001 ×4, 7501 ×8, 7501 #2 ×4, 7502 ×4, 9001 ×6, 9001 #2 ×2, 101 ×1); cd-init-getid (7001 ×2).
@@ -1306,8 +1354,10 @@ Evidence: cd-init (1001 ×4, 5000 ×6, 5501 ×6, 5501 #2 ×2, 7001 ×4, 7501 ×8
 
 ### 36. Lid open and shut: the motor stops within half a second, and the drive answers again 6.4 to 6.6 s after the lid shuts
 
-**Opening: the next GetlocP gives INT5, 13h 80h, at once, and 11h 80h (motor off) from 0.47 to 0.50 s on. Shutting: 11h 80h until 1.64 to 1.65 s, then 13h 80h until GetlocP answers INT3 at 6.37 to 6.58 s.** ReadN gives error 40h instead of 80h once the lid is shut and works from 6.43 to 6.55 s. Opening the lid under a turning disc also raises an INT5 nobody asked for, stat 16h.
-The first GetlocP answers are positions in the lead-in, with table of contents entries (A0h to A2h) in the index byte.
+**Opening: the next GetlocP gives INT5, 13h 80h, at once, and 11h 80h (motor off) from 0.47 to 0.50 s on. Shutting: 11h 80h until 1.64 to 1.65 s, then 13h 80h until GetlocP answers INT3 at 6.37 to 6.58 s.** ReadN gives error 40h instead of 80h once the lid is shut and is answered with INT3 again from 6.43 to 6.55 s. Opening the lid under a turning disc also raises an INT5 nobody asked for, stat 16h (seen at 5 of the 6 openings).
+The test does not wait for a sector after that INT3.
+The first GetlocP answer is a place in track 1, index 1, in 3 of 3 runs. From 14 to 15 ms later come places in the lead-in (track 00) with table of contents entries (01h, A0h to A2h) in the index byte, the last of them 245 to 256 ms after the first answer.
+Corrected 2026-12-25, after a fresh reading: the first GetlocP answer was said to be in the lead-in already.
 Noticed by: disc-swap code, and boot loaders that ask for a swap.
 Sure: one unit (SCPH-7501), 3 logs. The next finding has the shut on four units.
 Evidence: cd-lid (7501 ×3).
@@ -1343,11 +1393,11 @@ Evidence: cd-lid-sweep3 (7001 ×3, 7501 ×3, 7502 ×3, 9001 ×3).
 
 ## Table of contents, region, licence strings
 
-### 27. ReadTOC takes 0.6 s from the start of the disc and up to 9.0 s from 90% of the way out
+### 27. ReadTOC takes 0.6 s from the start of the disc and up to 9.0 s from 90% of the way out, with a foreign disc more than 10 s
 
-**The time grows with the distance to the lead-in, 1.1 to 1.7 s for a quarter of the disc by unit.** INT2 after INT3 at 1x, mean (fastest - slowest), s:
+**The time grows with the distance to the lead-in. The first quarter of the disc costs 1.3 to 2.7 s by unit, each quarter after that 1.0 to 1.5 s.** INT2 after INT3, mean (fastest - slowest), s, at 1x; the last column was sent at 2x:
 
-| Console | LBA 0 | 65,231 (25%) | 130,462 (50%) | 234,832 (90%) | again, from the lead-in |
+| Console | LBA 0 | 65,231 (25%) | 130,462 (50%) | 234,832 (90%) | again, straight after another ReadTOC (head at about 00:01:73) |
 |---|---|---|---|---|---|
 | 1001 | 0.81 (0.61 - 1.08) | 2.53 (2.28 - 2.93) | 3.79 (3.39 - 4.11) | 5.30 (4.99 - 5.63) | 0.80 (0.62 - 1.00) |
 | 5000 | 1.07 (0.60 - 1.46) | - | - | - | 1.00 (0.64 - 1.25) |
@@ -1361,21 +1411,23 @@ Evidence: cd-lid-sweep3 (7001 ×3, 7501 ×3, 7502 ×3, 9001 ×3).
 | 9001 #2 | 0.89 (0.61 - 1.07) | 2.58 (2.36 - 2.87) | 3.69 (3.28 - 4.19) | 5.39 (4.86 - 5.89) | 0.95 (0.76 - 1.24) |
 | 101 | 0.85 (0.74 - 0.98) | 2.42 (2.30 - 2.60) | 3.54 (3.20 - 3.98) | 5.34 (5.15 - 5.62) | 0.82 (0.75 - 0.89) |
 
+The 7502's dash at 90% is not a gap in the test. 12 of its 32 ReadTOCs, all with the American disc, had given no INT2 when the test stopped waiting after 10 s: all four from 90% at 1x, three of the four rows sent there at 2x, and five from places between 63 and 88% of the way out. After 11 of the 12 GetlocP still gave the place where the ReadTOC had been sent.
 The 5000's disc has its own middle places, so only the first and last columns hold for it.
 GetlocP reads 00:01:72 to 00:01:74 afterwards, now and then 00:02:00.
-Corrected 2026-12-25: the 7502 row is new, and it does not fit the others: about 6 s more, even from the lead-in, with one exception (1.38 s). That goes with the foreign disc (finding 53). Its mean at LBA 0 mixes the two.
+Corrected 2026-12-25: the 7502 row is new, and it does not fit the others: about 6 s more, even straight after another ReadTOC, with one exception (1.38 s). That goes with the foreign disc (finding 53). Its mean at LBA 0 mixes the two.
 psx-spx: says "about 1 second", which holds only near the start.
 Corrected 2026-12-25, after the random check: the far end is 90% of the disc's data, not the outer edge.
+Corrected 2026-12-25, after a fresh reading: the 7502's ReadTOCs without an answer were not named, and the cost of a quarter of the disc was one mean for all four.
 Noticed by: the BIOS and any program that sends ReadTOC after a disc change.
 Sure: 11 units, 77 logs.
 Evidence: cd-readtoc (1001 ×7, 5000 ×7, 5501 ×13, 5501 #2 ×3, 7001 ×7, 7501 ×16, 7501 #2 ×7, 7502 ×2, 9001 ×10, 9001 #2 ×3, 101 ×2).
-Left out: the rows sent at 2x; the 5000's rows from its own middle places.
+Left out: the other rows sent at 2x; the single rows from five more places; the 5000's rows from its own middle places.
 
 ### 53. A foreign disc costs the PAL console about 6 s nearly each time the table of contents is read, and GetID then refuses it
 
-**The 7502 with an American disc: ReadTOC takes 6.93 s from the lead-in, where the other units take 0.71 to 1.00 s. GetID answers INT3, then INT5 with 0Ah 80h 20h 00h and the letters SCE. On the American consoles the same disc gives INT2 with 02h 00h 20h 00h and SCEA.** (2 of 2 GetIDs on the 7502, 8 of 8 on four other units.) After psx-spx's unlock commands it reads the disc normally.
-Of the 7502's 20 ReadTOCs from all places, 1 took 1.38 s, as an American disc's does elsewhere, and the rest 6.88 - 9.91 s. What was different that time is not known.
-The BIOS sends ReadTOC at boot. In a test that repeats its commands that takes this console 7.43 s from a 2x read, against 1.59 s or less elsewhere.
+**The 7502 with an American disc: ReadTOC takes 6.93 s with the head already at 00:01:73, where the other units take 0.71 to 1.00 s. GetID answers INT3, then INT5 with 0Ah 80h 20h 00h and the letters SCE. On the American consoles the same disc gives INT2 with 02h 00h 20h 00h and SCEA.** (2 of 2 GetIDs on the 7502, 8 of 8 on four other units.) After psx-spx's unlock commands it reads the disc normally.
+Of its 32 ReadTOCs from all places 12, all from LBA 163,078 or farther out, gave no INT2 within the 10 s the test waits (finding 27). Of the 20 that it did answer, 1 took 1.38 s, as an American disc's does elsewhere, and the rest 6.88 - 9.91 s. What was different that time is not known.
+The BIOS sends ReadTOC at boot. In a test that repeats its commands that takes this console 7.43 s from a 2x read, against 1.59 s or less elsewhere (medians; single ones took up to 7.47 s, on the first 5501).
 Explanation: the drive looks for its own region's string and gives up only after a time. It counts the foreign strings but none matches (finding 41).
 psx-spx: gives 0Ah 80h for an unlicensed or foreign disc.
 Noticed by: how long a PAL console with a foreign disc needs to show anything.
@@ -1419,19 +1471,20 @@ Left out: the third 5501 ×1 (its drive is dead).
 
 ### 41. A European drive counts the strings of an American disc but matches none
 
-**The 7502 with The X-Files at 00:02:00: total 3, matched 0. With NFL GameDay 2001 at the same place: total 2, matched 0 in 6 runs.** With Final Fantasy VII (USA) Disc 1 it counted 0, but there an American drive matches none either (finding 39).
+**Head at 00:02:00, 2 s between Test 19h,04h and 05h. The 7502 with The X-Files at 00:02:00: total 3, matched 0. With NFL GameDay 2001 at the same place: total 2, matched 0 in 6 runs.** The total grows with the wait: 1 after 0.5 s and 3 from 1 to 8 s on The X-Files, 2 after 2 s and 3 after 4 and 8 s on NFL GameDay 2001. The matches stay 0. With Final Fantasy VII (USA) Disc 1 it counted 0, but there an American drive matches none either (finding 39).
 Corrected 2026-12-25: the 5000 is taken out. It read a disc of its own region, and that it matched none at 00:02:00 goes with the disc (finding 39).
 Noticed by: modchip and region tests.
 Sure: one unit (SCPH-7502), 11 logs, three discs.
 Evidence: cd-scex (7502 ×2); cd-scex-short (7502 ×9).
-Left out: cd-scex 1001 ×11, 5000 ×7, 5501 ×12, 5501 #2 ×3, 7001 ×7, 7501 ×17, 7501 #2 ×7, 9001 ×10, 9001 #2 ×3, 101 ×2 (discs of the drive's own region, finding 39); cd-scex-short 1001 ×9, 7001 ×3, 9001 ×5, 101 ×3 (the same); the third 5501 ×1 (its drive is dead).
+Left out: cd-scex 1001 ×11, 5000 ×7, 5501 ×12, 5501 #2 ×3, 7001 ×7, 7501 ×17, 7501 #2 ×7, 9001 ×10, 9001 #2 ×3, 101 ×2 (discs of the drive's own region, finding 39); cd-scex-short 1001 ×9, 7001 ×3, 9001 ×5, 101 ×3 (the same (and one 9001 run had the lid open)); the third 5501 ×1 (its drive is dead).
 
 ### 71. Asked in the middle of a disc, the counters match no licence string
 
 **NFL GameDay 2001 plays its data area at 22:14:00 as muted audio, sends Test 19h,04h, waits 200 frames and sends Test 19h,05h. The number of matched strings was 0 in 24 of 24 tries on six consoles.** The total is another matter: 00h in all tries on the 7501, 7502 and 9001 (12 of 12), above zero in most on the 1001, 5501 and 7001 (zero in 1 of 12). Inside the disc's audio track the matches were 0 too (12 of 12).
-The Play goes on through all of it.
+What the Play does goes by drive family. On the 1001, 5501 and 7001 it goes on: 162 of the 168 Getstats sent in the 200 frames read 82h, and GetlocP moves. On the 7501, 7502 and 9001 the Test 19h,04h, written 57,000 cycles after the Play, holds it: 0 of 168 read 82h (the others 02h), and GetlocP stays at one place, 22:13:74. In the audio track it is the same: 162 of 168 and 0 of 168. Without the 19h,04h the Play goes on there too (162 of 168). A total of 0 does not mean that the drive had stopped: the 1001 gave 2 of 2 zero totals in the audio track while it played.
+Corrected 2026-12-25, after a fresh reading: the page said that the Play goes on through all of it, and `cd.json` that the 7001 had another disc in. All six had NFL GameDay 2001.
 Noticed by: this game and others with the same check. An emulator that answers with a match, or that counts a match at any position, looks like a modchip.
-Sure: 6 units, 12 logs. The 7001 ran the test on The X-Files.
+Sure: 6 units, 12 logs, all on NFL GameDay 2001.
 Evidence: cd-gameday (1001 ×2, 5501 ×2, 7001 ×2, 7501 ×2, 7502 ×2, 9001 ×2).
 
 ### 55. A lone 56h locks the drive again
@@ -1460,7 +1513,7 @@ Left out: cd-audiodisc 7501 #2 ×6 (a data disc was in).
 
 ### 57. A Play's seek bit shows after about 2, 9 or 300 ms, and sending the Play again does not move it
 
-**After Setmode, Setloc and Play from a paused 2x read, Getstat shows stat bit 6 (seek) after about 2 ms or about 9 ms from the Play's write, and sometimes only after 269 to 352 ms. After a 1x read the usual value is 20 to 31 ms on the newer consoles.** Median (fastest - slowest), ms:
+**After Setmode, Setloc and Play from a paused 2x read, Getstat shows stat bit 6 (seek) after about 2 ms or about 9 ms from the Play's write, and sometimes only after 267 to 352 ms. After a 1x read the usual value is 20 to 31 ms on the newer consoles.** Median (fastest - slowest), ms, from cd-playagain2; the Play itself is at 1x (Setmode 05h):
 
 | Console | paused after a 2x read | paused after a 1x read |
 |---|---|---|
@@ -1471,8 +1524,10 @@ Left out: cd-audiodisc 7501 #2 ×6 (a data disc was in).
 | 7502 | 3.4 (1.9 - 335.6) | 20.8 (19.1 - 30.1) |
 | 101 | 9.3 (1.9 - 299.3) | 29.8 (16.2 - 31.1) |
 
-K-1 Grand Prix sends Setmode, Setloc and Play again after every 146,000 cycles in which it sees neither the seek nor the play bit. In 13 tries it sent 38 to 90 Plays. In 12 of them the bit came 278 - 346 ms after the first Play, inside the range of a single one (up to 351 ms), whether the repeats went to the same place or another. So a repeat does not start the wait again. In the other one the bit did not come in 0.74 s. That happens with a single Play too (1 of 129 in one test, 2 of 360 in the other). The play bit (80h) showed within the 0.74 s that the test watches in 27 of the K-1 tries, 0.69 s after the last Play (median of those).
+The 9 ms is a late answer, not a bit that appears in answers that come all the while. cd-playagain sends Play again as soon as an INT3 without the bit comes more than 146,000 cycles (4.3 ms) after the last Play. In 41 tries the bit came later than that (9.3 ms in the median) and still only one Play was sent. So between 4.3 ms and that moment no command was answered at all, and the first answer had the bit.
+K-1 Grand Prix sends Setmode, Setloc and Play again after every 146,000 cycles in which it sees neither the seek nor the play bit. In 13 tries it sent 38 to 90 Plays. In 12 of them the bit came 278 - 346 ms after the first Play, inside the range of a single one (up to 351 ms), whether the repeats went to the same place or another. So a repeat does not start the wait again. In the other one the bit did not come in 0.74 s. That happens with a single Play too (1 of 129 in one test, 2 of 360 in the other). The play bit (80h) showed within the 0.74 s that the test watches in 27 of the 48 tries that repeat the Play to the same place, 0.69 s after the last Play (median of those).
 Corrected 2026-12-25, after the random check: the time of the play bit is only from the tries in which it came while the test watched.
+Corrected 2026-12-25, after a fresh reading: that the 9 ms is the time of the first answer is new.
 Noticed by: K-1 Grand Prix (USA). Its loading screen repeats Play until it sees one of the two bits.
 Sure: 6 units, 54 logs.
 Evidence: cd-playagain (1001 ×4, 5501 #2 ×4, 7501 ×4, 7501 #2 ×6, 7502 ×4, 101 ×2); cd-playagain2 (1001 ×4, 5501 #2 ×10, 7501 ×4, 7501 #2 ×6, 7502 ×4, 101 ×2).
@@ -1482,9 +1537,9 @@ Evidence: cd-playagain (1001 ×4, 5501 #2 ×4, 7501 ×4, 7501 #2 ×6, 7502 ×4, 
 **LBA 1,000 to 1,039 of a test disc hold audio (real-time) and data sectors in turn, filter 1,0. With Setmode 00h every sector gives an INT1. With 08h (filter) and with 48h (filter and XA) the first INT1 is LBA 1,001, and only the data sectors come.** So the filter bit alone, without the XA bit, already holds real-time audio back, even audio the filter selects.
 psx-spx: has the same rule in its description of how a sector is delivered.
 The sound starts early. At 1x the first sample leaves the drive 90,667 cycles before the INT1 of the sector after it (median of 83; range 83,935 - 115,802), about 0.8 sector after its own sector ended.
-The drive's volume matrix scales it: a peak of 27,152 at 80h is 13,575 at 40h, and in the runs of 2026-10-06, whose peak was lower, 23,199 - 23,204 is 11,599 - 11,601. See the SPU findings 38 to 40 for the sample-rate conversion, ADPBUSY and overlapping sectors.
+The drive's volume matrix scales it: a peak of 27,152 at 80h is 13,575 at 40h, and in the runs whose peak was lower, 23,199 - 23,204 is 11,599 - 11,601. See the SPU findings 38 to 40 for the sample-rate conversion, ADPBUSY and overlapping sectors.
 Noticed by: games with speech between data sectors. If the filter alone does not hold the audio back, they get sectors they do not expect.
-Sure: 6 units, 13 logs, a CD-R for all. The 1001 and one run of the 7501 could not read parts of it; the sectors of the filter rows are from 12 logs.
+Sure: 6 units, 13 logs, a CD-R for all. The 1001, one run of the 7501 and one of the 9001 could not read parts of it; the sectors of the filter rows are from 11 logs (08h) and 12 (48h).
 Evidence: cd-xa (1001 ×1, 5501 ×2, 7001 ×2, 7501 ×3, 7502 ×2, 9001 ×3).
 
 ### 62. Leaving a movie stream: Pause, Setmode, Setloc, Setmode, ReadN always lands on the right sector, at 2x 0.08 to 0.35 s later
@@ -1518,7 +1573,7 @@ Evidence: cd-nodisc1 (5501 #2 ×1, 101 ×1); cd-nodisc2 (5501 #2 ×1, 101 ×1).
 
 ### 66. DMA3 starts about four instructions after its CHCR store; a timer read before that goes first
 
-**With CHCR = 11000000h (32 words, not chopped) a read of Timer 2 placed 0 to 3 nops after the CHCR store finishes before the transfer. From 4 nops on it waits for the whole transfer, about 790 cycles.** One access N nops after the CHCR store, then a Timer 2 read. Cycles from before the store to after that timer read, cached code (the first column has no other access):
+**With CHCR = 11000000h (32 words, not chopped) a read of Timer 2 placed 0 to 3 nops after the CHCR store finishes before the transfer. From 4 nops on it waits for the whole transfer, about 790 cycles.** One access N nops after the CHCR store, then a Timer 2 read. Cycles from before the store to after that timer read, cached code, from cd-dma3grid-ea6b4692 (the first column has no other access):
 
 | nops after the store | Timer 2 read | load of DMA3's BCR | CD status read | load from uncached RAM | store to uncached RAM | store to GP0 |
 |---|---|---|---|---|---|---|
@@ -1529,7 +1584,7 @@ Evidence: cd-nodisc1 (5501 #2 ×1, 101 ×1); cd-nodisc2 (5501 #2 ×1, 101 ×1).
 | 4 | 784 - 802 | 788 - 801 | 794 - 808 | 792 - 806 | 784 - 801 | 784 - 798 |
 | 8 | 784 - 799 | 788 - 802 | 794 - 803 | 792 - 813 | 784 - 798 | 784 - 795 |
 
-So the timer read gets in at 0 to 3 nops, a RAM store at 0, a GP0 store at 0 and 1. Loads wait, even of a DMA register, which is on the chip as the timer is. One CD status read of 21 at 0 nops got in (15 cycles), so with a load right behind the store it is close. Uncached code never gets in: the timer read then ends after 798 - 800 cycles even at 0 nops.
+So the timer read gets in at 0 to 3 nops, a RAM store at 0, a GP0 store at 0 and 1. Loads wait, even of a DMA register, which is on the chip as the timer is. The two other tests ran some of the same rows and stay within 5 cycles of the table: a CD status read at 0 nops took 788 - 800 and 792 - 799, a store to GP0 at 8 nops 784 - 791 and 785 - 799. One CD status read of 21 at 0 nops got in (15 cycles), so with a load right behind the store it is close. Uncached code never gets in: the timer read then ends after 798 - 800 cycles even at 0 nops.
 With CHCR = 11000100h (chopped) the late timer reads do not wait for the end: a timer read placed 4 or more nops after the store took 37 cycles. With CHCR = 11430100h (chopped, 8 words a piece) it took 205 cycles, and it waits from the same 4 nops on.
 Noticed by: cycle-exact tests. The rule "DMA stops the CPU at once" is wrong by a few instructions.
 Sure: one unit (SCPH-7001), 9 logs.
@@ -1557,7 +1612,7 @@ Evidence: cd-dma3dpcr10 (7001 ×3, 7502 ×3).
 
 ## Whole sequences, to test a drive model against
 
-### 68. A file search: Pause, SeekL two to five sectors on, ReadN, Pause
+### 68. A file search: Pause, SeekL one to four sectors on, ReadN, Pause
 
 **Nightmare Creatures' library code reads 00:02:16 at 2x and pauses, then three times seeks, reads one sector and pauses: to 00:02:18, :22 and :23. Each step has its own time, and most have two values a disc turn (about 2.1M cycles) apart.** Medians in M cycles:
 
@@ -1575,6 +1630,7 @@ Evidence: cd-dma3dpcr10 (7001 ×3, 7502 ×3).
 | 9001 #2 | 1.34 | 0.66 | 4.95 (4.77 - 5.04) | 2.28 (2.24 - 2.31) | 0.40 | 2.52 | 53 of 54 |
 | 101 | 1.35 | 0.66 | 4.86 (2.39 - 5.04) | 2.28 (2.24 - 2.53) | 0.40 | 2.29 | 35 of 36 |
 
+The 5000's row is another disc, with the longer lead of finding 45.
 The first SeekL is short because the head is just before its target after the Pause. A model that lets the head stand past the last sector read gets this wrong by a turn. The ReadN after a finished SeekL is short on most tries (the head is still before the sector) and a turn longer when the sector has just gone by; on the 1001 and the 7001 that is more than half of them.
 Noticed by: every game that uses Sony's file search.
 Sure: 11 units, 62 logs.
@@ -1593,8 +1649,9 @@ Evidence: cd-game-steps (1001 ×7, 5000 ×7, 5501 ×7, 5501 #2 ×3, 7001 ×7, 75
 | 8 | 2.59 (2.37 - 3.09) | 1.90 (1.73 - 1.93) |
 | 12 | 5.92 (1.91 - 6.00) | 8.17 (7.98 - 8.21) |
 
-The ranges leave out the 5% fastest and slowest. One sector back at 30:00 gave no sector at all within 3 s in 21 of 124 tries, on the 1001 and the two 5501s (6, 14 and 1). Those are not in the table. After a Pause the head is about a turn behind, so going back a few sectors costs less than it seems: 1 back costs more than 3 back. At 00:08 the step to a further turn is between 3 and 5 back, at 30:00 between 8 and 12, where a turn is longer.
+The ranges leave out the 5% fastest and slowest. One sector back at 30:00 is two behaviours. On the 101, 5000, 7001, 7502, both 7501s and both 9001s it takes 3.47M (middle 80%: 3.33 to 3.50), but for 2 of 90 tries with two turns more. On the 1001 it took 10.69M to 60.88M, on the second 5501 3.48M to 39.36M. There, and on the first 5501, some tries gave no sector within 3 s and are not in the table: 6 of 14 on the 1001, 14 of 14 on the first 5501 and 1 of 6 on the second. After a Pause the head is about a turn behind, so going back a few sectors costs less than it seems: 1 back costs more than 3 back. Where the head has to go farther back, most tries take two turns more, not one: 5 back at 00:08 and 12 back at 30:00. A turn at 2x is 2.1M cycles at 00:08 and 3.6M at 30:00. 8 back at 00:08 takes one turn.
 Corrected 2026-12-25, after the random check: the text did not say that this is at 2x.
+Corrected 2026-12-25, after a fresh reading: one back at 30:00 was told as one behaviour, and the step as one turn.
 Noticed by: Lagnacure Legend (Japan), and every loader that reads a file's header and goes back.
 Sure: 11 units, 62 logs.
 Evidence: cd-game-steps (1001 ×7, 5000 ×7, 5501 ×7, 5501 #2 ×3, 7001 ×7, 7501 ×10, 7501 #2 ×7, 7502 ×2, 9001 ×7, 9001 #2 ×3, 101 ×2).
@@ -1627,14 +1684,14 @@ Evidence: cd-doom-load (5501 #2 ×6, 7501 ×2); 6 repeats a run.
 
 ## Open
 
-- Finding 14: why a few whole runs show the next sector where all others show the newest. A run that repeats cd-queue after a Stop, after a lid cycle and after a warm start would tell.
+- Finding 14: whether the runs with another order really are reads that lost their place. cd-queue with the time of every INT1 printed would tell.
 - Finding 20: what differs in the drive between a test started by hand and one started by the runner. Same test, the fifth row only, after different last commands.
 - Finding 29: where the head must stand at the Stop for GetlocL to be answered again, where that changes along the disc, and why it matters. Unit and disc are not separated: cd-locl-arm2 with one disc on every console, and with two discs on one console. The 28 old runs that are not explained: the 7502's 8 refusals after a restart, though it answered after every Stop in cd-spinup-phase (the same test on the 7502); the second 7501's 12 refusals after a Stop at 30:00, though it answered after one at 50:00 (cd-locl-arm2 with those two places); and the 8 answered runs after cd-boot-read: cd-locl-arm's kind of row with that test's reads in it. Not tried: Play, the lid, waits other than 1 s, and the SeekP rows in both states.
 - Finding 48: the least time of a seek with a jump at 2x, and what decides a seek whose target comes round just at that time.
-- Finding 50: the time of the sled's own move by distance.
+- Finding 50: the time of the sled's own move by distance, and what sets the side it lands on.
 - Findings 25 and 50, the sled's lean: a short jump made soon after a long seek lands some tracks off, and how far depends on that long seek. The likely picture is a lens that is still leaning toward one side after the sled has parked. No rule for it fits all consoles. Already tried, in the project's own fits, which `check.js` does not repeat: (a) the last hops of the long seek alone do not set it (cd-seek-lean2 on the 7001, the second 5501 and the 9001); (b) the way the long seek came in explains part of it, not all (cd-seek-lean); (c) where the sled itself stops is off by an amount of its own at each place and on each console, and the disc does not change it (cd-sled-saw on the 101 with two discs); (d) no regular spacing of preferred stopping places held up on new data. Next: the same place reached by long seeks of several lengths, then one short jump at once and one after 2 s.
 - Finding 13: the one trial in ten that still succeeds late.
-- Finding 34: whether the grid of Init's INT2 is one turn or two. cd-init-getid with waits of 120, 200 and 370 ms, and at another place on the disc.
+- Finding 34: what makes some drives miss the first chance after 1 s of rest and others not. cd-init-getid on more units, with waits just short of a whole turn.
 - Finding 39: why some discs show no matching string at 00:02:00. cd-scex with the head at 00:00:00 and in the lead-in, on more discs, with cd-qlag on the same disc.
 - Finding 47: what in a spin-up decides whether the hold turns at target + 2 or at the target.
 - Finding 65: when the head jumps after a Pause at 1x. cd-pausewin with a longer window.
@@ -1643,6 +1700,9 @@ Evidence: cd-doom-load (5501 #2 ×6, 7501 ×2); 6 repeats a run.
 - Finding 43: the constants for a CD-R, and for a pressed disc cut at another linear speed. cd-seek-coast on such a disc gives them.
 - Finding 45: which pressing plants or years give a lead of about 1.5 sectors and which 2.6. cd-qlag, or the Pause of finding 19, on more discs.
 - Finding 57: what makes a Play's seek bit wait 250 ms and more.
+- Finding 35: the same moves farther out on the disc. cd-speed with its two places moved out.
+- Finding 69: why one sector back at 30:00 goes wrong on the 1001 and both 5501s. cd-game-steps with GetlocP polled after the ReadN.
+- Finding 71: whether a Test 19h,04h sent later into a Play also stops it on the 7501, 7502 and 9001. cd-gameday sends it 57,000 cycles after the Play.
 - Findings 54 and 55 rest on one unit and one music disc. Findings 34 (the grid), 52 and 66 rest on one unit.
 - The oscillator of the later boards (finding 3) was not read directly.
 
@@ -1654,7 +1714,7 @@ All of this is by reading, not run: PCSX-Redux at commit bcf5b3ea4039 (2026-12-2
 
 - **Seek time** (`computeSeekDelay`). 3 us a sector plus 167 ms, or plus 1 ms for a read, ±10%, the same in both directions and everywhere on the disc. Consoles: 1 sector ahead takes 12 ms, 256 back 141 ms, 131,072 ahead 657 ms, with steps of a turn (findings 22, 23, 48, 49). A SeekL pays 15 ms on top. A read pays 20 ms, the 3 us a sector and one sector time, so a read 256 sectors away starts after about 35 ms at 1x.
 - **Speed change** (`cdlSeekL`, `cdlSeekP`, `readScheduledCallback`). 650 ms are added to the next move after a Setmode, however long ago the Setmode was. On consoles the wait counts from the Setmode, and after about a second nothing is left of it (finding 35).
-- **Pause** (`cdlPause`). 8 sector times after its INT3, 5 when one sector had come, at every place on the disc. That is close at the start of a disc. Consoles need 14.4 at 29:01 and 17.1 at 46:23 (finding 19).
+- **Pause** (`cdlPause`). 8 sector times after its INT3, 5 when one sector had come, at every place on the disc. That is close at the start of a disc. It is accepted at any moment of a read or seek, but for a drive stuck on an unreadable sector. Consoles refuse it with INT5, 80h, until the first sector or the seek's end has come (finding 8). Consoles need 14.4 at 29:01 and 17.1 at 46:23 (finding 19).
 - **GetlocP** (`cdlGetLocP`, `readScheduledCallback`). It returns the Q of the current position. While the drive is idle that position does not move. During a read it steps to the next sector as each one is delivered, so the Q is always exactly one sector ahead of the last INT1. Consoles show a moving head after a seek or a Pause, and a Q 1.5 or 2.6 sectors ahead during a read: one sector further on in the first half of a sector and two in the second, or two and three, by disc (findings 24, 45, 47).
 - **GetlocL after a seek** (`cdlSeekL`, `cdlPause`). It fails with 80h from a SeekL's INT2, or from the moment a Pause is taken, until the next sector is read. Consoles answer with a header near the target after a SeekL (finding 46).
 - **A command during a SeekL** (`maybeStartCommand` and the command handlers). A Getstat or GetlocP leaves the seek's INT2 to come. Only a read, or a command with a second answer of its own, takes it away. Consoles dropped it for every command tried (finding 7).
@@ -1664,12 +1724,14 @@ All of this is by reading, not run: PCSX-Redux at commit bcf5b3ea4039 (2026-12-2
 
 ### DuckStation
 
-- **Answer time** (`GetAckDelayForCommand`). 25,000 cycles with a disc and 15,000 without, 80,000 for Init, with no spread. Consoles: a floor of about 18,400, a mean near 40,000 and a long tail (finding 2). So the race of finding 11 always ends the same way.
+- **Answer time** (`GetAckDelayForCommand`). 25,000 cycles with a disc and 15,000 without, 80,000 for Init, with no spread. Consoles: a floor of about 18,400, a mean near 40,000 and a long tail (finding 2). So for a given moment of the command the race of finding 11 always ends the same way.
 - **No disc** (`ExecuteCommand`'s GetID and ReadTOC, `SoftReset`). GetID gives an INT5 with 80h as its first answer. Consoles give INT3, then INT5 08h 40h. Init takes 4,000,000 cycles without a disc. Consoles take about 2.2 ms (finding 56).
 - **Sectors per turn** (`GetSectorsPerTrack`). A table of whole numbers by the minute: 8 at the start, 15 at 29:00, 19 at 57:00. The discs measured hold 9.5, 15.7 and 20.0 (finding 43).
 - **Pause** (`GetTicksForPause`). It has the right idea, a jump of a turn back: the table above less 2 sectors, less the time since the last sector. It never goes below 2,000,000 cycles at 1x and 1,000,000 at 2x. Against a console it is 1 to 2 sectors short later in a read, where consoles take the turn less 1 to 1.7, and close to one right after a read's first INT1 (finding 19).
 - **The hold after a SeekL** (`UpdateSubQPosition`). The constant is 2, but the highest sector GetlocP shows is the target + 1, then it falls back one turn. On most spin-ups of a console it is the target + 2, on the others the target (finding 47). The turn is the whole number of the table above, and the jump itself takes no time, so a lap is a different length. There is one state, not two. GetlocL gives the header of the sector GetlocP would show, unless a GetlocP has just moved the position to that sector: then it gives the header read before. On consoles GetlocL is one or two sectors behind (finding 46).
 - **GetlocP during a read** (`DoSectorRead`). The Q of the sector just read. The lead of 2 is there as a setting for one game (Captain Commando). On consoles every disc has a lead (finding 45).
+- **Speed change** (`GetTicksForSpeedChange`). Counted from the Setmode, as on consoles: 0.55 s to 2x and 0.83 s to 1x, at every place on the disc. Near the start of a disc a console's next move was done about 0.7 s after a Setmode to 2x and 0.62 s after one to 1x (finding 35), and farther out the change is shorter (finding 51).
+- **XA filter bit alone** (`ProcessDataSector`). Real-time audio is held back only with the XA bit. Consoles hold it back with the filter bit alone too (finding 61).
 - **ReadTOC** (`GetTicksForTOCRead`). Half a second from everywhere (finding 27).
 - **Spin-up** (`GetTicksForSpinUp`). 1 s for a read or seek on a stopped disc. Consoles take 1.2 to 2.2 s (finding 30).
 
@@ -1685,7 +1747,7 @@ What we believed first, the measurement that showed something else, and the answ
 - **Two kinds of disc, taken for two kinds of console** (findings 45, 19 and 39). The 5000's positions, Pauses and licence strings all differed from the others', and in the first weeks it was the only console with another disc. The lead of the subchannel is the disc's: the 1001 and the 101 show both values, one with each kind of disc (cd-lagdip, cd-qlag). Before two consoles are compared, they need the same disc, and the lead is the first thing to measure on a new one.
 - **Every copy of a disc has its own sectors that GetlocP skips** (finding 25). At a few sectors the head seemed to land farther out, and at the same ones on every console. A pass is counted when the head read upward through the sector, and as skipped when GetlocP went from a sector before it to one after it, up to three sectors on, without showing it. On the older copy of The X-Files GetlocP skipped four of the many it skips, LBA 653, 199,592, 199,595 and 200,393, in 250 of 491 passes on the 7001. With another copy it skipped these four in 0 of 387, and others instead: LBA 352 in 84 of 92, 478 in 97 of 104 and 630 in 64 of 74. A sector that misbehaves on every console belongs to the copy. A second copy shows it, and is no cleaner.
 - **A counter that did not slow down, on a console that was not reading** (finding 42). The SCPH-1000 gave the same count "idle" and "reading", and we wrote that its counter behaves differently. Its drive had read nothing. The test sends ReadN and never looks whether a sector comes. A test that measures "while reading" must count the sectors.
-- **A Pause and a ReadN that go on at different sectors** (finding 20). nocash wrote that the last sector comes again, a later text that it is one before, and our first two days agreed with nocash. All 15 runs of those days were started by hand, and every run started by the test runner since then gave one before. So both texts are right about what they saw. What the hand start leaves in the drive is still open.
-- **Right numbers under a wrong name** (findings 5, 28, 33, 58, 63 and 70). A reader who knew nothing of this work drew 15 findings by lot. The sums held, but in six of them the text said something else than the test did: "idle" for a command sent at once after another, "the waits" for a time that holds the game's own pauses, "good" for a read that stopped after two sectors. Checking a number against its log does not find this. Reading the test's source does.
+- **A Pause and a ReadN that go on at different sectors** (finding 20). nocash wrote that the last sector comes again, the development text of psx-spx says that it is one before, and our first two days agreed with nocash. All 15 runs of those days were started by hand, and every run started by the test runner since then gave one before. So both texts are right about what they saw. What the hand start leaves in the drive is still open.
+- **Right numbers under a wrong name** (findings 5, 28, 33, 50, 58, 63, 64, 65 and 70, among others). Readers who knew nothing of this work did every finding again. The sums held, but in more than a third of the findings the text said something else than the test did: "idle" for a command sent at once after another, "good" for a read that stopped after two sectors, "where the sled landed" for seeks in which no sled had moved, "while the head jumps" for waits that end before the jump. Checking a number against its log does not find this. Reading the test's source does.
 - **Shares that counted the wrong tries** (finding 13). How often a sector follows a command's INT3 at once seemed to differ by console and by command. The share was taken over all tries, also over those in which no sector was due yet. Split by whether a sector was waiting, the difference goes, but for a small one on the 1001 and the 5000. When a share differs, look first at what it is a share of.
 

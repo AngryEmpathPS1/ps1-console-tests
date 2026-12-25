@@ -955,6 +955,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-locl-arm2-r3](2026-12-25-locl-arm2-r3/) | 8 | 2 |
 | [2026-12-25-locl-arm3-r1](2026-12-25-locl-arm3-r1/) | 8 | 2 |
 | [2026-12-25-locl-arm3-r2](2026-12-25-locl-arm3-r2/) | 8 | 2 |
+| [2026-12-25-sled-arrive-arrive-r1](2026-12-25-sled-arrive-arrive-r1/) | 8 | 2 |
+| [2026-12-25-sled-arrive-arrive-r2](2026-12-25-sled-arrive-arrive-r2/) | 8 | 2 |
 | [2026-12-25-sled-park-r1](2026-12-25-sled-park-r1/) | 8 | 2 |
 | [2026-12-25-sled-park-r2](2026-12-25-sled-park-r2/) | 8 | 2 |
 | [2026-12-25-sled-park-r3](2026-12-25-sled-park-r3/) | 8 | 2 |
