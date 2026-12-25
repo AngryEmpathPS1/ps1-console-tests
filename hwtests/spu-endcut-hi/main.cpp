@@ -1,0 +1,132 @@
+/*
+ * spu/spu-endcut-hi - where a block's end flag lands at the highest pitches (spu-fuzz, 2026-12-25)
+ *
+ * WHY. hwtests/spu-endcut gave the rule (the cut two samples after the read of the end block's last halfword) from pitches 0800h to 3000h. hwtests/fuzz-spu's voice 67.3, pitch 3F66h, falls silent
+ * one sample before that rule on every console: there the playing position has nearly caught the decoder, which reads four samples a sample at most.
+ *
+ * WHAT IT DOES. spu-endcut's own code with other pitches: 2E00h to 3FFFh in 19 steps, block counts 1, 2, 3, 4, 5, 6, 8, 12, the end flag without (C) and with (J) repeat, both key-on classes.
+ *
+ * READ IT LIKE THIS. A line: C or J, blocks, pitch, ring index of the first sound, of the last sound (C) or of the first sample below 3000h (J). There are no assertions - compare against
+ * your emulator.
+ *
+ * THE RULE: run it here first: `node hwtests/run.js spu-endcut-hi --frames=6000 --quiet=3000`.
+ */
+#include <common.h>
+#include <psxapi.h>
+#include <io.h>
+
+#define T2_COUNT 0x1F801120u
+#define T2_MODE  0x1F801124u
+#define SPU(o) (0x1F801C00u + (o))
+#define DPCR 0x1F8010F0u
+#define HALF 256
+
+static uint32_t clk; static uint16_t lastT;
+static uint32_t now() { const uint16_t t = read16(T2_COUNT); clk += (uint16_t)(t - lastT); lastT = t; return clk; }
+static void idle(uint32_t c) { const uint32_t t0 = now(); while (now() - t0 < c) {} }
+
+static uint16_t cnt;
+static void spuMode(int m) {
+    cnt = (uint16_t)((cnt & ~0x30) | (m << 4));
+    write16(SPU(0x1AA), cnt);
+    for (int i = 0; i < 100000 && (read16(SPU(0x1AE)) & 0x3F) != (cnt & 0x3F); i++) {}
+}
+static void spuDma(uint32_t spuAddr, uint32_t* ram, int words, bool toSpu) {
+    spuMode(0);
+    write16(SPU(0x1A6), (uint16_t)(spuAddr / 8));
+    spuMode(toSpu ? 2 : 3);
+    write32(0x1F8010C0, (uint32_t)ram & 0x1FFFFF);
+    write32(0x1F8010C4, ((uint32_t)(words / 16) << 16) | 16);
+    write32(0x1F8010C8, toSpu ? 0x01000201u : 0x01000200u);
+    for (int i = 0; i < 4000000 && (read32(0x1F8010C8) & 0x01000000); i++) {}
+    if (toSpu) idle(4000);
+    spuMode(0);
+}
+static void edge(int want) {
+    const uint16_t w = want ? 0x0800 : 0;
+    const uint32_t t0 = now();
+    while ((read16(SPU(0x1AE)) & 0x0800) == w && now() - t0 < 400000u) {}
+    while ((read16(SPU(0x1AE)) & 0x0800) != w && now() - t0 < 800000u) {}
+}
+static uint32_t blocks[80] __attribute__((aligned(16)));
+static uint16_t cap[HALF * 2] __attribute__((aligned(16)));
+
+/* Five blocks at 1000h: three of 4000h, the third with `flag`; a block of 2000h and its copy, the repeat address. */
+static int gN = 3;
+static void setFlags(uint32_t flag) {
+    uint8_t* b = (uint8_t*)blocks;
+    for (int k = 0; k < 20; k++) {
+        uint8_t* q = b + k * 16;
+        q[0] = k < gN ? 0x00 : 0x01;
+        q[1] = 0;
+        for (int i = 2; i < 16; i++) q[i] = 0x44 >> 0;
+    }
+    b[(gN - 1) * 16 + 1] = (uint8_t)flag;
+    b[gN * 16 + 1] = 0x04;
+    b[(gN + 1) * 16 + 1] = 0x03;
+    spuDma(0x1000, blocks, 80, true);
+}
+static void run(uint32_t pitch, uint32_t flag) {
+    write16(SPU(0x18C), 0x0002); write16(SPU(0x18E), 0);
+    write16(SPU(0x10 + 0xA), 0x001F);
+    idle(768u * 600u);
+    write16(SPU(0x10 + 0x4), 0x1000);
+    write16(SPU(0x10 + 0x6), 0x1000 / 8);
+    write16(SPU(0x10 + 0x4), (uint16_t)pitch);
+    write16(SPU(0x10 + 0x8), 0x000F);
+    write16(SPU(0x10 + 0xA), 0x1FC0);
+    write16(SPU(0x18C), 0); write16(SPU(0x18E), 0);
+    edge(1);
+    write16(SPU(0x188), 0x0002);
+    edge(0);
+    spuDma(0x0A00, (uint32_t*)cap, HALF / 2, false);
+    edge(1);
+    spuDma(0x0800, (uint32_t*)(cap + HALF), HALF / 2, false);
+    int first = 0;
+    while (first < HALF * 2 && !cap[first]) first++;
+    int mark = -1;
+    if (flag & 2) { int i = first; while (i < HALF * 2 && (int16_t)cap[i] < 0x3000) i++; for (; i < HALF * 2; i++) if ((int16_t)cap[i] < 0x3000) { mark = i; break; } }
+    else { for (int i = HALF * 2 - 1; i >= 0; i--) if (cap[i]) { mark = i; break; } }
+    printf("%c %d %x %d %d\n", (flag & 2) ? 'J' : 'C', gN, pitch, first, mark);
+}
+
+int main() {
+    printf("\nspu/spu-endcut-hi\n");
+    printf("Voice 1, three blocks of 4000h ending in the end flag: C pitch first last, J pitch first change. No assertions.\n\n");
+    EnterCriticalSection();
+    const uint16_t m2 = read16(T2_MODE);
+    write16(T2_MODE, 0);
+    lastT = read16(T2_COUNT); clk = 0;
+    write32(DPCR, read32(DPCR) | 0x00080000u);
+    const uint32_t spuDelay = read32(0x1F801014);
+    write32(0x1F801014, 0x220931E1);
+    write16(SPU(0x180), 0); write16(SPU(0x182), 0);
+    write16(SPU(0x184), 0); write16(SPU(0x186), 0);
+    for (int v = 0; v < 24; v++) { write16(SPU((uint32_t)v * 0x10), 0); write16(SPU((uint32_t)v * 0x10 + 2), 0); }
+    cnt = 0xC000;
+    write16(SPU(0x1AA), cnt);
+    write16(SPU(0x1AC), 0x0004);
+    static const uint16_t PS[19] = { 0x2E00, 0x3000, 0x3200, 0x3400, 0x3600, 0x3800, 0x3900, 0x3A00, 0x3B00, 0x3C00, 0x3D00, 0x3E00, 0x3E80, 0x3F00, 0x3F40, 0x3F66, 0x3F80, 0x3FC0, 0x3FFF };
+    static const int NS[8] = { 1, 2, 3, 4, 5, 6, 8, 12 };
+    for (int cls = 0; cls < 2; cls++) {
+        printf("CLASS %d\n", cls);
+        for (int n = 0; n < 8; n += cls + 1) {
+            gN = NS[n];
+            setFlags(1);
+            for (int k = 0; k < 19; k++) run(PS[k], 1);
+            setFlags(3);
+            for (int k = 0; k < 19; k++) run(PS[k], 3);
+        }
+        /* a sample with the transfer type not 2 moves the key-on's two-sample cycle (hwtests/spu-latch) */
+        edge(0);
+        write16(SPU(0x1AC), 0x0000);
+        idle(768);
+        write16(SPU(0x1AC), 0x0004);
+    }
+    write16(SPU(0x18C), 0xFFFF); write16(SPU(0x18E), 0x00FF);
+    write32(0x1F801014, spuDelay);
+    write16(T2_MODE, m2);
+    ExitCriticalSection();
+    printf("\nspu/spu-endcut-hi: Done.\n");
+    for (;;) VSync(0);
+}

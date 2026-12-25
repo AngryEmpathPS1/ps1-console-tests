@@ -1,0 +1,67 @@
+
+bus/bus-slotst4
+A RAM store K in the slot of a branch P, D no-ops, A and its reader, all cached: cycles at D 0 1 2 3 4, least[/commonest] of 8.
+No assertions - compare against your emulator.
+
+  A --  K --  P tk   18 19 20 21 22
+  A --  K --  P nt   18 19 20 21 22
+  A --  K --  P j    18 19 20 21 22
+  A --  K --  P jr   18 19 20 21 22
+  A --  K --  P str  18 19 20 21 22
+  A --  K sw0 P tk   18 19 20 21 22
+  A --  K sw0 P nt   18 19 20 21 22
+  A --  K sw0 P j    18 19 20 21 22
+  A --  K sw0 P jr   18 19 20 21 22
+  A --  K sw0 P str  18 19 20 21 22
+  A --  K v2  P tk   24 25 26 27 28
+  A --  K v2  P nt   24 25 26 27 28
+  A --  K v2  P j    24 25 26 27 28
+  A --  K v2  P jr   24 25 26 27 28
+  A --  K v2  P str  24 25 26 27 28
+  A --  K v3  P tk   24 25 26 27 28
+  A --  K v3  P nt   24 25 26 27 28
+  A --  K v3  P j    24 25 26 27 28
+  A --  K v3  P jr   24 25 26 27 28
+  A --  K v3  P str  24 25 26 27 28
+  A --  K v4  P tk   23 24 25 26 27
+  A --  K v4  P nt   23 24 25 26 27
+  A --  K v4  P j    23 24 25 26 27
+  A --  K v4  P jr   23 24 25 26 27
+  A --  K v4  P str  23 24 25 26 27
+  A --  K v5  P tk   22 23 24 25 26
+  A --  K v5  P nt   22 23 24 25 26
+  A --  K v5  P j    22 23 24 25 26
+  A --  K v5  P jr   22 23 24 25 26
+  A --  K v5  P str  22 23 24 25 26
+  A ram K --  P tk   24 25 26 27 28
+  A ram K --  P nt   24 25 26 27 28
+  A ram K --  P j    24 25 26 27 28
+  A ram K --  P jr   24 25 26 27 28
+  A ram K --  P str  24 25 26 27 28
+  A ram K sw0 P tk   29 29 29 29 29
+  A ram K sw0 P nt   29 29 29 29 29
+  A ram K sw0 P j    29 29 29 29 29
+  A ram K sw0 P jr   29 29 29 29 29
+  A ram K sw0 P str  29 29 29 29 29
+  A ram K v2  P tk   35 35 35 35 35
+  A ram K v2  P nt   35 35 35 35 35
+  A ram K v2  P j    35 35 35 35 35
+  A ram K v2  P jr   35 35 35 35 35
+  A ram K v2  P str  35 35 35 35 35
+  A ram K v3  P tk   35 35 35 35 35
+  A ram K v3  P nt   35 35 35 35 35
+  A ram K v3  P j    35 35 35 35 35
+  A ram K v3  P jr   35 35 35 35 35
+  A ram K v3  P str  35 35 35 35 35
+  A ram K v4  P tk   34 34 34 34 34
+  A ram K v4  P nt   34 34 34 34 34
+  A ram K v4  P j    34 34 34 34 34
+  A ram K v4  P jr   34 34 34 34 34
+  A ram K v4  P str  34 34 34 34 34
+  A ram K v5  P tk   33 33 33 33 33
+  A ram K v5  P nt   33 33 33 33 33
+  A ram K v5  P j    33 33 33 33 33
+  A ram K v5  P jr   33 33 33 33 33
+  A ram K v5  P str  33 33 33 33 33
+
+bus/bus-slotst4: Done.

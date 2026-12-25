@@ -1,0 +1,69 @@
+
+bus/bus-stamp
+A load L, a store S to Timer 2 of its value or another H instructions behind, D no-ops, Timer 2 read: its count at D 8 9 10 12 | the whole, least[/commonest] of 8.
+No assertions - compare against your emulator.
+
+  S cnt L --  V --  H 2  7 8 9 11 | 34 35 36 38
+  S cnt L ram V oth H 1  7 8 9 11 | 39 40 41 43
+  S cnt L ram V oth H 2  7 8 9 11 | 40 41 42 44
+  S cnt L ram V oth H 3  7 8 9 11 | 39 40 41 43
+  S cnt L ram V oth H 4  7 8 9 11 | 38 39 40 42
+  S cnt L ram V oth H 5  7 8 9 11 | 37 38 39 41
+  S cnt L ram V val H 1  7 8 9 11 | 40 41 42 44
+  S cnt L ram V val H 2  7 8 9 11 | 40 41 42 44
+  S cnt L ram V val H 3  7 8 9 11 | 40 41 42 44
+  S cnt L ram V val H 4  7 8 9 11 | 39 40 41 43
+  S cnt L ram V val H 5  7 8 9 11 | 38 39 40 42
+  S cnt L pad V oth H 1  7 8 9 11 | 34 35 36 38
+  S cnt L pad V oth H 2  7 8 9 11 | 34 35 36 38
+  S cnt L pad V oth H 3  7 8 9 11 | 34 35 36 38
+  S cnt L pad V oth H 4  7 8 9 11 | 34 35 36 38
+  S cnt L pad V oth H 5  7 8 9 11 | 34 35 36 38
+  S cnt L pad V val H 1  7 8 9 11 | 34 35 36 38
+  S cnt L pad V val H 2  7 8 9 11 | 34 35 36 38
+  S cnt L pad V val H 3  7 8 9 11 | 34 35 36 38
+  S cnt L pad V val H 4  7 8 9 11 | 34 35 36 38
+  S cnt L pad V val H 5  7 8 9 11 | 34 35 36 38
+  S cnt L die V oth H 1  7 8 9 11 | 37 38 39 41
+  S cnt L die V oth H 2  7 8 9 11 | 38 39 40 42
+  S cnt L die V oth H 3  7 8 9 11 | 37 38 39 41
+  S cnt L die V oth H 4  7 8 9 11 | 36 37 38 40
+  S cnt L die V oth H 5  7 8 9 11 | 36 37 38 40
+  S cnt L die V val H 1  7 8 9 11 | 38 39 40 42
+  S cnt L die V val H 2  7 8 9 11 | 38 39 40 42
+  S cnt L die V val H 3  7 8 9 11 | 38 39 40 42
+  S cnt L die V val H 4  7 8 9 11 | 37 38 39 41
+  S cnt L die V val H 5  7 8 9 11 | 36 37 38 40
+  S mod L --  V --  H 2  7 8 9 11 | 34 35 36 38
+  S mod L ram V oth H 1  7 8 9 11 | 39 40 41 43
+  S mod L ram V oth H 2  7 8 9 11 | 40 41 42 44
+  S mod L ram V oth H 3  7 8 9 11 | 39 40 41 43
+  S mod L ram V oth H 4  7 8 9 11 | 38 39 40 42
+  S mod L ram V oth H 5  7 8 9 11 | 37 38 39 41
+  S mod L ram V val H 1  7 8 9 11 | 40 41 42 44
+  S mod L ram V val H 2  7 8 9 11 | 40 41 42 44
+  S mod L ram V val H 3  7 8 9 11 | 40 41 42 44
+  S mod L ram V val H 4  7 8 9 11 | 39 40 41 43
+  S mod L ram V val H 5  7 8 9 11 | 38 39 40 42
+  S mod L pad V oth H 1  7 8 9 11 | 34 35 36 38
+  S mod L pad V oth H 2  7 8 9 11 | 34 35 36 38
+  S mod L pad V oth H 3  7 8 9 11 | 34 35 36 38
+  S mod L pad V oth H 4  7 8 9 11 | 34 35 36 38
+  S mod L pad V oth H 5  7 8 9 11 | 34 35 36 38
+  S mod L pad V val H 1  7 8 9 11 | 34 35 36 38
+  S mod L pad V val H 2  7 8 9 11 | 34 35 36 38
+  S mod L pad V val H 3  7 8 9 11 | 34 35 36 38
+  S mod L pad V val H 4  7 8 9 11 | 34 35 36 38
+  S mod L pad V val H 5  7 8 9 11 | 34 35 36 38
+  S mod L die V oth H 1  7 8 9 11 | 37 38 39 41
+  S mod L die V oth H 2  7 8 9 11 | 38 39 40 42
+  S mod L die V oth H 3  7 8 9 11 | 37 38 39 41
+  S mod L die V oth H 4  7 8 9 11 | 36 37 38 40
+  S mod L die V oth H 5  7 8 9 11 | 36 37 38 40
+  S mod L die V val H 1  7 8 9 11 | 38 39 40 42
+  S mod L die V val H 2  7 8 9 11 | 38 39 40 42
+  S mod L die V val H 3  7 8 9 11 | 38 39 40 42
+  S mod L die V val H 4  7 8 9 11 | 37 38 39 41
+  S mod L die V val H 5  7 8 9 11 | 36 37 38 40
+
+bus/bus-stamp: Done.

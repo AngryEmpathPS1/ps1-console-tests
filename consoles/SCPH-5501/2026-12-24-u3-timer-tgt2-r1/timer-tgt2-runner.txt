@@ -1,0 +1,45 @@
+
+timers/timer-tgt2
+a TARGET raised over a count that was above it, and a COUNTER write beside the reset at the target. No assertions.
+
+ORDER (old target 100h; count 1000h, target 2000h; counts to each of five IRQs)
+=> ORDER sys mask 0 TARGET, COUNT: fe4 1fdc 2000 2000 2000  mode 1c58
+=> ORDER sys mask 0 COUNT, TARGET: fd3 2000 2000 2000 2000  mode 0c58
+=> ORDER sys mask 0 TARGET, COUNT: fd3 2036 2000 2000 2000  mode 0c58
+=> ORDER sys mask 0 COUNT, TARGET: fd4 2000 2000 2000 2036  mode 0c58
+=> ORDER /8  mask 0 TARGET, COUNT: ffe 1ffd 1ffd 2004 1ffd  mode 0e58
+=> ORDER /8  mask 0 COUNT, TARGET: ffd 1ffd 1ffd 2004 1ffd  mode 0e58
+=> ORDER sys mask 1 TARGET, COUNT: fe3 2000 2000 2000 2000  mode 0c58
+=> ORDER sys mask 1 COUNT, TARGET: fd8 2000 2000 2000 2000  mode 0c58
+=> ORDER sys mask 1 TARGET, COUNT: fd7 2000 2000 2036 2000  mode 0c58
+=> ORDER sys mask 1 COUNT, TARGET: fe0 2000 2000 2000 2000  mode 0c58
+=> ORDER /8  mask 1 TARGET, COUNT: ffd 1ffd 2004 1ffd 1ffd  mode 0e58
+=> ORDER /8  mask 1 COUNT, TARGET: ffd 1ffd 1ffd 2004 1ffd  mode 0e58
+
+KEEP (COUNT = 1234h written after the target's IRQ)
+=> KEEP t2 /8 d 0: KEPT  read 1235 then 126f
+=> KEEP t2 /8 d 4: KEPT  read 1235 then 126e
+=> KEEP t2 /8 d 8: KEPT  read 1235 then 126e
+=> KEEP t2 /8 d 12: KEPT  read 1234 then 126d
+=> KEEP t2 /8 d 0: KEPT  read 1234 then 126d
+=> KEEP t2 /8 d 4: KEPT  read 1234 then 126e
+=> KEEP t2 /8 d 8: KEPT  read 1235 then 126d
+=> KEEP t2 /8 d 12: KEPT  read 1234 then 126d
+=> KEEP t2 /8 d 0: KEPT  read 1234 then 126d
+=> KEEP t2 /8 d 4: KEPT  read 1235 then 126d
+=> KEEP t2 /8 d 8: KEPT  read 1235 then 126e
+=> KEEP t2 /8 d 12: KEPT  read 1235 then 126e
+=> KEEP t2 /8 d 0: KEPT  read 1234 then 126e
+=> KEEP t2 /8 d 4: KEPT  read 1235 then 126d
+=> KEEP t2 /8 d 8: KEPT  read 1235 then 126e
+=> KEEP t2 /8 d 12: KEPT  read 1235 then 126e
+=> KEEP t1 hblank d 0: KEPT  read 1234 then 1237
+=> KEEP t1 hblank d 40: LOST  read 0000 then 1237
+=> KEEP t1 hblank d 400: KEPT  read 1234 then 1237
+=> KEEP t1 hblank d 1500: KEPT  read 1234 then 1237
+=> KEEP t1 hblank d 0: KEPT  read 1234 then 1237
+=> KEEP t1 hblank d 40: KEPT  read 1234 then 1237
+=> KEEP t1 hblank d 400: KEPT  read 1234 then 1237
+=> KEEP t1 hblank d 1500: LOST  read 0000 then 1237
+
+timers/timer-tgt2: Done.

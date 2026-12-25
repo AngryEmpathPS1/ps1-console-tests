@@ -1,0 +1,75 @@
+
+bus/bus-stval
+A load L, a store S of its value or another H instructions behind, D no-ops, a read there: cycles at D 0 1 2 3 4, least[/commonest] of 8.
+No assertions - compare against your emulator.
+
+  S ram L --  V --  H 2  33 33 33 33 33
+  S ram L ram V oth H 2  39 39 39 39 39
+  S ram L ram V oth H 3  38 38 38 38 38
+  S ram L ram V oth H 4  37 37 37 37 37
+  S ram L ram V oth H 5  36 36 36 36 36
+  S ram L ram V val H 2  39 39 39 39 39
+  S ram L ram V val H 3  39 39 39 39 39
+  S ram L ram V val H 4  38 38 38 38 38
+  S ram L ram V val H 5  37 37 37 37 37
+  S ram L die V oth H 2  37 37 37 37 37
+  S ram L die V oth H 3  36 36 36 36 36
+  S ram L die V oth H 4  35 35 35 35 35
+  S ram L die V oth H 5  35 35 35 35 35
+  S ram L die V val H 2  37 37 37 37 37
+  S ram L die V val H 3  37 37 37 37 37
+  S ram L die V val H 4  36 36 36 36 36
+  S ram L die V val H 5  35 35 35 35 35
+  S die L --  V --  H 2  27 27 28 29 30
+  S die L ram V oth H 2  33 33 34 35 36
+  S die L ram V oth H 3  32 32 33 34 35
+  S die L ram V oth H 4  31 31 32 33 34
+  S die L ram V oth H 5  30 30 31 32 33
+  S die L ram V val H 2  33 33 34 35 36
+  S die L ram V val H 3  33 33 34 35 36
+  S die L ram V val H 4  32 32 33 34 35
+  S die L ram V val H 5  31 31 32 33 34
+  S die L die V oth H 2  31 31 32 33 34
+  S die L die V oth H 3  30 30 31 32 33
+  S die L die V oth H 4  29 29 30 31 32
+  S die L die V oth H 5  29 29 30 31 32
+  S die L die V val H 2  31 31 32 33 34
+  S die L die V val H 3  31 31 32 33 34
+  S die L die V val H 4  30 30 31 32 33
+  S die L die V val H 5  29 29 30 31 32
+  S spu L --  V --  H 2  48 48 48 48 48
+  S spu L ram V oth H 2  54 54 54 54 54
+  S spu L ram V oth H 3  53 53 53 53 53
+  S spu L ram V oth H 4  52 52 52 52 52
+  S spu L ram V oth H 5  51 51 51 51 51
+  S spu L ram V val H 2  54 54 54 54 54
+  S spu L ram V val H 3  54 54 54 54 54
+  S spu L ram V val H 4  53 53 53 53 53
+  S spu L ram V val H 5  52 52 52 52 52
+  S spu L die V oth H 2  52 52 52 52 52
+  S spu L die V oth H 3  51 51 51 51 51
+  S spu L die V oth H 4  50 50 50 50 50
+  S spu L die V oth H 5  50 50 50 50 50
+  S spu L die V val H 2  52 52 52 52 52
+  S spu L die V val H 3  52 52 52 52 52
+  S spu L die V val H 4  51 51 51 51 51
+  S spu L die V val H 5  50 50 50 50 50
+  S cd  L --  V --  H 2  36 36 36 36 36
+  S cd  L ram V oth H 2  42 42 42 42 42
+  S cd  L ram V oth H 3  41 41 41 41 41
+  S cd  L ram V oth H 4  40 40 40 40 40
+  S cd  L ram V oth H 5  39 39 39 39 39
+  S cd  L ram V val H 2  42 42 42 42 42
+  S cd  L ram V val H 3  42 42 42 42 42
+  S cd  L ram V val H 4  41 41 41 41 41
+  S cd  L ram V val H 5  40 40 40 40 40
+  S cd  L die V oth H 2  40 40 40 40 40
+  S cd  L die V oth H 3  39 39 39 39 39
+  S cd  L die V oth H 4  38 38 38 38 38
+  S cd  L die V oth H 5  38 38 38 38 38
+  S cd  L die V val H 2  40 40 40 40 40
+  S cd  L die V val H 3  40 40 40 40 40
+  S cd  L die V val H 4  39 39 39 39 39
+  S cd  L die V val H 5  38 38 38 38 38
+
+bus/bus-stval: Done.

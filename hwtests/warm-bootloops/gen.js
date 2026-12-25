@@ -1,0 +1,9 @@
+'use strict';
+// hwtests/warm-bootloops/gen.js <boot count json> (clock-map, 2026-12-23): writes loops.h, the boot's busiest cached loops as experiments/coldio/coldreach/coldreach.js keeps them: place in the line : kind : register written : registers read : page : 64-byte block. Turns are the boot's first 600 frames'.
+const fs = require('fs'), J = JSON.parse(fs.readFileSync(process.argv[2])), turns = (h) => Object.values(h).reduce((a, b) => a + b, 0), W = J.warm.sort((a, b) => turns(b[1]) - turns(a[1])), POOL = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15];
+const out = [], names = []; let all = 0, got = 0; for (const [, h] of W) all += turns(h);
+W.slice(0, 30).forEach(([k, h], r) => { const ops = k.split(' ').map((x) => { const m = /^(J?)(\d)(c?):(\w):(\d+):([\d.]*)(?::(\d+):(\d+))?$/.exec(x); if (!m) throw new Error(x); return { j: +!!m[1], w: +m[2], k: m[4], d: +m[5], s: m[6] ? m[6].split('.').map(Number) : [], p: +(m[7] || 0), b: +(m[8] || 0) }; });
+  const map = new Map([[0, 0]]), g = (x) => { if (!map.has(x)) map.set(x, POOL[map.size - 1]); return map.get(x); }; for (const o of ops) { for (const s of o.s) if (s !== 31 || o.k !== 'j') g(s); if (o.d) g(o.d); }
+  if (map.size - 1 > POOL.length || ops.length > 40 || names.length === 11 || ops.some((o) => o.k === 'j' && o.s.length)) return;
+  names.push(r + 1); got += turns(h); out.push(`    { ${r + 1}, ${turns(h)}, ${ops.length}, {` + ops.map((o) => `{${o.j},${o.w},'${o.k}',${o.d === 31 && o.k === 'j' ? 0 : g(o.d)},${o.s.length},${g(o.s[0] || 0)},${g(o.s[1] === undefined ? o.s[0] || 0 : o.s[1])},${o.p},${o.b}}`).join(',') + '} },'); });
+fs.writeFileSync(__dirname + '/loops.h', `/* made by gen.js; loops ${names.join(' ')} of the boot by turns, ${got} of its ${all} cached turns */\nstatic const Loop loops[${names.length}] = {\n${out.join('\n')}\n};\n#define LOOPS ${names.length}\n`); console.log(names.join(' '), got, all);

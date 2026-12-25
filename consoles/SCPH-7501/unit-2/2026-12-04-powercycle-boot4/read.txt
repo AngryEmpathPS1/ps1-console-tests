@@ -1,0 +1,16 @@
+* CD cold start: 101 events, 100 interrupts; first answers INT3:12@53723 INT3:02@358994 INT3:02@701227 INT3:02@1045506 INT3:02@1406546 INT3:02@1720450; status changes 18@58
+* video trace: 294 states over 681212 counts in 1201 polls (a poll ~567 counts); GPUSTAT first 94802000; bit 31 changed 293 times, first at 2144 4414 6685 8427 10697 12967
+BRK.T0                   00008430
+BRK.T1                   00008422
+BRK.T2                   00008425
+EARLY.T0                 00002635
+EARLY.T1                 00002651
+EARLY.T2                 0000266D
+EARLY.T2_AFTER           0000287B
+POWER.BOOTCOUNT          00000001
+POWER.WARM               00000000
+DRAWS: refreshR0 118, SPU sample clock spuS0 1314
+       at the landing (2 frames waited): refresh phase 226, SPU phase 310, lock code e2
+       phi: -72.5864 cycles (-72.7936 .. -72.3792)
+       line: 72461735 cycles over 128 frames (33664 lines counted) = 2152.4992 cycles a line (1250ths: 2690624); the vernier used 2152.4992, the measured line itself - nearest nominal: one oscillator (2152.5)
+..\..\..\psx-clk3\biosdrift\7501u2\boot4\spu-bootprobe-log.txt: key-on class flip (onset parity even, 32 rows), envelope phase 501 (mod 512); at those, A rows alike 8 of 9 (K rows print their own stamps)  -> PSX_VC_SPUCLASS=flip PSX_VC_ENVPHASE=501

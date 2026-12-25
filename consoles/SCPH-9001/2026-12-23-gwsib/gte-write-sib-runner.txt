@@ -1,0 +1,85 @@
+
+gte/gte-write-sib
+Write W, MID (- or c: NCLIP), N no-ops, read X: per N 0..4, warm then uncached: o old, n new, b blue old.
+No assertions - compare against your emulator.
+
+  VZ0 >VZ0  mtc mfc -  oonnn onnnn
+  VZ0 >VZ0  mtc mfc c  nnnnn nnnnn
+  VZ0 >VZ0  mtc swc -  oonnn onnnn
+  VZ0 >VZ0  mtc swc c  nnnnn nnnnn
+  VZ0 >VZ0  lwc mfc -  oonnn onnnn
+  VZ0 >VZ0  lwc mfc c  nnnnn nnnnn
+  VZ0 >VZ0  lwc swc -  oonnn onnnn
+  VZ0 >VZ0  lwc swc c  nnnnn nnnnn
+  IRGB>IR1  mtc mfc -  ooonn onnnn
+  IRGB>IR1  mtc mfc c  nnnnn nnnnn
+  IRGB>IR1  mtc swc -  ooonn onnnn
+  IRGB>IR1  mtc swc c  nnnnn nnnnn
+  IRGB>IR1  lwc mfc -  ooonn onnnn
+  IRGB>IR1  lwc mfc c  nnnnn nnnnn
+  IRGB>IR1  lwc swc -  ooonn onnnn
+  IRGB>IR1  lwc swc c  nnnnn nnnnn
+  IRGB>IR2  mtc mfc -  ooonn onnnn
+  IRGB>IR2  mtc mfc c  nnnnn nnnnn
+  IRGB>IR2  mtc swc -  ooonn onnnn
+  IRGB>IR2  mtc swc c  nnnnn nnnnn
+  IRGB>IR2  lwc mfc -  ooonn onnnn
+  IRGB>IR2  lwc mfc c  nnnnn nnnnn
+  IRGB>IR2  lwc swc -  ooonn onnnn
+  IRGB>IR2  lwc swc c  nnnnn nnnnn
+  IRGB>IR3  mtc mfc -  oonnn onnnn
+  IRGB>IR3  mtc mfc c  nnnnn nnnnn
+  IRGB>IR3  mtc swc -  oonnn onnnn
+  IRGB>IR3  mtc swc c  nnnnn nnnnn
+  IRGB>IR3  lwc mfc -  oonnn onnnn
+  IRGB>IR3  lwc mfc c  nnnnn nnnnn
+  IRGB>IR3  lwc swc -  oonnn onnnn
+  IRGB>IR3  lwc swc c  nnnnn nnnnn
+  IRGB>IRGB mtc mfc -  obnnn obnnn
+  IRGB>IRGB mtc mfc c  nnnnn nnnnn
+  IRGB>IRGB mtc swc -  obnnn obnnn
+  IRGB>IRGB mtc swc c  nnnnn nnnnn
+  IRGB>IRGB lwc mfc -  obnnn obnnn
+  IRGB>IRGB lwc mfc c  nnnnn nnnnn
+  IRGB>IRGB lwc swc -  obnnn obnnn
+  IRGB>IRGB lwc swc c  nnnnn nnnnn
+  IRGB>ORGB mtc mfc -  obnnn obnnn
+  IRGB>ORGB mtc mfc c  nnnnn nnnnn
+  IRGB>ORGB mtc swc -  obnnn obnnn
+  IRGB>ORGB mtc swc c  nnnnn nnnnn
+  IRGB>ORGB lwc mfc -  obnnn obnnn
+  IRGB>ORGB lwc mfc c  nnnnn nnnnn
+  IRGB>ORGB lwc swc -  obnnn obnnn
+  IRGB>ORGB lwc swc c  nnnnn nnnnn
+  IR1 >ORGB mtc mfc -  onnnn onnnn
+  IR1 >ORGB mtc mfc c  nnnnn nnnnn
+  IR1 >ORGB mtc swc -  onnnn onnnn
+  IR1 >ORGB mtc swc c  nnnnn nnnnn
+  IR1 >ORGB lwc mfc -  onnnn onnnn
+  IR1 >ORGB lwc mfc c  nnnnn nnnnn
+  IR1 >ORGB lwc swc -  onnnn onnnn
+  IR1 >ORGB lwc swc c  nnnnn nnnnn
+  IR3 >ORGB mtc mfc -  oonnn oonnn
+  IR3 >ORGB mtc mfc c  nnnnn nnnnn
+  IR3 >ORGB mtc swc -  oonnn oonnn
+  IR3 >ORGB mtc swc c  nnnnn nnnnn
+  IR3 >ORGB lwc mfc -  oonnn oonnn
+  IR3 >ORGB lwc mfc c  nnnnn nnnnn
+  IR3 >ORGB lwc swc -  oonnn oonnn
+  IR3 >ORGB lwc swc c  nnnnn nnnnn
+  LZCS>LZCR mtc mfc -  oonnn onnnn
+  LZCS>LZCR mtc mfc c  nnnnn nnnnn
+  LZCS>LZCR mtc swc -  oonnn onnnn
+  LZCS>LZCR mtc swc c  nnnnn nnnnn
+  LZCS>LZCR lwc mfc -  oonnn onnnn
+  LZCS>LZCR lwc mfc c  nnnnn nnnnn
+  LZCS>LZCR lwc swc -  oonnn onnnn
+  LZCS>LZCR lwc swc c  nnnnn nnnnn
+  FLAG>FLAG mtc mfc -  oonnn oonnn
+  FLAG>FLAG mtc mfc c  n0000 nnnnn
+  IR1 >SQR  mtc sqr -  oonnn onnnn
+  IR1 >SQR  mtc sqr c  nnnnn nnnnn
+  IR1 >SQR  lwc sqr -  oonnn onnnn
+  IR1 >SQR  lwc sqr c  nnnnn nnnnn
+
+gte/gte-write-sib: Done.

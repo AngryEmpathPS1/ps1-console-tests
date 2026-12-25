@@ -1,0 +1,2 @@
+/* ids whose capture rings are printed, ending in -1 (experiments/fuzzspuphase-fit-548.txt: the voices wrong on seven consoles, and controls). */
+static const int DUMP[] = { 13, 35, 40, 42, 43, 57, 64, 67, 77, 104, 110, 114, 116, 118, 133, 134, 136, 151, 173, 176, 180, 183, 186, 207, 211, 236, 241, 266, 283, 312, 328, 330, 371, 374, 408, 413, 423, 446, 464, 468, 472, 488, 491, 493, 510, 511, -1 };

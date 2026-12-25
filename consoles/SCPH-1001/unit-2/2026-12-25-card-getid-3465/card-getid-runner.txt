@@ -1,0 +1,25 @@
+
+sio/card-getid
+A memory card's Get ID (53h), byte by byte (READ ONLY): cycles from each byte's write (Timer 2 at the system clock),
+an /ACK seen by its level (JOY_STAT bit 7) or by its latch alone (bit 9, "latch only": its pulse unknown).
+There are no assertions - compare against your emulator.
+
+port 1, 53h Get ID: last replies ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  byte   1 -> ffh  /ACK +  1684..  1779 mean 1739 (16 of 16)  pulse  47.. 52  latch only 5
+  byte   2 -> ffh  /ACK +  1844..  2044 mean 1884 (16 of 16)  pulse  47.. 53  latch only 2
+  byte   3 -> ffh  /ACK +  1556..  1751 mean 1592 (16 of 16)  pulse  47.. 52  latch only 1
+  byte   4 -> ffh  /ACK +  1558..  1750 mean 1590 (16 of 16)  pulse  47.. 57  latch only 3
+  byte   5 -> ffh  /ACK +  1517..  1753 mean 1598 (16 of 16)  pulse  47.. 47  latch only 1
+  byte   6 -> ffh  /ACK +  1560..  1773 mean 1598 (16 of 16)  pulse  47.. 57  latch only 3
+  byte   7 -> ffh  /ACK +  1555..  1737 mean 1586 (16 of 16)  pulse  47.. 47  latch only 2
+  byte   8 -> ffh  /ACK +  1527..  1622 mean 1574 (16 of 16)  pulse  47.. 47
+  byte   9 -> ffh  /ACK +  1563..  1737 mean 1581 (16 of 16)  pulse  47.. 47
+  byte  10 -> ffh  no /ACK (16)
+port 1, 52h (the read's first two bytes, the reference): last replies ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+  byte   1 -> ffh  /ACK +  1699..  1781 mean 1741 (16 of 16)  pulse  47.. 49  latch only 2
+  byte   2 -> ffh  /ACK +  1720..  1871 mean 1742 (16 of 16)  pulse  47.. 47
+port 2: no card (no /ACK to 81h)
+
+resolution: one pass of the polling loop, at most 57 cycles
+
+sio/card-getid: Done.

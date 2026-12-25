@@ -97,3 +97,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-18-copymask1](2026-12-18-copymask1/) | 7 | 0 |
 | [2026-12-20-ramstrd4-r1](2026-12-20-ramstrd4-r1/) | 7 | 0 |
 | [2026-12-20-rdrow1](2026-12-20-rdrow1/) | 7 | 0 |
+| [2026-12-23-envxw-r1](2026-12-23-envxw-r1/) | 7 | 0 |
+| [2026-12-25-card-getid-3475](2026-12-25-card-getid-3475/) | 8 | 0 |

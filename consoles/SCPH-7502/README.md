@@ -483,5 +483,12 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-22-rdword](2026-12-22-rdword/) | 7 | 0 |
 | [2026-12-22-rdword2](2026-12-22-rdword2/) | 7 | 0 |
 | [2026-12-22-sio0regs1](2026-12-22-sio0regs1/) | 7 | 0 |
-| [2026-12-23-marks](2026-12-23-marks/) | 2 | 0 |
+| [2026-12-23-marks-r1](2026-12-23-marks-r1/) | 9 | 0 |
+| [2026-12-23-marks-r2](2026-12-23-marks-r2/) | 9 | 0 |
 | [2026-12-23-mdec-phgate56-r1](2026-12-23-mdec-phgate56-r1/) | 7 | 0 |
+| [2026-12-23-seven-consoles-jumps-r1](2026-12-23-seven-consoles-jumps-r1/) | 10 | 0 |
+| [2026-12-23-seven-consoles-jumps-r2](2026-12-23-seven-consoles-jumps-r2/) | 10 | 0 |
+| [2026-12-23-seven-consoles-jumps-r3](2026-12-23-seven-consoles-jumps-r3/) | 10 | 0 |
+| [2026-12-23-seven-consoles-jumps-r4](2026-12-23-seven-consoles-jumps-r4/) | 10 | 0 |
+| [2026-12-23-seven-consoles-jumps-r5](2026-12-23-seven-consoles-jumps-r5/) | 10 | 0 |
+| [2026-12-23-seven-consoles-jumps-r6](2026-12-23-seven-consoles-jumps-r6/) | 10 | 0 |
