@@ -1,0 +1,25 @@
+gpu-quad-low: PREDICTED before any console run (2026-11-15).
+
+v0.377.360 (node tools/hwrunner.js gpu-quad-low --emu --lock=0 --raw; columns H 1, 2, 3, 6, 16, two readings each):
+  fq   32 : 60 60 | 93 93 | 116 116 | 178 178 | 382 382 |
+  fq   96 : 93 93 | 174 174 | 234 234 | 398 398 | 923 923 |
+  fq  189 : 140 140 | 291 291 | 405 405 | 715 715 | 1711 1711 |
+  gq   32 : 323 323 | 361 361 | 384 384 | 443 443 | 781 781 |
+  gq   96 : 325 325 | 428 428 | 542 542 | 858 858 | 1868 1868 |
+  gq  189 : 369 369 | 660 660 | 885 885 | 1497 1497 | 3450 3450 |
+  tq   32 : 241 241 | 358 358 | 467 467 | 804 804 | 1887 1887 |
+  tq   96 : 444 444 | 811 811 | 1127 1127 | 2084 2084 | 5273 5273 |
+  tq  189 : 758 758 | 1475 1475 | 2125 2125 | 4015 4015 | 10276 10276 |
+  ft2  32 : 36 36 | 61 61 | 73 73 | 106 106 | 211 211 |
+  ft2  96 : 37 37 | 94 94 | 128 128 | 215 215 | 481 481 |
+  ft2 189 : 38 38 | 141 141 | 206 206 | 369 369 | 868 868 |
+  gt2  32 : 168 168 | 206 206 | 229 229 | 288 288 | 475 475 |
+  gt2  96 : 169 169 | 272 272 | 338 338 | 505 505 | 1017 1017 |
+  gt2 189 : 170 170 | 366 366 | 494 494 | 816 816 | 1798 1798 |
+  gt1  32 : 205 205 | 223 223 | 242 242 | 297 297 | 475 475 |
+  gt1  96 : 270 270 | 320 320 | 370 370 | 520 520 | 1021 1021 |
+  gt1 189 : 365 365 | 462 462 | 558 558 | 849 849 | 1822 1822 |
+
+THE CONSOLES (gpu-line-quad: gq 189 x 2 reads 729, fq 189 x 2 323, gt1 189 x 2 461): the quads read over these where the
+second triangle is wide and low - by how much at each W and H is the question; gt1 reads these to a few cycles. If ft2 / gt2
+alone read these too, the cost is the pair's (the second behind the first); if they read over, the low triangle's own.

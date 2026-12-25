@@ -4,7 +4,7 @@
  * WHY. psx-spx's dev text (commit fd70a18, under STATX) says that as CHCR clears the last 50-60 bytes are still on their way
  * to sound RAM, SPUSTAT shows the mode bits alone, and bits 7 and 9 rise together 1,400-1,700 cycles later when the last
  * write is done; that bit 10 never moves; and that polling bit 7 before leaving the mode keeps every byte. spu-dma's TAIL
- * polled bit 10 only, so none of our logs can say (findings/spu.md 8, Open). They do give the drain: a Stop k cycles after
+ * polled bit 10 only, so none of our logs can say (emulator-research/spu.md 8, Open). They do give the drain: a Stop k cycles after
  * CHCR clears lands 28-30 of 32 at k = 800 and all 32 by k = 1,600. And spu-xfer has bits 9 and 7 up with the mode bits
  * before any DMA starts (finding 11), so for the text to hold they must FALL during the transfer, which nobody here has
  * watched. This core sets both whenever the mode is DMA write: they never move, and a driver polling bit 7 here leaves at

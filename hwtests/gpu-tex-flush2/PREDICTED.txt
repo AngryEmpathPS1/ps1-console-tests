@@ -1,0 +1,19 @@
+gpu-tex-flush2 - PREDICTED, written 2026-11-15 before any console run (the GPU session, branch claude/hungry-ardinghelli-1c1c61)
+
+WHAT IS ASKED. Which texture page change empties the texture cache. hwtests/gpu-tex-flush (three new-GPU consoles, the same
+bytes): a cached 8-bit sprite of page 12 is cold again behind GP0(E1h) to page 13 or to 4-bit and back - this core's rule,
+row for row. The console fuzzer's Valkyrie Profile window 11 (three consoles): an 8-bit sprite of page 9 (E1 0089h) stays
+cached behind E1 020Bh, nine 4-bit sprites and E1 0089h again (1,419 against 1,665 cold); this core reads it cold.
+
+v0.377.355 (tools/hwrunner.js gpu-tex-flush2 --emu), the cached 8-bit 48x16 sprite of page 9 behind GP0(E1h) <value> and
+GP0(E1h) 0089h:
+  warm 436   cold 1378   020B 1378   000B 1378   008B 1378   0009 1378   0289 436   0088 1378   008A 1378   008D 1378
+  0081 1378   0099 1378   0109 436   0489 436   020B+spr 1378   000B+spr 1378
+
+THIS CORE: any change of the page's base X or Y, or between 4-bit and not, empties the cache (1378); the dither bit, the
+15-bit depth of the same base and bit 10 do not (436).
+
+WHAT THE CONSOLES DECIDE. If 020B and 020B+spr read ~438 where 008D / 0088 read ~1,379, the rule is in WHICH bits change
+(the fuzzer's window: pages 9 and 11 differ in bit 1 alone, gpu-tex-flush's 12 and 13 in bit 0, 12 and 11 in bits 0-2).
+If 020B reads ~1,379 here too, a page change does empty the cache and the game's window keeps its lines for another
+reason (what it draws between, or how its harness sets the page).

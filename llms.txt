@@ -1,0 +1,43 @@
+# ps1-console-tests
+
+> Measurements of the original PlayStation (PS1, PSX): 1,679 test programs, what they printed on 14 real consoles (9 models), and 252 findings drawn from that, for people and programs that emulate the hardware. Texts and tests were written by an AI (Claude) from the logs. The logs are the evidence: where a text and a log disagree, the log wins.
+
+Everything below is a file of https://github.com/AngryEmpathPS1/ps1-console-tests (branch main). Raw text: https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/<path>. The whole repository is about 430 MB in 56,000 files, most of them small logs, so read index.json first and fetch only what you need.
+
+## Start here
+
+- [index.json](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/index.json): every finding (number, title, one plain line, consoles measured, how consoles differ, file and anchor), every test (what it measures, source, program, logs a console) and every console, in one file. Its "read_me" explains the fields.
+- [emulator-research/README.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/README.md): the chapters, their state, how far to trust them, where they disagree with psx-spx.
+- [emulator-research/comparison.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/comparison.md): what differs between the consoles.
+
+## The chapters
+
+- [emulator-research/cd.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/cd.md): CD-ROM drive, 71 findings, new, checked twice (2026-12-25). The same for programs: [cd.json](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/cd.json). Seeking, reading, pausing, spinning up, the lid, music discs, no disc: what the drive does and how long it takes.
+- [emulator-research/gpu.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/gpu.md): Graphics, video and movies, 60 findings, first edition, being redone. The two graphics chips, the timing of the picture, what drawing costs, and the movie decoder (MDEC).
+- [emulator-research/spu.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/spu.md): Sound, 43 findings, first edition, being redone. Sound memory, voices, envelopes, reverb, the capture buffers and CD audio.
+- [emulator-research/cpu.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/cpu.md): Processor and memory, 52 findings, first edition, being redone. What loads, stores and cold code cost, the memory refresh, DMA, the timers and the 3D math unit (GTE).
+- [emulator-research/io.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/io.md): Controllers, cards, serial port and start-up, 26 findings, first edition, being redone. Pads, memory cards, the Multitap, the PocketStation, the serial port, and the state a console starts in.
+
+## The evidence
+
+- consoles/<model>/[unit-2/, unit-3/ or borrowed-1/]<session>/<test>-<model>[-<run>].txt or <test>-runner.txt: one complete run of one test, as printed over serial. A session is a date and a label. Do not pool the units of a model; "9001 #2" is the borrowed one (borrowed-1/).
+- [docs/data/logs.json](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/docs/data/logs.json): the list of all logs, by session. Its "read_me" says how to put a path together.
+- hwtests/<test>/main.cpp: the test's source. Its header says what it does and how to read each printed line. hwtests/build/<test>.exe: the program.
+- [TESTS.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/TESTS.md): what each test measures. The table does not list every test; the others are described in their headers and in index.json.
+
+## How a number is traced to its log
+
+1. Take the finding in emulator-research/<chapter>.json (field "findings", by "id"). A chapter without a .json is a first edition: its "Evidence" line names the tests, the models and the number of runs.
+2. Each entry of its "numbers" has the number as "shown", its "recipe" (the test, a regular expression or a named reader, the console, how the values were put together) and "logs", a name.
+3. "logsets" in the same file turns that name into the paths of the logs, below consoles/.
+4. Open the log and apply the recipe.
+
+To check all numbers of the CD chapter at once, in a checkout, with Node.js 15 or newer: node emulator-research/check.js
+
+## Reading rules
+
+- Times are CPU cycles at 33,868,800 a second unless a unit is given.
+- One console is not a model. "#2" and "#3" are second and third units of a model. Keep units apart where a finding does.
+- "Not measured on" a console means exactly that. It does not mean that the console behaves like the others.
+- Say where a number comes from when you use it: the finding and its tests. License: CC BY 4.0 for logs and texts, MIT for the tests. Credit AngryEmpathPS1.
+- Mistakes: https://github.com/AngryEmpathPS1/ps1-console-tests/issues

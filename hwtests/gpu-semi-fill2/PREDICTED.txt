@@ -1,0 +1,25 @@
+gpu-semi-fill2: PREDICTED before any console run (2026-11-16).
+
+v0.377.365 + land_rectclip + land_quadhalf (node tools/hwrunner.js gpu-semi-fill2 --emu --lock=0 --raw):
+  kind W  :  x32 u0    x32 u8    x22 u0    x22 u8    x24 u0    x24 u8
+  o4 c 16 : 180 180 | 180 180 | 180 180 | 180 180 | 180 180 | 180 180 |
+  o4 c 32 : 312 312 | 312 312 | 312 312 | 312 312 | 312 312 | 312 312 |
+  o4 u 16 : 308 308 | 481 481 | 308 308 | 481 481 | 308 308 | 481 481 |
+  o4 u 32 : 613 613 | 801 801 | 613 613 | 801 801 | 613 613 | 801 801 |
+  s4 c 16 : 316 316 | 316 316 | 316 316 | 316 316 | 316 316 | 316 316 |
+  s4 c 32 : 501 501 | 501 501 | 501 501 | 501 501 | 501 501 | 501 501 |
+  s4 u 16 : 452 452 | 633 633 | 452 452 | 633 633 | 452 452 | 633 633 |
+  s4 u 32 : 818 818 | 1014 1014 | 818 818 | 1014 1014 | 818 818 | 1014 1014 |
+  o8 c 16 : 180 180 | 180 180 | 180 180 | 180 180 | 180 180 | 180 180 |
+  o8 c 32 : 312 312 | 312 312 | 312 312 | 312 312 | 312 312 | 312 312 |
+  o8 u 16 : 481 481 | 481 481 | 481 481 | 481 481 | 481 481 | 481 481 |
+  o8 u 32 : 929 929 | 929 929 | 929 929 | 929 929 | 929 929 | 929 929 |
+  s8 c 16 : 316 316 | 316 316 | 316 316 | 316 316 | 316 316 | 316 316 |
+  s8 c 32 : 501 501 | 501 501 | 501 501 | 501 501 | 501 501 | 501 501 |
+  s8 u 16 : 655 655 | 655 655 | 655 655 | 655 655 | 655 655 | 655 655 |
+  s8 u 32 : 1195 1195 | 1195 1195 | 1195 1195 | 1195 1195 | 1195 1195 | 1195 1195 |
+
+Here the screen X changes nothing; U 8 at 4-bit adds a fill a row (a texture line crossed), at 8-bit nothing (its lines are
+8 texels). THE CONSOLES: gpu-semi-fill's x22 u0 rows (4-bit 16: o 177 / 305, s 314 / 474; 8-bit 16: s 314 / 605). If the
+fills' semi premium moves with X (x32 against x22 / x24), the frame buffer's blocks and the fills interact by place; if with U
+only, by the texture's lines; if with neither, the premium is the row's and the depth's.

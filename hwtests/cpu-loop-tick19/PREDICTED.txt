@@ -1,0 +1,33 @@
+cpu-loop-tick19 - PREDICTED, written 2026-11-15 before any console run (the GPU session on Fable queue #3, branch claude/hungry-ardinghelli-1c1c61)
+
+WHAT IS ASKED. What one DRAM refresh costs a loop of RAM stores and a load. tools/cpulooptest.js on v0.377.354: `sw A+4; sh A;
+lw A+8` reads 16.38 cycles a turn on the consoles and 16.04 here (0.34 a turn = 5.4 cycles for each refresh, one every
+sixteenth turn), with a Timer 2 read 17.48 / 17.10, `sw; lhu T2; lw` 15.23 / 15.10, `sw; sh; lhu A; lw A+4` 22.43 / 22.29.
+An average cannot say whether it is the refresh's turn or every turn.
+
+v0.377.354 + experiments/audit/land_slotq.js (tools/hwrunner.js cpu-loop-tick19 --emu): eight turns timed 256 times, time:count
+  loop       time:count ...
+  CTRL      53:251 54:1 55:1 57:1 58:1 66:1
+  LW        104:167 105:34 106:11 107:7 108:12 109:13 110:12
+  SW        63:4 64:2 65:211 66:17 67:5 70:12 71:5
+  SWSH      73:206 75:1 78:16 79:6 82:15 83:12
+  SW-L      145:153 146:7 147:7 148:14 149:9 150:45 151:11 155:10
+  SH-L      145:136 146:10 147:17 148:12 149:16 150:44 151:13 155:8
+  SWSH-L    161:119 162:4 163:14 164:4 165:12 166:53 167:29 170:3 171:18
+  SWSW-L    161:127 162:4 163:9 164:10 165:7 166:64 167:11 170:8 171:16
+  SWSH-L4   161:118 162:10 163:17 164:13 165:15 166:43 167:14 170:8 171:18
+  SWSH-N-L  161:147 162:4 163:10 164:2 165:11 166:40 167:14 170:4 171:24
+  SWSH-T-L  169:133 170:8 171:5 172:14 173:29 174:23 175:16 177:1 178:7 179:20
+  SW-T-L    151:123 152:5 153:14 154:16 155:37 156:26 157:24 161:11
+  INL-NOT2  209:91 210:8 211:7 212:5 213:44 214:60 215:20 218:4 219:17
+  SWSH-LF   159:1 160:1 161:122 162:4 163:15 164:10 165:12 166:49 167:15 168:1 170:3 171:23
+
+HOW TO READ IT. The least time is the eight turns with no refresh in them (with the two Timer 2 reads around: SWSH-L 161
+= 8 x 16 + 33); every other time is one refresh by where it fell, and (the mean less the least) x 256 / (the run's length)
+is what a refresh costs on average. This core: SWSH-L's refresh costs 0 .. 10 cycles, nothing in 119 of 256 runs.
+
+WHAT THE CONSOLES DECIDE. (1) The least time of each row against this file's: the bare turn (expected equal - the gate's rows
+without a refresh agree). (2) The spread: where the consoles' times past the least sit - 5-6 cycles more often or further
+out than here on SWSH-L / SWSH-T-L, 2 on SW-T-L and INL-NOT2, by cpu-loop-tick8's averages - and which of the single pieces
+(LW, SW, SWSH, SW-L, SH-L) already shows it. (3) SWSH-L4 / SWSH-LF / SWSH-N-L against SWSH-L: whether the load's word, its
+DRAM page or a nop between changes what the refresh costs.

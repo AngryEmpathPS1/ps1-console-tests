@@ -1,7 +1,7 @@
 /*
  * spu/spu-lsax-sweep - when a write to a voice's repeat address (LSAX) wins over a loop-start block's flag (2026-10-30).
  *
- * WHY. spu-regs's REPEAT case B, 42 runs on seven models (findings/spu.md 28): a write 4 samples after Key On wins 28 times
+ * WHY. spu-regs's REPEAT case B, 42 runs on seven models (emulator-research/spu.md 28): a write 4 samples after Key On wins 28 times
  * and the loop-start flag 14, split by the run's key-on phase, and 20 samples after Key On the write always wins. So the
  * cutoff sits near 4 samples and moves with the phase, and two delays cannot say where (finding 28, Open). Three readings
  * of it: psx-spx's dev text (848ed5d, Key On latency) has the voice fetch its first block's header on each of the first

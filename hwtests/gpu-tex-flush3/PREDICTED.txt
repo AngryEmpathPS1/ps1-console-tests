@@ -1,0 +1,16 @@
+gpu-tex-flush3 - PREDICTED, written 2026-11-15 before any console run (the GPU session, branch claude/hungry-ardinghelli-1c1c61)
+
+WHAT IS ASKED. Does a texture page change sent by a DMA2 linked list empty the texture cache as one written by the CPU does?
+hwtests/gpu-tex-flush2 (three consoles, the same bytes): E1 020Bh and back to 0089h by the CPU leaves the cached sprite cold,
+as this core says. The console fuzzer's replay of the game window sends the same words (and nine 4-bit sprites) by a linked
+list, and there the sprite stays cached on three consoles (1,419 against 1,665 cold).
+
+v0.377.355 (tools/hwrunner.js gpu-tex-flush3 --emu):
+  warm 436   cold 1378   cpu 020B 1378   dma 020B 1378   dma 2 nodes 1378   dma+spr 1378   dma 008D 1378
+  dma / cpu 1378   cpu / dma 1378   dma same 436
+
+THIS CORE: the way in does not matter - every page change empties the cache.
+
+WHAT THE CONSOLES DECIDE. "dma 020B" / "dma 2 nodes" / "dma+spr" at ~438: a page word arriving by the list does not empty
+the cache (and "dma / cpu", "cpu / dma" say which of the two words matters). At ~1,379: the list is not it either, and the
+game window's kept lines are the replay harness's own doing (how it sets the page, or what its timed packet's words are).

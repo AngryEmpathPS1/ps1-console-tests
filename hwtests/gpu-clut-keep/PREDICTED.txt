@@ -1,0 +1,24 @@
+gpu-clut-keep: PREDICTED before any console run (2026-11-15).
+
+v0.377.355 (node tools/hwrunner.js gpu-clut-keep --emu), three readings each, all equal:
+  warm        :  436
+  depth       : 1378
+  4b clutB    : 1647
+  4b clutA    : 1378
+  4b x9       : 1647
+  8b clutB    :  705
+  8b clutB+d  : 1647
+  4b B again  : 1647
+  reset       : 1647
+
+The core reloads the whole 256-entry CLUT (269 cycles) whenever the sprite before it used another CLUT address, at any
+depth. hwtests/gpu-tex-flush / -2 / -3 on the consoles read 2 to 3 cycles over the core on every row (438, 1,379, 1,650).
+
+WHAT THE CONSOLES SHOULD READ if the fuzzer's game window is a CLUT matter (its 8-bit sprite behind nine 4-bit sprites of
+other CLUTs is 23 over the plain one, 247 under the one behind GP0(01h)):
+  4b clutB / 4b x9 / 4b B again : ~1,400 (depth + ~20: a 4-bit sprite's CLUT load replaced only 16 entries, and only those
+                                  are fetched again), not 1,650
+  8b clutB / 8b clutB+d         : ~707 / ~1,650 (a whole other 8-bit CLUT: all 256 again)
+  4b clutA                      : ~1,379 or ~1,400 (the same address at 16 entries: nothing to fetch, or the 16 again)
+If instead the consoles read the core's numbers row for row (1,650 behind every other CLUT), the CLUT is not it either and
+the game window's 247 belongs to the replay harness.

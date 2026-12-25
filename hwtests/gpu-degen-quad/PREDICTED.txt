@@ -1,0 +1,19 @@
+gpu-degen-quad: PREDICTED before any console run (2026-11-16).
+
+v0.377.365 + land_rectclip + land_quadhalf (node tools/hwrunner.js gpu-degen-quad --emu --lock=0 --raw):
+           :   game      22-80     22-250
+  fq       : 40 41 | 39 39 | 43 43 |
+  gq       : 456 456 | 454 454 | 458 458 |
+  tq       : 309 309 | 307 307 | 311 311 |
+  tq rst   : 320 320 | 318 318 | 322 322 |
+  gtq      : 716 711 | 711 714 | 718 718 |
+  ft       : 30 30 | 29 29 | 31 31 |
+  tt       : 177 177 | 176 176 | 178 178 |
+  tt rst   : 190 190 | 189 189 | 191 191 |
+
+Here a zero-height polygon costs its set-up and GPU_DEGEN's gradient terms, a few cycles more the wider, and a textured one
+behind GP0(01h) its CLUT reload (+11 to +13).
+THE CONSOLES (the replay: Ridge Racer's 4-bit quad 344 on every console, words back to back, prev = cold): tq ~ the replay's
+less the words' spacing, and "tq rst" = "tq" if a polygon that draws nothing loads no CLUT; whether the width matters, and
+whether flat / shaded / triangles read the core's, is the rest of the question. The SCPH-1001 read the replay's quad as the new
+GPU: it runs here too.

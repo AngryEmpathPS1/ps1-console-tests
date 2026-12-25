@@ -1,0 +1,17 @@
+gpu-quad-gap: PREDICTED before any console run (2026-11-16).
+
+v0.377.365 + land_rectclip (node tools/hwrunner.js gpu-quad-gap --emu --lock=0 --raw; columns the wait before the last words):
+  e x 3 :       0         3         6        12        24        48        96       192  
+  fq 1  : 330 330 | 330 330 | 330 330 | 330 330 | 330 330 | 330 330 | 330 330 | 330 330 |
+  gq 2  : 746 746 | 746 746 | 746 746 | 746 746 | 746 746 | 746 746 | 746 746 | 746 746 |
+  gq 4  : 746 746 | 746 746 | 746 746 | 746 746 | 746 746 | 746 746 | 746 746 | 746 746 |
+  tq 2  : 269 269 | 269 269 | 269 269 | 269 269 | 269 269 | 269 269 | 269 269 | 269 269 |
+  gt 2  : 462 462 | 462 462 | 462 462 | 462 462 | 462 462 | 462 462 | 462 462 | 462 462 |
+  ft 1  : 189 189 | 189 189 | 189 189 | 189 189 | 189 189 | 189 189 | 189 189 | 189 189 |
+  fq 3  : 330 330 | 330 330 | 330 330 | 330 330 | 330 330 | 330 330 | 330 330 | 330 330 |
+
+This core starts every polygon's set-up at its last word: D does not move with the wait in any row.
+THE CONSOLES (gpu-quad-low: fq 323, gq 729, tq 250 at e 0; gt 461): if a quad's set-up starts with its first triangle's words,
+fq 1 / gq 2 / tq 2 fall by about the wait (to a floor near the second triangle's own time: fq ~180, gq ~452) and gt 2 / ft 1
+stay; gq 4 / fq 3 say whether it can start before the first triangle's last vertex. If nothing moves on the consoles either,
+the 6-22 is not the set-up's start.

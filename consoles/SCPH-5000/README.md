@@ -8,7 +8,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | BIOS CRC32 | 24FC7E17 |
 | CD controller (19h,20h) | 95/07/24 version C1 |
 | CD region (19h,22h) | "for Japan" |
-| GPU type (GP1(10h:07h)) | no answer (GPUREAD unchanged) |
+| GPU type (GP1(10h:07h)) | 00000002 |
 | CPU PRID (cop0r15) | 00000002 |
 | CD chips (19h,23h) | "CXD1782BR" |
 | CD chips (19h,24h) | "CXD2510Q" |
@@ -21,27 +21,27 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-10-27](2026-10-27/) | 3 | 2 |
 | [2026-10-27-ff7](2026-10-27-ff7/) | 287 | 61 |
 | [2026-10-31-movies](2026-10-31-movies/) | 1 | 1 |
-| [2026-11-20-scexlocd-ff7d1-r1](2026-11-20-scexlocd-ff7d1-r1/) | 3 | 0 |
-| [2026-11-20-scexlocd-ff7d1-r2](2026-11-20-scexlocd-ff7d1-r2/) | 3 | 0 |
-| [2026-11-20-scexlocd-ff7d1-r3](2026-11-20-scexlocd-ff7d1-r3/) | 3 | 0 |
-| [2026-11-20-scexlocd-ff7d3-r1](2026-11-20-scexlocd-ff7d3-r1/) | 3 | 0 |
-| [2026-11-20-scexlocd-ff7d3-r2](2026-11-20-scexlocd-ff7d3-r2/) | 3 | 0 |
-| [2026-11-20-scexlocd-ff7d3-r3](2026-11-20-scexlocd-ff7d3-r3/) | 3 | 0 |
-| [2026-11-20-xaff7-disc1-r1](2026-11-20-xaff7-disc1-r1/) | 3 | 0 |
-| [2026-11-20-xaff7-disc1-r2](2026-11-20-xaff7-disc1-r2/) | 4 | 0 |
-| [2026-11-20-xaff7-disc1-r3](2026-11-20-xaff7-disc1-r3/) | 4 | 0 |
-| [2026-11-20-xaff7-disc1-r4](2026-11-20-xaff7-disc1-r4/) | 4 | 0 |
-| [2026-11-20-xaff7-disc1-r5](2026-11-20-xaff7-disc1-r5/) | 4 | 0 |
-| [2026-11-20-xaff7-disc1-r6](2026-11-20-xaff7-disc1-r6/) | 4 | 0 |
-| [2026-11-23-hc05clock-r1](2026-11-23-hc05clock-r1/) | 5 | 0 |
-| [2026-11-23-hc05clock-r2](2026-11-23-hc05clock-r2/) | 5 | 0 |
-| [2026-11-23-hc05clock-r3](2026-11-23-hc05clock-r3/) | 5 | 0 |
-| [2026-11-23-scexlocd2-ff7d3-r1](2026-11-23-scexlocd2-ff7d3-r1/) | 7 | 0 |
-| [2026-11-23-scexlocd2-ff7d3-r2](2026-11-23-scexlocd2-ff7d3-r2/) | 7 | 0 |
-| [2026-11-23-scexlocd2-ff7d3-r3](2026-11-23-scexlocd2-ff7d3-r3/) | 7 | 0 |
-| [2026-11-23-scexlocp-ff7d3-r1](2026-11-23-scexlocp-ff7d3-r1/) | 2 | 0 |
-| [2026-11-23-scexlocp-ff7d3-r2](2026-11-23-scexlocp-ff7d3-r2/) | 2 | 0 |
-| [2026-11-23-scexlocp-ff7d3-r3](2026-11-23-scexlocp-ff7d3-r3/) | 2 | 0 |
-| [2026-11-23-scexlocp2x-ff7d3-r1](2026-11-23-scexlocp2x-ff7d3-r1/) | 6 | 0 |
-| [2026-11-23-scexlocp2x-ff7d3-r2](2026-11-23-scexlocp2x-ff7d3-r2/) | 6 | 0 |
-| [2026-11-23-scexlocp2x-ff7d3-r3](2026-11-23-scexlocp2x-ff7d3-r3/) | 6 | 0 |
+| [2026-11-20-scexlocd-ff7d1-r1](2026-11-20-scexlocd-ff7d1-r1/) | 3 | 1 |
+| [2026-11-20-scexlocd-ff7d1-r2](2026-11-20-scexlocd-ff7d1-r2/) | 3 | 1 |
+| [2026-11-20-scexlocd-ff7d1-r3](2026-11-20-scexlocd-ff7d1-r3/) | 3 | 1 |
+| [2026-11-20-scexlocd-ff7d3-r1](2026-11-20-scexlocd-ff7d3-r1/) | 3 | 1 |
+| [2026-11-20-scexlocd-ff7d3-r2](2026-11-20-scexlocd-ff7d3-r2/) | 3 | 1 |
+| [2026-11-20-scexlocd-ff7d3-r3](2026-11-20-scexlocd-ff7d3-r3/) | 3 | 1 |
+| [2026-11-20-xaff7-disc1-r1](2026-11-20-xaff7-disc1-r1/) | 3 | 2 |
+| [2026-11-20-xaff7-disc1-r2](2026-11-20-xaff7-disc1-r2/) | 4 | 2 |
+| [2026-11-20-xaff7-disc1-r3](2026-11-20-xaff7-disc1-r3/) | 4 | 2 |
+| [2026-11-20-xaff7-disc1-r4](2026-11-20-xaff7-disc1-r4/) | 4 | 2 |
+| [2026-11-20-xaff7-disc1-r5](2026-11-20-xaff7-disc1-r5/) | 4 | 2 |
+| [2026-11-20-xaff7-disc1-r6](2026-11-20-xaff7-disc1-r6/) | 4 | 2 |
+| [2026-11-23-hc05clock-r1](2026-11-23-hc05clock-r1/) | 5 | 2 |
+| [2026-11-23-hc05clock-r2](2026-11-23-hc05clock-r2/) | 5 | 2 |
+| [2026-11-23-hc05clock-r3](2026-11-23-hc05clock-r3/) | 5 | 2 |
+| [2026-11-23-scexlocd2-ff7d3-r1](2026-11-23-scexlocd2-ff7d3-r1/) | 7 | 3 |
+| [2026-11-23-scexlocd2-ff7d3-r2](2026-11-23-scexlocd2-ff7d3-r2/) | 7 | 3 |
+| [2026-11-23-scexlocd2-ff7d3-r3](2026-11-23-scexlocd2-ff7d3-r3/) | 7 | 3 |
+| [2026-11-23-scexlocp-ff7d3-r1](2026-11-23-scexlocp-ff7d3-r1/) | 2 | 2 |
+| [2026-11-23-scexlocp-ff7d3-r2](2026-11-23-scexlocp-ff7d3-r2/) | 2 | 2 |
+| [2026-11-23-scexlocp-ff7d3-r3](2026-11-23-scexlocp-ff7d3-r3/) | 2 | 2 |
+| [2026-11-23-scexlocp2x-ff7d3-r1](2026-11-23-scexlocp2x-ff7d3-r1/) | 6 | 2 |
+| [2026-11-23-scexlocp2x-ff7d3-r2](2026-11-23-scexlocp2x-ff7d3-r2/) | 6 | 2 |
+| [2026-11-23-scexlocp2x-ff7d3-r3](2026-11-23-scexlocp2x-ff7d3-r3/) | 6 | 2 |

@@ -1,0 +1,25 @@
+gpu-line-quad: PREDICTED before any console run (2026-11-15).
+
+v0.377.360 (node tools/hwrunner.js gpu-line-quad --emu --lock=0 --raw):
+  line         : 225 225 225
+  quad         : 660 660 660
+  line quad    : 660 660 660
+  quad line    : 838 838 838
+  flatq        : 291 291 291
+  line flatq   : 432 432 432
+  line line    : 403 403 403
+  quad quad    : 1070 1070 1074
+  quad nd      : 660 660 660
+  line quad nd : 660 660 660
+  short quad   : 660 660 660
+  tri          : 462 462 462
+  line tri     : 465 465 465
+
+The core's "line quad" is its "quad" alone (660, the replay's own number for window 24): the line behind a shaded polygon's
+eight words costs nothing here, where before a flat quad it costs 141 and before a second line 178.
+THE CONSOLES (the replay: 748 for "line quad" on four new-GPU consoles):
+ - if "quad" alone reads ~660 there: the 88 is the line's, hidden here behind the shaded polygon's words ("short quad" then
+   reads under "line quad", "line tri" over "tri");
+ - if "quad" alone reads ~748: the thin shaded quad itself is 88 slow here ("quad nd" says whether it is the dither, "flatq"
+   whether the shading, "tri" which half);
+ - "quad line" and "quad quad" then say what a draw behind the quad pays.

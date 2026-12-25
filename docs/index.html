@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulator Research from Real Consoles</title>
+<meta name="description" content="What the original PlayStation really does, measured on real consoles: search the findings, the test programs and the raw results.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--ink:#1c1e21;--soft:#575c63;--line:#dcdfe2;--link:#0b57a4;--mark:#fff2b8;--tint:#eef3f8;--tint2:#f3efe6;--tint3:#ecf3ec;--tint4:#f5ecf1;--ok:#2d6a37;--old:#7a5a12;--w:62rem}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--panel:#1c1f23;--ink:#e4e6e8;--soft:#a3a9b0;--line:#343940;--link:#8dbdf0;--mark:#5a4b12;--tint:#1f2a36;--tint2:#2d281c;--tint3:#1e2c21;--tint4:#30212a;--ok:#8fcf9b;--old:#dcb65c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:2px;border-radius:3px}
+h1:focus,h2:focus,main:focus{outline:0}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:.5rem;background:var(--panel);padding:.5rem;z-index:9}
+header,main,footer{max-width:var(--w);margin:0 auto;padding:0 1rem}
+header{padding-top:1rem}
+.brand{font-weight:650;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;padding:.35rem 0 .8rem;border-bottom:1px solid var(--line)}
+nav a{padding:.25rem 0;text-decoration:none}nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--link)}
+form{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem 0 .3rem}
+form label{font-size:.85rem;color:var(--soft)}
+input,select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.5rem .6rem;min-height:2.75rem;max-width:100%}
+.q{flex:1 1 18rem}.q input{width:100%}
+label span{display:block;margin-bottom:.15rem}
+button{cursor:pointer}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--link);text-decoration:underline;text-underline-offset:.15em}
+h1{font-size:1.55rem;line-height:1.25;margin:1.2rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.2rem;margin:1.8rem 0 .5rem}h3{font-size:1.02rem;margin:1.2rem 0 .3rem}h4{margin:1rem 0 .3rem}
+p{margin:.5rem 0;max-width:46rem}
+.soft{color:var(--soft)}.small{font-size:.88rem}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list>li{border-bottom:1px solid var(--line);padding:.7rem 0}
+.plain{display:block;font-weight:600;text-decoration:none}.plain:hover{text-decoration:underline}
+.tech{color:var(--soft);font-size:.92rem;margin:.15rem 0 0;max-width:none}
+.meta{font-size:.83rem;color:var(--soft);margin:.25rem 0 0;max-width:none}
+.tag{white-space:nowrap}.tag.ok{color:var(--ok)}.tag.old{color:var(--old)}
+mark{background:var(--mark);color:inherit;padding:0 .1em;border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:.7rem;padding:0;list-style:none;margin:.6rem 0}
+.cards a{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem .85rem;text-decoration:none;color:inherit}
+.cards a:hover{border-color:var(--link)}.cards b{color:var(--link)}
+.lead{font-size:1.15rem;line-height:1.5}
+.tw{overflow-x:auto;margin:.7rem 0;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:.4rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody th{font-weight:500}td.r{text-align:right}tr:last-child>*{border-bottom:0}
+thead th{font-weight:650}
+.cmp th[scope=row]{position:sticky;left:0;background:var(--panel);min-width:13rem;max-width:19rem;border-right:1px solid var(--line)}
+.cmp td{border-left:1px solid var(--line);min-width:4.6rem}
+.cmp thead th{min-width:4.6rem;white-space:nowrap}
+.g0{background:var(--tint)}.g1{background:var(--tint2)}.g2{background:var(--tint3)}.g3{background:var(--tint4)}.gn{color:var(--soft);font-style:italic}
+code,pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.92em}pre{overflow-x:auto;padding:.7rem;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.body p{max-width:50rem}
+details{border-bottom:1px solid var(--line);padding:.5rem 0}summary{cursor:pointer;padding:.25rem 0}
+.box{border-left:3px solid var(--link);padding:.1rem 0 .1rem .9rem;margin:.8rem 0}
+.logs{columns:19rem;padding-left:1.1rem;font-size:.88rem;overflow-wrap:anywhere}
+footer{margin-top:3rem;padding-top:1rem;padding-bottom:3rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--soft)}
+@media (max-width:34rem){h1{font-size:1.35rem}.cmp th[scope=row]{min-width:10.5rem;max-width:10.5rem;font-size:.82rem}form label:not(.q){flex:1 1 8rem}form label select{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header>
+<a class="brand" href="#/">Emulator Research from Real Consoles</a>
+<nav aria-label="Main"><a href="#/search">Search</a><a href="#/parts">By part</a><a href="#/consoles">By console</a><a href="#/compare">Compare</a><a href="#/tests">Tests</a><a href="#/about">About</a></nav>
+<form id="f" role="search">
+<label class="q"><span>Search findings, tests and results</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="for example: seek, reverb, triangle"></label>
+<label><span>Part</span><select id="part"><option value="">all parts</option></select></label>
+<label><span>Console</span><select id="con"><option value="">all consoles</option></select></label>
+</form>
+</header>
+<main id="main" tabindex="-1"><p>Loading ...</p>
+<noscript><p>This page needs JavaScript to search. The same findings are readable without it <a href="https://github.com/AngryEmpathPS1/ps1-console-tests/blob/main/emulator-research/README.md">on GitHub</a>.</p></noscript></main>
+<p id="live" aria-live="polite" style="position:absolute;left:-99rem"></p>
+<footer><p>Written by an AI (Claude) from the consoles' own output, and checked by scripts and a second AI. The consoles are real and belong to AngryEmpath. Found a mistake? <a id="issues" href="https://github.com/AngryEmpathPS1/ps1-console-tests/issues">Open an issue</a> and say how you know.</p>
+<p>Texts and logs: CC BY 4.0, credit AngryEmpathPS1. Tests: MIT. This page uses no cookies and loads nothing from anywhere else.</p></footer>
+<script>
+'use strict';
+// Every address the site and the pages give is made here, so the page and check.js cannot differ. build.js copies this file into the page as it is.
+const GH = 'https://github.com/AngryEmpathPS1/ps1-console-tests', RAW = 'https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main';
+const enc = (p) => p.split('/').map(encodeURIComponent).join('/');
+const U = {
+  file: (p) => GH + '/blob/main/' + enc(p),
+  dir: (p) => GH + '/tree/main/' + enc(p),
+  raw: (p) => RAW + '/' + enc(p),
+  finding: (f) => GH + '/blob/main/' + enc(f.file) + (f.anchor ? '#' + encodeURIComponent(f.anchor) : ''),
+  source: (t) => U.file('hwtests/' + t.n + '/' + t.src),
+  folder: (t) => U.dir('hwtests/' + t.n),
+  exe: (t) => U.raw('hwtests/build/' + t.n + '.exe'),
+  // s: a session [unit, folder, [test, ending, test, ending ...], other files]; L: logs.json
+  log: (L, s, test, ending) => U.file(s[1] + '/' + test + L.endings[ending]),
+};
+
+const $ = (s) => document.querySelector(s), main = $('#main');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');   // the little markdown of one line
+const flat = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+let M, F, T, TX = null, L = null, FK = new Map(), TN = new Map();
+const get = (f) => fetch('data/' + f + '.json').then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+let textP, logsP;
+const needText = () => textP || (textP = get('text').then((x) => { TX = x; for (const f of F) f.hay = (f.hay + ' ' + flat(x[f.k])).toLowerCase(); }));
+const needLogs = () => logsP || (logsP = get('logs').then((x) => { L = x; }));
+const partName = (p) => (M.parts.find((x) => x.id === p) || { name: 'Other' }).name;
+const U_ = (id) => M.units.find((u) => u.id === id), uShort = (id) => (id === 'two' ? 'two consoles joined' : id);
+const ofModel = (m) => M.units.filter((u) => u.m === m).map((u) => u.id);
+const groupOf = (f, u) => (f.d || []).find((g) => g.units.includes(u));
+const apart = (f, u) => { const g = groupOf(f, u); return !!g && g.units.length * 2 <= f.d.reduce((a, x) => a + x.units.length, 0); };   // it stands with half of the consoles or fewer
+const measured = (f, u) => (f.u.includes(u) && !(f.un || []).includes(u)) || !!groupOf(f, u);
+const runsOn = (t, ids) => ids.reduce((a, u) => a + (t.r[u] || 0), 0), total = (r) => Object.values(r).reduce((a, b) => a + b, 0);
+const st = () => ({ q: $('#q').value.trim(), part: $('#part').value, con: $('#con').value });
+const qs = (s) => { const p = new URLSearchParams(); for (const k of ['q', 'part', 'con']) if (s[k]) p.set(k, s[k]); const t = p.toString(); return t ? '?' + t : ''; };
+
+/* ---- search: every word must stand somewhere; the more of the title, the plain line, the claim and the section have it, the higher */
+const terms = (q) => q.toLowerCase().split(/\s+/).filter(Boolean);
+function score(ts, fields, hay) {   // fields: [text, weight]
+  let s = 0;
+  for (const t of ts) { let b = 0; for (const [x, w] of fields) { const i = x.indexOf(t); if (i < 0) continue; const start = i === 0 || !/[a-z0-9]/.test(x[i - 1]); b += start ? w : w * .6; } if (!b && hay && hay.includes(t)) b = 1; if (!b) return 0; s += b; }
+  return s;
+}
+function find(s) {
+  const ts = terms(s.q), ids = s.con ? ofModel(s.con) : null, r = { f: [], t: [], l: [], open: 0 };
+  for (const f of F) { if (s.part && f.p !== s.part) continue; const off = ids && !ids.some((u) => measured(f, u)); if (off && f.u.length) continue; const v = ts.length ? score(ts, [[f.lt, 10], [f.lp, 9], [f.lx, 6], [f.lc, 4]], f.hay) : 1; if (v && off) r.open++; else if (v) r.f.push([v + (f.e === 2 ? .5 : 0) + ts.reduce((a, t) => a + Math.min(4, (f.lt + ' ' + f.lp + ' ' + f.lc).split(t).length - 1), 0), f]); }
+  for (const t of T.all) { if (s.part && t.p !== s.part) continue; if (ids && !runsOn(t, ids)) continue; const v = ts.length ? score(ts, [[t.n, t.d ? 10 : 6], [t.ld, 4]]) : 1; if (v) r.t.push([v + Math.min(total(t.r), 50) / 100, t]); }
+  r.f.sort((a, b) => b[0] - a[0]); r.t.sort((a, b) => b[0] - a[0] || (a[1].n < b[1].n ? -1 : 1));
+  r.f = r.f.map((x) => x[1]); r.t = r.t.map((x) => x[1]); r.l = r.t.filter((t) => (ids ? runsOn(t, ids) : total(t.r)));
+  return r;
+}
+let T0 = [];   // the words to mark
+const hi = (html) => { if (!T0.length) return html; const re = new RegExp('(' + T0.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![^<]*>)', 'gi'); return html.replace(re, '<mark>$1</mark>'); };
+const stateTag = (f) => (f.e === 2 ? '<span class="tag ok">checked twice</span>' : '<span class="tag old">first edition</span>');
+const unitsText = (u) => (u.length ? 'on ' + u.map(esc).join(', ') : 'consoles: see its text');
+function fItem(f) {
+  return `<li><a class="plain" href="#/finding/${f.k}">${hi(md(f.pl || f.t))}</a>${f.pl ? `<p class="tech">${hi(md(f.t))}</p>` : ''}<p class="meta">${esc(f.name)} · ${esc(partName(f.p))} · ${stateTag(f)} · ${unitsText(f.u)}</p></li>`;
+}
+const runList = (r, ids) => M.units.map((u) => u.id).concat('two').filter((u) => r[u] && (!ids || ids.includes(u))).map((u) => `${uShort(u)}&nbsp;(${r[u]})`).join(', ');
+function tItem(t) {
+  return `<li><a class="plain" href="#/test/${encodeURIComponent(t.n)}">${hi(esc(t.n))}</a><p class="tech">${t.d ? hi(md(t.d.length > 260 ? t.d.slice(0, 250).replace(/\s+\S*$/, '') + ' ...' : t.d)) : 'Only results here: its program is not in hwtests/.'}</p><p class="meta">${esc(partName(t.p))} · ${total(t.r) ? num(total(t.r)) + ' logs' : 'no logs here yet'}</p></li>`;
+}
+const lItem = (ids) => (t) => `<li><a class="plain" href="#/test/${encodeURIComponent(t.n)}/logs">${hi(esc(t.n))}</a><p class="meta">Logs on ${runList(t.r, ids)}</p></li>`;
+function block(title, items, make, first, id) {
+  if (!items.length) return '';
+  const shown = items.slice(0, first).map(make).join('');
+  return `<section><h2 id="${id}">${title} <span class="soft small">${num(items.length)}</span></h2><ul class="list" data-more="${id}">${shown}</ul>${items.length > first ? `<p><button type="button" data-id="${id}">Show more</button></p>` : ''}</section>`;
+}
+let more = {};
+function blocks(defs) { more = {}; return defs.map(([title, items, make, first, id]) => { more[id] = { items, make, at: first }; return block(title, items, make, first, id); }).join(''); }
+main.addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (!b) return; const m = more[b.dataset.id], ul = main.querySelector(`[data-more="${b.dataset.id}"]`), n = ul.children.length; ul.insertAdjacentHTML('beforeend', m.items.slice(m.at, m.at + 100).map(m.make).join('')); m.at += 100; if (m.at >= m.items.length) b.remove(); const a = ul.children[n] && ul.children[n].querySelector('a'); if (a) a.focus(); });
+
+/* ---- the pages */
+const title = (t) => { document.title = t + ' - Emulator Research from Real Consoles'; };
+function home() {
+  document.title = 'Emulator Research from Real Consoles';
+  const c = M.counts;
+  return `<h1 tabindex="-1">What does a real PlayStation do, exactly?</h1>
+<p class="lead">Small test programs ran on ${c.consoles} real PlayStations of ${c.models} models. Here is what the consoles really did, so that emulators can copy it.</p>
+<p>${num(c.findings)} findings, ${num(c.tests_with_source)} tests with their source, ${num(c.logs)} logs. Type a word above, or start here.</p>
+<h2>Three things the consoles told us</h2><ul class="list">${M.examples.map((k) => fItem(FK.get(k))).join('')}</ul>
+<h2>By part</h2>${partCards()}<h2>By console</h2>${conCards()}`;
+}
+const partCards = () => `<ul class="cards">${M.parts.map((p) => `<li><a href="#/part/${p.id}"><b>${esc(p.name)}</b><br><span class="small soft">${F.filter((f) => f.p === p.id).length} findings, ${num(T.tests.filter((t) => t.p === p.id).length)} tests</span></a></li>`).join('')}</ul>`;
+const conCards = () => `<ul class="cards">${M.models.map((m) => { const us = M.units.filter((u) => u.m === m), n = us.reduce((a, u) => a + u.logs, 0), r = [...new Set(us.filter((u) => u.says).map((u) => u.says.region))].join(', '); return `<li><a href="#/console/${m}"><b>SCPH-${m}</b><br><span class="small soft">${us.length} unit${us.length > 1 ? 's' : ''}, ${num(n)} logs${/^for/.test(r) ? ', ' + esc(r) : ''}</span></a></li>`; }).join('')}</ul>`;
+function search() {
+  const s = st(), r = find(s); T0 = terms(s.q); title(s.q ? 'Search: ' + s.q : 'Search');
+  const what = [s.part && partName(s.part), s.con && 'SCPH-' + s.con].filter(Boolean).join(', ');
+  $('#live').textContent = `${r.f.length} findings, ${r.t.length} tests, ${r.l.length} with results`;
+  if (!s.q && !what) return home();
+  if (!r.f.length && !r.t.length && !r.open) return `<h1 tabindex="-1">Nothing found</h1><p>No finding or test has all of these words${what ? ' in ' + esc(what) : ''}. Try one word, or a shorter one: "spin" also finds "spin-up".</p>`;
+  const out = `<h1 tabindex="-1">${s.q ? 'Results for "' + esc(s.q) + '"' : 'Everything'}${what ? ' in ' + esc(what) : ''}</h1><p class="small soft">${num(r.f.length)} findings, ${num(r.t.length)} tests, ${num(r.l.length)} of them with results.${r.open ? ` ${r.open} more findings do not say in a readable form which consoles they were measured on.` : ''}${TX ? '' : ' Still loading the full texts.'} Go to <button type="button" class="lnk" data-go="s-f">findings</button>, <button type="button" class="lnk" data-go="s-t">tests</button>, <button type="button" class="lnk" data-go="s-l">results</button>.</p>` + blocks([['Findings', r.f, fItem, 15, 's-f'], ['Tests', r.t, tItem, 15, 's-t'], ['Results by console', r.l, lItem(s.con ? ofModel(s.con) : null), 15, 's-l']]);
+  return out;
+}
+main.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; const h = document.getElementById(a.dataset.go); if (h) { h.tabIndex = -1; h.scrollIntoView(); h.focus({ preventScroll: true }); } });
+function part(id) {
+  const p = M.parts.find((x) => x.id === id); if (!p) return lost(); title(p.name);
+  const fs = F.filter((f) => f.p === id), by = new Map(); for (const f of fs) by.set(f.s, [...(by.get(f.s) || []), f]);
+  const c = M.chapters.find((x) => x.id === (id === 'mdec' ? 'gpu' : id));
+  return `<h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(c.about)}</p><p class="small soft">${c.e === 2 ? `Written anew on ${c.date} and checked twice.` : 'First edition, being redone. Its findings have no plain-English line yet, so their titles stand here.'} <a href="${U.file('emulator-research/' + c.id + '.md')}">The chapter on GitHub</a> · <a href="#/tests?part=${id}">its tests</a></p>
+${TX && TX['rules/' + c.id] && id === c.id ? `<details><summary><b>What an emulator should do</b>: the rules that matter most</summary><div class="body">${TX['rules/' + c.id]}</div></details>` : ''}<h2>Which consoles are alike</h2>${alike(id)}${[...by].map(([s, a]) => `<h2>${md(s)}</h2><ul class="list">${a.map(fItem).join('')}</ul>`).join('')}`;
+}
+const alike = (id, only) => { const a = (M.alike[id] || []).filter((t) => !only || only.some((u) => new RegExp('SCPH-' + u + '(?!\\d| #)').test(t.split('**')[1]))); return a.length ? `<ul>${a.map((t) => `<li>${md(t)}</li>`).join('')}</ul>${only ? '' : '<p class="small soft">"No difference found" is not "the same": it counts only what was measured.</p>'}` : `<p>Not compared yet: the chapter says in its text only which consoles differ.${M.says[id] ? ' ' + esc(M.says[id]) : ''}</p>`; };
+function rowsFor(f, ids) {   // this console's own numbers, from the finding's tables
+  const out = []; for (const u of ids) for (const tb of (f.rows || {})[u] || []) { const t = tb.slice(0, 14); out.push(`<div class="tw"><table><thead><tr><th>${esc(u)}</th>${t.map((x) => `<th>${md(x[0])}</th>`).join('')}</tr></thead><tbody><tr><th scope="row"></th>${t.map((x) => `<td>${md(x[1])}</td>`).join('')}</tr></tbody></table></div>`); }
+  return out.join('');
+}
+function diffText(f, ids) { const gs = [...new Set(ids.map((u) => groupOf(f, u)).filter(Boolean))]; return gs.map((g) => { const mine = g.units.filter((u) => ids.includes(u)); return (mine.length < ids.length ? `<b>${mine.join(', ')}</b>: ` : '') + md(g.text); }).join('<br>'); }
+function consolePage(m) {
+  if (!M.models.includes(m)) return lost(); title('SCPH-' + m);
+  const us = M.units.filter((u) => u.m === m), ids = us.map((u) => u.id), S = [['Start-up program (BIOS)', 'bios'], ["CD drive's controller", 'cd'], ["CD drive's region", 'region'], ["CD drive's chips", 'chips'], ['Graphics chip, asked for its version', 'gpu'], ["Processor's revision number", 'prid']];
+  const say = (u, k) => (!u.says ? 'not asked' : k === 'chips' ? [...new Set(u.says.chips)].join(', ') : u.says[k]);
+  const dif = F.filter((f) => f.d && f.d.length && f.by === 'console' && ids.some((u) => groupOf(f, u)));
+  const dItem = (f) => `<li><a class="plain" href="#/finding/${f.k}">${diffText(f, ids)}</a><p class="tech">${md(f.pl)}</p><p class="meta">${esc(f.name)} · others: ${f.d.filter((g) => !ids.some((u) => g.units.includes(u))).map((g) => esc(g.units.join(', ') + ': ' + g.short)).join('; ') || 'the same model only'}</p></li>`;
+  const own = dif.filter((f) => ids.some((u) => apart(f, u))), rest = dif.filter((f) => !own.includes(f));
+  const parts = M.parts.map((p) => {
+    const fs = F.filter((f) => f.p === p.id), yes = fs.filter((f) => ids.some((u) => measured(f, u))), no = fs.filter((f) => !yes.includes(f)), first = fs.every((f) => f.e === 1);
+    return `<h2 id="p-${p.id}">${esc(p.name)}</h2>${alike(p.id, ids)}
+<details><summary>${yes.length} of ${fs.length} findings ${first ? 'name this model in their evidence' : 'were measured on this console'}</summary><ul class="list">${yes.map((f) => { const t = rowsFor(f, ids), d = diffText(f, ids), miss = ids.filter((u) => !measured(f, u)); return `<li><a class="plain" href="#/finding/${f.k}">${md(f.pl || f.t)}</a>${d ? `<p class="tech">Here: ${d}</p>` : ''}${t}<p class="meta">${esc(f.name)} · ${stateTag(f)}${ids.length > 1 && miss.length ? ' · not measured on ' + miss.join(', ') : ''}</p></li>`; }).join('')}</ul></details>
+${no.length ? `<details><summary>${no.length} ${first ? 'do not name it' : 'not measured on this one'}</summary><ul class="list">${no.map((f) => `<li><a href="#/finding/${f.k}">${md(f.pl || f.t)}</a> <span class="soft small">${esc(f.name)}</span></li>`).join('')}</ul></details>` : ''}`;
+  }).join('');
+  const ts = T.all.filter((t) => runsOn(t, ids));
+  return `<h1 tabindex="-1">SCPH-${m}</h1>
+<p>${us.length === 1 ? 'One unit was measured. One unit is not a model: what is said here may be true of this one console only.' : us.length + ' units were measured. Where they differ they are kept apart.'}</p>
+${us.filter((u) => u.note).map((u) => `<p>${us.length > 1 ? '<b>' + esc(u.id) + '</b>: ' : ''}${esc(u.note)}</p>`).join('')}
+<div class="tw"><table><thead><tr><th>What it says about itself</th>${us.map((u) => `<th>${esc(u.id)}</th>`).join('')}</tr></thead><tbody>${S.map(([n, k]) => `<tr><th scope="row">${n}</th>${us.map((u) => `<td>${esc(say(u, k))}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Results</th>${us.map((u) => `<td><a href="${U.dir(u.folder)}">${num(u.logs)} logs</a>, ${num(u.sessions)} sessions, ${u.first} to ${u.last}</td>`).join('')}</tr></tbody></table></div>
+<p>Go to ${M.parts.map((p) => `<button type="button" class="lnk" data-go="p-${p.id}">${esc(p.name)}</button>`).join(' · ')} · <button type="button" class="lnk" data-go="s-ct">tests and results</button></p>
+<h2>What is different on this console</h2><p>Findings in which it stands apart, alone or with a few others.</p><p class="small soft">So far from these chapters only: ${esc(M.chapters.filter((c) => c.g).map((c) => c.name).join('; '))}. <a href="#/compare">All consoles side by side</a></p>
+${own.length ? `<ul class="list">${own.map(dItem).join('')}</ul>` : '<p>Nothing so far.</p>'}${rest.length ? `<details><summary>${rest.length} more in which others stand apart and this one does not</summary><ul class="list">${rest.map(dItem).join('')}</ul></details>` : ''}
+${parts}${blocks([['Tests and results', ts, lItem(ids), 20, 's-ct']])}<p><a href="#/search?con=${m}">Search in this console only</a></p>`;
+}
+function consoles() {
+  title('By console');
+  return `<h1 tabindex="-1">By console</h1><p>${M.counts.consoles} consoles, ${M.counts.models} model numbers. Each page says what is different on that console. One unit is not a model, so the number of units is given everywhere.</p>${conCards()}<p><a href="#/compare">All of them side by side</a></p><h2>Which consoles are alike</h2><p>Part by part, because two consoles can have the same graphics chip and different CD drives. Consoles stand together when no finding measured on both names a difference.</p>${M.parts.map((p) => `<h3>${esc(p.name)}</h3>${alike(p.id)}`).join('')}`;
+}
+function compare() {
+  title('The consoles side by side');
+  const tab = (by) => { const fs = F.filter((f) => f.d && f.d.length && f.by === by); return `<div class="tw cmp" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table><thead><tr><th scope="row">Finding</th>${M.units.map((u) => `<th>${esc(u.id)}</th>`).join('')}</tr></thead><tbody>${fs.map((f) => {
+    const cs = []; for (const u of M.units) { const g = groupOf(f, u.id), k = g ? f.d.indexOf(g) : -1, l = cs[cs.length - 1]; if (l && l.k === k) l.n++; else cs.push({ k, n: 1, t: g ? g.short : 'not measured' }); }
+    return `<tr><th scope="row"><a href="#/finding/${f.k}">${esc(f.name)}</a> ${md(f.pl || f.t)}</th>${cs.map((c) => `<td colspan="${c.n}" class="${c.k < 0 ? 'gn' : 'g' + c.k % 4}">${esc(c.t)}</td>`).join('')}</tr>`; }).join('')}</tbody></table></div>`; };
+  return `<h1 tabindex="-1">The consoles side by side</h1><p>Consoles across, findings that say the consoles differ down. #2 and #3 are second and third units of a model. A finding that is not here names no difference between the consoles it was measured on.</p><p>So far only these chapters are in it: ${esc(M.chapters.filter((c) => c.g).map((c) => c.name).join('; '))}. "Foreign disc": the SCPH-7502 is European and read American discs, so there the console and the disc go together.</p><h2>Differences between consoles</h2>${tab('console')}<h2>What the consoles say about themselves</h2>${tab('self')}<h2>Differences from unit to unit</h2><p>These say something about the single console, not about its model.</p>${tab('unit')}`;
+}
+async function finding(k) {
+  const f = FK.get(k); if (!f) return lost(); title(f.name); await needText();
+  const not = M.units.filter((u) => !measured(f, u.id)).map((u) => u.id), c = M.chapters.find((x) => x.id === f.ch), i = F.indexOf(f), pv = F[i - 1], nx = F[i + 1];
+  return `<p class="small"><a href="#/part/${f.p}">${esc(partName(f.p))}</a> · ${md(f.s)} · ${esc(f.name)}</p><h1 tabindex="-1">${md(f.pl || f.t)}</h1>${f.pl ? `<p class="lead soft">${md(f.t)}</p>` : ''}
+<p class="small">${stateTag(f)}${f.e === 1 ? ' <span class="soft">This chapter is being redone. This is its text of 2026-11.</span>' : ''} · <a href="${U.finding(f)}">on GitHub</a>${f.e === 2 ? ` · <a href="${U.file('emulator-research/' + f.ch + '.json')}">its numbers and logs, for programs</a>` : ''}</p>
+<div class="box"><p><b>Measured on</b> ${f.u.length ? esc(f.u.filter((u) => measured(f, u)).join(', ')) : 'see its text'}${f.r ? ` (${num(f.r)} logs)` : ''}.${f.u.length && not.length ? ` <span class="soft">${f.e === 2 ? 'Not measured on' : 'Its evidence does not name'} ${esc(not.join(', '))}.</span>` : ''}</p>
+${f.d && f.d.length ? `<p><b>${f.by === 'self' ? 'Each console' : f.by === 'unit' ? 'It differs from unit to unit' : 'The consoles differ'}:</b></p><ul>${f.d.map((g) => `<li><b>${esc(g.units.join(', '))}</b>: ${md(g.text)}</li>`).join('')}</ul>` : f.d ? `<p>It names no difference between these consoles.${f.dep ? ' What it depends on: ' + esc(f.dep) + '.' : ''}</p>` : ''}</div>
+<div class="body">${TX[f.k]}</div>
+${f.x.length ? `<h2>Its tests</h2><ul class="list">${f.x.map((n) => TN.get(n)).filter(Boolean).map(tItem).join('')}</ul>` : ''}
+<p class="small">${pv ? `<a href="#/finding/${pv.k}">Before: ${esc(pv.name)}</a>` : ''} ${nx ? ` · <a href="#/finding/${nx.k}">Next: ${esc(nx.name)}</a>` : ''}</p>`;
+}
+async function test(n, where) {
+  const t = TN.get(n); if (!t) return lost(); title(n); await needLogs();
+  const no = L.names.indexOf(n), per = {}; if (no >= 0) for (const s of L.sessions) for (let i = 0; i < s[2].length; i += 2) if (s[2][i] === no) (per[s[0]] = per[s[0]] || []).push([s, s[2][i + 1]]);
+  const used = F.filter((f) => f.x.includes(n));
+  if (where) setTimeout(() => { const h = document.getElementById('res'); if (h) h.scrollIntoView(); }, 0);
+  return `<p class="small"><a href="#/tests?part=${t.p}">Tests: ${esc(partName(t.p))}</a></p><h1 tabindex="-1">${esc(n)}</h1><p>${t.d ? md(t.d) : 'Only its results are here. The program itself is not in hwtests/' + (/^(cpu|cdrom|dma|gpu|gte|spu|timers|mdec)_/.test(n) ? ': it is one of <a href="https://github.com/JaCzekanski/ps1-tests">ps1-tests</a>' : '') + '.'}</p>${t.q ? `<p>Needs a disc: ${md(t.q)}.</p>` : ''}
+<p>${[t.src && `<a href="${U.source(t)}">Source</a>`, t.src && `<a href="${U.folder(t)}">Its folder</a>`, t.exe && `<a href="${U.exe(t)}">Program (PS-EXE)</a>`].filter(Boolean).join(' · ')}${t.pre ? ' · has a prediction written before the first run' : ''}</p>
+${used.length ? `<h2>Findings that use it</h2><ul class="list">${used.map(fItem).join('')}</ul>` : ''}
+<h2 id="res">Results by console</h2>${total(t.r) ? M.units.map((u) => u.id).concat('two').filter((u) => per[u]).map((u, i) => `<details${i < 1 ? ' open' : ''}><summary>${u === 'two' ? 'Two consoles joined' : 'SCPH-' + esc(u)}: ${per[u].length} logs</summary><ul class="logs">${per[u].sort((a, b) => (a[0][1] < b[0][1] ? -1 : 1)).map(([s, e]) => `<li><a href="${U.log(L, s, n, e)}">${esc(s[1].replace(/^(two-)?consoles\/(SCPH-\d+\/)?((unit-2|borrowed-1)\/)?/, ''))} ${esc(L.endings[e].replace(/^-|\.txt$/g, ''))}</a></li>`).join('')}</ul></details>`).join('') : '<p>No logs here yet.</p>'}`;
+}
+function testsPage() {
+  const s = st(); title('Tests'); T0 = terms(s.q);
+  const r = find(s).t.filter((t) => t.src || t.exe).sort((a, b) => (T0.length ? 0 : a.n < b.n ? -1 : 1));
+  return `<h1 tabindex="-1">Tests${s.part ? ': ' + esc(partName(s.part)) : ''}</h1><p>What each test measures, with its source, its program and its results. The box and the lists above narrow it down.</p>` + blocks([['Tests', r, tItem, 60, 's-t']]);
+}
+function about() {
+  title('About'); const c = M.counts;
+  return `<h1 tabindex="-1">About</h1>
+<p>${c.consoles} real PlayStations of ${c.models} models ran small test programs, over and over. What they printed is kept as it came. The findings are drawn from that.</p>
+<h2>Who wrote this</h2><p>The tests, the analysis and the texts were written by an AI (Claude, by Anthropic), working with one person, AngryEmpath, who owns the consoles and ran them. One of the consoles was borrowed.</p>
+<h2>How far to trust it</h2><p><span class="tag ok">Checked twice</span>: a script takes every number out of the logs again, and a second AI tried to prove the text wrong. <span class="tag old">First edition</span>: older text, most of it checked once, being redone the same way. Neither is a check by a person. If a finding and a log disagree, the log wins.</p>
+<p>Many results rest on few runs, and some on one console. Each finding says which.</p>
+<h2>Chapters</h2><ul>${M.chapters.map((x) => `<li><a href="${U.file('emulator-research/' + x.id + '.md')}">${esc(x.name)}</a>: ${x.n} findings, ${x.e === 2 ? 'checked twice' : 'first edition'}</li>`).join('')}</ul>
+<h2>For programs and AIs</h2><p><a href="${U.raw('llms.txt')}">llms.txt</a> says what is where. <a href="${U.raw('index.json')}">index.json</a> lists every finding, test and console.</p>
+<h2>Everything else</h2><p><a href="${GH}">The repository</a> has the logs, the tests' source, how to run and build a test, and the licenses.</p>`;
+}
+const lost = () => { title('Not found'); return '<h1 tabindex="-1">There is nothing at this address</h1><p><a href="#/">To the start</a></p>'; };
+
+/* ---- addresses */
+let turn = 0;
+async function show(focus) {
+  const me = ++turn, [p, query] = (location.hash.replace(/^#\/?/, '') || '').split('?'), a = p.split('/').map(decodeURIComponent), s = new URLSearchParams(query || '');
+  if (!p || p === 'search' || p === 'tests') { if (document.activeElement !== $('#q')) $('#q').value = s.get('q') || ''; $('#part').value = s.get('part') || ''; $('#con').value = s.get('con') || ''; }
+  else $('#q').value = '';
+  for (const x of document.querySelectorAll('#f label:not(.q)')) x.hidden = !['', 'search', 'tests'].includes(p);
+  T0 = [];
+  const page = { '': search, search, parts: () => { title('By part'); return '<h1 tabindex="-1">By part</h1>' + partCards(); }, part: () => needText().then(() => part(a[1])), consoles, console: () => consolePage(a[1]), compare, finding: () => finding(a[1] + '/' + a[2]), tests: testsPage, test: () => test(a[1], a[2]), about }[a[0]] || lost;
+  let h; try { h = await page(); } catch (e) { h = '<h1 tabindex="-1">This did not load</h1><p>' + esc(e.message) + '</p>'; }
+  if (me !== turn) return;
+  main.innerHTML = h.replace(/9001 #2/g, '9001 (borrowed)').replace(/SCPH-9001, unit 2/g, 'SCPH-9001 (borrowed)');
+  for (const x of document.querySelectorAll('nav a')) { const on = { '': 'search', part: 'parts', console: 'consoles', test: 'tests' }[a[0]] ?? a[0]; if (x.getAttribute('href') === '#/' + on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }
+  if (focus) { if (!a[2] || a[0] !== 'test') scrollTo(0, 0); const h1 = main.querySelector('h1'); if (h1) h1.focus({ preventScroll: true }); }
+}
+let timer;
+function typed() { clearTimeout(timer); timer = setTimeout(() => { const on = /^#\/tests/.test(location.hash) ? '#/tests' : '#/search'; history.replaceState(null, '', on + qs(st())); show(false); }, 90); }
+$('#q').addEventListener('input', typed); $('#part').addEventListener('change', typed); $('#con').addEventListener('change', typed);
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); typed(); });
+addEventListener('hashchange', () => show(true));
+addEventListener('keydown', (e) => { if (e.key === '/' && !/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); $('#q').focus(); $('#q').select(); } });
+Promise.all(['meta', 'findings', 'tests'].map(get)).then(([m, f, t]) => {
+  M = m; F = f; T = t;
+  for (const x of F) { FK.set(x.k, x); x.lt = x.t.toLowerCase(); x.lp = (x.pl || '').toLowerCase(); x.lc = x.c.toLowerCase(); x.lx = (x.x.join(' ') + ' ' + x.s + ' ' + x.name + ' ' + x.k).toLowerCase(); x.hay = partName(x.p).toLowerCase(); }
+  const pre = [[/^(cd|cdrom|nugget-cdrom)/, 'cd'], [/^mdec/, 'mdec'], [/^(spu|redux-spu)/, 'spu'], [/^(gpu|gp0)/, 'gpu'], [/^(card|pad|sio|cart|pocket)/, 'io'], [/^(cpu|dma|bus|gte|timers|cold|icache)/, 'cpu']];
+  T.others.forEach((x) => { x.d = ''; x.p = (pre.find(([re]) => re.test(x.n)) || [0, ''])[1]; });
+  T.all = T.tests.concat(T.others); for (const x of T.all) { x.ld = x.d.toLowerCase(); TN.set(x.n, x); }
+  $('#part').insertAdjacentHTML('beforeend', M.parts.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join(''));
+  $('#con').insertAdjacentHTML('beforeend', M.models.map((x) => `<option value="${x}">SCPH-${x}</option>`).join(''));
+  return show(false).then(() => { performance.mark('ready'); setTimeout(() => needText().then(() => { if (/^#\/search\?.*q=/.test(location.hash)) show(false); }), 50); });
+}).catch((e) => { main.innerHTML = location.protocol === 'file:' ? '<h1>This page needs a web server</h1><p>A browser does not let a page opened as a file read its data. In this folder run <code>npx http-server</code> or <code>python -m http.server</code>, then open the address it prints.</p>' : '<h1>The data did not load</h1><p>' + esc(e.message) + '</p>'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+gpu-a0ff9p: PREDICTED before any console run (2026-11-15).
+
+v0.377.359 (node tools/hwrunner.js gpu-a0ff9p --emu --lock=0 --raw):
+P 0 len 4753..4778 turns 83
+P 1 len 4801..4828 turns 83
+P 2 len 4806..4825 turns 83
+P 3 len 4793..4830 turns 74
+P 4 len 4799..4828 turns 83
+P 5 len 4753..4771 turns 166
+P 6 len 4755..4784 turns 83
+
+The core reads every loop within 80 cycles of 4,790. hwtests/gpu-a0ff9 on the consoles: P0's loop 4,768-4,809.
+IF THE REPLAY'S 18% IS ITS POLLS: P1 (its loop: Timer 2, CHCR0, CHCR2) reads ~5,750-5,850 on the consoles with DMA0 idle and
+no MDEC, P0 ~4,790 as before; P2-P4 and P6 then say whether it is three reads, which registers, or their spacing.
+IF EVERY LOOP READS ~4,800: the polls are not it, and the 18% is DMA0 running beside DMA2.

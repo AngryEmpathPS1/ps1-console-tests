@@ -1,0 +1,17 @@
+gpu-semi-fill: PREDICTED before any console run (2026-11-16).
+
+v0.377.365 + land_rectclip + land_quadhalf (node tools/hwrunner.js gpu-semi-fill --emu --lock=0 --raw):
+  W       :      16          32          64         128
+  o4 c   : 180 180 | 312 312 | 566 566 | 2362 2362 |
+  o4 u   : 308 308 | 613 613 | 1190 1190 | 2362 2362 |
+  s4 c   : 316 316 | 501 501 | 862 862 | 2947 2947 |
+  s4 u   : 452 452 | 818 818 | 1518 1518 | 2947 2947 |
+  o8 c   : 180 180 | 312 312 | 566 566 | 3638 3638 |
+  o8 u   : 481 481 | 929 929 | 1844 1844 | 3638 3638 |
+  s8 c   : 316 316 | 501 501 | 862 862 | 4503 4503 |
+  s8 u   : 655 655 | 1195 1195 | 2305 2305 | 4503 4503 |
+
+Here a semi 4-bit 16-wide sprite's fills cost 136 (452 - 316) against an opaque one's 128: 8 more for 16 fills (0.5 a fill).
+THE CONSOLES (the replay of Valkyrie Profile: a semi 16x16 4-bit sprite with its fills 503, cached 314): s4 u at 16 ~480-500,
+the premium ~2 a fill at 16 wide; by 128 (the cache cannot hold it: c = u) near GPU_SEMI_SPR's 0.58, if that fit holds. The
+opaque rows should read this core's to a few cycles (gpu-spr-fill's).

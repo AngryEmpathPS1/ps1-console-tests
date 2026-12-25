@@ -1,0 +1,19 @@
+gpu-tri-slope - PREDICTED before any console ran it (2026-11-16, the GPU session).
+
+THIS CORE (v0.377.369, the virtual console, the runner's locked start):
+  W           :         4 |         8 |        12 |        16 |        24 |        32 |        48 |        64 |        96 |       128 |       192 |       256 |
+  ft up H  6  : 58 58 | 66 66 | 71 71 | 78 78 | 90 90 | 104 104 | 131 131 | 159 159 | 213 213 | 269 269 | 382 382 | 496 496 |
+  ft up H 16  : 97 97 | 114 114 | 125 125 | 147 147 | 177 177 | 209 209 | 279 279 | 344 344 | 479 479 | 616 616 | 887 887 | 1159 1159 |
+  ft dn H  6  : 60 60 | 69 69 | 76 76 | 85 85 | 102 102 | 120 120 | 155 155 | 191 191 | 260 260 | 331 331 | 470 470 | 611 611 |
+  ft dn H 16  : 98 98 | 116 116 | 129 129 | 152 152 | 186 186 | 222 222 | 301 301 | 374 374 | 525 525 | 678 678 | 981 981 | 1285 1285 |
+  gt up H  6  : 200 200 | 216 216 | 230 230 | 243 243 | 271 271 | 297 297 | 352 352 | 408 408 | 522 522 | 633 633 | 860 860 | 1083 1083 |
+  gt up H 16  : 239 239 | 275 275 | 305 305 | 348 348 | 411 411 | 484 484 | 619 619 | 755 755 | 1026 1026 | 1298 1298 | 1843 1843 | 2390 2390 |
+  gt dn H  6  : 203 203 | 223 223 | 242 242 | 259 259 | 295 295 | 329 329 | 400 400 | 469 469 | 610 610 | 748 748 | 1028 1028 | 1306 1306 |
+  gt dn H 16  : 241 241 | 281 281 | 315 315 | 361 361 | 433 433 | 513 513 | 665 665 | 817 817 | 1120 1120 | 1424 1424 | 2029 2029 | 2636 2636 |
+
+PREDICTED FOR THE NEW-GPU CONSOLES (from hwtests/gpu-tri-height's "a" rows, the same harness):
+- "up" rows below this core by ~4 where a row grows slowly and ~0 where it grows fast: flat ~+4 dear at W/H <= 6 (W <= 32 at H 6,
+  W <= 96 at H 16), ~+1 at W/H 16-48 (W 96-256 at H 6); shaded ~+4 at W/H <= 3, ~0 at W/H >= 8. W 32 H 6 and W 96 H 16 as
+  gpu-tri-height read them (flat 100 / 475, shaded 295 / 1024).
+- "dn" rows: unknown - the test's question. If the excess is the narrow rows at the start, dn reads this core's value less
+  ~0 (its narrow rows come last); if it is the rows' growth, dn reads like up.

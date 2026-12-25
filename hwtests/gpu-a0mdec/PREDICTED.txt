@@ -1,0 +1,17 @@
+gpu-a0mdec: PREDICTED before any console run (2026-11-15).
+
+v0.377.359 (node tools/hwrunner.js gpu-a0mdec --emu --lock=0 --raw):
+M 0 len 4754..4774 d0 0 d1 0
+M 1 len 4754..4781 d0 0 d1 0
+M 2 len 4768..4781 d0 0 d1 0
+M 3 len 4762..4779 d0 0 d1 0
+M 4 len 4756..4781 d0 0 d1 0
+M 5 len 4763..4781 d0 0 d1 0
+M 6 len 4743..4769 d0 128 d1 288
+
+The core's upload is ~4,765 in every case - also in M6, where DMA0 and DMA1 move 416 words (13 blocks of 32) during it: the
+other channels' blocks cost DMA2 nothing here.
+THE CONSOLES (M0 ~4,770-4,800 from hwtests/gpu-a0ff9):
+ - if a started, waiting DMA0 is what costs (the replay's state): M1 and M4 read ~5,750-5,850, M2 says whether DMA1 does too;
+ - if only moving blocks cost: M1-M4 read M0's, and M6 reads M0 + at least the 416 words' cycles (>= ~5,200), M5 by its d0;
+ - the replay's +1,000 an upload then needs ~29 blocks of 32 during an upload, or ~55 cycles a block for 18.

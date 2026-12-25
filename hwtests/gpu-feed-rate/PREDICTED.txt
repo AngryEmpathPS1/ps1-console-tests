@@ -1,0 +1,15 @@
+gpu-feed-rate: PREDICTED before any console run (2026-11-16).
+
+v0.377.366 + land_quadhalf + land_degenclut (node tools/hwrunner.js gpu-feed-rate --emu --lock=0 --raw; 0 = not run, N past the
+packet's length):
+  N     :    0        1        2        3        4        5        6        7        8
+  ft    : 383 383 | 385 385 | 385 385 | 385 385 | 385 385 | 0 0 | 0 0 | 0 0 | 0 0 |
+  gt    : 830 830 | 832 832 | 832 832 | 832 832 | 832 832 | 832 832 | 832 832 | 0 0 | 0 0 |
+  tt    : 783 783 | 785 785 | 785 785 | 785 785 | 785 785 | 785 785 | 785 785 | 785 785 | 0 0 |
+  tq    : 1073 1073 | 1082 1082 | 1091 1091 | 1092 1092 | 1092 1092 | 1092 1092 | 1092 1092 | 1092 1092 | 1092 1092 |
+  spr   : 310 310 | 312 312 | 312 312 | 312 312 | 312 312 | 0 0 | 0 0 | 0 0 | 0 0 |
+
+Here N back to back cost a constant 2 from N 1 on (the harness's own: the first store from a register), the quad's +19 its
+first triangle's words coming later (land_quadhalf's start). THE CONSOLES (gpu-degen-feed: 4 back to back +3 a triangle, +5 a
+quad, against two nops apart): if the intake takes a word in more than a cycle, D(N) - D(1) grows with N, at the intake's
+rate less the store's; if it is a constant, a fixed cost of a burst.

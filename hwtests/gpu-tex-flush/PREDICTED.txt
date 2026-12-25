@@ -1,0 +1,29 @@
+gpu-tex-flush - PREDICTED, written 2026-11-15 before any console run (the GPU session, branch claude/hungry-ardinghelli-1c1c61)
+
+WHAT IS ASKED. What empties the texture cache. The console fuzzer's replay of Valkyrie Profile (hwtests/gpu-replay, window 11,
+the second SCPH-5501, the PSone, the SCPH-7501): an 8-bit 48x16 sprite drawn behind nine 4-bit sprites of another texture
+page and the GP0(E1h) back reads 1,419 cycles on the consoles (cold 1,665, warm ~1,396) and 1,666 on v0.377.355.
+
+v0.377.355 (tools/hwrunner.js gpu-tex-flush --emu), bit 26's D for the cached 8-bit 48x16 sprite behind each thing:
+  warm      : 436 436 436
+  cold      : 1378 1378 1378
+  E1 same   : 436 436 436
+  E1 page   : 1378 1378 1378
+  E1 depth  : 1378 1378 1378
+  E1 15b    : 436 436 436
+  other4    : 1378 1378 1378
+  other8    : 1378 1378 1378
+  poly      : 1378 1378 1378
+  copy      : 1378 1378 1378
+  upload    : 1378 1378 1378
+  read      : 1378 1378 1378
+  fill      : 436 436 436
+  reset     : 1647 1647 1647
+
+THIS CORE empties the whole cache when the texture page's base changes or its depth goes between 4-bit and not, by
+GP0(E1h) or a polygon's own page word (psx-spx "GPU Texture Caching"; M100), and at each of the three VRAM transfers; a
+fill and a 15-bit page of the same base leave it; GP0(01h) empties it and the CLUT too (the 269 more).
+
+WHAT THE CONSOLES DECIDE, row by row: 436 keeps the sprite's lines, 1,378 loses them. The game's case is "other4" (and
+"E1 page" / "E1 depth" are its two halves with nothing drawn between). If the consoles read 436 there, a texture page
+change empties nothing and only a draw's own fills replace lines.
