@@ -7,11 +7,11 @@ Each page says what the console reports about itself, what is different on it, a
 | **[SCPH-1000](SCPH-1000.md)** | 1 | refuses the question | gives no version | 94/09/19 version C0 | no answer | 661 |
 | **[SCPH-1001](SCPH-1001.md)** | 2 | for U/C | 2.1 07/17/95 A | 95/07/24 version C1 | no answer / 2 | 2,309 |
 | **[SCPH-5000](SCPH-5000.md)** | 1 | for Japan | 2.2 12/04/95 J | 95/07/24 version C1 | 2 | 1,706 |
-| **[SCPH-5501](SCPH-5501.md)** | 3 | for U/C | 3.0 11/18/96 A | 97/01/10 version C2 | 2 | 5,049 |
-| **[SCPH-7001](SCPH-7001.md)** | 1 | for U/C | 4.1 12/16/97 A | 97/08/14 version C2 | 2 | 3,753 |
+| **[SCPH-5501](SCPH-5501.md)** | 3 | for U/C | 3.0 11/18/96 A | 97/01/10 version C2 | 2 | 5,055 |
+| **[SCPH-7001](SCPH-7001.md)** | 1 | for U/C | 4.1 12/16/97 A | 97/08/14 version C2 | 2 | 3,759 |
 | **[SCPH-7501](SCPH-7501.md)** | 2 | for U/C | 4.1 12/16/97 A | 98/06/10 version C3 | 2 | 4,369 |
 | **[SCPH-7502](SCPH-7502.md)** | 1 | for Europe | 4.1 12/16/97 E | 98/06/10 version C3 | 2 | 1,744 |
-| **[SCPH-9001](SCPH-9001.md)** | 2 | for U/C | 4.1 12/16/97 A | 99/02/01 version C3 | 2 | 2,936 |
+| **[SCPH-9001](SCPH-9001.md)** | 2 | for U/C | 4.1 12/16/97 A | 99/02/01 version C3 | 2 | 2,942 |
 | **[SCPH-101](SCPH-101.md)** | 1 | for U/C | 4.5 05/25/00 A | a1/03/06 version C3 | 2 | 1,441 |
 
 ## Which consoles are alike
@@ -20,8 +20,8 @@ Part by part, because two consoles can have the same graphics chip and different
 
 ### CD drive
 
-- **SCPH-1001**: stands apart. Its nearest is the SCPH-5000, from which it differs in 1 of the 48 findings measured on both (48). In all of these it read a disc from another region, so the cause may be the disc and not the console.
-- **SCPH-5000**: stands apart. Its nearest is the SCPH-1001, from which it differs in 1 of the 48 findings measured on both (48). In all of these it read a disc from another region, so the cause may be the disc and not the console.
+- **SCPH-1001**: stands apart. Its nearest is the SCPH-5000, from which it differs in 2 of the 48 findings measured on both (46, 48). In all of these it read a disc from another region, so the cause may be the disc and not the console.
+- **SCPH-5000**: stands apart. Its nearest is the SCPH-1001, from which it differs in 2 of the 48 findings measured on both (46, 48). In all of these it read a disc from another region, so the cause may be the disc and not the console.
 - **SCPH-5501 and SCPH-5501 #2**: no difference found between them. 50 of the 71 findings were measured on all of them.
 - **SCPH-7001**: stands apart. Its nearest is the SCPH-5501, from which it differs in 1 of the 53 findings measured on both (48).
 - **SCPH-7501, SCPH-7501 #2, SCPH-9001, SCPH-9001 (borrowed) and SCPH-101**: no difference found between them. 36 of the 71 findings were measured on all of them.

@@ -1,8 +1,8 @@
 // Checks every number of a findings chapter against the public console logs.
 //
-//   node check.js [cd] [spu] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
+//   node check.js [cd] [gpu] [spu] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
 //
-// Needs beside it: cd.json, cd.md, spu.json, spu.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, spu/ for the sound chapter.
+// Needs beside it: cd.json, cd.md, gpu.json, gpu.md, spu.json, spu.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, gpu/ for the drawing chapter, spu/ for the sound chapter.
 // Prints WRONG / MISSING / NOTE lines and a table of counts (--all prints the OK ones too). Exit code 1 if anything is WRONG or MISSING.
 //
 // The kinds of number in a chapter's json, and what is checked:
@@ -15,7 +15,7 @@
 //   omitted    Logs of a finding's tests that no number uses: every one must be in the finding's `omitted` list with a reason, and none may be both.
 //   calc       Arithmetic on numbers shown elsewhere in the finding: done again.
 //   spx        A number psx-spx gives in hexadecimal: converted again, and looked up in the text if a copy of it lies in the checkout as psx-spx.txt.
-//   plain line Every finding has a line in everyday words (`plain`; cd.json only so far), and the consoles its `differs` names have logs in it. The words themselves are not checked.
+//   plain line Every finding has a line in everyday words (`plain`; not in every chapter yet), and the consoles its `differs` names have logs in it. The words themselves are not checked.
 //   by console  Each finding console by console (spu.json only): units, logs and tests counted again, and each unit's own numbers taken out of its logs again.
 //   setting    A setting, limit or definition typed by hand. Not a measurement. Looked up in the test's source and logs; what is not there is printed as NOTE.
 //   old page / emulator source   Quoted from the page of 2026-11-19, or read in an emulator's source. Listed, not checked here.
@@ -28,9 +28,9 @@
 //   units / not     only / without these consoles ('5501 #2' is the second unit); disc: only logs that ran on this disc; path / notpath: a regular expression on the log's path
 //   re, g, all      the regular expression on a line, which group(s) hold the value, whether it may match several times in one line
 //   hdr, sec, same  only lines in the section whose heading matches sec (headings match hdr, or start in column 1); same: the heading line counts too
-//   calc, a         instead of re: the named reader in calc.js and its arguments
+//   calc, a         instead of re: the named reader in calc.js (gpu/calc.js, spu/calc.js) and its arguments
 //   keep            only values in [lo, hi]
-//   agg             min max mean median sd sum count, count>X count=X, pct>X (percent of the values), qNN (value at NN percent), runs, units,
+//   agg             min max mean median sd sum count, count>X count=X, pct>X (percent of the values), qNN (value at NN percent), runs, units, step (gpu only: the runs' lists side by side, largest less smallest at each place, then the mean),
 //                   fitA fitB fitrms fitmax fitn: least squares of turn^2 = A + B x LBA
 //   per, over       take agg within each unit (or run) first, then `over` of those
 //   div, add, dig   divide, add, digits after the point
@@ -39,9 +39,9 @@ const ALL = process.argv.includes('--all'), given = process.argv.slice(2).filter
 const chapters = given.filter(isChapter), args = [chapters[0], given.find((x) => !isChapter(x))];
 if (args[1] && !fs.existsSync(path.join(args[1], 'consoles'))) { console.log(args[1] + ': neither a chapter in this folder nor a checkout (a folder with consoles/ in it)'); process.exit(1); }
 if (!fs.existsSync(path.join(args[1] || process.env.PS1_CONSOLE_TESTS || path.join(__dirname, '..'), 'consoles'))) { console.log('The logs are not here: this script needs the whole repository around it, with the folder consoles/ beside the folder it lies in. Or give it the path of a checkout: node check.js <path>'); process.exit(1); }
-if (!chapters.length && !['cd', 'spu'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no spu.json.'); process.exit(1); }
+if (!chapters.length && !['cd', 'gpu', 'spu'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json.'); process.exit(1); }
 if (chapters.length !== 1) { // one process a chapter: they share no state
-  const all = chapters.length ? chapters : ['cd', 'spu'].filter(isChapter); let code = 0;
+  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu'].filter(isChapter); let code = 0;
   for (const c of all) { const r = require('child_process').spawnSync(process.execPath, [__filename, c, ...(args[1] ? [args[1]] : []), ...(ALL ? ['--all'] : [])], { stdio: 'inherit' }); if (r.status !== 0) code = 1; }
   process.exit(code);
 }
@@ -75,6 +75,7 @@ const memo = {}; const samples = (r) => { const { agg, per, over, div, add, dig,
 function value(r) {
   const s = samples(r); if (!s.length) return r.zero ? 0 : NaN; let v;
   if (r.agg === 'runs') v = new Set(s.map((x) => x.p)).size; else if (r.agg === 'units') v = new Set(s.map((x) => x.unit)).size; else if (/^grid/.test(r.agg)) v = grid(s.map((x) => x.v), r.agg); else if (/^fit/.test(r.agg)) v = E.compute({ ...r, div: 1, add: 0 }).v;
+  else if (r.agg === 'step') { const g = {}; for (const x of s) (g[x.p] ??= []).push(x.v); const L = Object.values(g), n = Math.min(...L.map((a) => a.length)); v = 0; for (let i = 0; i < n; i++) { const c = L.map((a) => a[i]); v += (Math.max(...c) - Math.min(...c)) / n; } }
   else if (r.per) { const g = {}; for (const x of s) (g[r.per === 'unit' ? x.unit : x.p] ??= []).push(x.v); v = stat(Object.values(g).map((a) => stat(a, r.agg)), r.over); } else v = stat(s.map((x) => x.v), r.agg);
   return v / (r.div || 1) + (r.add || 0);
 }
@@ -102,7 +103,7 @@ for (const f of J.findings) {
     } else if (k === 'runs') {
       const L = E.logs(n.of.test, n.of), by = {}; for (const p of L) { const u = E.unitOf(p); by[u] = (by[u] || 0) + 1; ev.add(p); }
       const ok = L.length === n.total && Object.keys(n.shown).length === Object.keys(by).length && Object.entries(n.shown).every(([u, c]) => by[u] === c); say(k, ok ? 'OK' : 'WRONG', w + 'runs of ' + n.of.test + ' ' + JSON.stringify(n.shown) + (ok ? '' : ' but there are ' + JSON.stringify(by)));
-      const s = n.of.test + ' (' + Object.entries(n.shown).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([u, c]) => u + ' ×' + c).join(', ') + ')'; if (!page.includes(s)) say(k, 'WRONG', w + 'the page does not say ' + s);
+      const s = n.said || n.of.test + ' (' + Object.entries(n.shown).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([u, c]) => u + ' ×' + c).join(', ') + ')'; if (!page.includes(s)) say(k, 'WRONG', w + 'the page does not say ' + s);
     } else if (k === 'quote') {
       const L = E.logs(n.of.test, n.of), re = new RegExp(n.match), hit = L.filter((p) => E.text(p).split('\n').some((x) => re.test(x))); const ok = hit.length === n.in_logs && L.length === n.of_logs && re.test(E.text(n.line.log).split('\n')[n.line.n - 1] || ''); say(k, ok ? 'OK' : hit.length ? 'WRONG' : 'MISSING', w + n.of.test + ' /' + n.match + '/ in ' + n.in_logs + ' of ' + n.of_logs + (ok ? '' : ', now ' + hit.length + ' of ' + L.length));
     } else if (k === 'calc') { if (!/^[\d.\s+*/(),-]*(?:(?:round|sqrt)[\d.\s+*/(),-]*)*$/.test(n.of)) { say(k, 'WRONG', w + 'not arithmetic: ' + n.of); continue; }

@@ -11,7 +11,7 @@ There are two ways in, and both lead to the same findings:
 
 | Part | What is in it | Findings | State |
 |---|---|---:|---|
-| **[CD-ROM drive](cd.md)** | Seeking, reading, pausing, spinning up, the lid, music discs, no disc: what the drive does and how long it takes. With a file for programs: [cd.json](cd.json). | 71 | new, checked twice (2026-12-25) |
+| **[CD-ROM drive](cd.md)** | Seeking, reading, pausing, spinning up, the lid, music discs, no disc: what the drive does and how long it takes. With a file for programs: [cd.json](cd.json). | 71 | new (2026-12-25), still being checked |
 | **[Graphics, video and movies](gpu.md)** | The two graphics chips, the timing of the picture, what drawing costs, and the movie decoder (MDEC). | 60 | first edition, being redone |
 | **[Sound](spu.md)** | Sound memory, voices, envelopes, reverb, the capture buffers and CD audio. | 43 | first edition, being redone |
 | **[Processor and memory](cpu.md)** | What loads, stores and cold code cost, the memory refresh, DMA, the timers and the 3D math unit (GTE). | 52 | first edition, being redone |

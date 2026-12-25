@@ -87,9 +87,9 @@ const U = {
   dir: (p) => GH + '/tree/main/' + enc(p),
   raw: (p) => RAW + '/' + enc(p),
   finding: (f) => GH + '/blob/main/' + enc(f.file) + (f.anchor ? '#' + encodeURIComponent(f.anchor) : ''),
-  source: (t) => U.file('hwtests/' + t.n + '/' + t.src),
+  source: (t) => U.file(t.g ? 'generated/' + t.src : 'hwtests/' + t.n + '/' + t.src),   // t.g: a generated program, 'cases' (its case list is kept) or 'only' (the program alone)
   folder: (t) => U.dir('hwtests/' + t.n),
-  exe: (t) => U.raw('hwtests/build/' + t.n + '.exe'),
+  exe: (t) => U.raw((t.g === 'only' ? 'generated/program-only/' : t.g ? 'generated/' : 'hwtests/build/') + t.n + '.exe'),
   // s: a session [unit, folder, [test, ending, test, ending ...], other files]; L: logs.json
   log: (L, s, test, ending) => U.file(s[1] + '/' + test + L.endings[ending]),
 };
@@ -131,7 +131,7 @@ function find(s) {
 }
 let T0 = [];   // the words to mark
 const hi = (html) => { if (!T0.length) return html; const re = new RegExp('(' + T0.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![^<]*>)', 'gi'); return html.replace(re, '<mark>$1</mark>'); };
-const stateTag = (f) => (f.e === 2 ? '<span class="tag ok">checked twice</span>' : '<span class="tag old">first edition</span>');
+const stateTag = (f) => (f.e === 2 ? '<span class="tag ok">new, still being checked</span>' : '<span class="tag old">first edition</span>');
 const unitsText = (u) => (u.length ? 'on ' + u.map(esc).join(', ') : 'consoles: see its text');
 function fItem(f) {
   return `<li><a class="plain" href="#/finding/${f.k}">${hi(md(f.pl || f.t))}</a>${f.pl ? `<p class="tech">${hi(md(f.t))}</p>` : ''}<p class="meta">${esc(f.name)} · ${esc(partName(f.p))} · ${stateTag(f)} · ${unitsText(f.u)}</p></li>`;
@@ -177,7 +177,7 @@ function part(id) {
   const p = M.parts.find((x) => x.id === id); if (!p) return lost(); title(p.name);
   const fs = F.filter((f) => f.p === id), by = new Map(); for (const f of fs) by.set(f.s, [...(by.get(f.s) || []), f]);
   const c = M.chapters.find((x) => x.id === (id === 'mdec' ? 'gpu' : id));
-  return `<h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(c.about)}</p><p class="small soft">${c.e === 2 ? `Written anew on ${c.date} and checked twice.` : 'First edition, being redone. Its findings have no plain-English line yet, so their titles stand here.'} <a href="${U.file('emulator-research/' + c.id + '.md')}">The chapter on GitHub</a> · <a href="#/tests?part=${id}">its tests</a></p>
+  return `<h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(c.about)}</p><p class="small soft">${c.e === 2 ? `Written anew on ${c.date}. Two random checks found faults in about a third of the findings they drew; those are fixed, and the rest is still being checked.` : 'First edition, being redone. Its findings have no plain-English line yet, so their titles stand here.'} <a href="${U.file('emulator-research/' + c.id + '.md')}">The chapter on GitHub</a> · <a href="#/tests?part=${id}">its tests</a></p>
 ${TX && TX['rules/' + c.id] && id === c.id ? `<details><summary><b>What an emulator should do</b>: the rules that matter most</summary><div class="body">${TX['rules/' + c.id]}</div></details>` : ''}<h2>Which consoles are alike</h2>${alike(id)}${[...by].map(([s, a]) => `<h2>${md(s)}</h2><ul class="list">${a.map(fItem).join('')}</ul>`).join('')}`;
 }
 const alike = (id, only) => { const a = (M.alike[id] || []).filter((t) => !only || only.some((u) => new RegExp('SCPH-' + u + '(?!\\d| #)').test(t.split('**')[1]))); return a.length ? `<ul>${a.map((t) => `<li>${md(t)}</li>`).join('')}</ul>${only ? '' : '<p class="small soft">"No difference found" is not "the same": it counts only what was measured.</p>'}` : `<p>Not compared yet: the chapter says in its text only which consoles differ.${M.says[id] ? ' ' + esc(M.says[id]) : ''}</p>`; };
@@ -237,7 +237,7 @@ async function test(n, where) {
   const used = F.filter((f) => f.x.includes(n));
   if (where) setTimeout(() => { const h = document.getElementById('res'); if (h) h.scrollIntoView(); }, 0);
   return `<p class="small"><a href="#/tests?part=${t.p}">Tests: ${esc(partName(t.p))}</a></p><h1 tabindex="-1">${esc(n)}</h1><p>${t.d ? md(t.d) : 'Only its results are here. The program itself is not in hwtests/' + (/^(cpu|cdrom|dma|gpu|gte|spu|timers|mdec)_/.test(n) ? ': it is one of <a href="https://github.com/JaCzekanski/ps1-tests">ps1-tests</a>' : '') + '.'}</p>${t.q ? `<p>Needs a disc: ${md(t.q)}.</p>` : ''}
-<p>${[t.src && `<a href="${U.source(t)}">Source</a>`, t.src && `<a href="${U.folder(t)}">Its folder</a>`, t.exe && `<a href="${U.exe(t)}">Program (PS-EXE)</a>`].filter(Boolean).join(' · ')}${t.pre ? ' · has a prediction written before the first run' : ''}</p>
+<p>${[t.src && `<a href="${U.source(t)}">${t.g ? 'Its cases' : 'Source'}</a>`, t.src && !t.g && `<a href="${U.folder(t)}">Its folder</a>`, t.exe && `<a href="${U.exe(t)}">Program (PS-EXE)</a>`].filter(Boolean).join(' · ')}${t.pre ? ' · has a prediction written before the first run' : ''}</p>
 ${used.length ? `<h2>Findings that use it</h2><ul class="list">${used.map(fItem).join('')}</ul>` : ''}
 <h2 id="res">Results by console</h2>${total(t.r) ? M.units.map((u) => u.id).concat('two').filter((u) => per[u]).map((u, i) => `<details${i < 1 ? ' open' : ''}><summary>${u === 'two' ? 'Two consoles joined' : 'SCPH-' + esc(u)}: ${per[u].length} logs</summary><ul class="logs">${per[u].sort((a, b) => (a[0][1] < b[0][1] ? -1 : 1)).map(([s, e]) => `<li><a href="${U.log(L, s, n, e)}">${esc(s[1].replace(/^(two-)?consoles\/(SCPH-\d+\/)?((unit-2|borrowed-1)\/)?/, ''))} ${esc(L.endings[e].replace(/^-|\.txt$/g, ''))}</a></li>`).join('')}</ul></details>`).join('') : '<p>No logs here yet.</p>'}`;
 }
@@ -251,9 +251,9 @@ function about() {
   return `<h1 tabindex="-1">About</h1>
 <p>${c.consoles} real PlayStations of ${c.models} models ran small test programs, over and over. What they printed is kept as it came. The findings are drawn from that.</p>
 <h2>Who wrote this</h2><p>The tests, the analysis and the texts were written by an AI (Claude, by Anthropic), working with one person, AngryEmpath, who owns the consoles and ran them. One of the consoles was borrowed.</p>
-<h2>How far to trust it</h2><p><span class="tag ok">Checked twice</span>: a script takes every number out of the logs again, and a second AI tried to prove the text wrong. <span class="tag old">First edition</span>: older text, most of it checked once, being redone the same way. Neither is a check by a person. If a finding and a log disagree, the log wins.</p>
+<h2>How far to trust it</h2><p><span class="tag ok">New, still being checked</span>: a script takes every number out of the logs again, and a second AI tried to prove the text wrong. Then readers who had never seen it worked out findings drawn by lot; the chapter says what they found. <span class="tag old">First edition</span>: older text, most of it checked once, being redone the same way. Neither is a check by a person. If a finding and a log disagree, the log wins.</p>
 <p>Many results rest on few runs, and some on one console. Each finding says which.</p>
-<h2>Chapters</h2><ul>${M.chapters.map((x) => `<li><a href="${U.file('emulator-research/' + x.id + '.md')}">${esc(x.name)}</a>: ${x.n} findings, ${x.e === 2 ? 'checked twice' : 'first edition'}</li>`).join('')}</ul>
+<h2>Chapters</h2><ul>${M.chapters.map((x) => `<li><a href="${U.file('emulator-research/' + x.id + '.md')}">${esc(x.name)}</a>: ${x.n} findings, ${x.e === 2 ? 'new, still being checked' : 'first edition'}</li>`).join('')}</ul>
 <h2>For programs and AIs</h2><p><a href="${U.raw('llms.txt')}">llms.txt</a> says what is where. <a href="${U.raw('index.json')}">index.json</a> lists every finding, test and console.</p>
 <h2>Everything else</h2><p><a href="${GH}">The repository</a> has the logs, the tests' source, how to run and build a test, and the licenses.</p>`;
 }

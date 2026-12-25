@@ -6,7 +6,9 @@ const LEAD = { '57:59': 'xfiles', '27:30': 'doom', '70:39': 'ff7u1', '65:09': 'f
 // The sound chapter counts a third SCPH-5501, repeated runs in one session ('-again', '-2') and the runner's own records (lock.json) as logs of their tests; the CD chapter does not.
 let CHAPTER = 'cd'; const as = (c) => { if (c !== CHAPTER) { CHAPTER = c; IDX = null; CACHE.clear(); } return module.exports; };
 let IDX = null, DISC = null; const TXT = {};
-const text = (p) => (TXT[p] ??= fs.readFileSync(path.join(ROOT, 'consoles', p), 'latin1').replace(/\r/g, ''));
+// some logs are UTF-16 (a console window's own file)
+const raw = (p) => { const b = fs.readFileSync(path.join(ROOT, 'consoles', p)); return b[0] === 0xff && b[1] === 0xfe ? b.toString('utf16le').slice(1) : b.toString('latin1'); };
+const text = (p) => (TXT[p] ??= raw(p).replace(/\r/g, ''));
 // a third SCPH-5501 sits in unit-3, or in older checkouts in the first one's folder (sessions named u3); its drive finds no disc (its cd-scex log never leaves the lead-in), so its logs count only when asked for by name ('5501 #3')
 const unitOf = (p) => { const a = p.split('/'); if (a[0] === 'SCPH-5501' && (a[1] === 'unit-3' || /-u3-/.test(a[1]))) return '5501 #3'; return a[0].slice(5) + (a[1] === 'unit-2' ? ' #2' : a[1] === 'borrowed-1' ? ' #2' : ''); };
 function index() {
@@ -19,6 +21,7 @@ function index() {
       if (f.name === 'lock.json' && CHAPTER === 'spu') { (IDX['runner-lock'] ??= []).push(r); continue; }
       if (!f.name.endsWith('.txt')) continue;
       let b = f.name.replace(/\.txt$/, '').replace(/-(SCPH-\d+|runner|unirom).*$/, '');
+      if (CHAPTER === 'gpu') b = b.replace(/-again$/, '');
       if (CHAPTER === 'spu') b = b.replace(/-again$/, '').replace(/^(spu-(?:path|curvol|unk-1dbc|unk-kill))-\d$/, '$1').replace(/^dma-rates-1-1$/, 'dma-rates').replace(/^spu-bootprobe-log.*$/, 'spu-bootprobe');
       (IDX[b] ??= []).push(r);
       if (/^cd/.test(b)) { const m = leadOf(text(r)); if (m) (DISC[rel] ??= new Set()).add(m); }
@@ -41,6 +44,7 @@ function discOf(p) {
 }
 let ONLY = null; const only = (set) => { ONLY = set; };   // check.js: the logs the page knows; runs added to the checkout later are counted as NEW, not used
 function logs(test, o = {}) {
+  if (CHAPTER === 'gpu') { const G = require('./gpu/groups.js')[test]; if (G) return G.flatMap((t) => logs(t, o)); }   // G:name, several tests read as one
   const L = (index()[test] || []).filter((p) => {
     if (ONLY && !ONLY.has(p)) return false;
     const u = unitOf(p); if (u === '5501 #3' && CHAPTER === 'cd' && !(o.units && o.units.includes(u))) return false;
@@ -57,7 +61,7 @@ const S = {
   sd: (a) => { const m = S.mean(a); return Math.sqrt(S.mean(a.map((x) => (x - m) ** 2)) * a.length / (a.length - 1)); }, count: (a) => a.length,
 };
 // the samples of a recipe: [{ v, unit, p, line, src }]
-const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : require('./calc.js'))[n];
+const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : require('./calc.js'))[n];
 function samples(r) {
   const out = [];
   for (const p of logs(r.test, r)) {
@@ -76,7 +80,7 @@ function samples(r) {
   return r.keep ? out.filter((s) => (r.keep[0] === undefined || r.keep[0] === null || s.v >= r.keep[0]) && (r.keep[1] === undefined || r.keep[1] === null || s.v <= r.keep[1])) : out;
 }
 const CACHE = new Map();
-function get(r) { const k = JSON.stringify([r.test, r.units, r.not, r.path, r.notpath, r.disc, r.calc, r.a, r.re, r.g, r.all, r.hdr, r.sec, r.same, r.keep]); if (!CACHE.has(k)) CACHE.set(k, samples(r)); return CACHE.get(k); }
+function get(r) { const k = JSON.stringify([r.test, r.units, r.not, r.path, r.notpath, r.disc, r.calc, r.a, r.re, r.g, r.all, r.hdr, r.sec, r.same, r.keep, r.first]); if (!CACHE.has(k)) CACHE.set(k, samples(r)); return CACHE.get(k); }
 function agg(s, a) {
   const v = s.map((x) => x.v);
   if (a === 'runs') return new Set(s.map((x) => x.p)).size; if (a === 'units') return new Set(s.map((x) => x.unit)).size;
@@ -85,6 +89,8 @@ function agg(s, a) {
   if ((m = /^q(\d+)$/.exec(a))) { const b = [...v].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(b.length * m[1] / 100))]; }
   // 'gridpct': the share (%) of the values within a quarter of a period of their common grid, 'gridr': how strongly they share one (0 to 1); the period is one turn of the disc at LBA 0 at 1x
   if (a === 'gridpct' || a === 'gridr') { const T = Math.sqrt(89.73) * 451584; let c = 0, d = 0; for (const x of v) { c += Math.cos(2 * Math.PI * x / T); d += Math.sin(2 * Math.PI * x / T); } if (a === 'gridr') return Math.hypot(c, d) / v.length; const ph = Math.atan2(d, c); return 100 * v.filter((x) => Math.cos(2 * Math.PI * x / T - ph) > 0).length / v.length; }
+  // step: the runs' lists side by side, max - min over the runs at each place of the list, then the mean over the places
+  if (a === 'step') { const G = {}; for (const x of s) (G[x.p] ??= []).push(x.v); const L = Object.values(G), n = Math.min(...L.map((l) => l.length)); let t = 0; for (let i = 0; i < n; i++) { const c = L.map((l) => l[i]); t += Math.max(...c) - Math.min(...c); } return t / n; }
   // turn^2 = A + B x LBA (a spiral at constant linear speed): least squares over the samples' (x, v)
   // (fitn: how many samples; a window more than 0.5 sector off the median-based first line is a head that turned back twice or was moved - left out, and counted by fitout)
   if (/^fit/.test(a)) { const all = s.length; { const T0 = s.map((q) => q.v * q.v - 0.0012 * q.x), m0 = S.median(T0); s = s.filter((q) => Math.abs(q.v - Math.sqrt(Math.max(0, m0 + 0.0012 * q.x))) < 0.5); v.length = 0; for (const q of s) v.push(q.v); } if (a === 'fitn') return s.length; if (a === 'fitout') return all - s.length; const n = s.length, X = s.map((q) => q.x), Y = v.map((q) => q * q), mx = S.mean(X), my = S.mean(Y); let b = 0, d = 0; for (let i = 0; i < n; i++) { b += (X[i] - mx) * (Y[i] - my); d += (X[i] - mx) ** 2; } b /= d; const A = my - b * mx; if (a === 'fitA') return A; if (a === 'fitB') return b; if (a === 'fit0') return Math.sqrt(A); const res = s.map((q) => q.v - Math.sqrt(A + b * q.x)); return a === 'fitrms' ? Math.sqrt(S.mean(res.map((q) => q * q))) : S.max(res.map(Math.abs)); }
@@ -98,5 +104,5 @@ function compute(r) {
   at = s.find((x) => x.v === v) || null;
   return { v: v / (r.div || 1) + (r.add || 0), n: s.length, logs: [...new Set(s.map((x) => x.p))], at };
 }
-function show(v, r) { if (Number.isNaN(v)) return 'NaN'; const t = Number(v).toFixed(r.dig ?? 0); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
+function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
 module.exports = { as, only, ROOT, index, logs, discOf, unitOf, text, samples: get, compute, show, agg, S };
