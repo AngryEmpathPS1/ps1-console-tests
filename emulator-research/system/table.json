@@ -1,5 +1,5 @@
 {
- "read_me": "The table 'Which console does what' of ../system.md. units: each console's CPU by PRID, GPU by GP1(10h) index 07h, kind of sound chip, date of the drive's controller (null: not measured), in the order of parts. rows: chapter and finding (the file <chapter>.json has it), the groups of units and what each does, the units measured, goes_with: the parts that could be behind it by these consoles alone; alone: the one unit that stands apart from all others; second_1001: whether the second SCPH-1001 ran one of its tests. unread: nobody but the writer has read that finding's (or that chapter's) last correction.",
+ "read_me": "The table 'Which console does what' of ../system.md. units: each console's CPU by PRID, GPU by GP1(10h) index 07h, kind of sound chip, date of the drive's controller (null: not measured), in the order of parts. rows: chapter and finding (the file <chapter>.json has it), the groups of units and what each does, the units measured, goes_with: the parts that could be behind it by these consoles alone; alone: the one unit that stands apart from all others; second_1001: whether the second SCPH-1001 ran one of its tests. unread: nobody but the writer has checked that finding's last correction, or a part of it, against the logs.",
  "units": {
   "101": [
    "2",
@@ -299,7 +299,7 @@
    ],
    "alone": "1000",
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "gte",
@@ -342,7 +342,7 @@
    ],
    "alone": "1000",
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "gte",
@@ -489,7 +489,7 @@
    ],
    "alone": null,
    "second_1001": false,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "dma",
@@ -500,7 +500,7 @@
      "units": [
       "1000"
      ],
-     "what": "processor loses words"
+     "what": "two tests come out wrong"
     },
     {
      "units": [
@@ -515,7 +515,7 @@
       "9001 #2",
       "101"
      ],
-     "what": "no words lost"
+     "what": "both tests come out right"
     }
    ],
    "measured": [
@@ -624,7 +624,7 @@
    ],
    "alone": "1000",
    "second_1001": false,
-   "unread": false
+   "unread": true
   },
   {
    "chapter": "time",
@@ -676,7 +676,7 @@
    "goes_with": [],
    "alone": null,
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "time",
@@ -721,7 +721,7 @@
    "goes_with": [],
    "alone": "7502",
    "second_1001": false,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "time",
@@ -769,7 +769,7 @@
    ],
    "alone": null,
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "time",
@@ -818,7 +818,7 @@
    ],
    "alone": null,
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "time",
@@ -868,7 +868,7 @@
    ],
    "alone": null,
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "time",
@@ -928,7 +928,7 @@
    ],
    "alone": null,
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "gpu",
@@ -2189,7 +2189,7 @@
    ],
    "alone": null,
    "second_1001": false,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "gpu",
@@ -2698,7 +2698,7 @@
    "goes_with": [],
    "alone": "7001",
    "second_1001": true,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "io",
@@ -2734,7 +2734,7 @@
    "goes_with": [],
    "alone": null,
    "second_1001": false,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "io",
@@ -2744,10 +2744,15 @@
     {
      "units": [
       "1001",
-      "7501 #2",
-      "101"
+      "7501 #2"
      ],
      "what": "a pad's answers come shifted"
+    },
+    {
+     "units": [
+      "101"
+     ],
+     "what": "only the second answer shifted, the rest FFh"
     },
     {
      "units": [
@@ -2774,7 +2779,7 @@
    "goes_with": [],
    "alone": null,
    "second_1001": false,
-   "unread": true
+   "unread": false
   },
   {
    "chapter": "cd",

@@ -1,6 +1,6 @@
 # Emulator Research from Real Consoles
 
-What does a real PlayStation do, exactly? This repository holds 1,703 small test programs for the original PlayStation, what they printed on **14 real consoles**, and what that taught us.
+What does a real PlayStation do, exactly? This repository holds 1,704 small test programs for the original PlayStation, what they printed on **14 real consoles**, and what that taught us.
 
 **Why anybody would want this.** An emulator is a program that pretends to be a PlayStation. To run games the way the console did, it has to copy the console's habits: how long the CD drive takes to answer, how fast a triangle is drawn, what happens when two things go on at once. Most of that was never written down by the maker for everybody to read. So we ask the consoles.
 
@@ -15,7 +15,7 @@ What does a real PlayStation do, exactly? This repository holds 1,703 small test
 | You are ... | Start here |
 |---|---|
 | **just curious** | [Search the findings](https://angryempathps1.github.io/ps1-console-tests/), or read them [by console](emulator-research/consoles/README.md). Every checked finding starts with one line in plain English. |
-| **making an emulator** | [The chapters](emulator-research/README.md). The CD chapter opens with [the rules that matter most](emulator-research/cd.md#what-an-emulator-should-do). The [comparison](emulator-research/comparison.md) shows what differs between consoles. |
+| **making an emulator** | **[Everything together](emulator-research/together.md)**: how the parts work on each other, the page to read first. Then [The chapters](emulator-research/README.md). The CD chapter opens with [the rules that matter most](emulator-research/cd.md#what-an-emulator-should-do). The [comparison](emulator-research/comparison.md) shows what differs between consoles. |
 | **checking our numbers** | [How a number is traced to its log](#check-a-number), the [logs](consoles/README.md), the [tests' source](hwtests/), and [what ran where](COVERAGE.md). |
 | **an AI, or using one** | [llms.txt](llms.txt) says what is where. [index.json](index.json) lists every finding, test and console for programs. |
 
@@ -26,13 +26,13 @@ What does a real PlayStation do, exactly? This repository holds 1,703 small test
 | Model | Units | Logs | Note |
 |---|---:|---:|---|
 | [SCPH-1000](emulator-research/consoles/SCPH-1000.md) | 1 | 673 | Its CD drive is dead and reads no disc, so nothing that needs a disc was measured on it. |
-| [SCPH-1001](emulator-research/consoles/SCPH-1001.md) | 2 | 2,353 | Unit 2: Its CD drive is dead, so nothing that needs a disc was measured on it. |
+| [SCPH-1001](emulator-research/consoles/SCPH-1001.md) | 2 | 2,354 | Unit 2: Its CD drive is dead, so nothing that needs a disc was measured on it. |
 | [SCPH-5000](emulator-research/consoles/SCPH-5000.md) | 1 | 1,706 | A Japanese console. |
 | [SCPH-5501](emulator-research/consoles/SCPH-5501.md) | 3 | 5,080 | Unit 1: Its CD drive is worn: some of its seeks and speed changes take much longer than the second unit's. Unit 3: Its CD drive finds no disc. |
-| [SCPH-7001](emulator-research/consoles/SCPH-7001.md) | 1 | 3,798 |  |
+| [SCPH-7001](emulator-research/consoles/SCPH-7001.md) | 1 | 3,799 |  |
 | [SCPH-7501](emulator-research/consoles/SCPH-7501.md) | 2 | 4,369 |  |
 | [SCPH-7502](emulator-research/consoles/SCPH-7502.md) | 1 | 1,744 | A European (PAL) console. |
-| [SCPH-9001](emulator-research/consoles/SCPH-9001.md) | 2 | 2,990 | One of the two was borrowed: one day of tests. |
+| [SCPH-9001](emulator-research/consoles/SCPH-9001.md) | 2 | 2,991 | One of the two was borrowed: one day of tests. |
 | [SCPH-101](emulator-research/consoles/SCPH-101.md) | 1 | 1,443 | The small, redesigned console, the PSone. |
 
 What each one says about itself, and how the chips differ, is on [its own page](emulator-research/consoles/README.md). The disc for the CD tests was The X-Files (USA) Disc 1 unless a test says otherwise. Discs and BIOS images are not here.

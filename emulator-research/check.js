@@ -1,6 +1,6 @@
 // Checks every number of a findings chapter against the public console logs.
 //
-//   node check.js [cd] [gpu] [spu] [cpu] [io] [dma] [time] [gte] [system] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
+//   node check.js [cd] [gpu] [spu] [cpu] [io] [dma] [time] [gte] [system] [together] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
 //
 // Needs beside it: cd.json, cd.md, gpu.json, gpu.md, spu.json, spu.md, cpu.json, cpu.md, io.json, io.md, dma.json, dma.md, time.json, time.md, gte.json, gte.md, system.json, system.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, gpu/ for the drawing chapter, spu/ for the sound chapter, cpu/ for the CPU chapter, io/ for the chapter on the ports, dma/ for the chapter on DMA and the MDEC, time/ for the one on timers and screen timing, gte/ for the one on the GTE, system/ for the one on the consoles themselves.
 // Prints WRONG / MISSING / NOTE lines and a table of counts (--all prints the OK ones too). Exit code 1 if anything is WRONG or MISSING.
@@ -41,11 +41,14 @@ const ALL = process.argv.includes('--all'), given = process.argv.slice(2).filter
 const chapters = given.filter(isChapter), args = [chapters[0], given.find((x) => !isChapter(x))];
 if (args[1] && !fs.existsSync(path.join(args[1], 'consoles'))) { console.log(args[1] + ': neither a chapter in this folder nor a checkout (a folder with consoles/ in it)'); process.exit(1); }
 if (!fs.existsSync(path.join(args[1] || process.env.PS1_CONSOLE_TESTS || path.join(__dirname, '..'), 'consoles'))) { console.log('The logs are not here: this script needs the whole repository around it, with the folder consoles/ beside the folder it lies in. Or give it the path of a checkout: node check.js <path>'); process.exit(1); }
-if (!chapters.length && !['cd', 'gpu', 'spu', 'cpu', 'io', 'dma', 'time', 'gte', 'system'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json, no cpu.json, no io.json, no dma.json, no time.json, no gte.json, no system.json.'); process.exit(1); }
+if (!chapters.length && !['cd', 'gpu', 'spu', 'cpu', 'io', 'dma', 'time', 'gte', 'system', 'together'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json, no cpu.json, no io.json, no dma.json, no time.json, no gte.json, no system.json.'); process.exit(1); }
 if (chapters.length !== 1) { // one process a chapter: they share no state
-  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu', 'cpu', 'io', 'dma', 'time', 'gte', 'system'].filter(isChapter); let code = 0;
+  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu', 'cpu', 'io', 'dma', 'time', 'gte', 'system', 'together'].filter(isChapter); let code = 0;
   for (const c of all) { const r = require('child_process').spawnSync(process.execPath, [__filename, c, ...(args[1] ? [args[1]] : []), ...(ALL ? ['--all'] : [])], { stdio: 'inherit' }); if (r.status !== 0) code = 1; }
   process.exit(code);
+}
+if (args[0] === 'together') { // the page written from the other chapters: no logs to count, its numbers must stand in the findings it names (together/check.js)
+  const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'together', 'check.js'), ...(args[1] ? ['--hwtests=' + path.join(args[1], 'hwtests')] : [])], { encoding: 'utf8' }); process.stdout.write('together.md against the other chapters:\n' + r.stdout + r.stderr); console.log(r.status === 0 ? 'everything OK' : 'WRONG or MISSING, see above'); process.exit(r.status === 0 ? 0 : 1);
 }
 if (args[1]) process.env.PS1_CONSOLE_TESTS = args[1];
 const NAME = args[0], E = require('./engine.js').as(NAME), lint = require('./lint.js'), D = __dirname + '/';

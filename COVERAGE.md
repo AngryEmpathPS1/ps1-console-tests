@@ -1411,6 +1411,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | mdec-dmathru |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-drain |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-drain2 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
+| mdec-drawn |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | mdec-edge |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-edge2 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-edge3 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |

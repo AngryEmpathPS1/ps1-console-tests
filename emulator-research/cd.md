@@ -418,7 +418,7 @@ Evidence: cd-race (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×
 
 ### 13. A sector that is already due follows a command's INT3 at once, if the INT3 is acknowledged within about 2,500 cycles
 
-**When the command's INT3 comes at or after the sector's due time and the host acknowledges it soon, the INT1 follows 15,288 to 17,112 cycles after the INT3. This is certain for an acknowledge up to 2,500 cycles after the INT3. Half of the trials are lost at about 2,580 after a Setloc or Setmode and 2,860 after a Getstat (read off the table). The 1001 and the 5000 allow 100 to 150 cycles more. Acknowledged later, the INT1 comes about 36,000 cycles after the INT3, never under 33,640.** Share of the trials whose sector was due in which it came at once, %, by the acknowledge's delay after the INT3:
+**When the command's INT3 comes at or after the sector's due time and the host acknowledges it soon, the INT1 follows 15,288 to 17,112 cycles after the INT3. This is certain for an acknowledge up to 2,500 cycles after the INT3. On most consoles half of the trials are lost at about 2,550 after a Setloc or Setmode and 2,850 after a Getstat. The 1001 and the 5000 allow 100 to 150 cycles more. Acknowledged later, the INT1 comes about 36,000 cycles after the INT3, never under 33,640.** Share of the trials whose sector was due in which it came at once, %, by the acknowledge's delay after the INT3:
 
 | Acknowledged after, cycles | Getstat, 1001 and 5000 | Setloc, 1001 and 5000 | Setmode, 1001 and 5000 | Getstat, the others | Setloc, the others | Setmode, the others |
 |---|---|---|---|---|---|---|
@@ -433,9 +433,11 @@ Evidence: cd-race (1001 ×7, 5000 ×7, 5501 ×10, 5501 #2 ×3, 7001 ×7, 7501 ×
 | 3,100 to 3,600 | 2 | 1 | 2 | 7 | 0 | 0 |
 | later | 0 | 0 | 0 | 0 | 0 | 0 |
 
+In steps of 50 cycles, on all but the 1001 and 5000: after a Setloc 100% at 2,500 to 2,550 and 10% at 2,550 to 2,600, after a Setmode 100% and 24%, after a Getstat 75% at 2,800 to 2,850 and 20% at 2,850 to 2,900.
 A sector that becomes due up to 20,000 cycles after the INT3 is announced at once too, if acknowledged within 2,000 cycles: 780 of 781 (Getstat), 125 of 133 (Setloc), 629 of 630 (Setmode). "Due" is the last INT1 plus one sector period, at 2x; the real time jitters around it (finding 10). If the sector is more than 25,000 cycles away, it simply comes when it is due: 0 of 833, 719 and 885.
 Explanation: the longer limit on the 1001 and 5000 fits their slower controller (finding 3). Why about one trial in ten still succeeds at 2,700 to 3,000 cycles after a Setloc or Setmode on the others is not known.
 Corrected 2026-12-25: the old finding gave shares by console (Setloc and Setmode 16 to 33% on all but the 1001 and 5000). Those shares counted trials in which no sector was waiting yet. The test's own "same pass" column also starts at 15,500 cycles, a little too late for Setloc and Setmode.
+Corrected 2026-12-25, after the chapters were read side by side: the text had 2,580 and 2,860, read off a table in steps of 100 cycles. Steps of 50 give 2,550 and 2,850.
 Noticed by: nothing known but timing tests. It decides how fast INT1 follows a command's answer when both are due.
 Sure: 11 units, 62 logs.
 Evidence: cd-ack-window (1001 ×7, 5000 ×7, 5501 ×7, 5501 #2 ×3, 7001 ×7, 7501 ×10, 7501 #2 ×7, 7502 ×2, 9001 ×7, 9001 #2 ×3, 101 ×2); 8 trials a delay and command.
@@ -1536,11 +1538,14 @@ Evidence: cd-playagain (1001 ×4, 5501 #2 ×4, 7501 ×4, 7501 #2 ×6, 7502 ×4, 
 
 **LBA 1,000 to 1,039 of a test disc hold audio (real-time) and data sectors in turn, filter 1,0. With Setmode 00h every sector gives an INT1. With 08h (filter) and with 48h (filter and XA) the first INT1 is LBA 1,001, and only the data sectors come.** So the filter bit alone, without the XA bit, already holds real-time audio back, even audio the filter selects.
 psx-spx: has the same rule in its description of how a sector is delivered.
-The sound starts early. At 1x the first sample leaves the drive 90,667 cycles before the INT1 of the sector after it (median of 83; range 83,935 - 115,802), about 0.8 sector after its own sector ended.
+The sound starts early. At 1x the first sample reaches the SPU's capture ring about 100,000 cycles before the INT1 of the sector after it (97,331 - 104,053 in 7 rows of cd-adpbusy), about 0.8 sector after its own sector ended. That is worked out, not timed: ADPBUSY (1F801800h bit 2) rises 107,627 - 114,358 cycles before that INT1, stays up for as long as the sector plays (SPU finding 39), and falls 10,291 - 10,987 cycles before the last sample. So the first sample must follow the rise by as much.
+cd-xa prints a smaller figure, 90,667 (median of 83; range 83,935 - 115,802), and sees the sound late. It notes the time of each half of the capture ring only after it has read that half out by DMA: 8 blocks of 16 words at about 1,153 cycles each (SPU finding 69), about 10,000 cycles with the code around it. With that added the middle values of the two tests agree. cd-xa, with many more rows, has the wider spread.
 The drive's volume matrix scales it: a peak of 27,152 at 80h is 13,575 at 40h, and in the runs whose peak was lower, 23,199 - 23,204 is 11,599 - 11,601. See the SPU findings 38 to 40 for the sample-rate conversion, ADPBUSY and overlapping sectors.
+Corrected 2026-12-25, after the chapters were read side by side: cd-xa's own figure stood here as the start of the sound. It is about 10,000 cycles too small.
 Noticed by: games with speech between data sectors. If the filter alone does not hold the audio back, they get sectors they do not expect.
-Sure: 6 units, 13 logs, a CD-R for all. The 1001, one run of the 7501 and one of the 9001 could not read parts of it; the sectors of the filter rows are from 11 logs (08h) and 12 (48h).
-Evidence: cd-xa (1001 ×1, 5501 ×2, 7001 ×2, 7501 ×3, 7502 ×2, 9001 ×3).
+Sure: 6 units, 20 logs, a CD-R for all. The 1001, one run of the 7501 and one of the 9001 could not read parts of it; the sectors of the filter rows are from 11 logs (08h) and 12 (48h).
+Evidence: cd-xa (1001 ×1, 5501 ×2, 7001 ×2, 7501 ×3, 7502 ×2, 9001 ×3); cd-adpbusy (5501 ×1, 7001 ×2, 7501 ×1, 7502 ×2, 9001 ×1).
+Left out: cd-adpbusy 1001 ×1 (the disc did not read).
 
 ### 62. Leaving a movie stream: Pause, Setmode, Setloc, Setmode, ReadN always lands on the right sector, at 2x 0.08 to 0.35 s later
 

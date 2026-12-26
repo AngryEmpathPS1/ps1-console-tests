@@ -127,7 +127,7 @@ A program collected this table from the other chapters: every finding that names
 
 For the graphics chapter the GPU is of course the first guess in every row. But only a console with the old CPU and the new GPU can show it. We have one, the second SCPH-1001, and only some tests ran on it so far. Six rows rest on logs of 2026-12-25 from it and from the SCPH-1000, which are newer than the first texts of those chapters: Timers 5 and 53, GTE 48, 59, 63 and 71.
 
-**A star at a number:** nobody but the writer has read that finding's last correction yet.
+**A star at a number:** nobody but the writer has checked that finding's last correction, or a part of it, against the logs yet.
 
 **CPU** ([cpu.md](cpu.md)).
 
@@ -142,8 +142,8 @@ For the graphics chapter the GPU is of course the first guess in every row. But 
 | Finding | What differs | Goes with |
 |---|---|---|
 | 59. Code 00h is RTPS and 1Ah is DCPL, 00h not on our SCPH-1000 | 1000: one twin of two; 1001, 1001 #2, 5501, 5501 #2, 7001, 7501, 7502, 101: both are twins | CPU (one unit: 1000) |
-| 60\*. Most of the other 40 codes work with what the last command left inside the GTE | 1000: the four are NCT; 1001, 1001 #2, 5501, 5501 #2, 7001, 7501, 7502, 101: the four are RTPS | CPU (one unit: 1000) |
-| 63\*. Our SCPH-1000 runs eight of the codes as NCT | 1000: NCT, about 38 cycles; 1001, 1001 #2, 5501, 5501 #2, 7001, 7501, 7502, 101: like RTPS, 16 to 19 cycles | CPU (one unit: 1000) |
+| 60. Most of the other 40 codes work with what the last command left inside the GTE | 1000: the four are NCT; 1001, 1001 #2, 5501, 5501 #2, 7001, 7501, 7502, 101: the four are RTPS | CPU (one unit: 1000) |
+| 63. Our SCPH-1000 runs eight of the codes as NCT | 1000: NCT, about 38 cycles; 1001, 1001 #2, 5501, 5501 #2, 7001, 7501, 7502, 101: like RTPS, 16 to 19 cycles | CPU (one unit: 1000) |
 | 48. When a running command reads its registers | 1000: one number a tick sooner; 1001, 1001 #2, 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: all twenty alike | CPU (one unit: 1000) |
 | 71. DPCT reads the three colours at three times, and which first depends on the ring | 1000: each a tick sooner; 1001, 1001 #2, 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: after 5, 9 and 14 ticks | CPU (one unit: 1000) |
 
@@ -151,12 +151,12 @@ For the graphics chapter the GPU is of course the first guess in every row. But 
 
 | Finding | What differs | Goes with |
 |---|---|---|
-| D43\*. SCPH-1000 and 1001: beside an upload the CPU's loads are 3% faster, its stores 5% slower | 1000, 1001: loads 3% faster, stores 5% slower; 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: all alike | CPU, GPU, sound chip |
-| M44\*. YCbCr to RGB, exactly | 1000: processor loses words; 1001, 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: no words lost | CPU (one unit: 1000) |
+| D43. SCPH-1000 and 1001: beside an upload the CPU's loads are 3% faster, its stores 5% slower | 1000, 1001: loads 3% faster, stores 5% slower; 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: all alike | CPU, GPU, sound chip |
+| M44\*. YCbCr to RGB, exactly | 1000: two tests come out wrong; 1001, 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: both tests come out right | CPU (one unit: 1000) |
 | M59\*. An odd number of mono blocks upsets the next command | 1000: one block fewer; 1001, 5000, 5501, 5501 #2, 7001, 7501, 7502, 9001, 9001 #2, 101: count fits | CPU (one unit: 1000) |
-| M49. The seven cycles behind a reset | 1000: reads 0 or 1; 1001, 5501, 5501 #2, 7001, 7501, 7502, 101: reads the lost word | CPU (one unit: 1000) |
+| M49\*. The seven cycles behind a reset | 1000: reads 0 or 1; 1001, 5501, 5501 #2, 7001, 7501, 7502, 101: reads the lost word | CPU (one unit: 1000) |
 
-**Timers and screen timing** ([time.md](time.md)). **Nobody but its writer has read the last corrections of this chapter yet.**
+**Timers and screen timing** ([time.md](time.md)).
 
 | Finding | What differs | Goes with |
 |---|---|---|
@@ -202,7 +202,7 @@ For the graphics chapter the GPU is of course the first guess in every row. But 
 | 26. The old GPU's drawing ignores the picture, the new GPU's does not | 1000, 1001: no effect; the rest: up to a fifth | CPU, GPU, sound chip |
 | 27. What the picture costs a long polygon | 1000, 1001: at most 0.3%; the rest: 1 to 10% | CPU, GPU, sound chip |
 | 28. Both GPUs pause a drawing at the start of a display line | 1000, 1001: about 41 cycles; the rest: up to about 25 cycles | CPU, GPU, sound chip |
-| 29\*. In the picture the new GPU also fetches the line, which holds a drawing for longer | 1000, 1001: only the short pause; the rest: about 100 cycles | CPU, GPU, sound chip |
+| 29. In the picture the new GPU also fetches the line, which holds a drawing for longer | 1000, 1001: only the short pause; the rest: about 100 cycles | CPU, GPU, sound chip |
 | 30. Copies in the picture | 1000, 1001: narrow ones 4%, others 1%; the rest: 1 to 7% | CPU, GPU, sound chip |
 | 91. Switching the display off doesn't stop the new GPU from fetching the picture | 1000, 1001: picture never costs time; the rest: still pays for it | CPU, GPU, sound chip |
 | 16. GP1(01h) stops a drawing part-way | 1000, 1001: ready at once; the rest: ready a moment later | CPU, GPU, sound chip |
@@ -221,13 +221,13 @@ For the graphics chapter the GPU is of course the first guess in every row. But 
 | 7. SCPH-1000 and 1001: types 0 and 1 write four halfwords apart | 1000, 1001: spreads the data out; the rest: keeps the last value | CPU, GPU, sound chip |
 | 68. DMA reads by block size and by 1F801014h | 1000, 1001: setting 1 fails; 7001: setting 1 fails; 5501 #2: setting 1 fails; the rest: setting 1 works | sound chip |
 
-**Pads, cards, serial port** ([io.md](io.md)). **Nobody but its writer has read the last corrections of this chapter yet.**
+**Pads, cards, serial port** ([io.md](io.md)).
 
 | Finding | What differs | Goes with |
 |---|---|---|
 | 2. The place of a pad's /ACK | 7001: a quicker digital pad; 5501 #2, 5501 #3, 7501 #2, 101: a digital pad some 135 cycles later | perhaps the pad |
 | 3. How long /ACK stays low | 5501 #2: longer; 7001, 101: shorter; 1000: most likely shorter, with the same card | perhaps the pad or card |
-| 26. Parity on SIO0 | 1001, 7501 #2, 101: a pad's answers come shifted; 7001: a pad's answers come as FFh; 7502, 9001: shifted with one setting, FFh with the other | perhaps the pad |
+| 26. Parity on SIO0 | 1001, 7501 #2: a pad's answers come shifted; 101: only the second answer shifted, the rest FFh; 7001: a pad's answers come as FFh; 7502, 9001: shifted with one setting, FFh with the other | perhaps the pad |
 
 **CD drive** ([cd.md](cd.md)).
 

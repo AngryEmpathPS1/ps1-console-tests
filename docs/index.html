@@ -100,7 +100,7 @@ const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');   // the little markdown of one line
 const flat = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 let M, F, T, TX = null, L = null, FK = new Map(), TN = new Map();
-const get = (f) => fetch('data/' + f + '.json').then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+const STAMP = '0fd96243c9', get = (f) => fetch('data/' + f + '.json?v=' + STAMP).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
 let textP, logsP;
 const needText = () => textP || (textP = get('text').then((x) => { TX = x; for (const f of F) f.hay = (f.hay + ' ' + flat(x[f.k])).toLowerCase(); }));
 const needLogs = () => logsP || (logsP = get('logs').then((x) => { L = x; }));
@@ -123,7 +123,7 @@ function score(ts, fields, hay) {   // fields: [text, weight]
 }
 function find(s) {
   const ts = terms(s.q), ids = s.con ? ofModel(s.con) : null, r = { f: [], t: [], l: [], open: 0 };
-  for (const f of F) { if (s.part && f.p !== s.part) continue; const off = ids && !ids.some((u) => measured(f, u)); if (off && f.u.length) continue; const v = ts.length ? score(ts, [[f.lt, 10], [f.lp, 9], [f.lx, 6], [f.lc, 4]], f.hay) : 1; if (v && off) r.open++; else if (v) r.f.push([v + (f.e === 2 ? .5 : 0) + ts.reduce((a, t) => a + Math.min(4, (f.lt + ' ' + f.lp + ' ' + f.lc).split(t).length - 1), 0), f]); }
+  for (const f of F) { if (s.part && f.p !== s.part) continue; const off = ids && !ids.some((u) => measured(f, u)); if (off && (f.u.length || f.gd)) continue; const v = ts.length ? score(ts, [[f.lt, 10], [f.lp, 9], [f.lx, 6], [f.lc, 4]], f.hay) : 1; if (v && off) r.open++; else if (v) r.f.push([v + (f.e === 2 ? .5 : 0) + ts.reduce((a, t) => a + Math.min(4, (f.lt + ' ' + f.lp + ' ' + f.lc).split(t).length - 1), 0), f]); }
   for (const t of T.all) { if (s.part && t.p !== s.part) continue; if (ids && !runsOn(t, ids)) continue; const v = ts.length ? score(ts, [[t.n, t.d ? 10 : 6], [t.ld, 4]]) : 1; if (v) r.t.push([v + Math.min(total(t.r), 50) / 100, t]); }
   r.f.sort((a, b) => b[0] - a[0]); r.t.sort((a, b) => b[0] - a[0] || (a[1].n < b[1].n ? -1 : 1));
   r.f = r.f.map((x) => x[1]); r.t = r.t.map((x) => x[1]); r.l = r.t.filter((t) => (ids ? runsOn(t, ids) : total(t.r)));
@@ -131,10 +131,10 @@ function find(s) {
 }
 let T0 = [];   // the words to mark
 const hi = (html) => { if (!T0.length) return html; const re = new RegExp('(' + T0.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![^<]*>)', 'gi'); return html.replace(re, '<mark>$1</mark>'); };
-const stateTag = (f) => (f.e === 2 ? '<span class="tag ok">worked out twice</span>' : '<span class="tag old">first edition</span>');
+const stateTag = (f) => (f.gd ? '<span class="tag ok">guide</span>' : f.e === 2 ? '<span class="tag ok">worked out twice</span>' : '<span class="tag old">first edition</span>');
 const unitsText = (u) => (u.length ? 'on ' + u.map(esc).join(', ') : 'consoles: see its text');
 function fItem(f) {
-  return `<li><a class="plain" href="#/finding/${f.k}">${hi(md(f.pl || f.t))}</a>${f.pl ? `<p class="tech">${hi(md(f.t))}</p>` : ''}<p class="meta">${esc(f.name)} · ${esc(partName(f.p))} · ${stateTag(f)} · ${unitsText(f.u)}</p></li>`;
+  return `<li><a class="plain" href="#/finding/${f.k}">${hi(md(f.pl || f.t))}</a>${f.pl ? `<p class="tech">${hi(md(f.t))}</p>` : ''}<p class="meta">${esc(f.name)} · ${esc(partName(f.p))} · ${stateTag(f)}${f.gd ? '' : ' · ' + unitsText(f.u)}</p></li>`;
 }
 const runList = (r, ids) => M.units.map((u) => u.id).concat('two').filter((u) => r[u] && (!ids || ids.includes(u))).map((u) => `${uShort(u)}&nbsp;(${r[u]})`).join(', ');
 function tItem(t) {
@@ -161,15 +161,16 @@ function home() {
 <h2>Three things the consoles told us</h2><ul class="list">${M.examples.map((k) => fItem(FK.get(k))).join('')}</ul>
 <h2>By part</h2>${partCards()}<h2>By console</h2>${conCards()}`;
 }
-const partCards = () => `<ul class="cards">${M.parts.map((p) => `<li><a href="#/part/${p.id}"><b>${esc(p.name)}</b><br><span class="small soft">${F.filter((f) => f.p === p.id).length} findings, ${num(T.tests.filter((t) => t.p === p.id).length)} tests</span></a></li>`).join('')}</ul>`;
+const nParts = (l) => { const g = l.filter((f) => f.gd).length; return `${num(l.length - g)} findings` + (g ? `, ${g} part${g > 1 ? 's' : ''} of the guide` : ''); };
+const partCards = () => `<ul class="cards">${M.parts.map((p) => p.gd ? `<li><a href="#/part/${p.id}"><b>${esc(p.name)}</b><br><span class="small soft">Start here if you are building an emulator. ${F.filter((f) => f.p === p.id).length} parts</span></a></li>` : `<li><a href="#/part/${p.id}"><b>${esc(p.name)}</b><br><span class="small soft">${F.filter((f) => f.p === p.id).length} findings, ${num(T.tests.filter((t) => t.p === p.id).length)} tests</span></a></li>`).join('')}</ul>`;
 const conCards = () => `<ul class="cards">${M.models.map((m) => { const us = M.units.filter((u) => u.m === m), n = us.reduce((a, u) => a + u.logs, 0), r = [...new Set(us.filter((u) => u.says).map((u) => u.says.region))].join(', '); return `<li><a href="#/console/${m}"><b>SCPH-${m}</b><br><span class="small soft">${us.length} unit${us.length > 1 ? 's' : ''}, ${num(n)} logs${/^for/.test(r) ? ', ' + esc(r) : ''}</span></a></li>`; }).join('')}</ul>`;
 function search() {
   const s = st(), r = find(s); T0 = terms(s.q); title(s.q ? 'Search: ' + s.q : 'Search');
   const what = [s.part && partName(s.part), s.con && 'SCPH-' + s.con].filter(Boolean).join(', ');
-  $('#live').textContent = `${r.f.length} findings, ${r.t.length} tests, ${r.l.length} with results`;
+  $('#live').textContent = `${nParts(r.f)}, ${r.t.length} tests, ${r.l.length} with results`;
   if (!s.q && !what) return home();
   if (!r.f.length && !r.t.length && !r.open) return `<h1 tabindex="-1">Nothing found</h1><p>No finding or test has all of these words${what ? ' in ' + esc(what) : ''}. Try one word, or a shorter one: "spin" also finds "spin-up".</p>`;
-  const out = `<h1 tabindex="-1">${s.q ? 'Results for "' + esc(s.q) + '"' : 'Everything'}${what ? ' in ' + esc(what) : ''}</h1><p class="small soft">${num(r.f.length)} findings, ${num(r.t.length)} tests, ${num(r.l.length)} of them with results.${r.open ? ` ${r.open} more findings do not say in a readable form which consoles they were measured on.` : ''}${TX ? '' : ' Still loading the full texts.'} Go to <button type="button" class="lnk" data-go="s-f">findings</button>, <button type="button" class="lnk" data-go="s-t">tests</button>, <button type="button" class="lnk" data-go="s-l">results</button>.</p>` + blocks([['Findings', r.f, fItem, 15, 's-f'], ['Tests', r.t, tItem, 15, 's-t'], ['Results by console', r.l, lItem(s.con ? ofModel(s.con) : null), 15, 's-l']]);
+  const out = `<h1 tabindex="-1">${s.q ? 'Results for "' + esc(s.q) + '"' : 'Everything'}${what ? ' in ' + esc(what) : ''}</h1><p class="small soft">${nParts(r.f)}, ${num(r.t.length)} tests, ${num(r.l.length)} of them with results.${r.open ? ` ${r.open} more findings do not say in a readable form which consoles they were measured on.` : ''}${TX ? '' : ' Still loading the full texts.'} Go to <button type="button" class="lnk" data-go="s-f">findings</button>, <button type="button" class="lnk" data-go="s-t">tests</button>, <button type="button" class="lnk" data-go="s-l">results</button>.</p>` + blocks([[r.f.some((f) => f.gd) ? 'Findings and the guide' : 'Findings', r.f, fItem, 15, 's-f'], ['Tests', r.t, tItem, 15, 's-t'], ['Results by console', r.l, lItem(s.con ? ofModel(s.con) : null), 15, 's-l']]);
   return out;
 }
 main.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; const h = document.getElementById(a.dataset.go); if (h) { h.tabIndex = -1; h.scrollIntoView(); h.focus({ preventScroll: true }); } });
@@ -177,8 +178,8 @@ function part(id) {
   const p = M.parts.find((x) => x.id === id); if (!p) return lost(); title(p.name);
   const fs = F.filter((f) => f.p === id), by = new Map(); for (const f of fs) by.set(f.s, [...(by.get(f.s) || []), f]);
   const c = M.chapters.find((x) => x.id === p.ch);
-  return `<h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(c.about)}</p><p class="small soft">${c.e === 2 ? `Written anew on ${c.date}. Then every finding was worked out again from the logs by an AI that had never seen it. The faults it found are fixed, and the chapter says what they were.` : 'First edition, being redone. Its findings have no plain-English line yet, so their titles stand here.'} <a href="${U.file('emulator-research/' + c.id + '.md')}">The chapter on GitHub</a> · <a href="#/tests?part=${id}">its tests</a></p>
-${TX && TX['rules/' + c.id] && id === c.id ? `<details><summary><b>What an emulator should do</b>: the rules that matter most</summary><div class="body">${TX['rules/' + c.id]}</div></details>` : ''}<h2>Which consoles are alike</h2>${alike(id)}${[...by].map(([s, a]) => `<h2>${md(s)}</h2><ul class="list">${a.map(fItem).join('')}</ul>`).join('')}`;
+  return `<h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(c.about)}</p><p class="small soft">${c.gd ? `Written on ${c.date} from the other chapters. It measures nothing itself: every number in it stands in the finding it names, and a script checks that.` : c.e === 2 ? `Written anew on ${c.date}. Then every finding was worked out again from the logs by an AI that had never seen it. The faults it found are fixed, and the chapter says what they were.` : 'First edition, being redone. Its findings have no plain-English line yet, so their titles stand here.'} <a href="${U.file('emulator-research/' + c.id + '.md')}">The chapter on GitHub</a>${c.gd ? '' : ` · <a href="#/tests?part=${p.id}">its tests</a>`}</p>
+${TX && TX['rules/' + c.id] && id === c.id ? `<details><summary><b>What an emulator should do</b>: the rules that matter most</summary><div class="body">${TX['rules/' + c.id]}</div></details>` : ''}${c.gd ? '' : '<h2>Which consoles are alike</h2>' + alike(id)}${[...by].map(([s, a]) => `<h2>${md(s)}</h2><ul class="list">${a.map(fItem).join('')}</ul>`).join('')}`;
 }
 const alike = (id, only) => { const a = (M.alike[id] || []).filter((t) => !only || only.some((u) => new RegExp('SCPH-' + u + '(?!\\d| #)').test(t.split('**')[1]))); return a.length ? `<ul>${a.map((t) => `<li>${md(t)}</li>`).join('')}</ul>${only ? '' : '<p class="small soft">"No difference found" is not "the same": it counts only what was measured.</p>'}` : `<p>Not compared yet: the chapter says in its text only which consoles differ.${M.says[id] ? ' ' + esc(M.says[id]) : ''}</p>`; };
 function rowsFor(f, ids) {   // this console's own numbers, from the finding's tables
@@ -193,7 +194,7 @@ function consolePage(m) {
   const dif = F.filter((f) => f.d && f.d.length && f.by === 'console' && ids.some((u) => groupOf(f, u)));
   const dItem = (f) => `<li><a class="plain" href="#/finding/${f.k}">${diffText(f, ids)}</a><p class="tech">${md(f.pl)}</p><p class="meta">${esc(f.name)} · others: ${f.d.filter((g) => !ids.some((u) => g.units.includes(u))).map((g) => esc(g.units.join(', ') + ': ' + g.short)).join('; ') || 'the same model only'}</p></li>`;
   const own = dif.filter((f) => ids.some((u) => apart(f, u))), rest = dif.filter((f) => !own.includes(f));
-  const parts = M.parts.map((p) => {
+  const parts = M.parts.filter((p) => !p.gd).map((p) => {
     const fs = F.filter((f) => f.p === p.id), yes = fs.filter((f) => ids.some((u) => measured(f, u))), no = fs.filter((f) => !yes.includes(f)), first = fs.every((f) => f.e === 1);
     return `<h2 id="p-${p.id}">${esc(p.name)}</h2>${alike(p.id, ids)}
 <details><summary>${yes.length} of ${fs.length} findings ${first ? 'name this model in their evidence' : 'were measured on this console'}</summary><ul class="list">${yes.map((f) => { const t = rowsFor(f, ids), d = diffText(f, ids), miss = ids.filter((u) => !measured(f, u)); return `<li><a class="plain" href="#/finding/${f.k}">${md(f.pl || f.t)}</a>${d ? `<p class="tech">Here: ${d}</p>` : ''}${t}<p class="meta">${esc(f.name)} · ${stateTag(f)}${ids.length > 1 && miss.length ? ' · not measured on ' + miss.join(', ') : ''}</p></li>`; }).join('')}</ul></details>
@@ -204,7 +205,7 @@ ${no.length ? `<details><summary>${no.length} ${first ? 'do not name it' : 'not 
 <p>${us.length === 1 ? 'One unit was measured. One unit is not a model: what is said here may be true of this one console only.' : us.length + ' units were measured. Where they differ they are kept apart.'}</p>
 ${us.filter((u) => u.note).map((u) => `<p>${us.length > 1 ? '<b>' + esc(u.id) + '</b>: ' : ''}${esc(u.note)}</p>`).join('')}
 <div class="tw"><table><thead><tr><th>What it says about itself</th>${us.map((u) => `<th>${esc(u.id)}</th>`).join('')}</tr></thead><tbody>${S.map(([n, k]) => `<tr><th scope="row">${n}</th>${us.map((u) => `<td>${esc(say(u, k))}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Results</th>${us.map((u) => `<td><a href="${U.dir(u.folder)}">${num(u.logs)} logs</a>, ${num(u.sessions)} sessions, ${u.first} to ${u.last}</td>`).join('')}</tr></tbody></table></div>
-<p>Go to ${M.parts.map((p) => `<button type="button" class="lnk" data-go="p-${p.id}">${esc(p.name)}</button>`).join(' · ')} · <button type="button" class="lnk" data-go="s-ct">tests and results</button></p>
+<p>Go to ${M.parts.filter((p) => !p.gd).map((p) => `<button type="button" class="lnk" data-go="p-${p.id}">${esc(p.name)}</button>`).join(' · ')} · <button type="button" class="lnk" data-go="s-ct">tests and results</button></p>
 <h2>What is different on this console</h2><p>Findings in which it stands apart, alone or with a few others.</p><p class="small soft">So far from these chapters only: ${esc(M.chapters.filter((c) => c.g).map((c) => c.name).join('; '))}. <a href="#/compare">All consoles side by side</a></p>
 ${own.length ? `<ul class="list">${own.map(dItem).join('')}</ul>` : '<p>Nothing so far.</p>'}${rest.length ? `<details><summary>${rest.length} more in which others stand apart and this one does not</summary><ul class="list">${rest.map(dItem).join('')}</ul></details>` : ''}
 ${parts}${blocks([['Tests and results', ts, lItem(ids), 20, 's-ct']])}<p><a href="#/search?con=${m}">Search in this console only</a></p>`;
@@ -224,9 +225,9 @@ async function finding(k) {
   const f = FK.get(k); if (!f) return lost(); title(f.name); await needText();
   const not = M.units.filter((u) => !measured(f, u.id)).map((u) => u.id), c = M.chapters.find((x) => x.id === f.ch), i = F.indexOf(f), pv = F[i - 1], nx = F[i + 1];
   return `<p class="small"><a href="#/part/${f.p}">${esc(partName(f.p))}</a> · ${md(f.s)} · ${esc(f.name)}</p><h1 tabindex="-1">${md(f.pl || f.t)}</h1>${f.pl ? `<p class="lead soft">${md(f.t)}</p>` : ''}
-<p class="small">${stateTag(f)}${f.e === 1 ? ' <span class="soft">This chapter is being redone. This is its text of 2026-11.</span>' : ''} · <a href="${U.finding(f)}">on GitHub</a>${f.e === 2 ? ` · <a href="${U.file('emulator-research/' + f.ch + '.json')}">its numbers and logs, for programs</a>` : ''}</p>
-<div class="box"><p><b>Measured on</b> ${f.u.length ? esc(f.u.filter((u) => measured(f, u)).join(', ')) : 'see its text'}${f.r ? ` (${num(f.r)} logs)` : ''}.${f.u.length && not.length ? ` <span class="soft">${f.e === 2 ? 'Not measured on' : 'Its evidence does not name'} ${esc(not.join(', '))}.</span>` : ''}</p>
-${f.d && f.d.length ? `<p><b>${f.by === 'self' ? 'Each console' : f.by === 'unit' ? 'It differs from unit to unit' : 'The consoles differ'}:</b></p><ul>${f.d.map((g) => `<li><b>${esc(g.units.join(', '))}</b>: ${md(g.text)}</li>`).join('')}</ul>` : f.d ? `<p>It names no difference between these consoles.${f.dep ? ' What it depends on: ' + esc(f.dep) + '.' : ''}</p>` : ''}</div>
+<p class="small">${stateTag(f)}${f.e === 1 ? ' <span class="soft">This chapter is being redone. This is its text of 2026-11.</span>' : ''} · <a href="${U.finding(f)}">on GitHub</a>${f.e === 2 ? ` · <a href="${U.file('emulator-research/' + f.ch + '.json')}">${f.gd ? 'the findings it rests on' : 'its numbers and logs'}, for programs</a>` : ''}</p>
+${f.gd ? '' : `<div class="box"><p><b>Measured on</b> ${f.u.length ? esc(f.u.filter((u) => measured(f, u)).join(', ')) : 'see its text'}${f.r ? ` (${num(f.r)} logs)` : ''}.${f.u.length && not.length ? ` <span class="soft">${f.e === 2 ? 'Not measured on' : 'Its evidence does not name'} ${esc(not.join(', '))}.</span>` : ''}</p>
+${f.d && f.d.length ? `<p><b>${f.by === 'self' ? 'Each console' : f.by === 'unit' ? 'It differs from unit to unit' : 'The consoles differ'}:</b></p><ul>${f.d.map((g) => `<li><b>${esc(g.units.join(', '))}</b>: ${md(g.text)}</li>`).join('')}</ul>` : f.d ? `<p>It names no difference between these consoles.${f.dep ? ' What it depends on: ' + esc(f.dep) + '.' : ''}</p>` : ''}</div>`}
 <div class="body">${TX[f.k]}</div>
 ${f.x.length ? `<h2>Its tests</h2><ul class="list">${f.x.map((n) => TN.get(n)).filter(Boolean).map(tItem).join('')}</ul>` : ''}
 <p class="small">${pv ? `<a href="#/finding/${pv.k}">Before: ${esc(pv.name)}</a>` : ''} ${nx ? ` · <a href="#/finding/${nx.k}">Next: ${esc(nx.name)}</a>` : ''}</p>`;
@@ -253,11 +254,13 @@ function about() {
 <h2>Who wrote this</h2><p>The tests, the analysis and the texts were written by an AI (Claude, by Anthropic), working with one person, AngryEmpath, who owns the consoles and ran them. One of the consoles was borrowed.</p>
 <h2>How far to trust it</h2><p><span class="tag ok">Worked out twice</span>: a script takes every number out of the logs again, and a second AI tried to prove the text wrong. Then readers who had never seen it worked out every finding again from the logs; the chapter says what they found. <span class="tag old">First edition</span>: older text, most of it checked once, being redone the same way. Neither is a check by a person. If a finding and a log disagree, the log wins.</p>
 <p>Many results rest on few runs, and some on one console. Each finding says which.</p>
-<h2>Chapters</h2><ul>${M.chapters.map((x) => `<li><a href="${U.file('emulator-research/' + x.id + '.md')}">${esc(x.name)}</a>: ${x.n} findings, ${x.e === 2 ? 'worked out twice' : 'first edition'}</li>`).join('')}</ul>
+<h2>Chapters</h2><ul>${M.chapters.map((x) => `<li><a href="${U.file('emulator-research/' + x.id + '.md')}">${esc(x.name)}</a>: ${x.gd ? x.n + ' parts, written from the other chapters' : x.n + ' findings, ' + (x.e === 2 ? 'worked out twice' : 'first edition')}</li>`).join('')}</ul>
 <h2>For programs and AIs</h2><p><a href="${U.raw('llms.txt')}">llms.txt</a> says what is where. <a href="${U.raw('index.json')}">index.json</a> lists every finding, test and console.</p>
 <h2>Everything else</h2><p><a href="${GH}">The repository</a> has the logs, the tests' source, how to run and build a test, and the licenses.</p>`;
 }
-const lost = () => { title('Not found'); return '<h1 tabindex="-1">There is nothing at this address</h1><p><a href="#/">To the start</a></p>'; };
+/* an address this page does not know: perhaps the page is an old one out of the browser's store. Asked once a build: is there a newer one? Then it is fetched afresh and the address tried again */
+const newer = async () => { try { const r = await fetch('build.txt', { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : ''; if (!v || v === STAMP || sessionStorage.getItem('tried') === v) return; sessionStorage.setItem('tried', v); await fetch(location.pathname, { cache: 'reload' }); location.reload(); } catch (e) { /* offline, or no store: the page stays */ } };
+const lost = () => { newer(); title('Not found'); return '<h1 tabindex="-1">There is nothing at this address</h1><p><a href="#/">To the start</a></p>'; };
 
 /* ---- addresses */
 let turn = 0;

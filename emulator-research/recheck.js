@@ -59,7 +59,7 @@ want(60, 'one, two', com(Math.max(...per('sb alone'), ...per('sb x2')), 1) + ' c
 // 61
 const ahead = [], pk = { 80: [], 40: [] }, from = [], seq = {};
 for (const p of logs('cd-xa')) { let on = 0, vol = '', i1 = 0; for (const l of lines(p)) { let m; if ((m = l.match(/^ +Setmode (\w\w)h: +(\d+) INT1s from LBA (\d+): (\w+)/))) { if (m[1] !== '00') from.push(+m[3]); seq[m[1]] = (seq[m[1]] || '') + m[4]; } if (/^IMPULSE/.test(l)) { on = /37,800/.test(l); vol = (l.match(/drive volume (\w\w)h/) || [, '80'])[1]; vol = /CD input volume 4000h/.test(l) ? 'x' : vol; i1 = 0; } else if (/^[A-Z]/.test(l)) on = 0; if (!on) continue; if ((m = l.match(/first INT1 \(the data sector after it\) (\d+)/))) i1 = +m[1]; if ((m = l.match(/playback: first sample (\d+), last \d+ \(\d+ samples\); peak (-?\d+)/)) && +m[1] && +m[1] < 0x80000000 && i1) { ahead.push(i1 - +m[1]); if (pk[vol]) pk[vol].push(+m[2]); } } }
-want(61, 'lead of the sound, median', com(med(ahead)) + ' cycles before'); want(61, 'count', 'median of ' + ahead.length); want(61, 'range', mm(ahead).map((v) => com(v)).join(' - '));
+want(61, 'lead of the sound, median', com(med(ahead)) + ' (median of'); want(61, 'count', 'median of ' + ahead.length); want(61, 'range', mm(ahead).map((v) => com(v)).join(' - '));
 want(61, 'first INT1 with the filter', 'LBA ' + [...new Set(from)].map((v) => com(v)).join('/')); want(61, 'peak at 80h', com(Math.max(...pk[80]))); want(61, 'peak at 40h', com(Math.max(...pk[40])));
 console.log('      audio sectors under 08h / 48h: ' + ['08', '48'].map((k) => (seq[k].match(/A/g) || []).length).join(' / ') + ', under 00h ' + (seq['00'].match(/A/g) || []).length);
 

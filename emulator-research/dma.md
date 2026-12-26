@@ -6,7 +6,7 @@ Each finding names its tests (`hwtests/<name>`; those that start with `dma_` are
 
 `dma.json` holds the same findings for programs to read. For every number it names the logs, the way to get the number out of them, and, where one line of a log holds the number, that line. `node check.js dma` opens the logs again and checks every number. Small programs in the folder `dma/` hold the rules as code: `mdec.js` and `color.js` (findings M45 and M44), `textrules.js` (the same, programmed again from the page's sentences to see whether they are enough), `decoded.js` (every decoded byte against them), `variants.js` (what goes wrong without each step), `glitch.js` (M51), `oddbuf.js` and `parity.js` (M59), `bus.js` (D42 and D44), `dma01.js` and `tie.js` (their readers), `fuzzmdec.js` (the random pictures) and `lost1000.js` (the SCPH-1000's lost words).
 
-**Who checked what.** An AI wrote this chapter from the logs and the tests' sources. Two other AIs that had never seen it then each took a half and worked every finding out again from the logs. All counts of logs and units were right. They found a real fault in 17 of the 34 findings (D42, D43, D44, D52, M41, M43, M44, M45, M49, M50, M51, M52, M53, M58, M59, M61, M63), mostly in what a number is called, in its conditions, or in a sentence that reached too far. Of one (D43) little is left, and the decoder's rule lacked two steps (M45). All that is changed here, and each of the two then checked the changes to its own findings. That gave corrections to D40, D41, D42, D43, D44, D52, M41, M42, M44, M45, M51, M53 and M59. M59 changed once more after that: a test made to check the reader's rule disproved it. The rule that stands there now has been programmed three times: by those who made the test, by the author, and by one of the two readers from the page's words alone, all with the same counts. That reader also found the race's clock, and the author has run it again. A third reader, new to the page, then took what nobody had read since, and worked D40, D41, D42, D43, D44, D52, M41, M42, M53, M51's mono part, M44 and M45, and M59's table of the short blocks out again. That gave corrections to M44, M45, M49 and M60. **Those four rest on that reader's text and on the author. The third reader did not look at M59's rule for the late blocks, its race and its clock, nor at the counts of D42 and D44 that a program makes row by row. No human has checked the chapter.** `check.js` checks every number by machine, but it can't judge a sentence.
+**Who checked what.** An AI wrote this chapter from the logs and the tests' sources. Two other AIs that had never seen it then each took a half and worked every finding out again from the logs. All counts of logs and units were right. They found a real fault in 17 of the 34 findings (D42, D43, D44, D52, M41, M43, M44, M45, M49, M50, M51, M52, M53, M58, M59, M61, M63), mostly in what a number is called, in its conditions, or in a sentence that reached too far. Of one (D43) little is left, and the decoder's rule lacked two steps (M45). All that is changed here, and each of the two then checked the changes to its own findings. That gave corrections to D40, D41, D42, D43, D44, D52, M41, M42, M44, M45, M51, M53 and M59. M59 changed once more after that: a test made to check the reader's rule disproved it. The rule that stands there now has been programmed three times: by those who made the test, by the author, and by one of the two readers from the page's words alone, all with the same counts. That reader also found the race's clock, and the author has run it again. A third reader, new to the page, then took what nobody had read since, and worked D40, D41, D42, D43, D44, D52, M41, M42, M53 (as it then stood), M51's mono part, M44 and M45, and M59's table of the short blocks out again. That gave corrections to M44, M45, M49 and M60. M53 was put into other words after that, to be one rule with the CPU chapter's. The third reader read those too and found two more faults: rows that decide nothing, and rows whose code wasn't cached. **The first four rest on that reader's text and on the author, and so do the last changes to M53. The third reader did not look at M59's rule for the late blocks, its race and its clock, nor at the counts of D42 and D44 that a program makes row by row. No human has checked the chapter.** `check.js` checks every number by machine, but it can't judge a sentence.
 
 ## What an emulator should do
 
@@ -21,7 +21,7 @@ Each finding names its tests (`hwtests/<name>`; those that start with `dma_` are
 9. **512 cycles a block,** whatever is in it, and about half a macroblock of work ahead when nobody reads. (M41, M55)
 10. **32 words of input buffer that no reset clears.** A short command decodes the old words behind its own. (M47)
 11. **Lose what doesn't fit:** DMA0 blocks whose size doesn't divide 32 hang the decoder, a DMA1 block over 32 words reads too early. (M58, M61)
-12. **Ignore writes for 7 cycles behind a reset,** decode commands for some ten behind a table, and everything for some 260 behind a command of padding only. (M49, M53, M56)
+12. **Ignore writes for 7 cycles behind a reset,** a word that arrives less than 4 behind a table's last word, and everything for some 260 behind a command of padding only. (M49, M53, M56)
 13. **A decode command has 15 bits of length.** (M42)
 14. **Don't end a command that has one or two blocks too many;** hang the next picture as the consoles do. (M52)
 15. **Keep output that nobody took,** in front of the next picture. (M62) Keep two block buffers: each decode command writes from the first one on, the output reads on by its own count of blocks put out, which only a reset clears. (M59)
@@ -64,7 +64,7 @@ Each finding names its tests (`hwtests/<name>`; those that start with `dma_` are
   - M63: The command word has to come from the CPU
   - M49: The seven cycles behind a reset
   - M43: After the reset the MDEC is ready
-  - M53: Behind a table the status is idle at once, but a command can still be lost
+  - M53: Behind a table the MDEC loses what reaches it in the next 3 cycles
   - M56: Behind a command of padding only, the MDEC is deaf for about 260 cycles
   - M57: Which block the status names
   - M52: Blocks behind the last macroblock
@@ -769,23 +769,29 @@ Noticed by: an emulator that charges a reset hundreds of cycles.
 psx-spx: gives no time for it, except for the 7 cycles in the dev text.
 Evidence: mdec-reset (1000 ×1, 1001 ×1, 5000 ×6, 5501 ×3, 5501 #2 ×15, 7001 ×6, 7501 ×6, 7502 ×1, 9001 ×4, 9001 #2 ×2, 101 ×1).
 
-### M53. Behind a table the status is idle at once, but a command can still be lost
+### M53. Behind a table the MDEC loses what reaches it in the next 3 cycles
 
-**The busy bit goes away with the 32nd word of a table command: one no-op behind the last store the status is idle.** Quantiser and scale tables alike. **But the MDEC isn't ready yet: a decode command stored up to some ten no-ops behind the table can be lost** (three units, one log each a test, alike but for three rows of `mdec-phgate43`).
+**A word that reaches the MDEC less than 4 cycles after the last word of a table is lost.** Count from the last word's arrival, not from its store: behind many stores in a row the table's last words still wait in the CPU's store queue, and a decode command stored up to seven no-ops later is lost, a few more where its code isn't in the cache. Quantiser and scale tables alike. (Three units, one log each a test, alike but for three rows of `mdec-phgate43`.)
 
-`mdec-tablebusy2` writes command and table with 33 stores from cached code, G no-ops between two of them, then n no-ops and one status read. The first n that reads idle:
+`mdec-phgate38`, `-40` and `-41` send a table, then K no-ops, the word 3E000001h, a decode command, and one word of data. When the command is lost, the data word behind it is taken as the command (the status then ends in FE00h). Each row runs its code twice and prints the second pass, but other code of the test pushes some of it out of the cache in between. The addresses in the built programs show where: in 22 of the 82 rows of `mdec-phgate40`, 52 of the 182 of `mdec-phgate41`, none of `mdec-phgate38` (`dma/tailcache.js`).
 
-- G = 0 or 1: n = 1, and the status just before is A004FFFFh, busy with no word missing.
+- **The table's words far apart** (`mdec-phgate38`), so that the queue is empty: a command stored K no-ops behind arrives K + 1 cycles behind, but never sooner than 2. It is lost at K = 0, 1 and 2 and taken from 3 on, behind either table.
+- **One no-op behind each of the table's stores** (G): with its code cached the largest K lost is 1 in `mdec-phgate41` and 2 in `mdec-phgate40`, where the first two stores have no no-op between them, so that one store waits in the queue to the end.
+- **All 33 stores back to back** (`mdec-phgate40`, F): the queue is full. Lost at K = 0 to 6 and at 10, taken at 7 to 9 and from 11 on. The row K = 10 isn't cached.
+- **Only the table's last 4, 8, 16, 24 or 32 words back to back** (`mdec-phgate41`, F, a colour table): with its code cached the largest K lost is 7. Over all rows it is 11, in a row that isn't cached.
+
+With 12 no-ops or more no row shows the command lost. 52 rows of `mdec-phgate41` decide nothing: a command of padding only stands in front of their table, and they read 8204FFFFh at every K. Probably the MDEC, deaf behind the padding (finding M56), never saw the table or what follows.
+
+The 4 cycles come from `mdec-phgate38`. For stores in a row the arrival has to be worked out with the store rules in [finding 53 of the CPU chapter](cpu.md). For the cached rows that is right in 50 of 50 (`mdec-phgate38`), 59 of 60 (`mdec-phgate40`) and 96 of 96 (`mdec-phgate41`). The one that doesn't fit is F at K = 7 in `mdec-phgate40`: taken, though by the rules the command arrives 3 cycles behind. The same K behind 8, 24 and 32 stores in a row is lost, as it should be. Why is open. `mdec-phgate43` moves 16 stores in a row against the refresh, to sixteen places: 25 of its 26 cases come out the same at every place, one (P 1, K 10) doesn't.
+
+The busy bit fits. `mdec-tablebusy2` writes command and table with 33 stores, G no-ops behind each, then n no-ops and three other instructions, and one status read, which waits for the queued stores. The first n that reads idle:
+
+- G = 0 or 1: n = 1, and at n = 0 the status is A004FFFFh, busy with no word missing.
 - G = 2, 4 or 8: n = 0.
 
-What is lost, in `mdec-phgate38`, `-40` and `-41`: a table sent from cached code, K no-ops, then the word 3E000001h, a decode command, and one word of data. When the command is lost, the data word is taken as the command (the status then ends in FE00h).
-
-- Behind a scale table with all 32 words back to back it is lost at K = 0 to 6 and at 10, and taken at 7 to 9 and from 11 on.
-- Behind a colour table whose last words come back to back the largest K at which it was lost is 11. Which K are safe depends on how many words come in a row, and by `mdec-phgate43` also on the refresh.
-
-With 12 no-ops or more it was taken in every row. What the MDEC does in that time is open.
+By the same store rules a command written after a status read that shows idle comes too late to be lost. No test here tries it.
 Sure: 7 units, 22 logs.
-Noticed by: a program that sends a command right behind a table, even one that looks at the busy bit first.
+Noticed by: a program that sends a command right behind a table without reading the status.
 psx-spx: nothing on this in either text.
 Evidence: mdec-tablebusy2 (1001 ×2, 5501 #2 ×2, 7501 ×2, 7502 ×2, 101 ×2); mdec-phgate38 (7001 ×1, 7501 #2 ×1, 7502 ×1); mdec-phgate40 (7001 ×1, 7501 #2 ×1, 7502 ×1); mdec-phgate41 (7001 ×1, 7501 #2 ×1, 7502 ×1); mdec-phgate43 (7001 ×1, 7501 #2 ×1, 7502 ×1).
 
@@ -896,7 +902,7 @@ Left out: fuzz-mdec 5501 ×6 (older builds of the test, in which every second pi
 - **How many words the CPU loses in mono, and when** (finding M51).
 - **What decides the wrong words of finding M51.** The dev text has it for slow reading only; ours come at every speed.
 - **The coefficient's smallest value at q_scale 0,** -800h or -7FFh (finding M45). No picture of any test tells. A block with level -512 at q_scale 0 and little else would.
-- **What the MDEC does for some ten cycles behind a table** (finding M53).
+- **What the MDEC does in the 4 cycles behind a table** (finding M53), and whether a command written right after a status read that shows idle is always taken. In one row of `mdec-phgate40` (F, K = 7) a command is taken that by the rules comes too early.
 - **What stops the reading in the race of finding M59,** and when it goes on. And the same count with DMA and at 15 bpp: `mdec-oddcol` with DMA0 and DMA1, at both depths, would tell that.
 - **What one or two extra blocks do to the buffers and the count** (findings M52 and M59). With 96 words of FE00h behind them the next picture has 123 or 204 wrong words. By M59 it would be right: extra blocks that are a Cr and a Cb put nothing out. `mdec-pad` with every word of the second picture printed would tell.
 - **`mdec-rgb1` on one SCPH-9001.** It decodes 14 small pictures at 24 bpp. The test counted 7 time-outs there, and most of the pictures came out wrong; on an SCPH-7001 and an SCPH-7502 all are right. The CPU reads there too. One run.

@@ -946,6 +946,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-irqctl3-r3](2026-12-25-irqctl3-r3/) | 7 | 1 |
 | [2026-12-25-j9lad](2026-12-25-j9lad/) | 7 | 1 |
 | [2026-12-25-llwait](2026-12-25-llwait/) | 7 | 1 |
+| [2026-12-25-mdec-drawn-9001](2026-12-25-mdec-drawn-9001/) | 6 | 1 |
 | [2026-12-25-mdec-oddcol-9001](2026-12-25-mdec-oddcol-9001/) | 6 | 1 |
 | [2026-12-25-mdec-oddmono-9001](2026-12-25-mdec-oddmono-9001/) | 6 | 1 |
 | [2026-12-25-noisegrid](2026-12-25-noisegrid/) | 9 | 2 |

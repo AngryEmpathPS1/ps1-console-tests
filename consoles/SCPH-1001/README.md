@@ -562,6 +562,7 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-irqctl3-r1](2026-12-25-irqctl3-r1/) | 7 | 1 |
 | [2026-12-25-irqctl3-r2](2026-12-25-irqctl3-r2/) | 7 | 1 |
 | [2026-12-25-irqctl3-r3](2026-12-25-irqctl3-r3/) | 7 | 1 |
+| [2026-12-25-mdec-drawn-1001](2026-12-25-mdec-drawn-1001/) | 6 | 1 |
 | [2026-12-25-mdec-oddcol-1001](2026-12-25-mdec-oddcol-1001/) | 6 | 1 |
 | [2026-12-25-mdec-oddmono-1001](2026-12-25-mdec-oddmono-1001/) | 6 | 1 |
 | [2026-12-25-spudmaread3-r2](2026-12-25-spudmaread3-r2/) | 7 | 1 |

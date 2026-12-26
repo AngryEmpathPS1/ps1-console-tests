@@ -7,7 +7,7 @@
   {
    "id": "intro",
    "title": "",
-   "claim": "Who checked what. An AI wrote this chapter from the logs and the tests' sources. Two other AIs that had never seen it then each took a half and worked every finding out again from the logs. All counts of logs and units were right. They found a real fault in 17 of the 34 findings (D42, D43, D44, D52, M41, M43, M44, M45, M49, M50, M51, M52, M53, M58, M59, M61, M63), mostly in what a number is called, in its conditions, or in a sentence that reached too far. Of one (D43) little is left, and the decoder's rule lacked two steps (M45). All that is changed here, and each of the two then checked the changes to its own findings. That gave corrections to D40, D41, D42, D43, D44, D52, M41, M42, M44, M45, M51, M53 and M59. M59 changed once more after that: a test made to check the reader's rule disproved it. The rule that stands there now has been programmed three times: by those who made the test, by the author, and by one of the two readers from the page's words alone, all with the same counts. That reader also found the race's clock, and the author has run it again. A third reader, new to the page, then took what nobody had read since, and worked D40, D41, D42, D43, D44, D52, M41, M42, M53, M51's mono part, M44 and M45, and M59's table of the short blocks out again. That gave corrections to M44, M45, M49 and M60. Those four rest on that reader's text and on the author. The third reader did not look at M59's rule for the late blocks, its race and its clock, nor at the counts of D42 and D44 that a program makes row by row. No human has checked the chapter. `check.js` checks every number by machine, but it can't judge a sentence.",
+   "claim": "Who checked what. An AI wrote this chapter from the logs and the tests' sources. Two other AIs that had never seen it then each took a half and worked every finding out again from the logs. All counts of logs and units were right. They found a real fault in 17 of the 34 findings (D42, D43, D44, D52, M41, M43, M44, M45, M49, M50, M51, M52, M53, M58, M59, M61, M63), mostly in what a number is called, in its conditions, or in a sentence that reached too far. Of one (D43) little is left, and the decoder's rule lacked two steps (M45). All that is changed here, and each of the two then checked the changes to its own findings. That gave corrections to D40, D41, D42, D43, D44, D52, M41, M42, M44, M45, M51, M53 and M59. M59 changed once more after that: a test made to check the reader's rule disproved it. The rule that stands there now has been programmed three times: by those who made the test, by the author, and by one of the two readers from the page's words alone, all with the same counts. That reader also found the race's clock, and the author has run it again. A third reader, new to the page, then took what nobody had read since, and worked D40, D41, D42, D43, D44, D52, M41, M42, M53 (as it then stood), M51's mono part, M44 and M45, and M59's table of the short blocks out again. That gave corrections to M44, M45, M49 and M60. M53 was put into other words after that, to be one rule with the CPU chapter's. The third reader read those too and found two more faults: rows that decide nothing, and rows whose code wasn't cached. The first four rest on that reader's text and on the author, and so do the last changes to M53. The third reader did not look at M59's rule for the late blocks, its race and its clock, nor at the counts of D42 and D44 that a program makes row by row. No human has checked the chapter. `check.js` checks every number by machine, but it can't judge a sentence.",
    "models": [],
    "runs": 0,
    "confidence": null,
@@ -16838,8 +16838,8 @@
   },
   {
    "id": "M53",
-   "title": "Behind a table the status is idle at once, but a command can still be lost",
-   "claim": "The busy bit goes away with the 32nd word of a table command: one no-op behind the last store the status is idle. Quantiser and scale tables alike. But the MDEC isn't ready yet: a decode command stored up to some ten no-ops behind the table can be lost (three units, one log each a test, alike but for three rows of `mdec-phgate43`).",
+   "title": "Behind a table the MDEC loses what reaches it in the next 3 cycles",
+   "claim": "A word that reaches the MDEC less than 4 cycles after the last word of a table is lost. Count from the last word's arrival, not from its store: behind many stores in a row the table's last words still wait in the CPU's store queue, and a decode command stored up to seven no-ops later is lost, a few more where its code isn't in the cache. Quantiser and scale tables alike. (Three units, one log each a test, alike but for three rows of `mdec-phgate43`.)",
    "models": [
     "1001",
     "5501 #2",
@@ -16851,7 +16851,7 @@
    ],
    "runs": 22,
    "confidence": "7 units, 22 logs.",
-   "noticed_by": "a program that sends a command right behind a table, even one that looks at the busy bit first.",
+   "noticed_by": "a program that sends a command right behind a table without reading the status.",
    "psx_spx": "nothing on this in either text.",
    "changed": null,
    "supersedes": null,
@@ -16868,11 +16868,11 @@
    "omitted_rows": [],
    "numbers": [
     {
-     "shown": "32",
+     "shown": "33",
      "kind": "setting"
     },
     {
-     "shown": "33",
+     "shown": "32",
      "kind": "setting"
     },
     {
@@ -16900,6 +16900,14 @@
      "kind": "setting"
     },
     {
+     "shown": "5",
+     "kind": "setting"
+    },
+    {
+     "shown": "7",
+     "kind": "setting"
+    },
+    {
      "shown": "9",
      "kind": "setting"
     },
@@ -16912,39 +16920,95 @@
      "kind": "setting"
     },
     {
-     "shown": "1",
-     "value": 1,
+     "shown": "16",
+     "kind": "setting"
+    },
+    {
+     "shown": "22",
+     "value": 22,
      "kind": "measured",
-     "samples": 40,
+     "samples": 3,
      "logs": "L83",
      "recipe": {
-      "test": "mdec-tablebusy2",
-      "re": "^  (?:quant color|scale      ) G [01]: .*first idle n +(\\d+)",
-      "g": 1,
-      "agg": "min"
-     },
-     "line": {
-      "log": "SCPH-1001/2026-11-14-tablebusy2-run1/mdec-tablebusy2-runner.txt",
-      "n": 5,
-      "text": "quant color G 0: call  175; first idle n   1 (8004ffff; before a004ffff)"
+      "test": "mdec-phgate40",
+      "calc": "tail",
+      "a": [
+       "all",
+       "miss"
+      ],
+      "agg": "max"
      }
     },
     {
-     "shown": "0",
-     "value": 0,
+     "shown": "52",
+     "value": 52,
      "kind": "measured",
-     "samples": 60,
+     "samples": 3,
+     "logs": "L84",
+     "recipe": {
+      "test": "mdec-phgate41",
+      "calc": "tail",
+      "a": [
+       "all",
+       "miss"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "82",
+     "kind": "setting"
+    },
+    {
+     "shown": "182",
+     "kind": "setting"
+    },
+    {
+     "shown": "1",
+     "value": 1,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L84",
+     "recipe": {
+      "test": "mdec-phgate41",
+      "calc": "tail",
+      "a": [
+       "G",
+       "most"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "2",
+     "value": 2,
+     "kind": "measured",
+     "samples": 3,
      "logs": "L83",
      "recipe": {
-      "test": "mdec-tablebusy2",
-      "re": "^  (?:quant color|scale      ) G [248]: .*first idle n +(\\d+)",
-      "g": 1,
-      "agg": "min"
-     },
-     "line": {
-      "log": "SCPH-1001/2026-11-14-tablebusy2-run1/mdec-tablebusy2-runner.txt",
-      "n": 7,
-      "text": "quant color G 2: call  145; first idle n   0 (8004ffff; before 00000000)"
+      "test": "mdec-phgate40",
+      "calc": "tail",
+      "a": [
+       "G",
+       "most"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "7",
+     "value": 7,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L84",
+     "recipe": {
+      "test": "mdec-phgate41",
+      "calc": "tail",
+      "a": [
+       "F",
+       "most"
+      ],
+      "agg": "max"
      }
     },
     {
@@ -16966,11 +17030,11 @@
      }
     },
     {
-     "shown": "6",
+     "shown": "24",
      "kind": "setting"
     },
     {
-     "shown": "7",
+     "shown": "6",
      "kind": "setting"
     },
     {
@@ -16980,12 +17044,162 @@
     {
      "kind": "quote",
      "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^S K 0: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 8,
+      "text": "S K 0: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^S K 1: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 9,
+      "text": "S K 1: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^S K 2: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 10,
+      "text": "S K 2: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^S K 3: a785ffff",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 11,
+      "text": "S K 3: a785ffff | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^Q K 0: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 33,
+      "text": "Q K 0: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^Q K 2: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 35,
+      "text": "Q K 2: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate38"
+     },
+     "match": "^Q K 3: a785ffff",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L85",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+      "n": 36,
+      "text": "Q K 3: a785ffff | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate40"
+     },
+     "match": "^G K 0: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L83",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
+      "n": 49,
+      "text": "G K 0: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate40"
+     },
+     "match": "^G K 2: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L83",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
+      "n": 51,
+      "text": "G K 2: 8304fe00 | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate40"
+     },
+     "match": "^G K 3: a785ffff",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L83",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
+      "n": 52,
+      "text": "G K 3: a785ffff | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
       "test": "mdec-phgate40"
      },
      "match": "^F K 6: 8304fe00",
      "in_logs": 3,
      "of_logs": 3,
-     "logs": "L85",
+     "logs": "L83",
      "line": {
       "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
       "n": 14,
@@ -16997,10 +17211,25 @@
      "of": {
       "test": "mdec-phgate40"
      },
+     "match": "^F K 7: a785ffff",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L83",
+     "line": {
+      "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
+      "n": 15,
+      "text": "F K 7: a785ffff | out 0: 00000000"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate40"
+     },
      "match": "^F K 9: a785ffff",
      "in_logs": 3,
      "of_logs": 3,
-     "logs": "L85",
+     "logs": "L83",
      "line": {
       "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
       "n": 17,
@@ -17015,7 +17244,7 @@
      "match": "^F K 10: 8304fe00",
      "in_logs": 3,
      "of_logs": 3,
-     "logs": "L85",
+     "logs": "L83",
      "line": {
       "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
       "n": 18,
@@ -17030,26 +17259,11 @@
      "match": "^F K 11: a785ffff",
      "in_logs": 3,
      "of_logs": 3,
-     "logs": "L85",
+     "logs": "L83",
      "line": {
       "log": "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
       "n": 19,
       "text": "F K 11: a785ffff | out 0: 00000000"
-     }
-    },
-    {
-     "kind": "quote",
-     "of": {
-      "test": "mdec-phgate38"
-     },
-     "match": "^Q K 0: 8304fe00",
-     "in_logs": 3,
-     "of_logs": 3,
-     "logs": "L86",
-     "line": {
-      "log": "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
-      "n": 33,
-      "text": "Q K 0: 8304fe00 | out 0: 00000000"
      }
     },
     {
@@ -17060,11 +17274,234 @@
      "match": "^D 0 P 0 K 2: 8304fe00",
      "in_logs": 3,
      "of_logs": 3,
-     "logs": "L87",
+     "logs": "L86",
      "line": {
       "log": "SCPH-7001/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt",
       "n": 11,
       "text": "D 0 P 0 K 2: 8304fe00"
+     }
+    },
+    {
+     "shown": "52",
+     "kind": "setting"
+    },
+    {
+     "shown": "40",
+     "kind": "setting"
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate41"
+     },
+     "match": "^F L 40 K 0: 8204ffff",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L84",
+     "line": {
+      "log": "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+      "n": 73,
+      "text": "F L 40 K 0: 8204ffff"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate41"
+     },
+     "match": "^G L 48 K 12: 8204ffff",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L84",
+     "line": {
+      "log": "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+      "n": 189,
+      "text": "G L 48 K 12: 8204ffff"
+     }
+    },
+    {
+     "shown": "50",
+     "value": 50,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L85",
+     "recipe": {
+      "test": "mdec-phgate38",
+      "calc": "tail",
+      "a": [
+       "all",
+       "ok"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "50",
+     "value": 50,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L85",
+     "recipe": {
+      "test": "mdec-phgate38",
+      "calc": "tail",
+      "a": [
+       "all",
+       "n"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "59",
+     "value": 59,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L83",
+     "recipe": {
+      "test": "mdec-phgate40",
+      "calc": "tail",
+      "a": [
+       "all",
+       "ok"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "60",
+     "value": 60,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L83",
+     "recipe": {
+      "test": "mdec-phgate40",
+      "calc": "tail",
+      "a": [
+       "all",
+       "n"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "96",
+     "value": 96,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L84",
+     "recipe": {
+      "test": "mdec-phgate41",
+      "calc": "tail",
+      "a": [
+       "all",
+       "ok"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "96",
+     "value": 96,
+     "kind": "measured",
+     "samples": 3,
+     "logs": "L84",
+     "recipe": {
+      "test": "mdec-phgate41",
+      "calc": "tail",
+      "a": [
+       "all",
+       "n"
+      ],
+      "agg": "max"
+     }
+    },
+    {
+     "shown": "25",
+     "kind": "setting"
+    },
+    {
+     "shown": "26",
+     "kind": "setting"
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate41"
+     },
+     "match": "^F L 8 K 7: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L84",
+     "line": {
+      "log": "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+      "n": 28,
+      "text": "F L 8 K 7: 8304fe00"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate41"
+     },
+     "match": "^F L 24 K 7: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L84",
+     "line": {
+      "log": "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+      "n": 54,
+      "text": "F L 24 K 7: 8304fe00"
+     }
+    },
+    {
+     "kind": "quote",
+     "of": {
+      "test": "mdec-phgate41"
+     },
+     "match": "^F L 32 K 7: 8304fe00",
+     "in_logs": 3,
+     "of_logs": 3,
+     "logs": "L84",
+     "line": {
+      "log": "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+      "n": 67,
+      "text": "F L 32 K 7: 8304fe00"
+     }
+    },
+    {
+     "shown": "1",
+     "value": 1,
+     "kind": "measured",
+     "samples": 40,
+     "logs": "L87",
+     "recipe": {
+      "test": "mdec-tablebusy2",
+      "re": "^  (?:quant color|scale      ) G [01]: .*first idle n +(\\d+)",
+      "g": 1,
+      "agg": "min"
+     },
+     "line": {
+      "log": "SCPH-1001/2026-11-14-tablebusy2-run1/mdec-tablebusy2-runner.txt",
+      "n": 5,
+      "text": "quant color G 0: call  175; first idle n   1 (8004ffff; before a004ffff)"
+     }
+    },
+    {
+     "shown": "0",
+     "value": 0,
+     "kind": "measured",
+     "samples": 60,
+     "logs": "L87",
+     "recipe": {
+      "test": "mdec-tablebusy2",
+      "re": "^  (?:quant color|scale      ) G [248]: .*first idle n +(\\d+)",
+      "g": 1,
+      "agg": "min"
+     },
+     "line": {
+      "log": "SCPH-1001/2026-11-14-tablebusy2-run1/mdec-tablebusy2-runner.txt",
+      "n": 7,
+      "text": "quant color G 2: call  145; first idle n   0 (8004ffff; before 00000000)"
      }
     },
     {
@@ -17075,7 +17512,7 @@
      "match": "quant color G 0: .*first idle n   1 \\(8004ffff; before a004ffff\\)",
      "in_logs": 10,
      "of_logs": 10,
-     "logs": "L83",
+     "logs": "L87",
      "line": {
       "log": "SCPH-1001/2026-11-14-tablebusy2-run1/mdec-tablebusy2-runner.txt",
       "n": 5,
@@ -17095,7 +17532,7 @@
       "5501 #2": 2
      },
      "total": 10,
-     "logs": "L83"
+     "logs": "L87"
     },
     {
      "kind": "runs",
@@ -17108,7 +17545,7 @@
       "7501 #2": 1
      },
      "total": 3,
-     "logs": "L86"
+     "logs": "L85"
     },
     {
      "kind": "runs",
@@ -17121,7 +17558,7 @@
       "7501 #2": 1
      },
      "total": 3,
-     "logs": "L85"
+     "logs": "L83"
     },
     {
      "kind": "runs",
@@ -17147,7 +17584,7 @@
       "7501 #2": 1
      },
      "total": 3,
-     "logs": "L87"
+     "logs": "L86"
     },
     {
      "kind": "sure",
@@ -17157,7 +17594,7 @@
      }
     }
    ],
-   "plain": "When the last word of a table has been sent, the decoder says that it is done. For some ten ticks more it can still miss an order.",
+   "plain": "When the last word of a table has been sent, the decoder needs about 4 ticks more. An order that reaches it in that time is lost.",
    "differs": [],
    "consoles": {
     "101": {
@@ -20835,6 +21272,26 @@
    "SCPH-9001/borrowed-1/2026-10-12/mdec-reset-SCPH-9001.txt"
   ],
   "L83": [
+   "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
+   "SCPH-7501/unit-2/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
+   "SCPH-7502/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt"
+  ],
+  "L84": [
+   "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+   "SCPH-7501/unit-2/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
+   "SCPH-7502/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt"
+  ],
+  "L85": [
+   "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+   "SCPH-7501/unit-2/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
+   "SCPH-7502/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt"
+  ],
+  "L86": [
+   "SCPH-7001/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt",
+   "SCPH-7501/unit-2/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt",
+   "SCPH-7502/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt"
+  ],
+  "L87": [
    "SCPH-1001/2026-11-14-tablebusy2-run1/mdec-tablebusy2-runner.txt",
    "SCPH-1001/2026-11-14-tablebusy2-run2/mdec-tablebusy2-runner.txt",
    "SCPH-101/2026-11-14-mdectablebusy2-run1/mdec-tablebusy2-runner.txt",
@@ -20845,26 +21302,6 @@
    "SCPH-7501/2026-11-14-tablebusy2-run2/mdec-tablebusy2-runner.txt",
    "SCPH-7502/2026-11-14-mdectablebusy2-run1/mdec-tablebusy2-runner.txt",
    "SCPH-7502/2026-11-14-mdectablebusy2-run2/mdec-tablebusy2-runner.txt"
-  ],
-  "L84": [
-   "SCPH-7001/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
-   "SCPH-7501/unit-2/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt",
-   "SCPH-7502/2026-12-21-mdec-phgate41-r1/mdec-phgate41-runner.txt"
-  ],
-  "L85": [
-   "SCPH-7001/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
-   "SCPH-7501/unit-2/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt",
-   "SCPH-7502/2026-12-20-mdec-phgate40-r1/mdec-phgate40-runner.txt"
-  ],
-  "L86": [
-   "SCPH-7001/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
-   "SCPH-7501/unit-2/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt",
-   "SCPH-7502/2026-12-20-mdec-phgate38-r1/mdec-phgate38-runner.txt"
-  ],
-  "L87": [
-   "SCPH-7001/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt",
-   "SCPH-7501/unit-2/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt",
-   "SCPH-7502/2026-12-21-mdec-phgate43-r1/mdec-phgate43-runner.txt"
   ],
   "L88": [
    "SCPH-7001/2026-12-21-mdec-phgate46-r1/mdec-phgate46-runner.txt",
