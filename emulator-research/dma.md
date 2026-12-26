@@ -4,9 +4,9 @@ Two chapters in one, because films need both. The first part is about the seven 
 
 Each finding names its tests (`hwtests/<name>`; those that start with `dma_` are from [ps1-tests](https://github.com/JaCzekanski/ps1-tests) by Jakub Czekański) and its logs (`consoles/<model>/<session>/<name>-...txt`). Findings with a D are about DMA, those with an M about the MDEC. D40 to D43 were 40 to 43 on the CPU page of 2026-11-19, M41 to M47 were 41 to 47 on the graphics page; higher numbers are new. A line that starts with "Corrected" or "Extended" says what changed against the old page. A line "Left out" names public logs of the same test that a finding does not use, and why; its evidence line doesn't count them.
 
-`dma.json` holds the same findings for programs to read. For every number it names the logs, the way to get the number out of them, and, where one line of a log holds the number, that line. `node check.js dma` opens the logs again and checks every number. Small programs in the folder `dma/` hold the rules as code: `mdec.js` and `color.js` (findings M45 and M44), `textrules.js` (the same, programmed again from the page's sentences to see whether they are enough), `decoded.js` (every decoded byte against them), `variants.js` (what goes wrong without each step), `glitch.js` (M51), `oddbuf.js` and `parity.js` (M59), `bus.js` (D42 and D44), `dma01.js` and `tie.js` (their readers), `fuzzmdec.js` (the random pictures) and `lost1000.js` (the SCPH-1000's lost words).
+`dma.json` holds the same findings for programs to read. For every number it names the logs, the way to get the number out of them, and, where one line of a log holds the number, that line. `node check.js dma` opens the logs again and checks every number. Small programs in the folder `dma/` hold the rules as code: `mdec.js` and `color.js` (findings M45 and M44), `textrules.js` (the same, programmed again from the page's sentences to see whether they are enough), `decoded.js` (every decoded byte against them), `variants.js` (what goes wrong without each step), `glitch.js` (M51), `oddbuf.js`, `drawn.js`, `racedma.js`, `chunks.js` and `parity.js` (M59), `tailcache.js` (M53), `bus.js` (D42 and D44), `dma01.js` and `tie.js` (their readers), `fuzzmdec.js` (the random pictures) and `lost1000.js` (the SCPH-1000's lost words).
 
-**Who checked what.** An AI wrote this chapter from the logs and the tests' sources. Two other AIs that had never seen it then each took a half and worked every finding out again from the logs. All counts of logs and units were right. They found a real fault in 17 of the 34 findings (D42, D43, D44, D52, M41, M43, M44, M45, M49, M50, M51, M52, M53, M58, M59, M61, M63), mostly in what a number is called, in its conditions, or in a sentence that reached too far. Of one (D43) little is left, and the decoder's rule lacked two steps (M45). All that is changed here, and each of the two then checked the changes to its own findings. That gave corrections to D40, D41, D42, D43, D44, D52, M41, M42, M44, M45, M51, M53 and M59. M59 changed once more after that: a test made to check the reader's rule disproved it. The rule that stands there now has been programmed three times: by those who made the test, by the author, and by one of the two readers from the page's words alone, all with the same counts. That reader also found the race's clock, and the author has run it again. A third reader, new to the page, then took what nobody had read since, and worked D40, D41, D42, D43, D44, D52, M41, M42, M53 (as it then stood), M51's mono part, M44 and M45, and M59's table of the short blocks out again. That gave corrections to M44, M45, M49 and M60. M53 was put into other words after that, to be one rule with the CPU chapter's. The third reader read those too and found two more faults: rows that decide nothing, and rows whose code wasn't cached. **The first four rest on that reader's text and on the author, and so do the last changes to M53. The third reader did not look at M59's rule for the late blocks, its race and its clock, nor at the counts of D42 and D44 that a program makes row by row. No human has checked the chapter.** `check.js` checks every number by machine, but it can't judge a sentence.
+**Who checked what.** An AI wrote this chapter from the logs and the tests' sources. Two other AIs that had never seen it then each took a half and worked every finding out again from the logs. All counts of logs and units were right. They found a real fault in 17 of the 34 findings (D42, D43, D44, D52, M41, M43, M44, M45, M49, M50, M51, M52, M53, M58, M59, M61, M63), mostly in what a number is called, in its conditions, or in a sentence that reached too far. Of one (D43) little is left, and the decoder's rule lacked two steps (M45). All that is changed here, and each of the two then checked the changes to its own findings. That gave corrections to D40, D41, D42, D43, D44, D52, M41, M42, M44, M45, M51, M53 and M59. M59 changed once more after that: a test made to check the reader's rule disproved it. The rule that stands there now has been programmed three times: by those who made the test, by the author, and by one of the two readers from the page's words alone, all with the same counts. That reader also found the race's clock, and the author has run it again; its begin and its pace for places without a level come from later tests, `mdec-drawn` and `mdec-racedma`. That part a second AI has read too: it typed a decoder from M44, M45, M59 and M60 alone and got every printed word of `mdec-racedma`, the hashes of its later goes, and the rows of `mdec-drawn`. What M59 says about the words that come too late, `mdec-racedraw` and `mdec-racedraw2` is the author's count alone. A third reader, new to the page, then took what nobody had read since, and worked D40, D41, D42, D43, D44, D52, M41, M42, M53 (as it then stood), M51's mono part, M44 and M45, and M59's table of the short blocks out again. That gave corrections to M44, M45, M49 and M60. M53 was put into other words after that, to be one rule with the CPU chapter's. The third reader read those too and found two more faults: rows that decide nothing, and rows whose code wasn't cached. **The first four rest on that reader's text and on the author, and so do the last changes to M53. The third reader did not look at M59's rule for the late blocks, its race and its clock, nor at the counts of D42 and D44 that a program makes row by row. No human has checked the chapter.** `check.js` checks every number by machine, but it can't judge a sentence.
 
 ## What an emulator should do
 
@@ -24,7 +24,7 @@ Each finding names its tests (`hwtests/<name>`; those that start with `dma_` are
 12. **Ignore writes for 7 cycles behind a reset,** a word that arrives less than 4 behind a table's last word, and everything for some 260 behind a command of padding only. (M49, M53, M56)
 13. **A decode command has 15 bits of length.** (M42)
 14. **Don't end a command that has one or two blocks too many;** hang the next picture as the consoles do. (M52)
-15. **Keep output that nobody took,** in front of the next picture. (M62) Keep two block buffers: each decode command writes from the first one on, the output reads on by its own count of blocks put out, which only a reset clears. (M59)
+15. **Keep output that nobody took,** in front of the next picture. (M62) Keep two block buffers: each decode command writes from the first one on, the output reads on by its own 2-bit count of mono and Y blocks put out, which only a reset clears. A colour command goes on at the place of the macroblock where the last one ended; a reset puts it back to Cr. When a place reads the other buffer than its own block went to, the block after overwrites it during the reading, 4 cycles a coefficient, in the order they come. (M59)
 16. **DMA0 can't bring the first command word.** (M63)
 
 
@@ -613,7 +613,7 @@ Evidence: mdec-phgate6 (7001 ×1, 7502 ×1); mdec-phgate8 (7001 ×1, 7501 #2 ×1
 
 ### M59. An odd number of mono blocks upsets the next command
 
-**The MDEC has two block buffers and one count of the blocks it has put out. When the mono blocks put out since the last reset add up to an odd number, every place of the next command shows the block before it, and colour is a block late too.** A second odd command puts it right again, and so does a reset. Two tests say so, on three units, an SCPH-7001, a 9001 and a 1001, one run each. The CPU moved every word.
+**The MDEC has two block buffers and one count of the blocks it has put out. When the mono blocks put out since the last reset add up to an odd number, every place of the next command starts out from the block before it, and colour is a block late too. If the decoder writes another block meanwhile, that one takes over within the place (the race below).** A second odd command puts it right again, and so does a reset. Six tests say so, on three units, an SCPH-7001, a 9001 and a 1001, one run each. The third and the sixth are ones the rule had never seen, and in the last three DMA moves every word of the late command. 
 
 ```
 write:  every decode command starts at buffer 0; each block, Cr and Cb too, goes to the other buffer than the last
@@ -621,10 +621,12 @@ count:  2 bits; up by 1 for each mono block and each Y block put out; not for Cr
 mono:   each block is read from the buffer of the count's low bit
 colour: Cr from the buffer of the count's low bit, Cb from the other; each Y from the low bit's buffer at its turn,
         with the chroma of the quarter that the whole count names (0 to 3, as Y1 to Y4)
-reset:  clears the count, not the buffers
+place:  a colour command goes on at the place of the macroblock (Cr, Cb, Y1 to Y4) where the last one ended,
+        and still writes from buffer 0
+reset:  clears the count and the place (the next colour command starts at Cr), not the buffers
 ```
 
-So behind an odd count the first place shows what the other buffer last held, an old block even from before a reset. A macroblock moves the count by 4, so the fault stays until a reset or another odd mono command. Behind 2 mono blocks nothing is late, but each quarter has the chroma of the quarter two on.
+So behind an odd count the first place shows what the other buffer last held, an old block even from before a reset. A macroblock moves the count by 4, at 15 bpp too, so the fault stays until a reset or another odd mono command. Behind 2 mono blocks nothing is late, but each quarter has the chroma of the quarter two on.
 
 `mdec-oddmono` sends blocks of 64 chosen levels behind 0 to 4 mono blocks, `mdec-oddcol` a macroblock at 24 bpp behind 0 to 7. As a program (`dma/oddbuf.js`) the rule gives, in all six logs together:
 
@@ -640,7 +642,74 @@ The first number is `mdec-oddmono`, the second `mdec-oddcol`. The one wrong word
 
 If each late place showed its own block, 4,089 of the first line's bytes would be wrong. Without the count's second bit 4,248 bytes of the last line would be. Words 16 and 40 of a quarter are left out in their low halves (finding M51).
 
-**A race comes on top.** Behind an odd count a buffer is read while the decoder writes the next block into it. The place then begins with the block before and goes over to the block two further on, which is the one after the place's own. Rows of late macroblocks in `mdec-oddcol`, all logs:
+**The unseen test.** `mdec-drawn` holds 24 runs of 4 to 7 commands drawn by a seed: 1 to 5 mono blocks at 8 or 4 bpp, or 1 or 2 macroblocks at 24 or 15 bpp, no reset inside a run. It prints a hash of each row of each block. The forecast by this rule was written down before a console ran it. With the rule as it stands above (`dma/drawn.js`), all three logs together:
+
+| | Rows | Right |
+|---|---|---|
+| mono, late | 2,856 | 2,850 |
+| mono, not late | 4,248 | 4,239 |
+| macroblocks at a count of 0 | 1,920, of these 864 at 15 bpp | 1,920, 864 |
+| macroblocks at a count of 2 | 960, of these 288 at 15 bpp | 960, 288 |
+| a late macroblock alone, Y1 and Y4 | 432 | 432 |
+
+If each place showed its own block, 0 of the late mono rows would be right; if each quarter had its own chroma, 0 at a count of 2. The other late macroblock rows have the race, described below: of all 2,592 late ones 1,316 show the block before, 954 fit with the later block for Y, Cr or Cb, and 322 with neither.
+
+The 15 mono rows that aren't right are all the same row: the last of the fifth block, in 8 bpp commands of five blocks. Each log has 9 such commands and 4 - 6 wrong rows, not the same ones from log to log, behind even counts too. The one wrong word above is the last of such a command as well. Why is open.
+
+**Behind extra blocks.** The last section of `mdec-drawn` sends a macroblock with 0, 1 or 2 blocks too many and 192 words of FE00h (finding M52), then a second macroblock without a reset. That one goes on at the place where the first ended. The line "place" of the rule was read off these rows, so they are no unseen test of it; the forecast had them otherwise for one extra block:
+
+- One extra block, a Cr: the second command's first block is taken for a Cb, but written to buffer 0. The count is even, and yet everything is out of step: Cr is the extra block, Cb the first macroblock's Y4, and Y1 to Y4 begin with the second command's blocks 1 to 4 where 2 to 5 were sent for them. 36 of 96 rows show that, 45 the later Y block, 15 neither. The sixth block is a new Cr, and the MDEC waits, busy, for a Cb.
+- Two extra blocks, a Cr and a Cb (behind a reset, which put the place back from Cb to Cr; the cut commands of finding M57 show the same): the second command's first four blocks come out as Y1 to Y4 with that chroma, 96 of 96 rows.
+
+**A race comes on top.** Whenever a place reads the other buffer than its own block went to (behind an odd count, or out of step behind one extra block), the decoder writes the next block into that buffer meanwhile. The place then begins with the block before and goes over to the block two further on, which is the one after the place's own. The buffers hold coefficients `c[p]` (finding M45), and the picture is made when a place is read. Times count from the begin of the place's reading:
+
+```
+reading: row r of the 8x8 block (0 to 7) begins at 64 * r and takes its 64 coefficients in pairs, 2 cycles a pair:
+         p = 0 and 1, 8 and 9, ... 56 and 57, then 2 and 3, 10 and 11, ... 62 and 63
+writing: the block after goes into the same buffer in the order its values come, 4 cycles a place, with a level or without:
+         k = 0 to 63 is p itself if that block's q_scale is 0, else the k-th place of the zigzag order.
+         It begins at 10, or when the words are there (below). Begun at B, the k-th place is the later block's
+         in every pair whose reading begins at B + 4 + 4 * k or later, else the old one's
+```
+
+Cr and Cb do the same as Y. The writer is never more than one block ahead: while a place is read, one block is written.
+
+`mdec-racedma` shows this with no CPU in it: behind one mono block, DMA0 feeds and DMA1 takes 8 mono blocks at 8 bpp or 2 macroblocks at 24 and 15 bpp (of the short ones 4, the first 2 printed), of dense blocks (63 values), middling (31) and short ones (7). Each command ran four times; the words are those of the first go. The begin at 10 was fitted on the mono places 2 to 7; 9, 11 and 12 do as well, 8 and 13 don't. Pace and order come from the tests before it. **The colour rows were not used for any of that.** With our program (`dma/racedma.js`), all three logs together:
+
+| Behind one mono block | Words | Wrong | Wrong without a race |
+|---|---|---|---|
+| mono, places 2 to 7 (fitted) | 864 | 0 | 864 |
+| mono, places 1 and 8 | 288 | 30 | 138 |
+| colour, all but the next line (unseen) | 4,800 | 0 | 4,794 |
+| the first macroblock of a dense command | 960 | 534 | 960 |
+
+Begun at 8, 216 mono words are wrong, at 13 198; read one column after the other, 144. Behind no block all 6,912 words are right without a race.
+
+**The words can come too late.** The words come from DMA0 in blocks of 32:
+
+```
+use:    a halfword is used when its level is written, the end code right behind the last level, the empty rest of the block after that
+next:   the next 32 words are there 45 cycles behind the use of the last halfword of the 32 before
+full:   a block whose last level stands at place 63 ends without its end code; that is used in front of the next block
+```
+
+That explains the wrong words of the table. A dense block takes 64 halfwords, all of DMA0's first block. Its end code is used at 252, the next words are there at 297, and the reading of the first place began at 256, when the block was written. So the writing begins at 41 instead of 10, in the first place of a dense command only: Cr in colour, the first block in mono. With that 0 and 0 words are wrong in the last line and the second. The later goes print only a hash. Of the 36 goes of dense commands 29 have the hash this gives. The other 7, all in colour, have the one for a begin 8 cycles later; that is open.
+
+**Drawn commands.** `mdec-racedraw` (28 runs) and `mdec-racedraw2` (32 runs) draw the kind of each block, dense to a DC alone, and the q_scale, 0 to 2, at all four depths, behind 1, 2 or 3 mono blocks. They print a hash of each row. As a program (`dma/chunks.js`), all three logs together; 8 rows a log show a block from before the test and can't be judged:
+
+| | `mdec-racedraw` | `mdec-racedraw2` |
+|---|---|---|
+| Rows | 5,352 | 6,120 |
+| right by all of the above | 5,178 | 5,889 |
+| without the "full" line | 5,178 | 5,841 |
+| written in the order of p at every q_scale | 3,716 | 4,158 |
+| without a race | 1,335 | 1,524 |
+
+The numbers 10 and 45 were chosen on `mdec-racedraw` and written down before a console ran `mdec-racedraw2`; so there the row without the "full" line is an unseen test. The "full" line was added after it. The rows that are still wrong are open.
+
+**DMA0's own counter tells another time.** Both tests also watch how many blocks DMA0 has left, for commands of blocks that are all alike, in a loop of some 20 cycles. For dense blocks it fits: the second to fifth block go 297 - 307, 595 - 605, 1,077 - 1,097 and 1,589 - 1,599 cycles behind the first, by the rule 297, 594, 1,075 and 1,587. But two blocks of 32 halfwords with 5 to 30 empty places at their end let the next one go after 536 - 546 cycles, whatever the number, where the rule has 547 for 5 empty places and 447 for 30. So DMA0's block goes when the MDEC block that used the words up is finished, empty places and all. With no empty place it takes 780, the step of the "full" line. The rows want the words earlier than that: with DMA0's time only 5,673 rows of `mdec-racedraw2` are right. How both can be is open.
+
+**When the CPU moves the words** the race is less regular, since the words come later and the output isn't always taken. Rows of late macroblocks in `mdec-oddcol`, all logs:
 
 | Place | Rows | The block before | The later block | Neither |
 |---|---|---|---|---|
@@ -651,13 +720,7 @@ If each late place showed its own block, 4,089 of the first line's bytes would b
 
 In every log Y2 changes at row 2 and Y3 in row 1 or 2, by run (rows from 0). "Neither" are the one or two rows in which it changes. Y4 is overwritten only where a second macroblock follows in the same command. In that second macroblock all four places race, and Cr does too: its first row is the block before's (12 of 12 rows seen), from the third on it is the later block's (63 of 72; in the others the Y block is changing). The mono blocks of `mdec-oddmono`, 64 levels each and fed by the CPU, show no race.
 
-**A clock that fits the race** (a second reader's find; we ran it again with a program of our own, in `dma/oddbuf.js`). It is a reading of the rows, not a measured time:
-
-- The buffers hold coefficients, and each row is transformed when it is put out. Reading a row takes 64 cycles. It takes the coefficients `c[p]` in pairs of columns: `p` = 0 and 1, 8 and 9, and so on to 56 and 57, then 2 and 3, 10 and 11, ..., 2 cycles a pair.
-- A block with all 64 levels is written from place 0 on, 4 cycles a place.
-- The reading stands still now and then, we think because the output is full. In Y3's place that is 34 cycles into row 1, behind the first two places of the third pair of columns (`p` = 4 and 5).
-
-With that, all eight rows of Y3's place come out right in 3 of 3 and 15 of 15 late macroblocks of the two tests, with one free number a run: how many places were written when the reading went on, 41 to 55. At 3.75 cycles a place as many fit in `mdec-oddcol` (15), at 3.5 11, at 5 9. Read one column after the other, 0 do. **The speed, the order and the place of the stop were found on these very rows.** Unseen were the rows in which the second macroblock's places change: 8 of 9 of those with a settled Cr fit, each with a stop and a start of its own, and column by column 0. What sets the stops is open.
+The clock's order and pace were found on these rows by a second reader; we ran it again (`dma/oddbuf.js`). It fits here if the reading stands still now and then, we think because the output is full. In Y3's place that is 34 cycles into row 1. With it, all eight rows of that place come out right in 3 of 3 and 15 of 15 late macroblocks of the two tests, with one free number a run: how many places were written when the reading went on, 41 to 55. Read one column after the other, 0 in `mdec-oddcol` do. Of the rows in which the second macroblock's places change, 8 of 9 with a settled Cr fit, each with a stop and a start of its own.
 
 **Short blocks lose the race almost at once.** `mdec-qbias` and `mdec-round` decode single blocks of one or two coefficients at 8 bpp and read all that comes, the old blocks of finding M47 included. Those are short as well, and lie in the input buffer already. We counted the blocks since the last reset and compared the next one with finding M45:
 
@@ -676,17 +739,18 @@ The rule gives that row, and no more: rows 1 to 3 of the same place belong to th
 | flat 80h, `mdec-qbias` | 2 | 64 | 0 | 24 | 0 |
 | flat FFh, `mdec-qbias` | 26 | 832 | 0 | 624 | 0 |
 
-A flat 80h is a block of zeros, so nothing is free there. FFh only says that the DC is large: **in the last line we picked the DC, level 507 at q_scale 0, because it fits.** No other level does. The border fits at 16r - 2 and at 16r - 3 alike; at 16r - 4 and at 16r - 1 280 and 280 bytes of the first line are wrong. Rows 4 to 7 of this place aren't printed. **This mixture is the race as these short blocks run it, not a rule for others:** on the late mono blocks at 8 bpp of `mdec-oddmono` that a later block follows it gives 1,953 wrong bytes of 2,304, the buffers alone none. The clock above gives it too, if a place takes less time: at 2.5 cycles a place, from 80 cycles behind the begin of row 0, 0 of the first line's 420 rows are wrong (4 cycles fit with no start). So places without a level seem to go faster.
+A flat 80h is a block of zeros, so nothing is free there. FFh only says that the DC is large: **in the last line we picked the DC, level 507 at q_scale 0, because it fits.** No other level does. The border fits at 16r - 2 and at 16r - 3 alike; at 16r - 4 and at 16r - 1 280 and 280 bytes of the first line are wrong. Rows 4 to 7 of this place aren't printed. **This mixture is the race as these short blocks run it, not a rule for others:** on the late mono blocks at 8 bpp of `mdec-oddmono` that a later block follows it gives 1,953 wrong bytes of 2,304, the buffers alone none. The clock above gives the lines of `mdec-round` too, with no number left to choose, if the later block is written in zigzag order: 0 bytes wrong, in the order of `p` 280. In `mdec-qbias` it is the other way round: 0 and 0 bytes wrong in the order of `p`, 16 and 208 in zigzag order. By the rule that depends on the later block's q_scale. That block is a leftover in the input buffer here, and we don't know its q_scale. **So the order is a fit, one yes or no for each of the two tests, and no proof.**
 
 `mdec-idct` shows whole blocks, in its section RING: a command with its own block and some old ones, and a second command behind it without a reset. When the first gave an odd number of blocks (27 logs), rows 1 to 4 of the second's output were the later block's in 22, so these need the race too; with an even number it came out right in 26 of 26. The other five, all from one SCPH-7501, had a buffer full of leftovers. There rows 1 to 3 differ and rows 4 and 5 fit (27 of 27 logs), as that mixture has it when the block before is a real picture. We don't know those old words, so we can't compute the rows.
 
 **The one SCPH-1000** (one log a test) hands the CPU one whole block fewer for each command: 31 from the first one, where many other logs have 32. By the blocks that came out, 5 of its 11 blocks in `mdec-qbias` and 8 of 16 in `mdec-round` don't follow the rule. If each command really made one block more than the CPU got, 0 and 0 don't. Finding M44 shows a loss of the same kind on it, one word of every 32.
-Sure: 11 units, 134 logs.
+Sure: 11 units, 146 logs.
 Noticed by: programs that decode single 8x8 pictures, one command each: every second one is garbled. Whole macroblocks never make the count odd.
 Corrected 2026-12-25: this page first gave rows 2 to 8 to the block after, then, for all blocks, the mixture above. `mdec-oddmono` was made to check that, and it failed.
-Not tested: 15 bpp, and input or output by DMA. That a command starts at buffer 0 was seen only behind commands that ended with a whole block or macroblock. Behind the extra blocks of finding M52 the next picture is wrong, and this rule gives a right one.
+It also had places without a level written faster, a guess from the short blocks; `mdec-racedma` disproved that.
+Not covered by these tests: a mono command behind a colour command that ended inside a macroblock.
 psx-spx: nocash's text has nothing on it. The dev text (2026-12-25) has the first row from the block before, the other seven from the block after, and the whole block before the last in the last place, from other consoles. That is this rule with the race lost at once, and with nothing left to write behind the last block.
-Evidence: mdec-oddmono (1001 ×1, 7001 ×1, 9001 ×1); mdec-oddcol (1001 ×1, 7001 ×1, 9001 ×1); mdec-qbias (1000 ×1, 1001 ×1, 5000 ×6, 5501 ×3, 5501 #2 ×6, 7001 ×6, 7501 ×6, 7502 ×1, 9001 ×4, 9001 #2 ×2, 101 ×1); mdec-round (1000 ×1, 1001 ×1, 5000 ×7, 5501 ×3, 5501 #2 ×6, 7001 ×6, 7501 ×6, 7502 ×1, 9001 ×4, 9001 #2 ×2, 101 ×1); mdec-idct (1000 ×2, 1001 ×6, 5000 ×6, 5501 ×8, 5501 #2 ×3, 7001 ×6, 7501 ×10, 7502 ×1, 9001 ×8, 9001 #2 ×2, 101 ×1).
+Evidence: mdec-oddmono (1001 ×1, 7001 ×1, 9001 ×1); mdec-oddcol (1001 ×1, 7001 ×1, 9001 ×1); mdec-drawn (1001 ×1, 7001 ×1, 9001 ×1); mdec-racedma (1001 ×1, 7001 ×1, 9001 ×1); mdec-racedraw (1001 ×1, 7001 ×1, 9001 ×1); mdec-racedraw2 (1001 ×1, 7001 ×1, 9001 ×1); mdec-qbias (1000 ×1, 1001 ×1, 5000 ×6, 5501 ×3, 5501 #2 ×6, 7001 ×6, 7501 ×6, 7502 ×1, 9001 ×4, 9001 #2 ×2, 101 ×1); mdec-round (1000 ×1, 1001 ×1, 5000 ×7, 5501 ×3, 5501 #2 ×6, 7001 ×6, 7501 ×6, 7502 ×1, 9001 ×4, 9001 #2 ×2, 101 ×1); mdec-idct (1000 ×2, 1001 ×6, 5000 ×6, 5501 ×8, 5501 #2 ×3, 7001 ×6, 7501 ×10, 7502 ×1, 9001 ×8, 9001 #2 ×2, 101 ×1).
 Left out: mdec-qbias 5501 ×1 (a list of the CPU's registers after the test stopped, not its output); mdec-round 5501 ×1 (the same).
 
 ### M58. DMA0 blocks: words beyond 32 in the input buffer are lost
@@ -903,8 +967,8 @@ Left out: fuzz-mdec 5501 ×6 (older builds of the test, in which every second pi
 - **What decides the wrong words of finding M51.** The dev text has it for slow reading only; ours come at every speed.
 - **The coefficient's smallest value at q_scale 0,** -800h or -7FFh (finding M45). No picture of any test tells. A block with level -512 at q_scale 0 and little else would.
 - **What the MDEC does in the 4 cycles behind a table** (finding M53), and whether a command written right after a status read that shows idle is always taken. In one row of `mdec-phgate40` (F, K = 7) a command is taken that by the rules comes too early.
-- **What stops the reading in the race of finding M59,** and when it goes on. And the same count with DMA and at 15 bpp: `mdec-oddcol` with DMA0 and DMA1, at both depths, would tell that.
-- **What one or two extra blocks do to the buffers and the count** (findings M52 and M59). With 96 words of FE00h behind them the next picture has 123 or 204 wrong words. By M59 it would be right: extra blocks that are a Cr and a Cb put nothing out. `mdec-pad` with every word of the second picture printed would tell.
+- **When DMA0's next words reach the decoder** (finding M59). The picture's rows want them 45 cycles behind the end code, DMA0's counter says that the block goes only when the MDEC block is finished. Some rows of the drawn commands fit neither, and 7 of 24 goes of dense colour commands come 8 cycles later than the rest. With the CPU moving the words the reading must stand still somewhere, and we don't know what decides where.
+- **The last row of the fifth block** in a five-block command at 8 bpp that the CPU reads: sometimes wrong, and not always the same ones (finding M59). The same commands read by DMA1, or at another pace, would tell whether it is the reading.
 - **`mdec-rgb1` on one SCPH-9001.** It decodes 14 small pictures at 24 bpp. The test counted 7 time-outs there, and most of the pictures came out wrong; on an SCPH-7001 and an SCPH-7502 all are right. The CPU reads there too. One run.
 - **The tables behind a reset and a power-off.** Two tests on one SCPH-7001 say that both tables survive a reset, and the dev text says so too. The `mdec-phgate` tests load them once, reset, and decode right, on an SCPH-7001, 7501 and 7502. On one SCPH-7001 they outlived the power too: `mdec-ptab` decodes without loading a table, and after each of three times without power 72 of its 72 rows were as right behind `mdec-pad`, which had loaded tables of its own. By our notes the power was off for 15 seconds, 2 minutes and about 6 minutes; the logs don't say (one folder is named after the 15 minutes that were planned). But the console hung on our rig all the while, whose serial lines may feed the board a little. We haven't measured that. So a console alone may forget sooner, and what the tables hold after a real cold start is open. The same program from a disc, on a console that hangs on nothing but the mains and a television, would tell.
 - **A command as the second one of a DMA0 stream** (finding M63).

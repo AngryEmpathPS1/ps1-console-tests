@@ -1,0 +1,19 @@
+
+timer/t0-later3
+The old sync setting kept at the write: how often has the new one come in later, by a RAM store beside a read of the timer. No assertions.
+  GP1(10h:07h) 21082108
+  Timer 0, dots at 320 wide, 0105 over 0100: changed later of 100, g 0 to 7
+    S-R    0   0   0   0   0   0   0   0
+    SS-R   0   0   0   0   0   0   0   0
+    R-S    0   0   0   0   0   0   0   0
+    S-r    0   0   0   0   0   0   0   0
+    I-R    0   0   0   0   0   0   0   0
+  Timer 2, clock / 8, 0201 over 0200: changed later of 100, g 0 to 7
+    S-R    8  12  12  11  16  10  16   5
+    SS-R   6  12  12  13  18  16  10   5
+    R-S   17   8  13  12  11  11  14  16
+    S-r   15  11  17  10  20  10  15  10
+    I-R   13  15  15  10  18  14  16  13
+  waits that ran out: 0
+
+timer/t0-later3: Done.

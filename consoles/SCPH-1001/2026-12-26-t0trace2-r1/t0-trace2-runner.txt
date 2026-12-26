@@ -1,0 +1,107 @@
+
+timer/t0-trace2
+Timer 0's hblank-sync edges in a line - reset, stop, resume - in cycles after Timer 1's tick. No assertions.
+
+  found: GPUSTAT 94800000
+  NTSC 320  sysclk free              T0_MODE 0000  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    lines   000 x360
+    reset   none
+    stop    none
+    resume  none
+  NTSC 320  sysclk 0 pause in hb     T0_MODE 0001  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    lines   021 x360
+    reset   none
+    stop    [360: mean 24.14, median 24, 24..30] [360: mean 2142.76, median 2142, 2138..2149]
+    resume  [360: mean 528.97, median 529, 524..535]
+  NTSC 320  sysclk 1 reset at hb     T0_MODE 0003  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    lines   100 x360
+    reset   [360: mean 530.20, median 530, 525..536]
+    stop    none
+    resume  none
+  NTSC 320  sysclk 2 count in hb     T0_MODE 0005  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    lines   111 x360
+    reset   [360: mean 539.10, median 539, 528..563]
+    stop    [360: mean 539.10, median 539, 528..563]
+    resume  [360: mean 2144.04, median 2144, 2139..2150]
+  NTSC 320  sysclk 3 wait, free      T0_MODE 0007  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    lines   011 x360
+    reset   none
+    stop    [360: mean 38.33, median 38, 38..53]
+    resume  [360: mean 529.06, median 529, 524..535]
+  NTSC 320  dot free                 T0_MODE 0100  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    lines   000 x360
+    reset   none
+    stop    none
+    resume  none
+  NTSC 320  dot 0 pause in hb        T0_MODE 0101  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    lines   000 x14 021 x346
+    reset   none
+    stop    [345: mean 24.11, median 24, 24..30] [1: mean 203.00, median 203, 203..203] [346: mean 2155.83, median 2156, 2139..2177]
+    resume  [346: mean 535.71, median 535, 529..544]
+  NTSC 320  dot 1 reset at hb        T0_MODE 0103  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    lines   021 x105 121 x1 120 x37 210 x1 100 x20 200 x1 100 x17 200 x1 100 x40 200 x1 100 x93 200 x1 100 x40 200 x1 100 x1
+    reset   [2: mean 121.50, median 144, 99..144] [254: mean 540.10, median 539, 530..548] [1: mean 616.00, median 616, 616..616] [3: mean 790.00, median 801, 743..826] [1: mean 897.00, median 897, 897..897]
+    stop    [144: mean 24.16, median 24, 24..30] [143: mean 2155.41, median 2155, 2139..2173]
+    resume  [106: mean 535.47, median 534, 529..544]
+  NTSC 320  dot 2 count in hb        T0_MODE 0105  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    lines   100 x123 111 x237
+    reset   [360: mean 542.92, median 541, 529..563]
+    stop    [237: mean 544.40, median 541, 529..563]
+    resume  [237: mean 2145.91, median 2146, 2138..2153]
+  NTSC 320  dot 3 wait, free         T0_MODE 0107  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    lines   111 x1 011 x1 000 x1 011 x1 000 x8 111 x1 011 x1 000 x9 011 x1 000 x4 011 x4 000 x2 011 x1 000 x1 011 x2 000 x9 011 x1 000 x2 011 x2 000 x2 011 x3 000 x1 011 x2 000 x1 011 x1 000 x4 011 x1 000 x1 011 x1 000 x2 111 x1 011 x1 000 x1 011 x3 000 x4 011 x1 000 x1 011 x1 000 x8 011 x1 000 x3 011 x3 000 x13 011 x1 000 x4 011 x3 000 x1 011 x1 000 x6 011 x1 000 x1 011 x1 000 x4 011 x1 000 x3 011 x1 000 x1 011 x1 000 x3 011 x1 000 x10 011 x1 000 x1 011 x2 000 x4 111 x1 000 x3 111 x1 011 x1 000 x2 111 x1 000 x1 011 x1 000 x2 011 x1 000 x1 011 x1 000 x4 011 x1 000 x3 111 x1 011 x1 000 x8 011 x2 000 x2 011 x1 000 x1 100 x1 000 x1 011 x2 000 x2 011 x2 000 x2 011 x2 000 x1 011 x1 000 x2 011 x3 000 x13 011 x1 111 x1 000 x1 111 x1 011 x3 000 x3 011 x2 000 x4 011 x1 000 x1 011 x1 000 x5 011 x2 000 x3 011 x1 000 x1 111 x1 000 x1 011 x1 000 x1 011 x1 000 x1 011 x1 000 x5 011 x1 000 x2 011 x1 000 x3 011 x1 000 x1 011 x2 000 x7 011 x2 000 x3 011 x1 110 x1 000 x1 121 x1 000 x3 011 x3 000 x4 011 x1 000 x2 011 x1 000 x3 011 x1 000 x1 011 x1 000 x1 011 x1 000 x7 011 x2 000 x2 011 x1 000 x1 011 x1 000 x2 011 x1 000 x1 011 x1 110 x1 011 x1 000 x1 011 x1 000 x1 011 x1 000 x4 111 x1 011 x2
+    reset   [9: mean 68.00, median 68, 68..68] [2: mean 169.00, median 169, 169..169] [2: mean 553.50, median 571, 536..571] [2: mean 1022.00, median 1047, 997..1047]
+    stop    [115: mean 40.27, median 38, 38..68] [2: mean 169.00, median 169, 169..169] [2: mean 553.50, median 571, 536..571] [2: mean 1022.00, median 1047, 997..1047]
+    resume  [117: mean 535.84, median 536, 529..542] [1: mean 2142.00, median 2142, 2142..2142]
+  NTSC 512  sysclk free              T0_MODE 0000  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    lines   000 x360
+    reset   none
+    stop    none
+    resume  none
+  NTSC 512  sysclk 0 pause in hb     T0_MODE 0001  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    lines   021 x360
+    reset   none
+    stop    [360: mean 24.12, median 24, 24..30] [360: mean 2143.16, median 2143, 2138..2150]
+    resume  [360: mean 529.32, median 529, 524..535]
+  NTSC 512  sysclk 1 reset at hb     T0_MODE 0003  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    lines   100 x360
+    reset   [360: mean 530.36, median 531, 524..536]
+    stop    none
+    resume  none
+  NTSC 512  sysclk 2 count in hb     T0_MODE 0005  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    lines   111 x360
+    reset   [360: mean 539.84, median 539, 528..560]
+    stop    [360: mean 539.84, median 539, 528..560]
+    resume  [360: mean 2144.30, median 2145, 2138..2150]
+  NTSC 512  sysclk 3 wait, free      T0_MODE 0007  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    lines   011 x360
+    reset   none
+    stop    [360: mean 38.23, median 38, 38..44]
+    resume  [360: mean 529.25, median 530, 524..535]
+  NTSC 512  dot free                 T0_MODE 0100  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    lines   000 x323 011 x1 000 x28 011 x1 000 x7
+    reset   none
+    stop    [1: mean 1665.00, median 1665, 1665..1665] [1: mean 2079.00, median 2079, 2079..2079]
+    resume  [1: mean 1668.00, median 1668, 1668..1668] [1: mean 2081.00, median 2081, 2081..2081]
+  NTSC 512  dot 0 pause in hb        T0_MODE 0101  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    lines   021 x11 032 x1 021 x95 032 x1 021 x10 032 x1 021 x39 032 x1 021 x28 032 x1 021 x33 032 x1 021 x69 032 x1 021 x41 032 x1 021 x8 011 x1 000 x16 010 x1
+    reset   none
+    stop    [344: mean 24.43, median 24, 24..80] [2: mean 166.50, median 179, 154..179] [1: mean 255.00, median 255, 255..255] [3: mean 396.66, median 404, 382..404] [1: mean 480.00, median 480, 480..480] [343: mean 2155.96, median 2156, 2139..2175]
+    resume  [1: mean 77.00, median 77, 77..77] [2: mean 163.50, median 176, 151..176] [1: mean 252.00, median 252, 252..252] [3: mean 393.66, median 401, 379..401] [344: mean 532.88, median 533, 477..540]
+  NTSC 512  dot 1 reset at hb        T0_MODE 0103  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    lines   021 x51 210 x1 100 x1 200 x1 100 x21 200 x1 100 x73 200 x1 100 x41 200 x1 100 x20 200 x1 100 x10 200 x1 100 x45 200 x1 100 x53 111 x1 100 x36
+    reset   [1: mean -1504.00, median -1504, -1504..-1504] [1: mean 189.00, median 189, 189..189] [312: mean 535.17, median 535, 417..580] [2: mean 789.00, median 790, 788..790] [1: mean 943.00, median 943, 943..943]
+    stop    [52: mean 24.28, median 24, 24..30] [1: mean 934.00, median 934, 934..934] [51: mean 2155.37, median 2154, 2138..2177]
+    resume  [51: mean 533.29, median 533, 528..539] [1: mean 937.00, median 937, 937..937]
+  NTSC 512  dot 2 count in hb        T0_MODE 0105  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    lines   111 x90 000 x88 111 x67 000 x23 111 x92
+    reset   [248: mean 543.26, median 539, 528..564] [1: mean 1058.00, median 1058, 1058..1058]
+    stop    [248: mean 543.26, median 539, 528..564] [1: mean 1058.00, median 1058, 1058..1058]
+    resume  [1: mean 707.00, median 707, 707..707] [248: mean 2145.22, median 2145, 2138..2152]
+  NTSC 512  dot 3 wait, free         T0_MODE 0107  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    lines   111 x1 011 x1 221 x1 000 x1 011 x1 111 x1 000 x1 011 x1 000 x1 111 x2 000 x2 011 x1 111 x1 000 x1 011 x1 000 x1 111 x3 000 x2 111 x1 000 x3 111 x1 000 x3 111 x1 000 x6 111 x1 011 x1 000 x1 011 x1 111 x1 000 x7 011 x1 111 x1 011 x2 000 x2 111 x1 011 x3 111 x1 011 x2 000 x1 111 x1 000 x1 011 x1 000 x1 011 x1 111 x1 000 x2 111 x1 000 x1 011 x1 000 x2 011 x1 111 x1 000 x1 011 x1 111 x1 011 x1 000 x2 111 x1 011 x2 111 x1 011 x2 111 x1 000 x1 011 x2 111 x1 011 x1 111 x1 000 x2 011 x1 000 x2 111 x1 000 x1 011 x1 111 x2 000 x1 011 x1 000 x4 111 x1 011 x1 000 x1 011 x1 111 x1 000 x2 111 x5 011 x1 111 x1 011 x2 000 x5 011 x1 000 x1 111 x1 000 x1 111 x2 000 x2 111 x2 011 x1 000 x1 011 x2 000 x1 011 x1 000 x2 011 x1 000 x1 011 x2 111 x2 011 x2 000 x2 111 x1 000 x6 111 x1 000 x1 011 x2 111 x1 011 x2 111 x1 011 x1 111 x1 011 x1 110 x1 000 x4 100 x1 000 x1 111 x2 000 x1 111 x1 000 x5 111 x4 011 x1 000 x1 111 x1 000 x2 011 x1 111 x1 000 x1 111 x1 011 x3 000 x1 011 x1 000 x2 011 x1 111 x1 000 x2 011 x1 000 x1 011 x1 111 x2 000 x1 011 x1 000 x2 011 x1 000 x2 111 x3 000 x1 111 x1 011 x2 111 x1 000 x5 011 x1 000 x3 111 x1 000 x1 011 x1 111 x1 000 x5 011 x1 000 x1 111 x1 000 x5 111 x1 011 x2 000 x3 011 x2 111 x1 011 x1 000 x3 011 x1 111 x1 000 x1 011 x1 000 x1 011 x1 000 x1 011 x1 111 x1 000 x1 011 x1 000 x3 111 x2 000 x1 111 x1 011 x1 000 x1 111 x1 011 x1 000 x1 111 x2 011 x2 000 x2 011 x1 000 x1 111 x1 000 x4 011 x1 111 x1 000 x1 011 x1 000 x2 011 x2 000 x1 111 x1 000 x3 011 x1 000 x4 121 x1 011 x1 111 x1 011 x1 000 x1 011 x1 111 x1 011 x1 111 x1 011 x1 000 x1 011 x2 000 x1 011 x1 000 x1 111 x1 011 x3 000 x1 011 x2 000 x1 111 x2
+    reset   [88: mean 68.19, median 68, 68..72] [3: mean 508.33, median 520, 469..536] [1: mean 849.00, median 849, 849..849] [1: mean 970.00, median 970, 970..970] [1: mean 1073.00, median 1073, 1073..1073]
+    stop    [190: mean 52.12, median 39, 38..72] [1: mean 469.00, median 469, 469..469] [1: mean 536.00, median 536, 536..536] [1: mean 849.00, median 849, 849..849] [1: mean 970.00, median 970, 970..970] [1: mean 1073.00, median 1073, 1073..1073]
+    resume  [1: mean 395.00, median 395, 395..395] [190: mean 533.39, median 534, 522..539] [1: mean 2146.00, median 2146, 2146..2146]
+
+timer/t0-trace2: Done.

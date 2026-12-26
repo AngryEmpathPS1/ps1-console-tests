@@ -1,0 +1,87 @@
+
+timer/t0-edges
+Timer 0's hblank-sync edges in a line - reset, stop, resume - in cycles after Timer 1's tick. No assertions.
+
+  found: GPUSTAT 14800000
+  NTSC 320  sysclk free              T0_MODE 0000  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    reset   none
+    stop    none
+    resume  none
+  NTSC 320  sysclk 0 pause in hb     T0_MODE 0001  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   none
+    stop    [360: mean 24.08, median 24, 24..30] [360: mean 2143.34, median 2143, 2137..2150]
+    resume  [360: mean 529.45, median 530, 524..535]
+  NTSC 320  sysclk 1 reset at hb     T0_MODE 0003  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   [360: mean 530.35, median 531, 525..536]
+    stop    none
+    resume  none
+  NTSC 320  sysclk 2 count in hb     T0_MODE 0005  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   [360: mean 543.68, median 544, 526..557]
+    stop    [360: mean 543.68, median 544, 526..557]
+    resume  [360: mean 2144.08, median 2144, 2139..2150]
+  NTSC 320  sysclk 3 wait, free      T0_MODE 0007  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   none
+    stop    [360: mean 38.26, median 38, 38..46]
+    resume  [360: mean 529.36, median 529, 524..535]
+  NTSC 320  dot free                 T0_MODE 0100  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    reset   none
+    stop    none
+    resume  none
+  NTSC 320  dot 0 pause in hb        T0_MODE 0101  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   none
+    stop    [216: mean 24.27, median 24, 24..30] [215: mean 2156.01, median 2156, 2139..2173]
+    resume  [1: mean 347.00, median 347, 347..347] [215: mean 535.79, median 537, 529..543]
+  NTSC 320  dot 1 reset at hb        T0_MODE 0103  360 lines  GPUSTAT 94020000  (0 waits timed out)
+    reset   [1: mean -1537.00, median -1537, -1537..-1537] [1: mean 306.00, median 306, 306..306] [362: mean 540.05, median 541, 457..548] [2: mean 747.50, median 759, 736..759] [1: mean 1138.00, median 1138, 1138..1138]
+    stop    none
+    resume  none
+  NTSC 320  dot 2 count in hb        T0_MODE 0105  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   [355: mean 545.29, median 545, 529..560] [1: mean 667.00, median 667, 667..667]
+    stop    [355: mean 545.29, median 545, 529..560] [1: mean 667.00, median 667, 667..667]
+    resume  [1: mean 901.00, median 901, 901..901] [355: mean 2145.92, median 2146, 2138..2153]
+  NTSC 320  dot 3 wait, free         T0_MODE 0107  360 lines  GPUSTAT 14020000  (0 waits timed out)
+    reset   [8: mean 66.37, median 66, 66..68] [2: mean 549.00, median 556, 542..556] [1: mean 807.00, median 807, 807..807] [1: mean 981.00, median 981, 981..981]
+    stop    [111: mean 39.87, median 38, 38..68] [2: mean 549.00, median 556, 542..556] [1: mean 807.00, median 807, 807..807] [1: mean 981.00, median 981, 981..981]
+    resume  [111: mean 536.80, median 536, 531..542] [2: mean 2146.00, median 2148, 2144..2148]
+  NTSC 512  sysclk free              T0_MODE 0000  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    reset   none
+    stop    none
+    resume  none
+  NTSC 512  sysclk 0 pause in hb     T0_MODE 0001  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    reset   none
+    stop    [360: mean 24.13, median 24, 24..30] [360: mean 2143.10, median 2143, 2138..2150]
+    resume  [360: mean 529.24, median 529, 524..535]
+  NTSC 512  sysclk 1 reset at hb     T0_MODE 0003  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    reset   [360: mean 530.19, median 530, 524..536]
+    stop    none
+    resume  none
+  NTSC 512  sysclk 2 count in hb     T0_MODE 0005  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    reset   [360: mean 544.06, median 544, 524..557]
+    stop    [360: mean 544.06, median 544, 524..557]
+    resume  [360: mean 2144.30, median 2144, 2139..2150]
+  NTSC 512  sysclk 3 wait, free      T0_MODE 0007  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    reset   none
+    stop    [360: mean 38.22, median 38, 38..44]
+    resume  [360: mean 529.17, median 529, 524..536]
+  NTSC 512  dot free                 T0_MODE 0100  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    reset   none
+    stop    [1: mean 1620.00, median 1620, 1620..1620]
+    resume  [1: mean 1623.00, median 1623, 1623..1623]
+  NTSC 512  dot 0 pause in hb        T0_MODE 0101  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    reset   none
+    stop    [309: mean 24.13, median 24, 24..30] [2: mean 394.00, median 416, 372..416] [1: mean 492.00, median 492, 492..492] [1: mean 1650.00, median 1650, 1650..1650] [309: mean 2156.02, median 2156, 2138..2175]
+    resume  [1: mean 296.00, median 296, 296..296] [311: mean 532.68, median 533, 413..540] [1: mean 1653.00, median 1653, 1653..1653]
+  NTSC 512  dot 1 reset at hb        T0_MODE 0103  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    reset   [1: mean -1571.00, median -1571, -1571..-1571] [1: mean 203.00, median 203, 203..203] [330: mean 536.03, median 536, 480..543] [2: mean 676.50, median 677, 676..677] [1: mean 827.00, median 827, 827..827] [1: mean 1080.00, median 1080, 1080..1080]
+    stop    [33: mean 24.18, median 24, 24..30] [32: mean 2156.90, median 2158, 2140..2176]
+    resume  [32: mean 533.78, median 533, 527..540]
+  NTSC 512  dot 2 count in hb        T0_MODE 0105  360 lines  GPUSTAT 14040000  (0 waits timed out)
+    reset   [360: mean 544.56, median 544, 527..559] [1: mean 719.00, median 719, 719..719]
+    stop    [352: mean 544.76, median 545, 527..559] [1: mean 719.00, median 719, 719..719]
+    resume  [353: mean 2145.17, median 2145, 2138..2152]
+  NTSC 512  dot 3 wait, free         T0_MODE 0107  360 lines  GPUSTAT 94040000  (0 waits timed out)
+    reset   [111: mean 66.52, median 66, 66..74] [1: mean 565.00, median 565, 565..565] [1: mean 635.00, median 635, 635..635] [1: mean 707.00, median 707, 707..707] [1: mean 862.00, median 862, 862..862] [1: mean 1134.00, median 1134, 1134..1134]
+    stop    [197: mean 54.11, median 66, 38..74] [1: mean 565.00, median 565, 565..565] [1: mean 635.00, median 635, 635..635] [1: mean 707.00, median 707, 707..707] [1: mean 862.00, median 862, 862..862] [1: mean 1134.00, median 1134, 1134..1134] [1: mean 2151.00, median 2151, 2151..2151]
+    resume  [197: mean 533.19, median 533, 527..539] [1: mean 2154.00, median 2154, 2154..2154]
+
+timer/t0-edges: Done.

@@ -270,7 +270,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cd-boot-steps |  |  | 7 |  | 2 | 7 | 7 | 3 |  | 8 | 10 | 7 | 2 | 7 | 3 |
 | cd-cmds |  |  | 7 |  | 2 | 7 | 13 | 3 |  | 7 | 16 | 7 | 2 | 10 | 3 |
 | cd-da-capture |  |  | 1 |  |  |  | 1 |  |  | 2 | 1 |  | 2 | 1 |  |
-| cd-discid |  |  | 50 | 2 | 32 | 15 |  | 76 | 3 | 81 | 2 | 32 | 23 | 71 |  |
+| cd-discid |  |  | 50 | 2 | 32 | 15 |  | 77 | 3 | 83 | 2 | 33 | 23 | 72 |  |
 | cd-dma3dpcr10 |  |  |  |  |  |  |  |  |  | 3 |  |  | 3 |  |  |
 | cd-dma3dpcr9 |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |
 | cd-dma3grid-ea6b4692 | a build of cd-dma3grid |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |
@@ -398,12 +398,13 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cd-sled |  |  | 3 |  | 2 | 2 | 3 | 3 |  | 2 | 7 | 6 | 7 | 7 |  |
 | cd-sled-approach |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |
 | cd-sled-arrive |  |  |  |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
-| cd-sled-edges |  |  |  |  | 2 |  |  | 2 |  |  |  | 2 | 2 | 6 |  |
-| cd-sled-far |  |  |  |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
+| cd-sled-edges |  |  |  |  | 2 |  |  | 2 |  | 1 |  | 2 | 2 | 6 |  |
+| cd-sled-far |  |  |  |  |  |  |  | 2 |  | 3 |  |  |  | 2 |  |
 | cd-sled-park |  |  |  |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | cd-sled-phase |  |  |  |  | 1 |  |  | 1 |  |  |  | 1 | 1 | 1 |  |
 | cd-sled-saw |  |  | 6 |  | 9 |  |  | 6 |  | 9 |  | 6 | 6 | 6 |  |
 | cd-sled-swing |  |  |  |  | 2 |  |  | 2 |  |  |  | 2 | 2 | 2 |  |
+| cd-sled-warm |  |  |  |  |  |  |  | 21 |  | 42 |  | 19 |  | 21 |  |
 | cd-small-reads |  |  | 7 |  | 2 | 7 | 10 | 3 |  | 7 | 13 | 7 | 2 | 10 | 3 |
 | cd-speed |  |  | 4 |  | 1 | 6 | 6 | 5 |  | 4 | 8 | 4 | 4 | 6 | 2 |
 | cd-speed-seek |  |  | 2 |  | 2 |  |  | 3 |  | 2 |  |  |  |  |  |
@@ -898,6 +899,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | gpu-ll-fill3 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | gpu-ll-start |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | gpu-ll-stat |  | 1 | 1 |  | 1 |  |  | 2 |  | 1 | 4 |  | 2 |  |  |
+| gpu-nop60 |  | 1 | 1 |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
 | gpu-outside |  | 1 | 2 |  | 1 |  |  | 5 |  | 1 | 4 |  | 1 |  |  |
 | gpu-outside2 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 1 |  |  |
 | gpu-outside3 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 1 |  |  |
@@ -1411,7 +1413,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | mdec-dmathru |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-drain |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-drain2 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
-| mdec-drawn |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| mdec-drawn |  |  | 5 |  |  |  |  |  |  | 5 |  |  |  | 5 |  |
 | mdec-edge |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-edge2 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-edge3 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
@@ -1509,6 +1511,9 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | mdec-powerup |  |  |  |  |  |  |  |  |  | 7 |  |  |  |  |  |
 | mdec-ptab |  |  |  |  |  |  |  |  |  | 6 |  |  |  |  |  |
 | mdec-qbias |  | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
+| mdec-racedma |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| mdec-racedraw |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| mdec-racedraw2 |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | mdec-rep |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-reset |  | 1 | 1 |  | 1 | 6 | 3 | 15 |  | 6 | 6 |  | 1 | 4 | 2 |
 | mdec-reset-align |  | 1 | 2 |  | 1 |  |  | 2 |  | 1 | 2 |  | 2 |  |  |
@@ -2109,8 +2114,15 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | t0-dot-modewrite |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t0-dot-write |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t0-dot-write2 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
-| t0-edges |  |  | 1 |  | 6 |  |  | 6 |  | 1 |  |  | 6 |  |  |
+| t0-edges |  | 1 | 2 | 1 | 6 |  |  | 6 |  | 1 |  |  | 6 |  |  |
 | t0-hreset |  |  | 1 |  | 6 |  |  | 6 |  | 1 |  |  | 3 |  |  |
+| t0-later |  | 1 | 1 | 1 |  |  |  |  |  | 1 |  |  |  |  |  |
+| t0-later2 |  | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |
+| t0-later3 |  | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |
+| t0-later4 |  | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |
+| t0-trace |  | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |
+| t0-trace2 |  | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |
+| t0-trace3 |  | 1 | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |
 | t02-latch |  | 1 | 1 | 1 |  |  |  |  |  | 1 |  |  |  |  |  |
 | t0cold | program only |  |  |  |  |  |  | 2 |  | 2 |  |  |  |  |  |
 | t0hold | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |

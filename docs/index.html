@@ -100,7 +100,7 @@ const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');   // the little markdown of one line
 const flat = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 let M, F, T, TX = null, L = null, FK = new Map(), TN = new Map();
-const STAMP = '0fd96243c9', get = (f) => fetch('data/' + f + '.json?v=' + STAMP).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+const STAMP = '3aa4f6196c', get = (f) => fetch('data/' + f + '.json?v=' + STAMP).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
 let textP, logsP;
 const needText = () => textP || (textP = get('text').then((x) => { TX = x; for (const f of F) f.hay = (f.hay + ' ' + flat(x[f.k])).toLowerCase(); }));
 const needLogs = () => logsP || (logsP = get('logs').then((x) => { L = x; }));

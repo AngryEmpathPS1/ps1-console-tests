@@ -1,0 +1,722 @@
+ResetGraph:itb=80016200,ehk=80016230
+ResetGraph:SR=ff01
+ResetGraph:Interrupt hooks enabled.
+ResetGraph:About to init interrupts.
+ResetGraph:Interrupts enabled!
+
+mdec/mdec-racedraw2
+The two block buffers' race on drawn commands, fed by DMA0 and taken by DMA1. No assertions.
+
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 0: 6ec9 4b8d 024b 6859 cbed 02a4 b197 15f8
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 1: bf9d f8db de3e edac 2581 97c5 dbfb 824d
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 2: a6ef e938 9a46 49e5 cff6 7cb0 abd5 82ed
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 3: 1daf e8f0 0806 7e71 13cb 7e71 7bf6 04c3
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 4: 5f46 df45 41d1 d9ed 640f 19ca 984d fd4a
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 5: 31a2 21ec 2cb6 ad5c 98fe e364 3d2a 2705
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 6: 917c 8bdf 97c5 af42 04c3 7204 e43c 934b
+R 0 N 1 4 q 1 k 0,0,1,0,1,0,1,1 b 7: b4e6 de9b d05e ad5c 98fe e364 3d2a 2705
+R 0 go 0 in 192 all 3bf4d491 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 0 go 1 in 192 all 7805bcde status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 0: 8a3d 3c2b 1cf5 7326 7dcc 7dcc 7dcc 7dcc
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 1: 6aa8 ce55 8362 c423 4bbc 1104 6273 0caf
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 2: 2b77 0f35 fa5f 1a2a 8979 8f06 1a2c 1ba0
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 3: b188 339c 635e 9b0b 7688 a08a 6fd0 3fe3
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 4: a953 1d29 16a0 2fde cd81 80ad c3b0 fa98
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 5: fee1 e56a 09ce 5085 b67b 4f24 ffb0 02f5
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 6: 0715 b867 6025 8fb0 fcdf 447e 9102 e58f
+R 1 N 3 8 q 0 k 1,3,0,1,0,2,0,2 b 7: 383a dfe2 cd28 d517 c149 4f24 ffb0 02f5
+R 1 go 0 in 160 all 2dd80855 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 1 go 1 in 160 all afc3f454 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 0: 2a7c 2db4 3d43 ef72 5695 2eb5 92c3 c86d
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 1: c67d 48c1 2ded bcbf 4e08 eb02 6c45 4a45
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 2: dcfb 2c43 f6c5 b5b2 5a9c 5537 f027 56cd
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 3: 1057 2b22 a10b 1cb4 992e 73e8 1aff d900
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 4: 9485 a023 87fc da19 1c68 837a 0050 4f35
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 5: fed5 a568 8392 3a44 59af ad0b 2ca3 9a65
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 6: 027c d200 84c5 e939 cadd 26b8 ba47 3dac
+R 2 N 1 24 q 0 k 100,100,249,125,110,240,220,230,240,240,105,240 b 7: 3cf8 5c03 d1d6 2033 adfc f4e9 42fa 04e7
+R 2 go 0 in 160 all e77379d5 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 2 go 1 in 160 all 43d15b83 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 0: 306d 6f5d 079b 8b89 b86d 75b3 1054 52d6
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 1: 1a44 8607 d4a8 4a2c 18cd 664d ec2f 739e
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 2: 6c2f b3e7 8e4f dc5a 0d61 81d1 6e20 acca
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 3: c985 68bb c821 c03c 96f2 897a d1d3 0e0c
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 4: a530 bff9 582d bae0 5375 5375 17ce 17ce
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 5: e674 3d6f 62ac 9b13 fc3f b99a 6af8 4733
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 6: 67df 4be1 bb2f d32e d3c9 ac00 aa47 ee0a
+R 3 N 3 15 q 1 k 1,1,2,2,2,2,0,1,0,3,1,0 b 7: 9751 f567 b1fb fed0 85f7 6e5d 9384 4a41
+R 3 go 0 in 192 all e936956e status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 3 go 1 in 192 all e3772df0 status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 0: 9b98 8843 0892 6718 de09 5616 2749 ca21
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 1: a6c5 07c3 60cf 019a 6107 d29c 925b bfd9
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 2: f0b4 31d6 8977 30c5 407c 907e 31d6 e1c5
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 3: 1a98 3701 a970 ef16 cd0c 47e8 5254 8298
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 4: a63e f8db 3ee6 abc1 44fa df0b 3cac ec9d
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 5: fbe6 36c0 e1c5 e1c5 f798 934d f813 9012
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 6: 5dfc 02a4 e1eb 4538 8a18 9b8d 14a7 4dba
+R 4 N 3 4 q 2 k 110,120,100,249,230,120,240,110 b 7: 8977 e1c5 e1c5 e1c5 f798 934d f813 9012
+R 4 go 0 in 128 all d45eb84a status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 4 go 1 in 128 all de535b8b status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 0: cbbf 98be 36c8 007b b918 7303 9d54 0281
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 1: 4230 5c4c 78ca 15cb 8613 3410 25d0 3d65
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 2: a924 269a 5b65 7666 4039 8c02 93b4 4c36
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 3: 7b9d e030 61b8 8b76 ee77 70f9 8d48 0d6b
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 4: 3821 439d 46f6 1c81 0b3d 3a9c be5e 1676
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 5: a320 85e0 3421 b9f1 df63 8828 1e92 26d7
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 6: fbd7 e360 baeb 455b 214f 9e76 1d5b e491
+R 5 N 1 8 q 0 k 240,100,130,230,105,110,249,120 b 7: 8237 4e39 bf49 764f df63 8828 1e92 26d7
+R 5 go 0 in 128 all 21d07edd status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 5 go 1 in 128 all 51a33603 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 0: 797a 2594 dfcc be1c a22d 4e54 4b86 8985
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 1: 27f2 ee67 6efc 56be be77 8fd1 2397 e06c
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 2: 738b 0024 b4e5 d9a0 9d53 8e9a 980f ba16
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 3: 2ad9 11c7 5d6b 5327 29e0 2d02 45a4 a441
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 4: 267e 601d 4a4d 8f28 0c6b 4090 93b8 2e8b
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 5: 13e5 24b7 47fa 26c3 b989 7acd 8b4e 3aec
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 6: 32fc 3637 6710 7ed8 e329 ea04 7e76 bd6c
+R 6 N 3 24 q 0 k 130,230,105,125,125,249,105,220,110,105,130,120 b 7: e22c 142c 06e2 6010 ba45 8a4c 9329 f83e
+R 6 go 0 in 192 all 1b9d355f status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 6 go 1 in 192 all 80487f49 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 0: 8e43 8cd0 6498 d43a cd18 f5bc b25e 9f81
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 1: 0b71 a2e0 c39d b532 ee86 f090 f30a 84a2
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 2: 3318 b407 a1ba ea54 0c8a 493e bb3d e7f8
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 3: 8021 c9fb 2b0c 3a6a 8497 3b1e 4e46 26b9
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 4: ab78 f35c 7054 d925 21b5 b8d5 8225 99ed
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 5: 0793 855c b5e3 f616 5f83 cd37 4638 f20e
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 6: 4d27 f588 6871 0894 4469 9087 8b0c d08c
+R 7 N 2 15 q 2 k 110,110,125,130,110,240,230,105,240,115,125,249 b 7: 2906 a089 634a 5f6b c5f2 d420 b665 b4dd
+R 7 go 0 in 160 all 754cec2e status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 7 go 1 in 160 all 754cec2e status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 0: 4f27 e1c5 31d6 bf43 4444 30d4 91c2 bbd8
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 1: 2165 0196 57ca 9f7e 486c e058 d6c2 e532
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 2: 09dc 9d0b 90fe ee7e 344d 6c9b 72a1 e588
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 3: ca26 9812 f82f 50f0 05f5 14f6 ed26 773a
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 4: 872a 6714 71b2 4ee0 a032 16ee b232 84c4
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 5: cf8e 2ef0 236f ff79 29ee f813 311f 1a71
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 6: 390f f075 c8ed bd1e d086 0352 275b 3d96
+R 8 N 3 4 q 2 k 0,1,0,0,0,1,1,1 b 7: 116f e1c5 df38 022b 29ee f813 311f 1a71
+R 8 go 0 in 192 all 0831faff status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 8 go 1 in 192 all 7fdc2d92 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 0: 16f7 de90 cc94 b9bf 5f29 2ec4 a6b9 d837
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 1: 8cd7 5f02 5679 fc7e 2b58 b923 5611 5ed0
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 2: 87fc 8651 de7d 18c0 33c2 8eaa d476 fa15
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 3: 2fde 8e90 990b e141 2b0b d7a6 5843 0eca
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 4: d3f0 4b54 9259 53fd 18e6 a9c9 7c9d 051e
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 5: 2802 379d 944e ca47 dedc b880 b72a 665e
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 6: 68d0 0c6a 5d19 cc71 a02f 42e6 48cc 8006
+R 9 N 3 8 q 0 k 0,0,0,1,1,1,1,0 b 7: 00bb f445 9ca9 0d66 dedc b880 b72a 665e
+R 9 go 0 in 192 all 208ab88a status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 9 go 1 in 192 all 9e79f22f status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 0: 864f 99a9 df6b 92a1 badf a9fd 12be b752
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 1: a9e8 9595 ace0 62b2 616b c11b 603c 65f9
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 2: 1dcc 245b d2c4 1405 66f6 af61 4a71 4286
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 3: 6895 de44 08ab 61f2 d52a aba2 7e83 8592
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 4: 04c1 2fb8 daae 3aee d528 d528 c71e c71e
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 5: 0c59 3007 1674 d534 b6c4 b3d9 be89 c174
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 6: b0db d2e5 f599 12ff 0dd0 2db4 4f4f 3389
+R 10 N 1 24 q 1 k 0,1,1,2,2,1,0,0,2,3,1,2 b 7: ee75 a564 c306 84a4 cc72 5dd6 f8cd c6ed
+R 10 go 0 in 192 all b7b79dac status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 10 go 1 in 192 all 5ef225c4 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 0: 9c68 f635 f86b 4116 d87f 8f49 be4e 1f6b
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 1: e745 93f4 46aa 05b4 38f1 33ce 5c0c 4c27
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 2: f4d2 79b8 6eae 19a4 da78 5646 71a5 50a5
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 3: afb7 38ac 39a1 75ab fdbf bda7 d878 ba9a
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 4: 053c 932f 5182 090d f060 f060 ffce ffce
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 5: 0c0c b375 3269 5e76 a3f2 a3f2 831a 831a
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 6: 2fd5 7a0b 0331 9d1b e866 26f0 c516 d123
+R 11 N 3 15 q 2 k 3,3,0,0,1,1,0,1,2,3,3,1 b 7: 8b67 8b67 28e1 28e1 ec69 ec69 7a42 7a42
+R 11 go 0 in 192 all 52586216 status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 11 go 1 in 192 all 91d114f9 status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 0: e176 70cc 8f3a f740 bcbe 287d 690a d046
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 1: c614 3456 c92d e1c5 e1c5 e1c5 e1c5 e1c5
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 2: 931c 0074 d3eb 4351 8298 8298 8298 8298
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 3: e1c5 e1c5 e1c5 e1c5 e1c5 e1c5 e1c5 e1c5
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 4: 8298 de9b ddea 107b f6e9 6815 9bc7 d3b4
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 5: e1c5 6874 d4c1 c1c6 3f3b ae73 f9c5 436a
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 6: 6a1c 7341 7ad1 e1c5 e1c5 e1c5 e1c5 e1c5
+R 12 N 1 4 q 2 k 1,0,3,3,3,1,1,3 b 7: e03d 88e3 90dc c1c6 3f3b ae73 f9c5 436a
+R 12 go 0 in 96 all 1130efd7 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 12 go 1 in 96 all 59662632 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 0: 2ac2 0c8f 0544 8c58 51b6 e608 577e 7031
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 1: 9e57 bcf0 8c85 d808 2764 f9b4 0bf5 ad49
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 2: 988d 1ca7 2d9f 97a8 e5e6 5478 1d07 ec45
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 3: cb7b d453 0750 3e6c 8f6e 9fd0 fc2d ec5f
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 4: f596 91e5 eea5 aba2 e27f 1805 837d 0ade
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 5: 2c25 45b3 5807 2fd3 a164 d2b4 b471 75dd
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 6: 3039 9f46 eec8 ae3c 4e74 a947 9f2e fb8f
+R 13 N 1 8 q 1 k 249,130,240,240,249,125,240,110 b 7: 1c19 f7d1 5807 2fd3 a164 d2b4 b471 75dd
+R 13 go 0 in 96 all b6ea0178 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 13 go 1 in 96 all 09ddb354 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 0: e746 4259 63df 420a 30d8 309d 17ea 7691
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 1: 1300 f5d7 0f19 32aa c952 2d24 2cc4 372b
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 2: 4df8 41fa f39a 7ea8 583d ef12 f96e 7b9e
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 3: 74ef 2022 9085 6498 0dcb 5456 7ded 35bf
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 4: abd1 a096 5087 b568 9a27 701f 8e0c 8632
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 5: dcb8 d153 8455 c077 3278 485d 521b 94db
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 6: 9edb 5f3a 5d8d 72b4 9fc9 897b 9870 eebd
+R 14 N 3 24 q 2 k 125,110,125,125,115,110,249,120,100,220,120,120 b 7: 4872 7131 4769 5fd4 24f8 78ec 3e5e 9c4e
+R 14 go 0 in 192 all b75c3afa status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 14 go 1 in 192 all 8371f21c status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 0: 8a1a 8976 de69 12a6 6002 dc75 2112 6835
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 1: 8629 7f48 f8c7 40bf 784b 4daf a464 113f
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 2: a415 8cef 26f4 5299 b5e0 b5b2 ef71 eb5a
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 3: 1f19 33be 5da1 6c2d d580 b04d 563b fa5a
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 4: 8870 3d23 c932 b980 65e8 d968 f5b2 63e2
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 5: 4c2f 24b4 a4f1 f142 7c0d 1ca2 23fb 2912
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 6: d19f 72f9 ae97 b7b5 243f d999 59cd 8073
+R 15 N 2 15 q 1 k 230,105,249,249,115,220,249,100,220,105,100,240 b 7: 1a59 7517 5e0c 56bb a5a3 c81e 0c97 23d3
+R 15 go 0 in 160 all 396d877c status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 15 go 1 in 160 all 396d877c status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 0: 1e3c 8298 8298 9ded 6b49 9ded 8298 34e9
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 1: 8843 bc9b 7acf de09 616e 885d 916d a63e
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 2: d84e 8298 d29e 3299 b197 bc5c 8298 8298
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 3: 7f0a 1a1e 054f 79b2 04c3 0806 7e71 0687
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 4: 8298 bc86 2613 9cf0 616e 0f3a df15 3112
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 5: 04c3 dac0 cbed 3299 8298 34e9 3299 8298
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 6: f029 39cb 1a71 6011 a10b 7acf 5f15 7806
+R 16 N 3 4 q 1 k 0,1,0,0,1,0,1,0 b 7: 8298 8298 019a 3299 8298 34e9 3299 8298
+R 16 go 0 in 224 all 6baac68c status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 16 go 1 in 224 all 5f4581ee status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 0: 2299 79d9 6707 f1ed 0e0c deae 660f 12c8
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 1: f555 f0ea 0376 a6ba 5346 16b6 2ff8 033a
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 2: cd38 a6c4 cdb6 0cf0 d268 678d b799 5d7e
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 3: 62bd d7bb bdef 0a16 fd5d 9728 6e15 ff2b
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 4: cd04 9347 095a 85a3 4bd8 fb22 083e 167e
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 5: 4740 d213 d09a 19ff 9086 5f06 777f c209
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 6: f2b0 4961 d180 92da 79cf 0de2 da6c 83c7
+R 17 N 1 8 q 1 k 0,0,1,1,0,0,1,0 b 7: 0461 afca 2732 7e1a 9086 5f06 777f c209
+R 17 go 0 in 224 all a7774cd1 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 17 go 1 in 224 all c87a7e5c status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 0: 4d0c b39c e158 a1e2 149a d9cf 58fc 0b9f
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 1: 0d5e 57eb 04c3 5f5f 3f2b d2b5 3d46 0448
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 2: 83be 1ed6 820f 85b4 8152 fc75 44b4 37d9
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 3: a8a9 9365 ce65 fef3 1ee2 6b1b 1491 955d
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 4: ebfc add4 63ea 5225 93bb 0b79 5672 6915
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 5: e831 b8c3 00e0 a135 237b 7afa 1e38 4c30
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 6: 9466 5481 74d3 1767 8bdb efc8 08ec 0c7c
+R 18 N 1 24 q 2 k 0,1,0,1,1,0,0,1,0,1,0,1 b 7: 5fc2 74de 5977 930a 0da2 87f9 2c2d 0906
+R 18 go 0 in 288 all 5c4b3c68 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 18 go 1 in 288 all 99b93b6e status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 0: 1563 b0b3 0d1f e23c eca6 68a8 8bde 454d
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 1: 6f5f 3464 8cc3 c14f 3427 5834 4eda 4edc
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 2: d4bd 7ce1 682e 9e16 3124 99a3 2b9a ad56
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 3: e2a1 3887 9f00 21e0 46ec b991 0639 8e31
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 4: d652 cc47 1be8 9a9f efcc 0772 d13d 11d5
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 5: 3df6 7906 dba3 44a7 ee61 ae11 fa57 a58a
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 6: 790b f640 906f 77f4 f9be 9660 efe7 91cd
+R 19 N 3 15 q 0 k 0,0,0,0,1,0,0,1,0,1,0,0 b 7: 8e2e f779 66e0 b893 106a 0877 198f 6cc8
+R 19 go 0 in 352 all 3f39103e status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 19 go 1 in 352 all 057eab19 status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 0: 85fd b50c b3b2 ddd3 9f25 479d f2e0 dfa7
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 1: daf1 04c3 04c3 04c3 343e 04c3 d4d0 d4d0
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 2: 709b 8ab6 e1c5 e1c5 f798 ecf7 8d81 91c2
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 3: d4d0 979d 7dd4 7dd4 b7eb dac0 d29e 684f
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 4: ff00 260d 48fd d9ed 7e71 19ca b68e 773a
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 5: 684f a79e 98fe 40b5 40b5 b3e2 9142 e339
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 6: 97c5 04c3 5b1a 0806 04c3 04c3 04c3 04c3
+R 20 N 1 4 q 1 k 2,1,1,1,2,0,1,2 b 7: a79e f727 03e3 3db0 40b5 b3e2 9142 e339
+R 20 go 0 in 128 all c5c4d20a status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 20 go 1 in 128 all fc5aeae2 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 0: ed3e 7a7b 807c 533b ec89 3b11 ba07 68b8
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 1: 1b16 6734 9144 6e03 d076 cbbe 7ee3 b50d
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 2: 5ea4 f38b 43fe 43fe 43fe 43fe 43fe 43fe
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 3: 5972 9872 9565 d4e9 0e10 58d3 d938 bda2
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 4: 43fe cd98 7651 b8f9 32ec cc2d 9a8c 9afd
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 5: 913a 1d97 deba 8af5 8b06 f182 2272 1cc5
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 6: 1525 b5d0 1bf3 dadc e819 2a03 0964 85da
+R 21 N 3 8 q 2 k 1,2,0,3,1,0,1,0 b 7: eabb 49ed 72e0 8af5 8b06 f182 2272 1cc5
+R 21 go 0 in 160 all 5e5c018c status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 21 go 1 in 160 all fd7a3452 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 0: f845 42ad 9b6a eddc 8742 e32b 26e6 85e3
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 1: b99d 6be7 7845 2b5d a156 cd67 6173 78fd
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 2: 03bc 59e4 2755 1221 b1b2 561d b3a3 298d
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 3: 10df 17a7 13c0 1bee d75a 68b4 6283 8e07
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 4: 8ac5 466d b22d e42d 7931 7931 9465 9465
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 5: dd1d abb5 98dc 944b c76e 47aa 4580 4472
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 6: 9996 a14f 17ee 17ee 9cd4 9cd4 2f8e 2f8e
+R 22 N 3 24 q 0 k 3,0,3,2,0,0,2,1,3,3,1,3 b 7: ef3b f947 cf76 be10 5325 2f6d e22e 3ed8
+R 22 go 0 in 160 all 787fe792 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 22 go 1 in 160 all b950e7c8 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 0: 5e12 56a9 0d9e 1ac0 699e 7882 44c6 7710
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 1: e11d a8d0 3fa6 4baa fc92 03d5 218d f5aa
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 2: d409 af2b 1937 9f88 d5ea b93d 0339 ae63
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 3: 6515 cb9b 4514 c928 b805 0d58 3e54 cab9
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 4: 762a 3eed 5b2a 5f5b b5cf 32a2 a08c f493
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 5: b7fd 6566 2688 9368 162c d1d9 8bf6 d690
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 6: efe9 a2db 9ce1 bb7c 2ac9 75de c94b f964
+R 23 N 2 15 q 0 k 0,1,1,0,1,1,1,0,1,1,1,1 b 7: da4d f203 9888 3278 dbef d525 ad9c 52e0
+R 23 go 0 in 256 all 655113ef status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 23 go 1 in 256 all 655113ef status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 0: dfa7 60c3 3112 1d1a b2eb 5b48 65ba f981
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 1: 7938 5254 1b30 8298 107b 8298 dac0 a6ef
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 2: 679d 640f 55c1 aea0 0a41 acd5 b6b5 46b0
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 3: 2b2a 605f 4bb1 c079 b197 3299 2b2a 5dec
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 4: 9cc8 bc9b 1686 04c3 04c3 04c3 d4c1 9877
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 5: e255 e1c5 273c 6b79 f15a 65a2 97c3 d668
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 6: 2581 179b a48c e355 179b 9b2b 02a4 abd5
+R 24 N 3 4 q 2 k 230,105,240,110,230,249,105,230 b 7: ac20 c668 2e0e babe f15a 65a2 97c3 d668
+R 24 go 0 in 96 all 9a555585 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 24 go 1 in 96 all db485e7e status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 0: 49d1 6896 e323 aa2b 566d 3fc1 b43a 32c7
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 1: a0d7 e2e5 52a2 c05a 80e1 8c20 ee7f da55
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 2: 76de 7147 5a32 7fb8 1e5a 14c9 6176 75a4
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 3: 6a25 b097 6b1d 5269 dbb6 a43e 9efa 9366
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 4: 8de8 ace8 e621 499e d11e 325f 6115 0c60
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 5: 8d84 0d01 d66e 13c3 918a 7432 0c15 4a46
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 6: 0354 bb45 ad16 c637 2121 79e9 5b4f d4f9
+R 25 N 1 8 q 2 k 120,230,120,240,105,230,105,100 b 7: 45c5 0c2f 8387 e73c 918a 7432 0c15 4a46
+R 25 go 0 in 128 all 882b08c5 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 25 go 1 in 128 all 417eccd2 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 0: 6000 2fb9 42a8 0c66 413a 21ae 1af5 eff7
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 1: a423 297e 53b5 0ea5 128d 601e 2462 6360
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 2: adc8 da95 ce26 11a0 67b0 b951 32c1 903c
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 3: 04fb d964 fc03 362e c47d 2b79 91e8 e410
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 4: 07e8 4ea7 36ad 8269 5555 bd84 5f38 438f
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 5: 09e4 fa02 0e46 40a8 abcd e2df 7c75 662c
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 6: 639f c2e8 9869 0e29 264d 6685 f84b 96fa
+R 26 N 3 24 q 0 k 0,0,0,1,0,1,0,1,0,1,0,0 b 7: 576d b7e0 8cd8 9d31 31e2 5673 0f07 36d7
+R 26 go 0 in 320 all 12dffe9b status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 26 go 1 in 320 all 18ee8ba2 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 0: 80a9 469e 9118 59c4 0f21 c1c9 5973 dabd
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 1: 4a57 a3b1 9c98 3e7d 8b55 bfcc 6ee7 ca49
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 2: ae99 0a24 a99a 7139 ef3b 97e6 3b94 75c9
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 3: 115a 03e1 f49a 72ec 2087 441c d212 2ea3
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 4: 20ca 8f22 487a 6e95 6d44 5eba 40bb ad09
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 5: a83c 78c9 ee5a ecba 6115 9c5c daa8 220d
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 6: e2e8 dc0d 05d6 1a2c 02fe 2e39 29fa aed5
+R 27 N 3 15 q 2 k 0,0,1,0,0,1,0,1,0,1,1,1 b 7: 68f7 b756 dc68 964c b62e 5248 1e0a 107e
+R 27 go 0 in 288 all 185f4679 status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 27 go 1 in 288 all 8496bd5c status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 0: 8fd9 0a4e e7d7 67c6 e5b7 aa7f 20ae e972
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 1: 1c6e 0729 5c29 578b 2ce0 150b 42e1 9f7e
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 2: d5bf fa8f 7913 9d0b 5e87 7204 3a39 6300
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 3: d403 ad61 94da a71a d149 9bf7 01c9 cc20
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 4: c344 1828 1de1 05dd eb45 1f4c edfa 5c2c
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 5: d517 5614 5d7b 86ab 4be1 d4d0 18d2 c3df
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 6: d2f8 4342 36c0 ff00 8e0c 3366 77ce 4651
+R 28 N 1 4 q 2 k 0,1,0,0,1,1,1,0 b 7: e068 d81a dc76 86ab 4be1 d4d0 18d2 c3df
+R 28 go 0 in 192 all d655b85e status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 28 go 1 in 192 all 120f0858 status 8004ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 0: 1b59 6476 0636 8c42 9d56 f245 0c77 16bf
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 1: d9b6 6c25 7d11 d4de 00c7 43d3 1f82 d21a
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 2: b14f eccb 7af1 7e4a 94a4 a5a3 d416 0937
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 3: 295e 1001 2ffc 3126 81aa d0bc 4220 96b3
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 4: 51cd 7ebf 210c 85a8 b2bd b2bd b2bd b2bd
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 5: 1d31 6fd4 e75b 1fba e96e b025 face 46ed
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 6: b9f0 5b00 cb26 95f7 6bb5 6e96 5e13 d9f9
+R 29 N 3 8 q 0 k 2,0,2,1,0,3,1,0 b 7: 1fff 2dd9 78cf fcee de53 b025 face 46ed
+R 29 go 0 in 160 all a5ae7138 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 29 go 1 in 160 all 62fe2a80 status 8204ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 0: 2d92 65cd 3175 0264 f803 01eb 4e94 a6f3
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 1: d53b fdc8 7f7c d6a5 f5e7 f5e7 dd52 dd52
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 2: 1e0b 973d 5158 b8c2 bd9a bd9a fa25 fa25
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 3: 1cb8 4478 888d b5f2 126a 6010 ea96 2730
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 4: b52d 96cd 1b53 d4d3 400b 400b ee40 ee40
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 5: 9522 50e6 1136 881b a735 819d 1c41 108d
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 6: f5db 2541 854d b199 4bdd 2e5c 1528 341b
+R 30 N 1 24 q 1 k 0,1,1,0,3,3,1,1,1,3,0,0 b 7: 92cd 6c1c 35ed f1d6 98ac 944c f85d 97db
+R 30 go 0 in 224 all 68424828 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 30 go 1 in 224 all fd40d5c7 status 8404ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 0: 816b d658 8e0d 63fb 3d01 f577 0f5c 75e3
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 1: 38b4 cd11 8b09 1c0c 2e2e 58d1 6c61 4e84
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 2: f698 b8f5 46a9 1fa6 4328 fae6 32d4 7b42
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 3: 2a89 2816 2c7b 5f2b ef0c 3c84 6a30 80c2
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 4: 19e9 de74 4a6f fbca 9979 e1e7 c604 c006
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 5: 3d99 6387 4a7b 1874 b8e4 a696 cbaa 0164
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 6: 26c7 3918 8323 4ddc d97d 28e9 cc24 a44f
+R 31 N 2 15 q 2 k 249,110,240,130,125,110,120,240,120,220,105,130 b 7: 9a5d bb4f c42f 97df e9f2 dd32 fe01 7677
+R 31 go 0 in 160 all 6233718f status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+R 31 go 1 in 160 all 6233718f status 8604ffff
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 100 go 0 in 12 DMA0 left/time: 12/51 11/100 10/880 9/1924 8/2948 7/3952 6/4996 5/6020 4/7024 3/8068 2/9092 1/10096 0/11140
+T 100 go 0 DMA1 left/time: 24/51 23/1838 22/2158 21/2494 20/2862 19/3182 18/3518 17/4915 16/5240 15/5570 14/5934 13/6254 12/6590 11/7982 10/8302 9/8638 8/9006 7/9326 6/9662 5/11054 4/11374 3/11710 2/12078 1/12411 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 105 go 0 in 12 DMA0 left/time: 12/51 11/100 10/636 9/1644 8/2668 7/3692 6/4716 5/5756 4/6764 3/7788 2/8812 1/9836 0/10860
+T 105 go 0 DMA1 left/time: 24/51 23/1832 22/2161 21/2495 20/2856 19/3185 18/3519 17/4909 16/5243 15/5570 14/5925 13/6257 12/6591 11/7976 10/8305 9/8639 8/9000 7/9329 6/9663 5/11048 4/11377 3/11711 2/12072 1/12411 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 110 go 0 in 12 DMA0 left/time: 12/51 11/100 10/636 9/1644 8/2668 7/3692 6/4732 5/5756 4/6780 3/7788 2/8812 1/9836 0/10876
+T 110 go 0 DMA1 left/time: 24/51 23/1822 22/2157 21/2495 20/2846 19/3181 18/3519 17/4896 16/5240 15/5570 14/5915 13/6273 12/6595 11/7966 10/8301 9/8639 8/8990 7/9325 6/9663 5/11035 4/11393 3/11715 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 115 go 0 in 12 DMA0 left/time: 12/61 11/110 10/646 9/1654 8/2678 7/3702 6/4726 5/5766 4/6790 3/7798 2/8822 1/9846 0/10870
+T 115 go 0 DMA1 left/time: 24/61 23/1832 22/2167 21/2525 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7976 10/8311 9/8669 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 120 go 0 in 12 DMA0 left/time: 12/51 11/100 10/636 9/1644 8/2668 7/3692 6/4732 5/5756 4/6780 3/7788 2/8812 1/9836 0/10876
+T 120 go 0 DMA1 left/time: 24/51 23/1822 22/2157 21/2495 20/2846 19/3181 18/3519 17/4896 16/5240 15/5570 14/5915 13/6273 12/6595 11/7966 10/8301 9/8639 8/8990 7/9325 6/9663 5/11035 4/11393 3/11715 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 125 go 0 in 12 DMA0 left/time: 12/51 11/100 10/636 9/1644 8/2668 7/3692 6/4716 5/5756 4/6780 3/7788 2/8812 1/9836 0/10860
+T 125 go 0 DMA1 left/time: 24/51 23/1822 22/2157 21/2515 20/2846 19/3181 18/3539 17/4899 16/5243 15/5570 14/5915 13/6273 12/6595 11/7966 10/8301 9/8659 8/8990 7/9325 6/9683 5/11038 4/11373 3/11731 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 130 go 0 in 12 DMA0 left/time: 12/61 11/110 10/646 9/1654 8/2678 7/3702 6/4726 5/5766 4/6790 3/7798 2/8822 1/9846 0/10870
+T 130 go 0 DMA1 left/time: 24/61 23/1832 22/2167 21/2525 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7976 10/8311 9/8669 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 220 go 0 in 6 DMA0 left/time: 6/51 5/100 4/1660 3/3692 2/5756 1/7788 0/9836
+T 220 go 0 DMA1 left/time: 24/51 23/1823 22/2157 21/2515 20/2851 19/3185 18/3519 17/4904 16/5243 15/5570 14/5919 13/6253 12/6611 11/7971 10/8305 9/8639 8/8995 7/9329 6/9663 5/11043 4/11377 3/11711 2/12067 1/12411 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 230 go 0 in 6 DMA0 left/time: 6/51 5/100 4/1660 3/3692 2/5756 1/7804 0/9836
+T 230 go 0 DMA1 left/time: 24/51 23/1819 22/2177 21/2499 20/2846 19/3181 18/3539 17/4899 16/5243 15/5570 14/5915 13/6273 12/6595 11/7963 10/8321 9/8643 8/8990 7/9325 6/9683 5/11038 4/11373 3/11731 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 240 go 0 in 6 DMA0 left/time: 6/51 5/102 4/1670 3/3718 2/5750 1/7814 0/9862
+T 240 go 0 DMA1 left/time: 24/51 23/1822 22/2167 21/2498 20/2846 19/3191 18/3522 17/4899 16/5253 15/5586 14/5934 13/6263 12/6594 11/7966 10/8311 9/8642 8/8990 7/9335 6/9666 5/11038 4/11383 3/11714 2/12062 1/12417 0/12744
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 249 go 0 in 6 DMA0 left/time: 6/61 5/110 4/1670 3/3702 2/5766 1/7814 0/9846
+T 249 go 0 DMA1 left/time: 24/61 23/1829 22/2187 21/2509 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7973 10/8331 9/8653 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 100 go 1 in 12 DMA0 left/time: 12/51 11/100 10/880 9/1924 8/2934 7/3952 6/4996 5/6006 4/7024 3/8068 2/9078 1/10096 0/11140
+T 100 go 1 DMA1 left/time: 24/51 23/1838 22/2158 21/2494 20/2846 19/3185 18/3519 17/4915 16/5240 15/5570 14/5918 13/6257 12/6591 11/7982 10/8302 9/8638 8/8990 7/9329 6/9663 5/11054 4/11374 3/11710 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 105 go 1 in 12 DMA0 left/time: 12/61 11/110 10/646 9/1654 8/2678 7/3702 6/4726 5/5766 4/6790 3/7798 2/8822 1/9846 0/10870
+T 105 go 1 DMA1 left/time: 24/61 23/1832 22/2167 21/2525 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7976 10/8311 9/8669 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 110 go 1 in 12 DMA0 left/time: 12/61 11/110 10/646 9/1654 8/2678 7/3702 6/4726 5/5766 4/6790 3/7798 2/8822 1/9846 0/10870
+T 110 go 1 DMA1 left/time: 24/61 23/1832 22/2167 21/2525 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7976 10/8311 9/8669 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 115 go 1 in 12 DMA0 left/time: 12/51 11/100 10/636 9/1644 8/2668 7/3692 6/4716 5/5756 4/6780 3/7788 2/8812 1/9836 0/10860
+T 115 go 1 DMA1 left/time: 24/51 23/1822 22/2157 21/2515 20/2846 19/3181 18/3539 17/4899 16/5243 15/5570 14/5915 13/6273 12/6595 11/7966 10/8301 9/8659 8/8990 7/9325 6/9683 5/11038 4/11373 3/11731 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 120 go 1 in 12 DMA0 left/time: 12/51 11/100 10/646 9/1654 8/2694 7/3718 6/4726 5/5766 4/6790 3/7798 2/8838 1/9862 0/10870
+T 120 go 1 DMA1 left/time: 24/51 23/1838 22/2171 21/2498 20/2846 19/3191 18/3522 17/4915 16/5269 15/5570 14/5918 13/6263 12/6594 11/7982 10/8315 9/8642 8/8990 7/9335 6/9666 5/11054 4/11387 3/11714 2/12062 1/12412 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 125 go 1 in 12 DMA0 left/time: 12/51 11/100 10/636 9/1644 8/2668 7/3692 6/4732 5/5756 4/6780 3/7788 2/8812 1/9836 0/10876
+T 125 go 1 DMA1 left/time: 24/51 23/1822 22/2157 21/2495 20/2846 19/3181 18/3519 17/4896 16/5240 15/5570 14/5915 13/6273 12/6595 11/7966 10/8301 9/8639 8/8990 7/9325 6/9663 5/11035 4/11393 3/11715 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 130 go 1 in 12 DMA0 left/time: 12/61 11/110 10/646 9/1654 8/2678 7/3702 6/4726 5/5766 4/6790 3/7798 2/8822 1/9846 0/10870
+T 130 go 1 DMA1 left/time: 24/61 23/1832 22/2167 21/2525 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7976 10/8311 9/8669 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 220 go 1 in 6 DMA0 left/time: 6/51 5/102 4/1670 3/3718 2/5750 1/7814 0/9862
+T 220 go 1 DMA1 left/time: 24/51 23/1822 22/2167 21/2498 20/2846 19/3191 18/3522 17/4899 16/5253 15/5586 14/5934 13/6263 12/6594 11/7966 10/8311 9/8642 8/8990 7/9335 6/9666 5/11038 4/11383 3/11714 2/12062 1/12417 0/12744
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 230 go 1 in 6 DMA0 left/time: 6/51 5/100 4/1660 3/3692 2/5756 1/7804 0/9836
+T 230 go 1 DMA1 left/time: 24/51 23/1819 22/2177 21/2499 20/2846 19/3181 18/3539 17/4899 16/5243 15/5570 14/5915 13/6273 12/6595 11/7963 10/8321 9/8643 8/8990 7/9325 6/9683 5/11038 4/11373 3/11731 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 240 go 1 in 6 DMA0 left/time: 6/61 5/110 4/1670 3/3702 2/5766 1/7814 0/9846
+T 240 go 1 DMA1 left/time: 24/61 23/1829 22/2187 21/2509 20/2856 19/3191 18/3549 17/4909 16/5253 15/5580 14/5925 13/6283 12/6605 11/7973 10/8331 9/8653 8/9000 7/9335 6/9693 5/11048 4/11383 3/11741 2/12072 1/12417 0/12753
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+mdec_quantTable(addr=0x80016000, color=1)... ok
+mdec_idctTable(addr=0x80016080)... ok
+T 249 go 1 in 6 DMA0 left/time: 6/51 5/100 4/1660 3/3692 2/5756 1/7804 0/9836
+T 249 go 1 DMA1 left/time: 24/51 23/1819 22/2177 21/2499 20/2846 19/3181 18/3539 17/4899 16/5243 15/5570 14/5915 13/6273 12/6595 11/7963 10/8321 9/8643 8/8990 7/9325 6/9683 5/11038 4/11373 3/11731 2/12062 1/12407 0/12743
+mdec_reset (MDEC_CTRL <- 0x80000000)... ok
+
+mdec/mdec-racedraw2: Done.

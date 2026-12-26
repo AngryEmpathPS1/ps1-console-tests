@@ -1,0 +1,37 @@
+'use strict';
+// finding M59 with its clock and DMA0's chunks as one program, from the page's words: hwtests/mdec-racedraw and mdec-racedraw2, drawn commands by DMA0 and DMA1 behind 1 to 3 mono blocks. The blocks are made again as main.cpp makes them. node chunks.js
+// P: begin = the writing's begin behind the reading of the place before, chunk = the next 32 words' coming behind the last use of those before, tail = DMA0's next block waits for the block's empty tail, full = a block full to place 63 leaves its end code to the next, arrival = written in the order of the halfwords
+const M = require('./mdec.js'), C = require('./color.js'), E = require('./engine.js'), D0 = { begin: 10, chunk: 45, tail: 0, full: 1, arrival: 1, race: 1 };
+const fl = Math.floor, LAD = [100, 105, 110, 115, 120, 125, 130, 220, 230, 240, 249];
+function half(kind, id, q) { let s = Math.imul(1000003, id + 1) >>> 0; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>> 0; return (s >>> 16) & 0x7fff; }; rnd(); const a = q ? [5, 7, 9] : [20, 30, 60], lev = (n) => (rnd() % n - fl(n / 2)) & 0x3ff, h = [(q << 10) | ((rnd() % 160 - 80) & 0x3ff)];
+  if (kind === 0) for (let k = 0; k < 62; k++) h.push(lev(a[0])); if (kind === 1) for (let k = 0; k < 30; k++) h.push(((k % 4 === 1 ? 1 : k % 4 === 2 ? 2 : 0) << 10) | lev(a[1])); if (kind === 2) for (let k = 0; k < 6; k++) h.push((5 << 10) | lev(a[2]));
+  if (kind >= 100) { const n = kind >= 200 ? 14 : 30, e = 63 - kind % 100 - n; for (let k = 0; k < n; k++) h.push(((fl((k + 1) * e / n) - fl(k * e / n)) << 10) | lev(a[1])); } h.push(0xfe00); return h; }
+// the runs as main() draws them
+function draws(two) { const out = []; for (let r = 0; r < (two ? 32 : 28); r++) { let s = ((two ? 902107 : 424243) + (two ? 7907 : 6151) * r) >>> 0; const d = (n) => { s = (Math.imul(s, 1103515245) + 12345) >>> 0; return ((s >>> 16) & 0x7fff) % n; }; d(two ? 5 : 7);
+    const N = r % (two ? 8 : 7) === (two ? 7 : 6) ? 2 : d(2) ? 1 : 3, q = d(3), mode = d(3), kinds = Array.from({ length: 12 }, () => (mode === 0 ? d(2) : mode === 1 ? d(4) : two ? LAD[d(11)] : d(3))); out.push({ r, N, q, depth: [4, 8, 24, 15][r % 4], kinds: kinds.slice(0, r % 4 > 1 ? 12 : 8) }); } return out; }
+// when each place of each block is written and when each place of the output is read; times from the first block's first cycle -> { w: [[cycle by p]], R: [cycle], at: [when the words of each DMA0 block are there] }
+function time(blocks, q, o) { const w = [], R = [], at = [0]; let h = 0, t = 0, lent = 0; const use = (when) => { if ((h & 63) === 63) at.push(when + o.chunk); h++; };
+  blocks.forEach((hw, i) => { t = i ? Math.max(R[i - 1] + o.begin, t) : 0; if (lent) { t = Math.max(t, at[h >> 6]); use(t); lent = 0; } const v = new Array(64); let k = 0;
+    const put = () => { t += 4; v[q === 0 ? k : M.zag[k]] = t; k++; };
+    hw.forEach((x, j) => { if (x === 0xfe00 && j) { if (k > 63 && o.full) { lent = 1; return; } t = Math.max(t, at[h >> 6]); const seen = t; while (k < 64) put(); use(o.tail ? t : seen); return; }
+      t = Math.max(t, at[h >> 6]); const n = j ? (x >> 10) + 1 : 1; for (let z = 0; z < n; z++) { if (z === n - 1) use(t); put(); } });
+    w.push(v); R.push(i ? Math.max(R[i - 1] + 512, t) : t); });
+  return { w, R, at }; }
+const hash = (w) => { let h = 2166136261; for (const v of w) { h = Math.imul(h ^ v, 16777619) >>> 0; h ^= h >>> 13; } return ((h ^ (h >>> 16)) & 0xffff).toString(16).padStart(4, '0'); };
+// what each place of a command shows, bytes (signed): old = what the two buffers held
+function show(co, T, N, colour, old, o) { const buf = [...old], out = []; let count = N & 3; co.forEach((c, i) => { buf[i & 1] = c; const k = i % 6, w = colour && k === 1 ? (count & 1) ^ 1 : count & 1, f = buf[w], n = o.race && ((i + 1) & 1) === w ? co[i + 1] : null; let s = null;
+    if (f) { s = []; for (let y = 0; y < 8; y++) { const v = n ? f.map((x, p) => { const at = T.w[i + 1][p]; return T.R[i] + 64 * y + 2 * (((p & 7) >> 1) * 8 + (p >> 3)) >= at ? n[p] : x; }) : f; if (!n && y) { continue; } const z = M.idct(v).map((x) => M.mono(x) - 128); if (!n) { s = z; break; } s.push(...z.slice(y * 8, y * 8 + 8)); } }
+    out.push({ s, count, race: !!n }); if (!colour || k > 1) count = (count + 1) & 3; }); return { out, buf }; }
+function rowsOf(depth, S) { const res = []; const w32 = (b) => { const w = []; for (let j = 0; j < b.length; j += 4) w.push((b[j] | b[j + 1] << 8 | b[j + 2] << 16 | b[j + 3] << 24) >>> 0); return w; };
+  if (depth < 15) { S.forEach((x) => { for (let y = 0; y < 8; y++) { if (!x.s) { res.push(null); continue; } const s = x.s.slice(y * 8, y * 8 + 8).map((v) => v + 128), f = (v) => Math.min(15, (v + 8) >> 4); res.push(w32(depth === 8 ? s : [0, 1, 2, 3].map((j) => f(s[2 * j]) | f(s[2 * j + 1]) << 4))); } }); return res; }
+  for (let m = 0; m < S.length; m += 6) { const cr = S[m].s, cb = S[m + 1].s; for (let k = 2; k < 6; k++) { const Y = S[m + k].s, q = S[m + k].count; for (let y = 0; y < 8; y++) { if (!Y || !cr || !cb) { res.push(null); continue; } const b = []; for (let x = 0; x < 8; x++) { const h = ((y >> 1) + (q >> 1) * 4) * 8 + (x >> 1) + (q & 1) * 4, p = C.px(Y[y * 8 + x], cb[h], cr[h], depth); if (depth === 24) b.push(...p); else { const v = p[0] | p[1] << 5 | p[2] << 10; b.push(v & 255, v >> 8); } } res.push(w32(b)); } } } return res; }
+// one log -> [{ r, b, y, ok (null: a block from before the test), N, q, depth, race }]
+function score(test, text, opt) { const o = { ...D0, ...opt }, got = {}, out = []; for (const m of text.matchAll(/^R (\d+) N (\d) (\d+) q (\d) k ([\d,]+) b (\d): ([0-9a-f ]+?)\s*$/gm)) got[m[1] + ' ' + m[6]] = { head: [m[2], m[3], m[4], m[5].replace(/,/g, ' ')].join(' '), h: m[7].split(' ') };
+  let old = [null, null]; const two = /2$/.test(test); for (const d of draws(two)) { const colour = d.depth > 8, hw = d.kinds.map((k, i) => half(k, 20 + 12 * d.r + i, d.q)), co = hw.map((h) => M.block(h, 0).c), T = time(hw, d.q, o); if (!o.arrival) T.w = T.w.map((v) => { const s = [...v].sort((a, b) => a - b); return v.map((_, p) => s[p]); });
+    const from = [M.block(half(0, d.N - 1, 0), 0).c, old[1]], { out: S, buf } = show(co, T, d.N, colour, from, o), rows = rowsOf(d.depth, S); old = buf; const head = [d.N, d.depth, d.q, d.kinds.join(two ? ' ' : '')].join(' ');
+    rows.forEach((w, i) => { const b = i >> 3, y = i & 7, g = got[d.r + ' ' + b]; if (!g || g.head !== head) throw Error(test + ' run ' + d.r + ': ' + (g && g.head) + ' / ' + head); out.push({ r: d.r, b, y, ok: w && hash(w) === g.h[y], N: d.N, q: d.q, depth: d.depth }); }); }
+  return out; }
+// DMA0's block count in the T lines: how long behind the first change the n-th later one is seen (n = 1: DMA0's second block); name = a kind
+function dma0(text, name, n) { return [...text.matchAll(/^T (\w+) go \d in (\d+) DMA0 left\/time: (.*)$/gm)].filter((m) => m[1] === name).map((m) => { const c = m[3].trim().split(' '), v = c.map((x) => +x.split('/')[1]), first = +c[0].split('/')[0] === +m[2] ? 1 : 0; return v[first + n] - v[first]; }); }
+module.exports = { half, draws, time, score, dma0, D0 };
+if (require.main === module) for (const t of ['mdec-racedraw', 'mdec-racedraw2']) for (const p of E.logs(t)) { const s = E.text(p), n = (o) => { const R = score(t, s, o); return R.filter((x) => x.ok).length + ' of ' + R.length; }; console.log(p.slice(0, 9), t, 'rule', n({}), '| no race', n({ race: 0 }), '| tail', n({ tail: 1, chunk: 41 }), '| by place', n({ arrival: 0 }), '| full off', n({ full: 0 })); }

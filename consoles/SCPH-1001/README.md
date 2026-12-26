@@ -563,6 +563,10 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-irqctl3-r2](2026-12-25-irqctl3-r2/) | 7 | 1 |
 | [2026-12-25-irqctl3-r3](2026-12-25-irqctl3-r3/) | 7 | 1 |
 | [2026-12-25-mdec-drawn-1001](2026-12-25-mdec-drawn-1001/) | 6 | 1 |
+| [2026-12-25-mdec-drawn-1001-r2](2026-12-25-mdec-drawn-1001-r2/) | 6 | 1 |
+| [2026-12-25-mdec-drawn-1001-r3](2026-12-25-mdec-drawn-1001-r3/) | 6 | 1 |
+| [2026-12-25-mdec-drawn-1001-r4](2026-12-25-mdec-drawn-1001-r4/) | 6 | 1 |
+| [2026-12-25-mdec-drawn-1001-r5](2026-12-25-mdec-drawn-1001-r5/) | 6 | 1 |
 | [2026-12-25-mdec-oddcol-1001](2026-12-25-mdec-oddcol-1001/) | 6 | 1 |
 | [2026-12-25-mdec-oddmono-1001](2026-12-25-mdec-oddmono-1001/) | 6 | 1 |
 | [2026-12-25-spudmaread3-r2](2026-12-25-spudmaread3-r2/) | 7 | 1 |
@@ -573,3 +577,15 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-t2edge-r1](2026-12-25-t2edge-r1/) | 7 | 1 |
 | [2026-12-26-copytake](2026-12-26-copytake/) | 7 | 1 |
 | [2026-12-26-copytake2](2026-12-26-copytake2/) | 7 | 1 |
+| [2026-12-26-mdec-racedma-1001](2026-12-26-mdec-racedma-1001/) | 6 | 1 |
+| [2026-12-26-mdec-racedraw-1001](2026-12-26-mdec-racedraw-1001/) | 6 | 1 |
+| [2026-12-26-mdec-racedraw2-1001](2026-12-26-mdec-racedraw2-1001/) | 6 | 1 |
+| [2026-12-26-nop60](2026-12-26-nop60/) | 7 | 1 |
+| [2026-12-26-t0edges-r1](2026-12-26-t0edges-r1/) | 7 | 1 |
+| [2026-12-26-t0later-r1](2026-12-26-t0later-r1/) | 7 | 1 |
+| [2026-12-26-t0later2-r1](2026-12-26-t0later2-r1/) | 7 | 1 |
+| [2026-12-26-t0later3-r1](2026-12-26-t0later3-r1/) | 7 | 1 |
+| [2026-12-26-t0later4-r1](2026-12-26-t0later4-r1/) | 7 | 1 |
+| [2026-12-26-t0trace-r1](2026-12-26-t0trace-r1/) | 7 | 1 |
+| [2026-12-26-t0trace2-r1](2026-12-26-t0trace2-r1/) | 7 | 1 |
+| [2026-12-26-t0trace3-r1](2026-12-26-t0trace3-r1/) | 7 | 1 |

@@ -4,14 +4,14 @@ Each page says what the console reports about itself, what is different on it, a
 
 | Console | Units | Region its drive gives | BIOS | CD controller | Graphics chip's answer | Logs |
 |---|---:|---|---|---|---|---:|
-| **[SCPH-1000](SCPH-1000.md)** | 1 | refuses the question | gives no version | 94/09/19 version C0 | no answer | 673 |
-| **[SCPH-1001](SCPH-1001.md)** | 2 | for U/C | 2.1 07/17/95 A | 95/07/24 version C1 | no answer / 2 | 2,354 |
+| **[SCPH-1000](SCPH-1000.md)** | 1 | refuses the question | gives no version | 94/09/19 version C0 | no answer | 682 |
+| **[SCPH-1001](SCPH-1001.md)** | 2 | for U/C | 2.1 07/17/95 A | 95/07/24 version C1 | no answer / 2 | 2,378 |
 | **[SCPH-5000](SCPH-5000.md)** | 1 | for Japan | 2.2 12/04/95 J | 95/07/24 version C1 | 2 | 1,706 |
-| **[SCPH-5501](SCPH-5501.md)** | 3 | for U/C | 3.0 11/18/96 A | 97/01/10 version C2 | 2 | 5,080 |
-| **[SCPH-7001](SCPH-7001.md)** | 1 | for U/C | 4.1 12/16/97 A | 97/08/14 version C2 | 2 | 3,799 |
-| **[SCPH-7501](SCPH-7501.md)** | 2 | for U/C | 4.1 12/16/97 A | 98/06/10 version C3 | 2 | 4,369 |
+| **[SCPH-5501](SCPH-5501.md)** | 3 | for U/C | 3.0 11/18/96 A | 97/01/10 version C2 | 2 | 5,103 |
+| **[SCPH-7001](SCPH-7001.md)** | 1 | for U/C | 4.1 12/16/97 A | 97/08/14 version C2 | 2 | 3,854 |
+| **[SCPH-7501](SCPH-7501.md)** | 2 | for U/C | 4.1 12/16/97 A | 98/06/10 version C3 | 2 | 4,389 |
 | **[SCPH-7502](SCPH-7502.md)** | 1 | for Europe | 4.1 12/16/97 E | 98/06/10 version C3 | 2 | 1,744 |
-| **[SCPH-9001](SCPH-9001.md)** | 2 | for U/C | 4.1 12/16/97 A | 99/02/01 version C3 | 2 | 2,991 |
+| **[SCPH-9001](SCPH-9001.md)** | 2 | for U/C | 4.1 12/16/97 A | 99/02/01 version C3 | 2 | 3,020 |
 | **[SCPH-101](SCPH-101.md)** | 1 | for U/C | 4.5 05/25/00 A | a1/03/06 version C3 | 2 | 1,443 |
 
 ## Which consoles are alike

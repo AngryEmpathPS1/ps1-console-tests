@@ -1,0 +1,31 @@
+
+timer/t0-trace
+Which sync setting Timer 0 obeys on each of 3 x 120 lines behind one write to MODE. No assertions.
+
+  found: GPUSTAT 94040000
+  A 0101 over 0100: p8 c1 p81 c1 p29 / p120 / p24 c1 p50 c1 p44
+  A 0103 over 0101: p67 c1 p23 c1 p28 / p117 c1 p2 / p119 c1
+  A 0105 over 0103: p120 / p88 c1 p31 / p120
+  A 0100 over 0105: p15 c1 p18 c1 p85 / p28 c1 p31 c1 p16 c1 p42 / p64 c1 p36 c1 p1 c1 p16
+  A 0101 over 0100: p3 c1 p116 / p29 c1 p35 c1 p54 / p34 c1 p18 c1 p20 c1 p45
+  A 0103 over 0101: p8 c1 p111 / p11 c1 p108 / p24 c1 p95
+  A 0105 over 0103: p111 c1 p8 / p120 / p13 c1 p106
+  A 0100 over 0105: p62 c1 p1 c1 p55 / p120 / p120
+  B 0101 over 0100: p19 c1 p79 c1 p20 / p60 c1 p59 / p105 c1 p14
+  B 0103 over 0101: p21 c1 p98 / p34 c1 p31 c1 p53 / p58 c1 p11 c1 p5 c1 p43
+  B 0105 over 0103: c120 / c120 / c120
+  B 0100 over 0105: -72 r1 -47 / -11 r2 -107 / -120
+  C 0101 over 0100: p104 c1 p15 / p57 c1 p62 / p6 c1 p113
+  C 0103 over 0101: r62 ?1 r31 ?1 r25 / r120 / r120
+  C 0105 over 0103: c75 ?1 c28 ?1 c15 / c120 / c120
+  C 0100 over 0105: c2 ?1 c117 / c120 / c101 ?1 c18
+  D 0101 over 0100: -6 r1 -16 r1 -10 r1 -85 / -65 r1 -54 / -37 r1 -82
+  D 0103 over 0101: r1 ?1 r1 ?1 r32 ?1 r8 ?1 r14 ?1 r31 ?1 r17 ?1 r9 / r33 ?1 r46 ?1 r30 ?1 r5 ?1 r2 / r44 ?1 r16 ?1 r37 ?1 r20
+  D 0105 over 0103: r1 ?1 r38 ?1 r60 ?1 r2 ?1 r15 / r12 ?1 r5 ?1 r7 ?1 r46 ?1 r31 ?1 r14 / r29 ?1 r12 ?1 r36 ?1 r31 ?1 r8
+  D 0100 over 0105: r19 ?1 r1 ?1 r25 ?1 r43 ?1 r18 ?1 r9 / r10 ?1 r71 ?1 r19 ?1 r14 ?1 r2 / r5 ?1 r48 ?1 r57 ?1 r3 ?1 r3
+  E 0101 over 0100: -120 / -120 / -120
+  E 0103 over 0101: r120 / r120 / r120
+  E 0105 over 0103: r120 / r120 / r120
+  E 0100 over 0105: r120 / r104 ?8 r8 / ?8 r112
+
+timer/t0-trace: Done.

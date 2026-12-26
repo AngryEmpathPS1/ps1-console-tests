@@ -48,3 +48,11 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-t1toggle-r2](2026-12-25-t1toggle-r2/) | 7 | 1 |
 | [2026-12-25-t1way-r1](2026-12-25-t1way-r1/) | 7 | 1 |
 | [2026-12-25-t2edge-r1](2026-12-25-t2edge-r1/) | 7 | 1 |
+| [2026-12-26-t0edges-r1](2026-12-26-t0edges-r1/) | 7 | 1 |
+| [2026-12-26-t0later-r1](2026-12-26-t0later-r1/) | 7 | 1 |
+| [2026-12-26-t0later2-r1](2026-12-26-t0later2-r1/) | 7 | 1 |
+| [2026-12-26-t0later3-r1](2026-12-26-t0later3-r1/) | 7 | 1 |
+| [2026-12-26-t0later4-r1](2026-12-26-t0later4-r1/) | 7 | 1 |
+| [2026-12-26-t0trace-r1](2026-12-26-t0trace-r1/) | 7 | 1 |
+| [2026-12-26-t0trace2-r1](2026-12-26-t0trace2-r1/) | 7 | 1 |
+| [2026-12-26-t0trace3-r1](2026-12-26-t0trace3-r1/) | 7 | 1 |
