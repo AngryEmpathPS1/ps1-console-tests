@@ -1,0 +1,26 @@
+; pico-serial's RELAY (relay.c): one pin copied to another, every PIO cycle - a wire, at any baud.
+
+; A console's TXD (push-pull) onto the other console's RXD: the input's level driven out.
+.program mirror
+.wrap_target
+    mov pins, pins
+.wrap
+
+; A console's RTS / DTR (open collector at its socket) onto the other console's CTS / DSR input (its own 1K pull-up): as the
+; link cable's transistor does - the input low, the output driven low; the input high (released), the output released (the
+; pin's direction follows the inverted input; its output value stays 0). Two instructions, both PIO versions (the RP2040 has
+; no `mov pindirs`): the inverted pins into the OSR, its bit 0 (the input pin, IN_BASE) out to the pin's direction.
+.program mirror_od
+.wrap_target
+    mov osr, ~pins
+    out pindirs, 1
+.wrap
+
+; A PSone's RTS / DTR pad (active low: low is asserted) onto the other console's CTS / DSR (v7.02, relay.c ANY TWO PORTS): the
+; input low, the output released (asserted at the far end too); the input high, the output driven (its value: 0 at a socket, 1
+; on pads). mirror_od's two instructions without the inversion: the pins into the OSR, bit 0 out to the pin's direction.
+.program mirror_odn
+.wrap_target
+    mov osr, pins
+    out pindirs, 1
+.wrap

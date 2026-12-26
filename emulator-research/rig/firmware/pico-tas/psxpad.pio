@@ -1,0 +1,25 @@
+; pico-tas/psxpad.pio - THE CONTROLLER PORT, DEVICE SIDE (2026-10-02).
+;
+; The console is the clock master (psx-spx "Controller and Memory Card Signals"): /SEL (the port's /JOYn) goes low to
+; select, CLK idles high, and per byte eight clocks, LSB first. The device puts each bit on DAT at CLK's FALLING edge
+; and the console reads it at the RISING edge, when the device reads the console's bit on CMD.
+;
+; DAT is shared with the other port and both memory cards and held up by the console, so the device only ever pulls it
+; LOW or lets it go: the pin's output level is 0 and its DIRECTION is the bit. The CPU therefore sends each answer
+; INVERTED - a 1 in the word pulls DAT low (a 0 bit), a 0 lets it go (a 1 bit) - and reads each command byte from the
+; RX FIFO (autopush at 8 bits, shifted right: the byte is the word's top 8 bits). Autopull at 8 bits takes the next
+; answer from the TX FIFO; the CPU puts it there before it acknowledges the byte before, and the console waits for that
+; acknowledge before it sends the next byte.
+;
+; One state machine a port: in_base = CMD (CLK = CMD + 1), jmp_pin = the port's /SEL, out_base = DAT. While /SEL is
+; high the machine waits at `entry`; when the console lets the port go the CPU restarts it there (main.c).
+
+.program psxpad
+public entry:
+    jmp pin entry          ; /SEL high: not selected
+.wrap_target
+    wait 0 pin 1           ; CLK falls: the next bit of the answer
+    out pindirs, 1
+    wait 1 pin 1           ; CLK rises: the console reads DAT, we read CMD
+    in pins, 1
+.wrap

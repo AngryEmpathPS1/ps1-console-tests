@@ -65,7 +65,7 @@ footer{margin-top:3rem;padding-top:1rem;padding-bottom:3rem;border-top:1px solid
 <a class="skip" href="#main">Skip to the content</a>
 <header>
 <a class="brand" href="#/">Emulator Research from Real Consoles</a>
-<nav aria-label="Main"><a href="#/search">Search</a><a href="#/parts">By part</a><a href="#/consoles">By console</a><a href="#/compare">Compare</a><a href="#/tests">Tests</a><a href="#/about">About</a></nav>
+<nav aria-label="Main"><a href="#/search">Search</a><a href="#/parts">By part</a><a href="#/consoles">By console</a><a href="#/compare">Compare</a><a href="#/tests">Tests</a><a href="#/rig">Run it yourself</a><a href="#/about">About</a></nav>
 <form id="f" role="search">
 <label class="q"><span>Search findings, tests and results</span><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="for example: seek, reverb, triangle"></label>
 <label><span>Part</span><select id="part"><option value="">all parts</option></select></label>
@@ -100,7 +100,7 @@ const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');   // the little markdown of one line
 const flat = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 let M, F, T, TX = null, L = null, FK = new Map(), TN = new Map();
-const STAMP = '3aa4f6196c', get = (f) => fetch('data/' + f + '.json?v=' + STAMP).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
+const STAMP = 'f8f9eda3f8', get = (f) => fetch('data/' + f + '.json?v=' + STAMP).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return r.json(); });
 let textP, logsP;
 const needText = () => textP || (textP = get('text').then((x) => { TX = x; for (const f of F) f.hay = (f.hay + ' ' + flat(x[f.k])).toLowerCase(); }));
 const needLogs = () => logsP || (logsP = get('logs').then((x) => { L = x; }));
@@ -159,7 +159,8 @@ function home() {
 <p class="lead">Small test programs ran on ${c.consoles} real PlayStations of ${c.models} models. Here is what the consoles really did, so that emulators can copy it.</p>
 <p>${num(c.findings)} findings, ${num(c.tests_with_source)} tests with their source, ${num(c.logs)} logs. Type a word above, or start here.</p>
 <h2>Three things the consoles told us</h2><ul class="list">${M.examples.map((k) => fItem(FK.get(k))).join('')}</ul>
-<h2>By part</h2>${partCards()}<h2>By console</h2>${conCards()}`;
+<h2>By part</h2>${partCards()}<h2>By console</h2>${conCards()}
+<h2>Run it yourself</h2><p>Have a PlayStation? <a href="#/rig">Build the cable, run a test on it, and compare it with ours.</a></p>`;
 }
 const nParts = (l) => { const g = l.filter((f) => f.gd).length; return `${num(l.length - g)} findings` + (g ? `, ${g} part${g > 1 ? 's' : ''} of the guide` : ''); };
 const partCards = () => `<ul class="cards">${M.parts.map((p) => p.gd ? `<li><a href="#/part/${p.id}"><b>${esc(p.name)}</b><br><span class="small soft">Start here if you are building an emulator. ${F.filter((f) => f.p === p.id).length} parts</span></a></li>` : `<li><a href="#/part/${p.id}"><b>${esc(p.name)}</b><br><span class="small soft">${F.filter((f) => f.p === p.id).length} findings, ${num(T.tests.filter((t) => t.p === p.id).length)} tests</span></a></li>`).join('')}</ul>`;
@@ -259,6 +260,11 @@ function about() {
 <h2>Everything else</h2><p><a href="${GH}">The repository</a> has the logs, the tests' source, how to run and build a test, and the licenses.</p>`;
 }
 /* an address this page does not know: perhaps the page is an old one out of the browser's store. Asked once a build: is there a newer one? Then it is fetched afresh and the address tried again */
+const RIGS = [['', 'Start'], ['serial-link', 'The serial link'], ['run-a-test', 'Run a test'], ['build-a-test', 'Write a test'], ['extras', 'Extras'], ['firmware', 'Pico programs']];
+async function rig(n) {
+  await needText(); n = !n || n === 'start' ? '' : n; const h = TX['rig/' + n]; if (!h) return lost(); title('Run it yourself');
+  return `<p class="small">Run it yourself: ${RIGS.map(([k, t]) => (k === n ? `<b>${t}</b>` : `<a href="#/rig${k ? '/' + k : ''}">${t}</a>`)).join(' · ')}</p><div class="body">${h}</div>`;
+}
 const newer = async () => { try { const r = await fetch('build.txt', { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : ''; if (!v || v === STAMP || sessionStorage.getItem('tried') === v) return; sessionStorage.setItem('tried', v); await fetch(location.pathname, { cache: 'reload' }); location.reload(); } catch (e) { /* offline, or no store: the page stays */ } };
 const lost = () => { newer(); title('Not found'); return '<h1 tabindex="-1">There is nothing at this address</h1><p><a href="#/">To the start</a></p>'; };
 
@@ -270,12 +276,12 @@ async function show(focus) {
   else $('#q').value = '';
   for (const x of document.querySelectorAll('#f label:not(.q)')) x.hidden = !['', 'search', 'tests'].includes(p);
   T0 = [];
-  const page = { '': search, search, parts: () => { title('By part'); return '<h1 tabindex="-1">By part</h1>' + partCards(); }, part: () => needText().then(() => part(a[1])), consoles, console: () => consolePage(a[1]), compare, finding: () => finding(a[1] + '/' + a[2]), tests: testsPage, test: () => test(a[1], a[2]), about }[a[0]] || lost;
+  const page = { '': search, search, parts: () => { title('By part'); return '<h1 tabindex="-1">By part</h1>' + partCards(); }, part: () => needText().then(() => part(a[1])), consoles, console: () => consolePage(a[1]), compare, finding: () => finding(a[1] + '/' + a[2]), tests: testsPage, test: () => test(a[1], a[2]), rig: () => rig(a[1]), about }[a[0]] || lost;
   let h; try { h = await page(); } catch (e) { h = '<h1 tabindex="-1">This did not load</h1><p>' + esc(e.message) + '</p>'; }
   if (me !== turn) return;
   main.innerHTML = h.replace(/9001 #2/g, '9001 (borrowed)').replace(/SCPH-9001, unit 2/g, 'SCPH-9001 (borrowed)');
   for (const x of document.querySelectorAll('nav a')) { const on = { '': 'search', part: 'parts', console: 'consoles', test: 'tests' }[a[0]] ?? a[0]; if (x.getAttribute('href') === '#/' + on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }
-  if (focus) { if (!a[2] || a[0] !== 'test') scrollTo(0, 0); const h1 = main.querySelector('h1'); if (h1) h1.focus({ preventScroll: true }); }
+  if (focus) { if (!a[2] || a[0] !== 'test') scrollTo(0, 0); const at = a[0] === 'rig' && a[2] && document.getElementById(a[2]); if (at) { at.tabIndex = -1; at.scrollIntoView(); at.focus({ preventScroll: true }); return; } const h1 = main.querySelector('h1'); if (h1) h1.focus({ preventScroll: true }); }
 }
 let timer;
 function typed() { clearTimeout(timer); timer = setTimeout(() => { const on = /^#\/tests/.test(location.hash) ? '#/tests' : '#/search'; history.replaceState(null, '', on + qs(st())); show(false); }, 90); }

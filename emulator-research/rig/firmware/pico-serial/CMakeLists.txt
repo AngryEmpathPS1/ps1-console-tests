@@ -1,0 +1,21 @@
+# pico-serial: a Raspberry Pi Pico as the PlayStation's serial port bridge (see main.c). Built in Docker by
+# tools/picoserialbuild.js with pico-tas's image: -DPICO_BOARD=pico (RP2040), pico2 or pico2_w (RP2350).
+# A board with the radio (pico2_w) is the bridge on WiFi too (wifi.c, 2026-11-02).
+cmake_minimum_required(VERSION 3.13)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(pico_serial C CXX ASM)
+pico_sdk_init()
+add_executable(pico_serial main.c usb_descriptors.c servo.c port2.c port3.c port4.c pioport.c relay.c)
+pico_generate_pio_header(pico_serial ${CMAKE_CURRENT_LIST_DIR}/relay.pio)
+pico_generate_pio_header(pico_serial ${CMAKE_CURRENT_LIST_DIR}/pioport.pio)
+target_include_directories(pico_serial PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_compile_options(pico_serial PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(pico_serial pico_stdlib pico_unique_id hardware_uart hardware_pwm hardware_pio hardware_dma pico_multicore tinyusb_device tinyusb_board)
+if (PICO_CYW43_SUPPORTED)
+  target_sources(pico_serial PRIVATE wifi.c)
+  target_compile_definitions(pico_serial PRIVATE PSX_WIFI=1)
+  target_link_libraries(pico_serial pico_cyw43_arch_lwip_poll pico_lwip_mdns hardware_flash)
+endif()
+pico_enable_stdio_usb(pico_serial 0)
+pico_enable_stdio_uart(pico_serial 0)
+pico_add_extra_outputs(pico_serial)

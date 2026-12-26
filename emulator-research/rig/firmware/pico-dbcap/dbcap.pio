@@ -1,0 +1,37 @@
+; pico-dbcap/dbcap.pio - the cart's ACK pulse (the DB-25's pin 11, GP8) captures the data lines (pins 2-9, GP0-GP7) (cart ROM v4, 2026-11-17).
+; Two samples a push: at the ACK's rising edge and 8 state-machine cycles later (53 ns at 150 MHz): the console writes its byte to 1F060008h and
+; ACK pulses, and what the cart's transceiver holds on the data lines, and for how long, is not known from here (the first run says: the
+; USB status line counts the ACKs whose two samples differ). The Pico never drives the data lines (the ROM ignores the byte it reads at
+; 1F060000h), so the cart's own driver and ours never fight.
+.program dbcap
+.wrap_target
+    wait 0 pin 8            ; ACK idle low
+    wait 1 pin 8            ; the edge
+    in pins, 8              ; the data lines, GP0-GP7 (autopush at 16 bits: this sample and the next)
+    nop [7]
+    in pins, 8
+.wrap
+
+; (v5) THE SAME CAPTURE WITH AN EXTERNAL CLOCK - pico-dbcap/main_ts.c. X is a down-counter that runs for as long as the program waits, one count per two state-machine
+; cycles (13.3 ns at 150 MHz), through the ACK's high time too; behind each ACK's data word (autopushed at 16 bits as above) it pushes X as a word of its own. The host
+; takes differences, so X is never reset; it wraps every 57 s, and the Pico's loop sees every ACK within microseconds. Not counted: the 14 cycles from the edge to the last push
+; (in, nop [7], in, mov, push, mov, push, and the jump that left the loop) - the host adds OVERHEAD_UNITS (7 units) to every delta. Three words an ACK: the data samples, the count, the pins. The ACK pin is the JMP pin (sm_config_set_jmp_pin).
+.program dbcap_ts
+low:
+    jmp pin edge            ; the ACK is high: the edge
+    jmp x-- low             ; count and wait (x == 0 falls through: it wrapped)
+    jmp low
+edge:
+    in pins, 8              ; the data lines at the edge (GP0-GP7)
+    nop [7]
+    in pins, 8              ; 8 cycles later: the 16 bits autopush
+    mov isr, x              ; the count, as its own word
+    push
+    mov isr, pins           ; (v5) and the whole pin state as a third word: GP11-GP22 are the probe inputs, read against this ACK
+    push
+high:
+    jmp pin hi_count        ; still high: keep counting through the pulse
+    jmp low
+hi_count:
+    jmp x-- high
+    jmp high

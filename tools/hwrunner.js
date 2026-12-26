@@ -2,7 +2,7 @@
 /*
  * tools/hwrunner.js - run tests under hwtests/runner on a console, over a serial link on a TCP socket.
  *
- *   node tools/hwrunner.js <test>... --link=127.0.0.1:3335
+ *   node tools/hwrunner.js <test>... --link=127.0.0.1:4000
  *     --delay=N      cycles after the VBlank edge before each test starts (default 1000)
  *     --lock[=P]     the LOCKED START: each test to the cycle on the video (Timer 1, reset at VBlank, at --video=V,
  *                    default 24000) and on the DRAM refresh (phase P of its 256-cycle grid, default 0, within --tol=N,

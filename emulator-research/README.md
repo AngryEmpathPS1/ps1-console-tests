@@ -24,6 +24,10 @@ There are two ways in, and both lead to the same findings:
 
 407 findings in all. **New, checked twice**: written anew, every number can be taken out of the logs again by a script, and a second AI tried to prove it wrong.
 
+## Run it yourself
+
+**[How to build the rig](rig/README.md)** that took these logs: the cable, the Pico programs, the test runner, and how to compare your console with ours.
+
 ## How far to trust this
 
 An AI wrote these chapters, and another AI checked them. That is not a check by a person. The logs are the evidence: if a finding and a log disagree, the log wins, and please [say so](https://github.com/AngryEmpathPS1/ps1-console-tests/issues).

@@ -1,0 +1,30 @@
+
+sio/sio0-port3
+JOY_DATA, JOY_STAT, JOY_CTRL and I_STAT.7. No assertions.
+
+=> TXEN, nothing sent bits 8-9 = 0  63:005/0 1178:007/0
+   CTRL 0001, entries 1
+=> TXEN, nothing sent bits 8-9 = 1  63:005/0 1255:007/0
+   CTRL 0101, entries 2
+=> TXEN, nothing sent bits 8-9 = 2  63:005/0 1251:007/0
+   CTRL 0201, entries 4
+=> TXEN, nothing sent bits 8-9 = 3  63:005/0 1251:007/0
+   CTRL 0301, entries 8
+=> no TXEN            bits 8-9 = 0  63:005/0 1251:007/0
+   CTRL 0000, entries 1
+=> no TXEN            bits 8-9 = 1  63:005/0 1256:007/0
+   CTRL 0100, entries 2
+=> no TXEN            bits 8-9 = 2  63:005/0 1251:007/0
+   CTRL 0200, entries 4
+=> no TXEN            bits 8-9 = 3  63:005/0 1254:007/0
+   CTRL 0300, entries 8
+=> TXEN, one byte     bits 8-9 = 0  63:000/0 159:001/0 1230:007/0
+   CTRL 0001, entries 1
+=> TXEN, one byte     bits 8-9 = 1  63:000/0 159:001/0 1269:007/0
+   CTRL 0101, entries 2
+=> TXEN, one byte     bits 8-9 = 2  63:000/0 159:001/0 1230:005/0 1287:007/0
+   CTRL 0201, entries 4
+=> TXEN, one byte     bits 8-9 = 3  63:000/0 159:001/0 1230:005/0 1287:007/0
+   CTRL 0301, entries 8
+
+sio/sio0-port3: Done.

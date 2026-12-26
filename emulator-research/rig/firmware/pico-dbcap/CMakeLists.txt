@@ -1,0 +1,61 @@
+# pico-dbcap: the receiver for the cart ROM's DB-25 pipe (cartrom/README.md "The DB-25 pipe"). Built in Docker by tools/dbcapbuild.js with
+# pico-tas's image: -DPICO_BOARD=pico (RP2040) or pico2 (RP2350).
+cmake_minimum_required(VERSION 3.13)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(pico_dbcap C CXX ASM)
+pico_sdk_init()
+add_executable(pico_dbcap main.c dbcore.c)
+pico_generate_pio_header(pico_dbcap ${CMAKE_CURRENT_LIST_DIR}/dbcap.pio)
+target_include_directories(pico_dbcap PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_compile_options(pico_dbcap PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(pico_dbcap pico_stdlib hardware_pio)
+pico_enable_stdio_usb(pico_dbcap 1)
+pico_enable_stdio_uart(pico_dbcap 0)
+pico_add_extra_outputs(pico_dbcap)
+
+# (v5) the same receiver with an external clock: a timestamp behind every ACK (dbcap.pio dbcap_ts), a DMA ring, marks (dbcore.c); main_ts.c says what has been run
+add_executable(pico_dbcap_ts main_ts.c dbcore.c)
+pico_generate_pio_header(pico_dbcap_ts ${CMAKE_CURRENT_LIST_DIR}/dbcap.pio)
+target_include_directories(pico_dbcap_ts PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_compile_options(pico_dbcap_ts PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(pico_dbcap_ts pico_stdlib hardware_pio hardware_dma hardware_clocks)
+pico_enable_stdio_usb(pico_dbcap_ts 1)
+pico_enable_stdio_uart(pico_dbcap_ts 0)
+pico_add_extra_outputs(pico_dbcap_ts)
+
+# (v5) THE LISTEN-ONLY BUILD (2026-11-17): main_ts.c with LISTEN_ONLY - no feed code, no 'Q' / 'C' / 'R', no GP10, the core never starts a feed, and the
+# pads' output-disable bit set on GP0-GP8 and GP10-GP22 so the only pin the Pico can drive is GP9 (STB). tools/dbcapbuild.js --verify-ro checks it; the status line reads it back.
+add_executable(pico_dbcap_ro main_ts.c dbcore.c)
+pico_generate_pio_header(pico_dbcap_ro ${CMAKE_CURRENT_LIST_DIR}/dbcap.pio)
+target_include_directories(pico_dbcap_ro PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_compile_definitions(pico_dbcap_ro PRIVATE LISTEN_ONLY=1)
+target_compile_options(pico_dbcap_ro PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(pico_dbcap_ro pico_stdlib hardware_pio hardware_dma hardware_clocks)
+pico_enable_stdio_usb(pico_dbcap_ro 1)
+pico_enable_stdio_uart(pico_dbcap_ro 0)
+pico_add_extra_outputs(pico_dbcap_ro)
+
+# (2026-11-23) THE TWO-DB-25 FIRMWARE (main2.c): two receivers on one Pico, two USB serial ports (TinyUSB, no stdio_usb), the second core instance is dbcore.c again under p2_ names (dbcore_p2.c). Full firmware (the 1 kOhm resistors are in).
+add_executable(pico_dbcap2 main2.c dbcore.c dbcore_p2.c usb_descriptors.c)
+pico_generate_pio_header(pico_dbcap2 ${CMAKE_CURRENT_LIST_DIR}/dbcap.pio)
+pico_generate_pio_header(pico_dbcap2 ${CMAKE_CURRENT_LIST_DIR}/dbcap2.pio)
+target_include_directories(pico_dbcap2 PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_compile_options(pico_dbcap2 PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(pico_dbcap2 pico_stdlib pico_unique_id hardware_pio hardware_dma hardware_clocks hardware_watchdog hardware_exception tinyusb_device)
+target_compile_definitions(pico_dbcap2 PRIVATE PICO_STACK_SIZE=0x2000)   # 8 KB main stack (the default 2 KB; a stack overflow is one suspect for the hangs)
+pico_enable_stdio_usb(pico_dbcap2 0)
+pico_enable_stdio_uart(pico_dbcap2 0)
+pico_add_extra_outputs(pico_dbcap2)
+
+# (2026-11-23) the two-DB-25 firmware, LISTEN-ONLY: the only pins it can drive are the two STBs (GP9, GP28); no feed, no Q / C / R. For the first run on the new Pico, to see the wiring read before the full firmware drives anything.
+add_executable(pico_dbcap2_ro main2.c dbcore.c dbcore_p2.c usb_descriptors.c)
+pico_generate_pio_header(pico_dbcap2_ro ${CMAKE_CURRENT_LIST_DIR}/dbcap.pio)
+pico_generate_pio_header(pico_dbcap2_ro ${CMAKE_CURRENT_LIST_DIR}/dbcap2.pio)
+target_include_directories(pico_dbcap2_ro PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+target_compile_definitions(pico_dbcap2_ro PRIVATE LISTEN_ONLY=1)
+target_compile_options(pico_dbcap2_ro PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(pico_dbcap2_ro pico_stdlib pico_unique_id hardware_pio hardware_dma hardware_clocks hardware_watchdog hardware_exception tinyusb_device)
+target_compile_definitions(pico_dbcap2_ro PRIVATE PICO_STACK_SIZE=0x2000)
+pico_enable_stdio_usb(pico_dbcap2_ro 0)
+pico_enable_stdio_uart(pico_dbcap2_ro 0)
+pico_add_extra_outputs(pico_dbcap2_ro)

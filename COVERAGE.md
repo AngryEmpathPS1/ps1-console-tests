@@ -1317,6 +1317,8 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | io22-3-p191 | program only |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 |  |
 | io22-3-p255 | program only |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 |  |
 | io22-3-p63 | program only |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 |  |
+| irq-line |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
+| irq-line-cd |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | irq-race |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | irq-race2 |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | irq-race3 |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
@@ -1894,6 +1896,9 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | shadow-miss2 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | sio-joyreset |  |  | 6 |  |  |  |  |  |  | 6 |  |  |  |  |  |
 | sio0-parity1 |  |  | 7 |  | 7 |  |  | 1 |  | 7 |  | 7 | 7 | 7 |  |
+| sio0-port |  |  | 2 |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
+| sio0-port2 |  |  | 2 |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
+| sio0-port3 |  |  | 1 |  |  |  |  | 1 |  | 1 |  |  |  | 1 |  |
 | sio0-regs1 |  |  | 1 |  | 1 |  |  | 1 |  | 1 |  | 2 | 1 | 2 |  |
 | sio1-ctrl1 |  |  |  |  |  |  |  |  |  | 2 |  |  | 1 | 1 |  |
 | sio1-ctrl2 |  |  |  |  |  |  |  |  |  | 1 |  |  | 2 | 2 |  |

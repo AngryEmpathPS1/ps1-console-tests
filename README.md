@@ -1,6 +1,6 @@
 # Emulator Research from Real Consoles
 
-What does a real PlayStation do, exactly? This repository holds 1,716 small test programs for the original PlayStation, what they printed on **14 real consoles**, and what that taught us.
+What does a real PlayStation do, exactly? This repository holds 1,721 small test programs for the original PlayStation, what they printed on **14 real consoles**, and what that taught us.
 
 **Why anybody would want this.** An emulator is a program that pretends to be a PlayStation. To run games the way the console did, it has to copy the console's habits: how long the CD drive takes to answer, how fast a triangle is drawn, what happens when two things go on at once. Most of that was never written down by the maker for everybody to read. So we ask the consoles.
 
@@ -16,6 +16,7 @@ What does a real PlayStation do, exactly? This repository holds 1,716 small test
 |---|---|
 | **just curious** | [Search the findings](https://angryempathps1.github.io/ps1-console-tests/), or read them [by console](emulator-research/consoles/README.md). Every checked finding starts with one line in plain English. |
 | **making an emulator** | **[Everything together](emulator-research/together.md)**: how the parts work on each other, the page to read first. Then [The chapters](emulator-research/README.md). The CD chapter opens with [the rules that matter most](emulator-research/cd.md#what-an-emulator-should-do). The [comparison](emulator-research/comparison.md) shows what differs between consoles. |
+| **somebody with a PlayStation** | [Run it yourself](emulator-research/rig/README.md): build the cable, run a test on your console, compare it with ours. |
 | **checking our numbers** | [How a number is traced to its log](#check-a-number), the [logs](consoles/README.md), the [tests' source](hwtests/), and [what ran where](COVERAGE.md). |
 | **an AI, or using one** | [llms.txt](llms.txt) says what is where. [index.json](index.json) lists every finding, test and console for programs. |
 
@@ -26,13 +27,13 @@ What does a real PlayStation do, exactly? This repository holds 1,716 small test
 | Model | Units | Logs | Note |
 |---|---:|---:|---|
 | [SCPH-1000](emulator-research/consoles/SCPH-1000.md) | 1 | 682 | Its CD drive is dead and reads no disc, so nothing that needs a disc was measured on it. |
-| [SCPH-1001](emulator-research/consoles/SCPH-1001.md) | 2 | 2,378 | Unit 2: Its CD drive is dead, so nothing that needs a disc was measured on it. |
+| [SCPH-1001](emulator-research/consoles/SCPH-1001.md) | 2 | 2,389 | Unit 2: Its CD drive is dead, so nothing that needs a disc was measured on it. |
 | [SCPH-5000](emulator-research/consoles/SCPH-5000.md) | 1 | 1,706 | A Japanese console. |
-| [SCPH-5501](emulator-research/consoles/SCPH-5501.md) | 3 | 5,103 | Unit 1: Its CD drive is worn: some of its seeks and speed changes take much longer than the second unit's. Unit 3: Its CD drive finds no disc. |
-| [SCPH-7001](emulator-research/consoles/SCPH-7001.md) | 1 | 3,854 |  |
+| [SCPH-5501](emulator-research/consoles/SCPH-5501.md) | 3 | 5,114 | Unit 1: Its CD drive is worn: some of its seeks and speed changes take much longer than the second unit's. Unit 3: Its CD drive finds no disc. |
+| [SCPH-7001](emulator-research/consoles/SCPH-7001.md) | 1 | 3,865 |  |
 | [SCPH-7501](emulator-research/consoles/SCPH-7501.md) | 2 | 4,389 |  |
 | [SCPH-7502](emulator-research/consoles/SCPH-7502.md) | 1 | 1,744 | A European (PAL) console. |
-| [SCPH-9001](emulator-research/consoles/SCPH-9001.md) | 2 | 3,020 | One of the two was borrowed: one day of tests. |
+| [SCPH-9001](emulator-research/consoles/SCPH-9001.md) | 2 | 3,031 | One of the two was borrowed: one day of tests. |
 | [SCPH-101](emulator-research/consoles/SCPH-101.md) | 1 | 1,443 | The small, redesigned console, the PSone. |
 
 What each one says about itself, and how the chips differ, is on [its own page](emulator-research/consoles/README.md). The disc for the CD tests was The X-Files (USA) Disc 1 unless a test says otherwise. Discs and BIOS images are not here.
@@ -62,12 +63,15 @@ It opens every log the chapter uses, takes each number out again and compares. T
 
 ## Run a test
 
+**From nothing to your first log, step by step: [Run it yourself](emulator-research/rig/README.md).** The short version for those who have a link already:
+
 Send a PS-EXE from `hwtests/build/` to a console with any loader, such as [Unirom](https://github.com/JonathanDotCel/unirom8_bootdisc_and_firmware_for_ps1) and nops, and read its TTY output. Most finish in under a minute. Tests print measurements, not pass or fail: compare with the logs. Each test's header says what it does and how to read it. `PREDICTED.txt`, where a folder has one, is what was expected before the test first ran on a console.
 
 Most logs were taken through `hwtests/runner`, a small resident program that gives every test the same locked start (video, DRAM refresh, SPU), so that phase-sensitive rows land in the same place on every run. Without it those rows land elsewhere. Its PC side is `tools/hwrunner.js`, which talks to the console through a serial link on a TCP socket (`tools/serialbridge.ps1` makes one on Windows):
 
 ```
-node tools/hwrunner.js store-cost --link=127.0.0.1:3335 --lock --out=mylogs
+node tools/hwrunner.js icache-iblksz1 --link=127.0.0.1:4000 --lock --out=mylogs
+node tools/compare.js mylogs/icache-iblksz1-runner.txt
 ```
 
 **A few tests can freeze a console, which needs a RESET and does no harm.** `biu-sched` and `biu-dram` flip bus configuration bits, one at a time, from uncached code, and restore them. Do not run `biu-dram` around CD loading on EARLY-PU-8 or LATE-PU-8 boards: psx-spx reports that clearing that bit hangs CD loading on those. No CD test seeks past 74:00.
@@ -95,6 +99,6 @@ None of this happens without other people's work: [psx-spx](https://psx-spx.cons
 
 ## Licenses
 
-- **Tests** (`hwtests/`): MIT, in [`LICENSE`](LICENSE).
+- **Tests, tools and Pico programs** (`hwtests/`, `tools/`, `emulator-research/rig/`): MIT, in [`LICENSE`](LICENSE). The ready-made Pico files hold other people's code too: [their notices](emulator-research/rig/firmware/NOTICES.txt).
 - **Logs and documents** (`consoles/`, `two-consoles/`, `comparisons/`, `emulator-research/`, `docs/`, `TESTS.md`, `COVERAGE.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), in [`LICENSE-DATA`](LICENSE-DATA). Use them for anything; credit **AngryEmpathPS1**.
 - The test programs link [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK) (MPL 2.0, unmodified) and the `common` library of ps1-tests (MIT). Their notices are in [`NOTICE`](NOTICE).

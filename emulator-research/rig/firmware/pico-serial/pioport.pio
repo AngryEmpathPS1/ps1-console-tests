@@ -1,0 +1,62 @@
+; pico-serial's PIO SERIAL PORTS (pioport.c: ports 3 and 4): a UART in PIO - the RP2350 has two UARTs and ports 1 and 2 hold them.
+; 8N1, 8 PIO cycles a bit (the clock divider sets the rate). After pico-examples' uart_tx / uart_rx (BSD-3-Clause, Raspberry Pi).
+; (Was port3.pio, the PSone's alone, 2026-11-07; the push-pull transmitter added 2026-11-13 for a socketed console on a PIO port.)
+
+; TRANSMIT, OPEN DRAIN, for a PSONE'S PADS: its RxD pad has its own 1K pull-up to 3.5 V (psx-spx "PSone Serial Port"), so a 1 is
+; the pin released and a 0 the pin driven low - the pin's DIRECTION carries the data, its output value stays 0. Nothing here ever
+; drives the pad high, so a pad that is not the RxD (a miswired TxD, push-pull) meets a pull-down at worst, not a fight. The CPU
+; pushes each byte INVERTED (~b): a set bit drives the pin low.
+.program pio_od_tx
+.side_set 1 opt pindirs
+    pull       side 0 [7]   ; stop bit, or idle: released
+    set x, 7   side 1 [7]   ; start bit: driven low for 8 cycles
+bitloop:
+    out pindirs, 1          ; one bit (inverted by the CPU): 1 = driven low, 0 = released
+    jmp x-- bitloop   [6]
+
+; TRANSMIT, PUSH-PULL, for a SOCKETED console: its RXD has no pull-up of its own to lean on (port2.c leaves the pin out of its
+; wiring check: "it may float"), so the pin is driven both ways, as ports 1 and 2's UARTs drive it. pico-examples' uart_tx as is.
+.program pio_pp_tx
+.side_set 1 opt
+    pull       side 1 [7]   ; stop bit, or idle: high
+    set x, 7   side 0 [7]   ; start bit: low for 8 cycles
+bitloop:
+    out pins, 1             ; one bit, LSB first
+    jmp x-- bitloop   [6]
+
+; RECEIVE: the console's TxD (push-pull, the CPU's own pin on a PSone, through 22 ohm at a socket - either way the same polarity).
+; IN pin 0 and the JMP pin are both that pin. A byte whose stop bit is low (a framing error, or a break) is dropped, and the
+; receiver waits for the line to go idle.
+.program pio_rx
+start:
+    wait 0 pin 0            ; the start bit
+    set x, 7    [10]        ; to the middle of the first data bit (12 cycles with the wait and the set)
+bitloop:
+    in pins, 1
+    jmp x-- bitloop [6]
+    jmp pin good_stop
+    wait 1 pin 0            ; a framing error or a break: wait for the idle line
+    jmp start
+good_stop:
+    push
+
+; v7.05 THE SIO1 STIMULUS (pioport.c STIM MODE, 2026-11-24). Two programs, the port's
+; six pins consecutive from its TX pin (port 3: GP16-21).
+; STIM_OUT: a waveform as SEGMENTS, one 32-bit word each from a DMA ring: bits 0-4 the levels of the five pins from the TX pin up
+; (only TX, RTS-out and DTR-out - bits 0, 2 and 4 - are outputs; the other two are inputs and ignore it), bits 5-31 x, held for
+; x + 4 cycles of the system clock (the pull, the two outs, x + 1 turns of the loop). At the end it stalls at the pull holding the
+; last levels. The PC builds the words (tools/sio1stim.js): any rate, framing, stop bits, break or gap, to one clock (6.7 ns).
+.program stim_out
+    pull block
+    out pins, 5
+    out x, 27
+dly:
+    jmp x-- dly
+
+; STIM_CAP: all six pins sampled every 8 cycles (18.75 MS/s at 150 MHz: 53.3 ns), shifted in right, autopushed every 5 samples
+; (30 bits: sample k of a word at bits 2+6k .. 7+6k). Core 1 turns them into edges. Its own outputs are among the six, so every
+; run times the waveform it sent against the console's answer on one clock.
+.program stim_cap
+.wrap_target
+    in pins, 6 [7]
+.wrap

@@ -1,0 +1,71 @@
+; pico-dbcap/dbcap2.pio - THE SECOND DB-25 (port 3 on our breadboard; cart ROM v5, 2026-11-23). The same capture as dbcap_ts in dbcap.pio, for a DB-25 whose data lines are NOT eight
+; consecutive pins: DATA0-DATA6 on GP16-GP22 and DATA7 on GP26 (GP23-GP25 are not on the Pico's header and pin 30 RUN sits between GP22 and GP26), ACK on GP27 (the JMP pin), STB on GP28.
+; So each sample reads sixteen pins from GP16 (GP16-GP31) and the host side (main2.c) picks the eight bits out: byte = (v & 7Fh) | ((v >> 10) & 1) << 7. Two samples an ACK, 32 bits, autopushed
+; (threshold 32): sample 0 in the high half, sample 1 (8 state-machine cycles later) in the low half; then the count and the whole pin state as two explicit pushes, as dbcap_ts does.
+; Not run on a Pico. The cycle count between the edge and the last push is dbcap_ts's (in, nop [7], in, mov, push, mov, push): OVERHEAD_UNITS carries over.
+.program dbcap_ts2
+low:
+    jmp pin edge            ; the ACK is high: the edge
+    jmp x-- low             ; count and wait (x == 0 falls through: it wrapped)
+    jmp low
+edge:
+    in pins, 16             ; GP16-GP31 at the edge
+    nop [7]
+    in pins, 16             ; 8 cycles later: the 32 bits autopush
+    mov isr, x              ; the count, as its own word
+    push
+    mov isr, pins           ; the whole pin state (GP16-GP31 from this SM's base): kept so the triple is the same shape as port 1's
+    push
+high:
+    jmp pin hi_count        ; still high: keep counting through the pulse
+    jmp low
+hi_count:
+    jmp x-- high
+    jmp high
+
+; THE SAMPLE-POINT SCAN VARIANTS (2026-11-23, the cart session; main agreed: one flash covers the whole scan). The same captures with the delay between the two samples in a register the host
+; sets at run time ('D' <n> over the serial port; n = 0-31): the first sample at the ACK edge, then Y cycles later the second (n + 3 cycles after the first; n = 6 is the old fixed 9). The OSR holds n
+; (the program never shifts it out): main2.c puts it there with `set y, n` + `mov osr, y` executed on the stopped state machine. The cycles from the edge to the last push are n + 8 (6 -> the old 14).
+.program dbcap_tsv
+low:
+    jmp pin edge            ; the ACK is high: the edge
+    jmp x-- low             ; count and wait (x == 0 falls through: it wrapped)
+    jmp low
+edge:
+    in pins, 8              ; the data lines at the edge (GP0-GP7)
+    mov y, osr              ; the delay n
+dly:
+    jmp y-- dly             ; n + 1 cycles
+    in pins, 8              ; n + 3 cycles after the first sample: the 16 bits autopush
+    mov isr, x              ; the count, as its own word
+    push
+    mov isr, pins           ; the whole pin state
+    push
+high:
+    jmp pin hi_count        ; still high: keep counting through the pulse
+    jmp low
+hi_count:
+    jmp x-- high
+    jmp high
+
+.program dbcap_ts2v
+low:
+    jmp pin edge
+    jmp x-- low
+    jmp low
+edge:
+    in pins, 16             ; GP16-GP31 at the edge
+    mov y, osr
+dly:
+    jmp y-- dly
+    in pins, 16             ; the 32 bits autopush
+    mov isr, x
+    push
+    mov isr, pins
+    push
+high:
+    jmp pin hi_count
+    jmp low
+hi_count:
+    jmp x-- high
+    jmp high

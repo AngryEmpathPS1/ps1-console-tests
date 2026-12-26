@@ -1,8 +1,8 @@
 # ps1-console-tests
 
-> Measurements of the original PlayStation (PS1, PSX): 1,716 test programs, what they printed on 14 real consoles (9 models), and 407 findings drawn from that, for people and programs that emulate the hardware. Texts and tests were written by an AI (Claude) from the logs. The logs are the evidence: where a text and a log disagree, the log wins.
+> Measurements of the original PlayStation (PS1, PSX): 1,721 test programs, what they printed on 14 real consoles (9 models), and 407 findings drawn from that, for people and programs that emulate the hardware. Texts and tests were written by an AI (Claude) from the logs. The logs are the evidence: where a text and a log disagree, the log wins.
 
-Everything below is a file of https://github.com/AngryEmpathPS1/ps1-console-tests (branch main). Raw text: https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/<path>. The whole repository is about 480 MB in 58,000 files, most of them small logs, so read index.json first and fetch only what you need.
+Everything below is a file of https://github.com/AngryEmpathPS1/ps1-console-tests (branch main). Raw text: https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/<path>. The whole repository is about 490 MB in 59,000 files, most of them small logs, so read index.json first and fetch only what you need.
 
 ## Start here
 
@@ -29,6 +29,10 @@ Everything below is a file of https://github.com/AngryEmpathPS1/ps1-console-test
 - [docs/data/logs.json](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/docs/data/logs.json): the list of all logs, by session. Its "read_me" says how to put a path together.
 - hwtests/<test>/main.cpp: the test's source. Its header says what it does and how to read each printed line. hwtests/build/<test>.exe: the program.
 - [TESTS.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/TESTS.md): what each test measures. The table does not list every test; the others are described in their headers and in index.json.
+
+## Run it yourself
+
+- [emulator-research/rig/README.md](https://raw.githubusercontent.com/AngryEmpathPS1/ps1-console-tests/main/emulator-research/rig/README.md): how to rebuild the rig (serial link, Pico firmware, test runner), run a test and compare the log. Beside it: serial-link.md, run-a-test.md, build-a-test.md, extras.md, firmware/README.md. Follow its safety part. Do not guess a pin or a voltage that is not on these pages.
 
 ## How a number is traced to its log
 
