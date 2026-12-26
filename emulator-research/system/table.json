@@ -1,0 +1,3685 @@
+{
+ "read_me": "The table 'Which console does what' of ../system.md. units: each console's CPU by PRID, GPU by GP1(10h) index 07h, kind of sound chip, date of the drive's controller (null: not measured), in the order of parts. rows: chapter and finding (the file <chapter>.json has it), the groups of units and what each does, the units measured, goes_with: the parts that could be behind it by these consoles alone; alone: the one unit that stands apart from all others; second_1001: whether the second SCPH-1001 ran one of its tests. unread: nobody but the writer has read that finding's (or that chapter's) last correction.",
+ "units": {
+  "101": [
+   "2",
+   "psone",
+   "PSone, one chip with the CD part and its RAM",
+   "a1/03/06"
+  ],
+  "1000": [
+   "0",
+   "old",
+   "old",
+   "94/09/19"
+  ],
+  "1001": [
+   "1",
+   "old",
+   "old",
+   "95/07/24"
+  ],
+  "5000": [
+   "2",
+   "new",
+   null,
+   "95/07/24"
+  ],
+  "5501": [
+   "2",
+   "new",
+   "separate",
+   "97/01/10"
+  ],
+  "7001": [
+   "2",
+   "new",
+   "separate",
+   "97/08/14"
+  ],
+  "7501": [
+   "2",
+   "new",
+   "one chip with the CD part",
+   "98/06/10"
+  ],
+  "7502": [
+   "2",
+   "new",
+   "one chip with the CD part",
+   "98/06/10"
+  ],
+  "9001": [
+   "2",
+   "new",
+   "one chip with the CD part",
+   "99/02/01"
+  ],
+  "1001 #2": [
+   "1",
+   "new",
+   "old",
+   "95/07/24"
+  ],
+  "5501 #2": [
+   "2",
+   "new",
+   "separate",
+   "97/01/10"
+  ],
+  "5501 #3": [
+   null,
+   null,
+   "separate",
+   null
+  ],
+  "7501 #2": [
+   null,
+   "new",
+   "one chip with the CD part",
+   null
+  ],
+  "9001 #2": [
+   "2",
+   "new",
+   "one chip with the CD part",
+   "99/02/01"
+  ]
+ },
+ "parts": [
+  "CPU",
+  "GPU",
+  "sound chip",
+  "drive"
+ ],
+ "rows": [
+  {
+   "chapter": "cpu",
+   "finding": "61",
+   "title": "RAM_SIZE's eight memory maps",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "1001 #2"
+     ],
+     "what": "the BIOS writes 0B80h"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "0B88h (finding Y1)"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "cpu",
+   "finding": "39",
+   "title": "Running code from I_STAT and I_MASK",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "a data bus error at 00000C9Ch, a second error made by the exception handler of its BIOS"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cpu",
+   "finding": "64",
+   "title": "COP0's registers",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "version 0"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2"
+     ],
+     "what": "version 1"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "version 2"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "gte",
+   "finding": "59",
+   "title": "Code 00h is RTPS and 1Ah is DCPL, 00h not on our SCPH-1000",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "one twin of two"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "101"
+     ],
+     "what": "both are twins"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "gte",
+   "finding": "60",
+   "title": "Most of the other 40 codes work with what the last command left inside the GTE",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "the four are NCT"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "101"
+     ],
+     "what": "the four are RTPS"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "gte",
+   "finding": "63",
+   "title": "Our SCPH-1000 runs eight of the codes as NCT",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "NCT, about 38 cycles"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "101"
+     ],
+     "what": "like RTPS, 16 to 19 cycles"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "gte",
+   "finding": "48",
+   "title": "When a running command reads its registers",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "one number a tick sooner"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "all twenty alike"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "gte",
+   "finding": "71",
+   "title": "DPCT reads the three colours at three times, and which first depends on the ring",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "each a tick sooner"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "after 5, 9 and 14 ticks"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "dma",
+   "finding": "D43",
+   "title": "SCPH-1000 and 1001: beside an upload the CPU's loads are 3% faster, its stores 5% slower",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "loads 3% faster, stores 5% slower"
+    },
+    {
+     "units": [
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "all alike"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "dma",
+   "finding": "M44",
+   "title": "YCbCr to RGB, exactly",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "processor loses words"
+    },
+    {
+     "units": [
+      "1001",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "no words lost"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "dma",
+   "finding": "M59",
+   "title": "An odd number of mono blocks upsets the next command",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "one block fewer"
+    },
+    {
+     "units": [
+      "1001",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "count fits"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "dma",
+   "finding": "M49",
+   "title": "The seven cycles behind a reset",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "reads 0 or 1"
+    },
+    {
+     "units": [
+      "1001",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "101"
+     ],
+     "what": "reads the lost word"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU"
+   ],
+   "alone": "1000",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "time",
+   "finding": "5",
+   "title": "PAL mode: 3,405 video clocks a line, 314 lines, at whatever video clock the console has",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "50.22 pictures a second"
+    },
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "49.76 pictures a second"
+    },
+    {
+     "units": [
+      "5000",
+      "1001 #2"
+     ],
+     "what": "no picture timing"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": null,
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "time",
+   "finding": "45",
+   "title": "Dots against cycles: 0.198 a cycle, or 0.196 on the PAL console",
+   "differs": [
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "982 or 983 dots"
+    },
+    {
+     "units": [
+      "1000",
+      "1001",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "991 or 992 dots"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "7502",
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "time",
+   "finding": "53",
+   "title": "The field bit, GPUSTAT bit 13, changes with the field's last line, and the old GPU doesn't have it",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "always 0"
+    },
+    {
+     "units": [
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "names the half"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "GPU"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "time",
+   "finding": "55",
+   "title": "Timer 1 ticks where the display range ends, counted in steps of 4 dots, and bit 31 changes with the line's end",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "one dot sooner"
+    },
+    {
+     "units": [
+      "1001 #2",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "5 dots behind the edge"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "GPU"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "time",
+   "finding": "58",
+   "title": "When Timer 1 counts HBlanks it sees VBlank a tick late, and loses ticks at its end",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "1001 #2"
+     ],
+     "what": "loses one line"
+    },
+    {
+     "units": [
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "loses two lines"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "time",
+   "finding": "59",
+   "title": "With the old CPU a MODE write can leave the sync bits as they were, and Timer 1's mode 1 counts one further",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "1001 #2"
+     ],
+     "what": "takes it only as it counts; up to 262"
+    },
+    {
+     "units": [
+      "7001"
+     ],
+     "what": "takes it always; up to 261"
+    },
+    {
+     "units": [
+      "5000",
+      "5501",
+      "5501 #2",
+      "7501",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "up to 261"
+    },
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "takes it always (dots)"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "gpu",
+   "finding": "1",
+   "title": "GP1(10h) index 07h tells the old GPU from the new",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "old chip, no answer"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "new chip, answers 2"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "GPU"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "2",
+   "title": "What a program can see of the difference",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "old chip"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "new chip"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "15",
+   "title": "What GP1(10h) leaves in GPUREAD",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "two questions fewer"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "all answered"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "88",
+   "title": "GPUSTAT shows GP1(08h) directly, and GP0(E3h) and (E4h) keep one more Y bit on the new GPU",
+   "differs": [
+    {
+     "units": [
+      "1001"
+     ],
+     "what": "one bit less"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "one bit more"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": "1001",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "87",
+   "title": "GP1(0Bh) can stop the new GPU, and GP1(0Bh) = 0 starts it again",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "ignored"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "stops"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501",
+    "5501 #2",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "65",
+   "title": "Texel times colour, blending and the mask bit",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "tint in 32 steps"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "tint in 256 steps"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "68",
+   "title": "A fill rounds its X differently on the three GPUs",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "steps of 16, one quirk"
+    },
+    {
+     "units": [
+      "101"
+     ],
+     "what": "steps of 8"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "steps of 16"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "10",
+   "title": "When GPUSTAT bits 28 and 26 come back after a small command",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "squares later, line sooner"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "squares sooner, line later"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "gpu",
+   "finding": "12",
+   "title": "A GP0(A0h) upload's words",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "ready after 11 steps"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "ready after 16 steps"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "13",
+   "title": "GPUSTAT bit 27 after GP0(C0h)",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "at most about 50 steps"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "at most about 39 steps"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "73",
+   "title": "New GPU: fills, and what GP0(03h) does",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "command ignored"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "command obeyed"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "18",
+   "title": "GP0(03h) slows later drawing, on the new GPU only",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "no effect"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "up to 4 times slower"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "35",
+   "title": "Fills",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "7 cycles a row"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "5 cycles a row"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "GPU"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "23",
+   "title": "Rectangles by shape, new against old",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "64x64 takes 2,480"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "64x64 takes 2,207"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "36",
+   "title": "Line cost by slope",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "cheaper when flat, dearer when steep"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "dearer when flat, cheaper when steep"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "34",
+   "title": "A copy with the mask check on costs more",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "a cycle a pixel more"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "a quarter more"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "24",
+   "title": "Big drawings, old against new",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "slower"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "faster"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "20",
+   "title": "The cost of one primitive in a linked list",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "slower, some kinds aside"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "faster, some kinds aside"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "55",
+   "title": "The smallest rectangles cost a list node, not their drawing",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "8x8 costs 91"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "8x8 costs 62"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "52",
+   "title": "In 480i with GP0(E1h) bit 10 clear, a drawing pays only for the rows it writes",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "the top row is drawn too"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "only the hidden rows"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "59",
+   "title": "A sprite whose texels are all in the cache",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "a little slower rows"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "as the plain rectangle"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "56",
+   "title": "An undrawn texel costs less, but by how much depends on the cache",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "save 0.09 to 0.27"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "save 0.02 to 0.35"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "77",
+   "title": "A sprite that has to fetch its texels",
+   "differs": [
+    {
+     "units": [
+      "1001"
+     ],
+     "what": "13 cycles a fetch"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "8 cycles and a wait"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": "1001",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "78",
+   "title": "What a cache fill costs a triangle",
+   "differs": [
+    {
+     "units": [
+      "1001"
+     ],
+     "what": "11 to 17 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "8 to 13 cycles"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": "1001",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "70",
+   "title": "When the palette is loaded again, and what it costs",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "20 or 260 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "24 or 271 cycles"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "38",
+   "title": "Palette loads in a row of sprites",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "about 240 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "about 252 cycles"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "40",
+   "title": "Semi-transparent textured drawings",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "1 cycle a pixel more than opaque for a sprite, 2 for a polygon"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "under 1 cycle a pixel more"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "92",
+   "title": "What makes the GPU forget its cached texels",
+   "differs": [
+    {
+     "units": [
+      "1001"
+     ],
+     "what": "489 or 1,658 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "438 or 1,379 cycles"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": "1001",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "26",
+   "title": "The old GPU's drawing ignores the picture, the new GPU's does not",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "no effect"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "up to a fifth"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "27",
+   "title": "What the picture costs a long polygon",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "at most 0.3%"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "1 to 10%"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "28",
+   "title": "Both GPUs pause a drawing at the start of a display line",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "about 41 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "up to about 25 cycles"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "29",
+   "title": "In the picture the new GPU also fetches the line, which holds a drawing for longer",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "only the short pause"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "about 100 cycles"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "gpu",
+   "finding": "30",
+   "title": "Copies in the picture",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "narrow ones 4%, others 1%"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "1 to 7%"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "91",
+   "title": "Switching the display off doesn't stop the new GPU from fetching the picture",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "picture never costs time"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "still pays for it"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "16",
+   "title": "GP1(01h) stops a drawing part-way",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "ready at once"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "ready a moment later"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "84",
+   "title": "What a reset keeps of a drawing that has just begun",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "exactly as calculated"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "a little more, then fewer"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5501 #2",
+    "7001",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "GPU"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "90",
+   "title": "An upload by DMA2 in blocks of 32 or 64 words loses data at some moments, in blocks of 8 or 16 never",
+   "differs": [
+    {
+     "units": [
+      "1001"
+     ],
+     "what": "4.8 to 7.3%"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "2.9 to 10.4%"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": "1001",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "gpu",
+   "finding": "19",
+   "title": "How long a transfer takes by block size",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "reading is slower"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "reading is a bit slower"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "spu",
+   "finding": "57",
+   "title": "The transfer type sets the speed of the capture ring",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "the recording runs 2 or 4 times too fast"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "the recording stops"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5501 #2",
+    "7001",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "spu",
+   "finding": "58",
+   "title": "SCPH-1000 and 1001: with bits 2-3 = 0 the captures go on, but land elsewhere",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "writes over sound memory"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "no such writes"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501 #2",
+    "7001",
+    "9001"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "spu",
+   "finding": "33",
+   "title": "On some units a write to 1F801DBCh stopped all voices, on some days",
+   "differs": [
+    {
+     "units": [
+      "7501"
+     ],
+     "what": "stopped on three days"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "never stopped"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "7501",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "spu",
+   "finding": "6",
+   "title": "Types other than Normal write fewer halfwords, and two groups of consoles pick different ones",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001"
+     ],
+     "what": "keeps values 1, 3, 5, 7"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "keeps values 2, 4, 6, 8"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "spu",
+   "finding": "7",
+   "title": "SCPH-1000 and 1001: types 0 and 1 write four halfwords apart",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "spreads the data out"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "keeps the last value"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "CPU",
+    "GPU",
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "spu",
+   "finding": "68",
+   "title": "DMA reads by block size and by 1F801014h",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001"
+     ],
+     "what": "setting 1 fails"
+    },
+    {
+     "units": [
+      "7001"
+     ],
+     "what": "setting 1 fails"
+    },
+    {
+     "units": [
+      "5501 #2"
+     ],
+     "what": "setting 1 fails"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "setting 1 works"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5501 #2",
+    "7001",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "sound chip"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "io",
+   "finding": "2",
+   "title": "The place of a pad's /ACK",
+   "differs": [
+    {
+     "units": [
+      "7001"
+     ],
+     "what": "a quicker digital pad"
+    },
+    {
+     "units": [
+      "101",
+      "5501 #2",
+      "5501 #3",
+      "7501 #2"
+     ],
+     "what": "a digital pad some 135 cycles later"
+    }
+   ],
+   "measured": [
+    "5501 #2",
+    "5501 #3",
+    "7001",
+    "7501 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "7001",
+   "second_1001": true,
+   "unread": true
+  },
+  {
+   "chapter": "io",
+   "finding": "3",
+   "title": "How long /ACK stays low",
+   "differs": [
+    {
+     "units": [
+      "5501 #2"
+     ],
+     "what": "longer"
+    },
+    {
+     "units": [
+      "101",
+      "7001"
+     ],
+     "what": "shorter"
+    },
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "most likely shorter, with the same card"
+    }
+   ],
+   "measured": [
+    "1000",
+    "5501 #2",
+    "7001",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": null,
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "io",
+   "finding": "26",
+   "title": "Parity on SIO0",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "7501 #2",
+      "101"
+     ],
+     "what": "a pad's answers come shifted"
+    },
+    {
+     "units": [
+      "7001"
+     ],
+     "what": "a pad's answers come as FFh"
+    },
+    {
+     "units": [
+      "7502",
+      "9001"
+     ],
+     "what": "shifted with one setting, FFh with the other"
+    }
+   ],
+   "measured": [
+    "1001",
+    "7001",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": null,
+   "second_1001": false,
+   "unread": true
+  },
+  {
+   "chapter": "cd",
+   "finding": "1",
+   "title": "The controller reports a version date, a region and three chip names, and they separate the models",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "94/09/19 C0"
+    },
+    {
+     "units": [
+      "1001",
+      "1001 #2"
+     ],
+     "what": "95/07/24 C1"
+    },
+    {
+     "units": [
+      "5000"
+     ],
+     "what": "95/07/24 C1"
+    },
+    {
+     "units": [
+      "5501",
+      "5501 #2"
+     ],
+     "what": "97/01/10 C2"
+    },
+    {
+     "units": [
+      "7001"
+     ],
+     "what": "97/08/14 C2"
+    },
+    {
+     "units": [
+      "7501"
+     ],
+     "what": "98/06/10 C3"
+    },
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "98/06/10 C3"
+    },
+    {
+     "units": [
+      "9001",
+      "9001 #2"
+     ],
+     "what": "99/02/01 C3"
+    },
+    {
+     "units": [
+      "101"
+     ],
+     "what": "a1/03/06 C3"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "3",
+   "title": "The drive runs from its own oscillator, and on the oldest boards it is slower",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "1001 #2",
+      "5000"
+     ],
+     "what": "own clock, about 4.00 MHz"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "waits about 5% shorter"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "1001 #2",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": true,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "42",
+   "title": "The drive's tick counter (RAM 60h) runs at 839 to 1,008 a second",
+   "differs": [
+    {
+     "units": [
+      "1000"
+     ],
+     "what": "1,008 a second, disc not read"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "887 to 911 idle, 839 to 870 reading"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": "1000",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "2",
+   "title": "A command's first response arrives 0.5 to 6.4 ms after the write, and the spread is wide",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "19,328 / 19,474 cycles at best"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "18,392 to 18,789 cycles at best"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "4",
+   "title": "Second responses come at fixed delays after the first",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "5 to 6% longer"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "GetID about 19,850 cycles"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "18",
+   "title": "The interrupt flag can read half-set on early consoles",
+   "differs": [
+    {
+     "units": [
+      "1000",
+      "1001",
+      "5000"
+     ],
+     "what": "seen, 1 to 3 times in 6,000"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "not seen"
+    }
+   ],
+   "measured": [
+    "1000",
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "11",
+   "title": "A Getstat written just before a sector is due beats it only if it is early enough",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "half win at about 50,000 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "half win at about 46,000 cycles"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "12",
+   "title": "A sector that waited behind a command's INT3 is announced about 16,000 cycles later",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "16,712 to 16,808 cycles"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "15,928 to 16,432 cycles"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "13",
+   "title": "A sector that is already due follows a command's INT3 at once, if the INT3 is acknowledged within about 2,500 cycles",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "100 to 150 cycles more allowed"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "half lost at about 2,550 or 2,850 cycles"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "46",
+   "title": "When a SeekL's INT2 comes, GetlocP is usually one sector before the target and GetlocL two",
+   "differs": [
+    {
+     "units": [
+      "5000"
+     ],
+     "what": "at the target, with another kind of disc"
+    },
+    {
+     "units": [
+      "1001",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7501 #2",
+      "7502",
+      "9001",
+      "101"
+     ],
+     "what": "one sector before"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "5000",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "48",
+   "title": "A short seek ends when the disc brings the target round: a rule for its time",
+   "differs": [
+    {
+     "units": [
+      "7001",
+      "7501",
+      "7501 #2",
+      "7502",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "least time 5.2 sectors"
+    },
+    {
+     "units": [
+      "1001",
+      "5501",
+      "5501 #2"
+     ],
+     "what": "least time 6.2 sectors"
+    },
+    {
+     "units": [
+      "5000"
+     ],
+     "what": "6.2 sectors, and every seek ends a sector later, with another kind of disc"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "63",
+   "title": "A CD-R at double speed: some drives cannot",
+   "differs": [
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "full speed at 8 of 10 places"
+    },
+    {
+     "units": [
+      "5501"
+     ],
+     "what": "poor at 2x"
+    },
+    {
+     "units": [
+      "7501"
+     ],
+     "what": "8 of 10 at 2x"
+    },
+    {
+     "units": [
+      "7001"
+     ],
+     "what": "poor at both"
+    },
+    {
+     "units": [
+      "9001"
+     ],
+     "what": "none at 2x"
+    }
+   ],
+   "measured": [
+    "5501",
+    "7001",
+    "7501",
+    "7502",
+    "9001"
+   ],
+   "goes_with": [],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "30",
+   "title": "Spin-up time differs by model, from 1.2 s to 2.2 s",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "1.24 / 1.55 s"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "about 2 s (1.97 to 2.23)"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "31",
+   "title": "After a Stop made at double speed, the 1001 and 5000 take 1.7 to 1.8 times as long to spin up again",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000"
+     ],
+     "what": "1.7 to 1.8 times as long"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "no difference"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "38",
+   "title": "A European console with an American disc took 14 to 15 s to answer after the lid shut",
+   "differs": [
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "14.3 to 15.4 s (foreign disc)"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "6.5 to 7.7 s"
+    }
+   ],
+   "measured": [
+    "7001",
+    "7501",
+    "7502",
+    "9001"
+   ],
+   "goes_with": [],
+   "alone": "7502",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "27",
+   "title": "ReadTOC takes 0.6 s from the start of the disc and up to 9.0 s from 90% of the way out, with a foreign disc more than 10 s",
+   "differs": [
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "about 6 s more (foreign disc)"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "0.69 to 1.07 s from the start"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "7502",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "53",
+   "title": "A foreign disc costs the PAL console about 6 s nearly each time the table of contents is read, and GetID then refuses it",
+   "differs": [
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "6.93 s, then refused (foreign disc)"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "0.71 to 1.00 s"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "7502",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "40",
+   "title": "Test 19h,04h / 05h behave two ways, by drive family",
+   "differs": [
+    {
+     "units": [
+      "1001",
+      "5000",
+      "5501",
+      "5501 #2",
+      "7001"
+     ],
+     "what": "goes on, sectors come first"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "stops by itself, answer comes first"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5000",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "41",
+   "title": "A European drive counts the strings of an American disc but matches none",
+   "differs": [
+    {
+     "units": [
+      "7502"
+     ],
+     "what": "none match (foreign disc)"
+    },
+    {
+     "units": [
+      "1001",
+      "5501",
+      "5501 #2",
+      "7001",
+      "7501",
+      "7501 #2",
+      "9001",
+      "9001 #2",
+      "101"
+     ],
+     "what": "match on The X-Files"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501",
+    "5501 #2",
+    "7001",
+    "7501",
+    "7501 #2",
+    "7502",
+    "9001",
+    "9001 #2",
+    "101"
+   ],
+   "goes_with": [],
+   "alone": "7502",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "71",
+   "title": "Asked in the middle of a disc, the counters match no licence string",
+   "differs": [
+    {
+     "units": [
+      "7501",
+      "7502",
+      "9001"
+     ],
+     "what": "count 0"
+    },
+    {
+     "units": [
+      "1001",
+      "5501",
+      "7001"
+     ],
+     "what": "count above 0"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501",
+    "7001",
+    "7501",
+    "7502",
+    "9001"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "57",
+   "title": "A Play's seek bit shows after about 2, 9 or 300 ms, and sending the Play again does not move it",
+   "differs": [
+    {
+     "units": [
+      "1001"
+     ],
+     "what": "about 2.4 ms after 1x"
+    },
+    {
+     "units": [
+      "rest"
+     ],
+     "what": "about 20 to 31 ms after 1x"
+    }
+   ],
+   "measured": [
+    "1001",
+    "5501 #2",
+    "7501",
+    "7501 #2",
+    "7502",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": "1001",
+   "second_1001": false,
+   "unread": false
+  },
+  {
+   "chapter": "cd",
+   "finding": "56",
+   "title": "With no disc in, Init completes in about 2.2 ms and most commands fail with 80h",
+   "differs": [
+    {
+     "units": [
+      "101"
+     ],
+     "what": "GetID ends in SCEA"
+    },
+    {
+     "units": [
+      "5501 #2"
+     ],
+     "what": "GetID ends in zeros"
+    }
+   ],
+   "measured": [
+    "5501 #2",
+    "101"
+   ],
+   "goes_with": [
+    "drive"
+   ],
+   "alone": null,
+   "second_1001": false,
+   "unread": false
+  }
+ ]
+}

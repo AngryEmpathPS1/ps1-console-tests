@@ -1,0 +1,12 @@
+// hwtests/spu-envslow against the envelope of findings 47 and 48. A row prints the ring's value at 40, its changes (eight at most) and the last value.
+// One counter for a log: its value at the ring's index 0 is known mod 512 only (the rows are whole turns of the ring apart), so a period above 512 samples leaves the turn free.
+const V = require('./voice.js');
+const ram = new Uint8Array(0x1040); ram[0x1001] = 7; ram.fill(0x77, 0x1002, 0x1010);
+const rows = (t) => [...t.matchAll(/^E (\d) (\w+) (\w) (\w+) (\w+)((?: \d+:\w+)*) = (\w+)$/gm)].map((m) => ({ mode: +m[1], rate: parseInt(m[2], 16), lev: parseInt(m[3], 16), rel: parseInt(m[4], 16), src: m[0], want: m[5] + m[6] + ' = ' + m[7] }));
+function show(r, onset, c) { const q = V.run({ ram, start: 0x1000, pitch: 0x1000, adsr1: r.lev === 15 ? 0x7F : 5, adsr2: ((r.mode >> 1) << 15) | ((r.mode & 1) << 14) | (r.rate << 6) | r.rel, onset, c, len: 512 }).ring; const h = (x) => (x & 0xFFFF).toString(16); let s = h(q[40]), last = q[40], n = 0; for (let i = 41; i < 512 && n < 8; i++) if (q[i] !== last) { s += ' ' + i + ':' + h(q[i]); last = q[i]; n++; } return s + ' = ' + h(q[511]); }
+const fits = (r, on, c, all) => { for (let k = 0; k < (all ? 64 : 1); k++) if (show(r, on, c + 512 * k) === r.want) return true; return false; };
+// the fast rows give the counter mod 64, the slow linear ones the rest
+function score(t) { const R = rows(t); let best = null; const S = R.filter((r) => r.mode === 2 && r.lev === 15 && r.rate >= 0x78 && r.rate < 0x7F); for (const on of [8, 9]) for (let c = 0; c < 512; c++) { let ok = 0; for (const r of S) if (fits(r, on, c, false)) ok++; else break; if (!best || ok > best.ok) best = { ok, n: S.length, on, c }; }
+  best.knee = [best.ok, best.n]; const T = R.filter((r) => r.mode === 0 && r.rate >= 0x58 && r.rate < 0x5C); let top = -1, at = best.c; for (let c = best.c % 64; c < 512; c += 64) { const k = T.filter((r) => fits(r, best.on, c, true)).length; if (k > top) { top = k; at = c; } } best.c = at; let ok = 0; const bad = []; for (const r of R) if (fits(r, best.on, best.c, true)) ok++; else bad.push(r.src); return { ...best, all: ok, rows: R.length, bad }; }
+module.exports = { rows, score, show };
+if (require.main === module) { const E = require('../engine.js').as('spu'); for (const p of E.logs('spu-envslow')) { const s = score(E.text(p)); console.log(E.unitOf(p), 'knee rows', s.knee.join('/'), 'onset', s.on, 'c', s.c, 'all', s.all + '/' + s.rows, s.bad.slice(0, 5).join(' ; ')); } }

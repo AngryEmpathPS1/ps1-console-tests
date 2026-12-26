@@ -23,10 +23,10 @@ function index() {
       { const m = CHAPTER === 'time' && /^SCPH-\d+\/2026-10-08-(toggle|x2sweep)\/.*\.json$/.exec(r); if (m) { (IDX['runner-' + m[1]] ??= []).push(r); continue; } }   // the starting program's own record of those sessions
       if (!f.name.endsWith('.txt')) continue;
       let b = f.name.replace(/\.txt$/, '').replace(/-(SCPH-\d+|runner|unirom).*$/, '');
-      if (CHAPTER === 'gpu' || CHAPTER === 'cpu') b = b.replace(/-again$/, '');
+      if (CHAPTER === 'gpu' || CHAPTER === 'cpu' || CHAPTER === 'gte') b = b.replace(/-again$/, '');
       if (CHAPTER === 'spu') b = b.replace(/-again$/, '').replace(/^(spu-(?:path|curvol|unk-1dbc|unk-kill))-\d$/, '$1').replace(/^dma-rates-1-1$/, 'dma-rates').replace(/^spu-bootprobe-log.*$/, 'spu-bootprobe');
       if (CHAPTER === 'dma') b = b.replace(/-again$/, '').replace(/^(dma-rates|mdec-time|mdec-qbias|mdec-round)-1-1$/, '$1').replace(/^(dma-otc-ioread2)-[0-9a-f]{8}$/, '$1');
-      if (CHAPTER === 'time') b = b.replace(/-again$/, '');
+      if (CHAPTER === 'time' || CHAPTER === 'system') b = b.replace(/-again$/, '');
       if (CHAPTER === 'io') b = b.replace(/^first-try-asleep$/, 'pocket-protect').replace(/^sw-?\d+$/, 'sio1-stim');   // runs of those tests, named by hand
       (IDX[b] ??= []).push(r);
       if (/^cd/.test(b)) { const m = leadOf(text(r)); if (m) (DISC[rel] ??= new Set()).add(m); }
@@ -57,6 +57,7 @@ let ONLY = null; const only = (set) => { ONLY = set; };   // check.js: the logs 
 const SLOW = /slowvram|2026-11-01-wh|l00-slow-wh/;
 function logs(test, o = {}) {
   if (CHAPTER === 'gpu') { const G = require('./gpu/groups.js')[test]; if (G) return G.flatMap((t) => logs(t, o)); }   // G:name, several tests read as one
+  if (CHAPTER === 'gte') { const G = require('./gte/groups.js')[test]; if (G) return G.flatMap((t) => logs(t, o)); }
   const L = (index()[test] || []).filter((p) => {
     if (ONLY && !ONLY.has(p)) return false; if (CHAPTER === 'gpu' && !o.path && SLOW.test(p)) return false;
     const u = unitOf(p); if (u === '5501 #3' && CHAPTER === 'cd' && !(o.units && o.units.includes(u))) return false;
@@ -73,7 +74,7 @@ const S = {
   sd: (a) => { const m = S.mean(a); return Math.sqrt(S.mean(a.map((x) => (x - m) ** 2)) * a.length / (a.length - 1)); }, count: (a) => a.length,
 };
 // the samples of a recipe: [{ v, unit, p, line, src }]
-const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : CHAPTER === 'cpu' ? require('./cpu/calc.js') : CHAPTER === 'io' ? require('./io/calc.js') : CHAPTER === 'dma' ? require('./dma/calc.js') : CHAPTER === 'time' ? require('./time/calc.js') : require('./calc.js'))[n];
+const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : CHAPTER === 'cpu' ? require('./cpu/calc.js') : CHAPTER === 'io' ? require('./io/calc.js') : CHAPTER === 'dma' ? require('./dma/calc.js') : CHAPTER === 'time' ? require('./time/calc.js') : CHAPTER === 'gte' ? require('./gte/calc.js') : CHAPTER === 'system' ? require('./system/calc.js') : require('./calc.js'))[n];
 function samples(r) {
   const out = [];
   for (const p of logs(r.test, r)) {
@@ -116,5 +117,5 @@ function compute(r) {
   at = s.find((x) => x.v === v) || null;
   return { v: v / (r.div || 1) + (r.add || 0), n: s.length, logs: [...new Set(s.map((x) => x.p))], at };
 }
-function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu' || CHAPTER === 'cpu' || CHAPTER === 'dma' || CHAPTER === 'time') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
+function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu' || CHAPTER === 'cpu' || CHAPTER === 'dma' || CHAPTER === 'time' || CHAPTER === 'gte' || CHAPTER === 'system') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
 module.exports = { as, only, ROOT, index, logs, discOf, unitOf, text, samples: get, compute, show, agg, S };

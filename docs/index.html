@@ -176,7 +176,7 @@ main.addEventListener('click', (e) => { const a = e.target.closest('[data-go]');
 function part(id) {
   const p = M.parts.find((x) => x.id === id); if (!p) return lost(); title(p.name);
   const fs = F.filter((f) => f.p === id), by = new Map(); for (const f of fs) by.set(f.s, [...(by.get(f.s) || []), f]);
-  const c = M.chapters.find((x) => x.id === (id === 'mdec' ? 'gpu' : id));
+  const c = M.chapters.find((x) => x.id === p.ch);
   return `<h1 tabindex="-1">${esc(p.name)}</h1><p>${esc(c.about)}</p><p class="small soft">${c.e === 2 ? `Written anew on ${c.date}. Then every finding was worked out again from the logs by an AI that had never seen it. The faults it found are fixed, and the chapter says what they were.` : 'First edition, being redone. Its findings have no plain-English line yet, so their titles stand here.'} <a href="${U.file('emulator-research/' + c.id + '.md')}">The chapter on GitHub</a> · <a href="#/tests?part=${id}">its tests</a></p>
 ${TX && TX['rules/' + c.id] && id === c.id ? `<details><summary><b>What an emulator should do</b>: the rules that matter most</summary><div class="body">${TX['rules/' + c.id]}</div></details>` : ''}<h2>Which consoles are alike</h2>${alike(id)}${[...by].map(([s, a]) => `<h2>${md(s)}</h2><ul class="list">${a.map(fItem).join('')}</ul>`).join('')}`;
 }
@@ -283,7 +283,8 @@ addEventListener('keydown', (e) => { if (e.key === '/' && !/^(INPUT|SELECT|TEXTA
 Promise.all(['meta', 'findings', 'tests'].map(get)).then(([m, f, t]) => {
   M = m; F = f; T = t;
   for (const x of F) { FK.set(x.k, x); x.lt = x.t.toLowerCase(); x.lp = (x.pl || '').toLowerCase(); x.lc = x.c.toLowerCase(); x.lx = (x.x.join(' ') + ' ' + x.s + ' ' + x.name + ' ' + x.k).toLowerCase(); x.hay = partName(x.p).toLowerCase(); }
-  const pre = [[/^(cd|cdrom|nugget-cdrom)/, 'cd'], [/^mdec/, 'mdec'], [/^(spu|redux-spu)/, 'spu'], [/^(gpu|gp0)/, 'gpu'], [/^(card|pad|sio|cart|pocket)/, 'io'], [/^(cpu|dma|bus|gte|timers|cold|icache)/, 'cpu']];
+  const on = (p, up) => (M.parts.some((x) => x.id === p) ? p : up);
+  const pre = [[/^(cd|cdrom|nugget-cdrom)/, 'cd'], [/^mdec/, 'mdec'], [/^(spu|redux-spu)/, 'spu'], [/^(gpu|gp0)/, 'gpu'], [/^(card|pad|sio|cart|pocket)/, 'io'], [/^dma/, on('dma', 'cpu')], [/^(gte|gt)[-_0-9a-z]/, on('gte', 'cpu')], [/^timer/, on('time', 'cpu')], [/^(cpu|bus|cold|icache)/, 'cpu']];
   T.others.forEach((x) => { x.d = ''; x.p = (pre.find(([re]) => re.test(x.n)) || [0, ''])[1]; });
   T.all = T.tests.concat(T.others); for (const x of T.all) { x.ld = x.d.toLowerCase(); TN.set(x.n, x); }
   $('#part').insertAdjacentHTML('beforeend', M.parts.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join(''));

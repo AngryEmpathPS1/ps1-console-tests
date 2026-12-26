@@ -1,0 +1,5 @@
+// Do the public logs settle the 39 taps of the reverb's input filter? One tap at a time is made 1 larger or smaller: how many work-area values of a log stop fitting. The best other tap value fits this many.
+const E = require('../engine.js').as('spu'), X = require('./reverb.js'), C = require('./cdmix.js');
+function test(text, big) { const Q = C.rows(text).slice(0, 5).filter((c) => !big || Math.max(...c.L.map(Math.abs)) > 2000); const all = () => { let ok = 0, n = 0; for (const c of Q) { const s = C.score(c); ok += s.L.ok + s.R.ok; n += s.L.n + s.R.n; } return [ok, n]; }; const [ok, n] = all(); let worst = Infinity, at = null; const per = []; for (let i = 0; i < 39; i++) for (const d of [-1, 1]) { X.FIR[i] += d; const k = n - all()[0]; X.FIR[i] -= d; per.push(k); if (k < worst) { worst = k; at = [i, d]; } } return { ok, n, worst, at, max: Math.max(...per), cases: Q.length }; }
+module.exports = { test };
+if (require.main === module) for (const p of E.logs('spu-cdmix')) console.log(E.unitOf(p), JSON.stringify(test(E.text(p))));
