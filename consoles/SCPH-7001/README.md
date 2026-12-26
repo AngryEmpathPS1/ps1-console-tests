@@ -1491,12 +1491,17 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-sled-park-r3](2026-12-25-sled-park-r3/) | 8 | 2 |
 | [2026-12-26-copytake](2026-12-26-copytake/) | 7 | 1 |
 | [2026-12-26-copytake2](2026-12-26-copytake2/) | 7 | 1 |
+| [2026-12-26-gpu-mdec-cpu-7001-r2](2026-12-26-gpu-mdec-cpu-7001-r2/) | 6 | 1 |
+| [2026-12-26-gpu-mdec-cpu-7001-r3](2026-12-26-gpu-mdec-cpu-7001-r3/) | 6 | 1 |
+| [2026-12-26-gpumdeccpu-r1](2026-12-26-gpumdeccpu-r1/) | 7 | 1 |
 | [2026-12-26-irqline-r1](2026-12-26-irqline-r1/) | 7 | 1 |
 | [2026-12-26-irqline-r2](2026-12-26-irqline-r2/) | 7 | 1 |
 | [2026-12-26-irqline-r3](2026-12-26-irqline-r3/) | 7 | 1 |
 | [2026-12-26-irqlinecd-r1](2026-12-26-irqlinecd-r1/) | 7 | 1 |
 | [2026-12-26-irqlinecd-r2](2026-12-26-irqlinecd-r2/) | 7 | 1 |
 | [2026-12-26-irqlinecd-r3](2026-12-26-irqlinecd-r3/) | 7 | 1 |
+| [2026-12-26-j10dmap-r1](2026-12-26-j10dmap-r1/) | 7 | 1 |
+| [2026-12-26-j10dmap-r2](2026-12-26-j10dmap-r2/) | 7 | 1 |
 | [2026-12-26-mdec-racedma-7001](2026-12-26-mdec-racedma-7001/) | 6 | 1 |
 | [2026-12-26-mdec-racedraw-7001](2026-12-26-mdec-racedraw-7001/) | 6 | 1 |
 | [2026-12-26-mdec-racedraw2-7001](2026-12-26-mdec-racedraw2-7001/) | 6 | 1 |

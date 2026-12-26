@@ -980,6 +980,9 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-sled-park-r3](2026-12-25-sled-park-r3/) | 8 | 2 |
 | [2026-12-26-copytake](2026-12-26-copytake/) | 7 | 1 |
 | [2026-12-26-copytake2](2026-12-26-copytake2/) | 7 | 1 |
+| [2026-12-26-gpu-mdec-cpu-9001-r2](2026-12-26-gpu-mdec-cpu-9001-r2/) | 6 | 1 |
+| [2026-12-26-gpu-mdec-cpu-9001-r3](2026-12-26-gpu-mdec-cpu-9001-r3/) | 6 | 1 |
+| [2026-12-26-gpumdeccpu-r1](2026-12-26-gpumdeccpu-r1/) | 7 | 1 |
 | [2026-12-26-irqline-r1](2026-12-26-irqline-r1/) | 7 | 1 |
 | [2026-12-26-irqline-r2](2026-12-26-irqline-r2/) | 7 | 1 |
 | [2026-12-26-irqline-r3](2026-12-26-irqline-r3/) | 7 | 1 |

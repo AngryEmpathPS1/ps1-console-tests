@@ -899,6 +899,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | gpu-ll-fill3 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | gpu-ll-start |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | gpu-ll-stat |  | 1 | 1 |  | 1 |  |  | 2 |  | 1 | 4 |  | 2 |  |  |
+| gpu-mdec-cpu |  |  | 3 |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
 | gpu-nop60 |  | 1 | 1 |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
 | gpu-outside |  | 1 | 2 |  | 1 |  |  | 5 |  | 1 | 4 |  | 1 |  |  |
 | gpu-outside2 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 1 |  |  |
@@ -1325,6 +1326,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | irq-unmask |  | 1 | 1 |  | 1 |  |  | 3 |  | 1 | 2 |  | 2 |  |  |
 | irq-unmask2 |  | 1 | 1 |  | 1 |  |  | 2 |  | 1 | 2 |  | 2 |  |  |
 | irq-unmask3 |  | 1 | 1 |  | 1 |  |  | 2 |  | 1 | 2 |  | 2 |  |  |
+| j10dmap | **not in the package** |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
 | j9coldp | program only |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
 | j9lad |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | jit386-a2ba1e8c | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
