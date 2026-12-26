@@ -210,8 +210,8 @@ Evidence: sio1-loopback; SCPH-9001, 1 run.
 Open: a loopback cannot show whether the frame already on the wire changed its bit time, only that the two ends never disagreed.
 Evidence: sio1-mismatch; SCPH-7501, 1 log with 2 passes, identical.
 
-**SIO_STAT bits 11-31 do not read as a 15-bit counter running down from the BAUD reload at the CPU clock.** Straight after writing BAUD 0100h (MUL16) the field read 111-125 at 31-42 cycles and 84-105 at 563-577 cycles; a 33.8688 MHz down-counter reloaded with 2,048 would read about 2,010 and 1,475. psx-spx (all three texts) describes this field as a timer decrementing at 33 MHz (nocash 15-bit; dev and stable 15-21 bit).
-Open: what the field counts. It fell 20-27 in about 535 cycles in four runs (roughly one count per 20-27 cycles), and the first reading differed between runs.
+**SIO_STAT bits 11 and up are a counter that runs down once a CPU cycle, from BAUD / 2 to 1, and starts again (corrected 2026-12-25).** Straight after writing BAUD 0100h (MUL16) the field read 111-125 at 31-42 cycles and 84-105 at 563-577 cycles: four full rounds of 128 and 20 to 23 cycles more. An earlier version of this page said that it doesn't count at the CPU clock; that compared the readings with a start at 2,048 and missed the four rounds. The factor in SIO_MODE doesn't show in this field. psx-spx's dev text has it so ("Reload/2").
+Open: nothing on the counting; the first reading differs between runs by where in a round the write falls.
 Evidence: sio1-loopback; SCPH-9001, 4 runs.
 
 ## PocketStation seen from the console

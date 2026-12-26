@@ -1,0 +1,61 @@
+
+gpu/vbl-irq-edge
+the place of the VBlank interrupt in its line, in cycles of Timer 0 (0 once a line). No assertions.
+ResetGraph:itb=80012db8,ehk=80012de8
+ResetGraph:SR=ff01
+ResetGraph:Interrupt hooks enabled.
+ResetGraph:About to init interrupts.
+ResetGraph:Interrupts enabled!
+NTSC
+
+pass 0
+=> IRQ0  320      Y2 256  even: between 1759 and 1760 (32)  odd: between 1758 and 1760 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   320      Y2 256  even: between 1618 and 1618 (32)  odd: between 1618 and 1618 (32)
+=> BIT31 320      Y2 256  even: between 1756 and 1756 (32)  odd: between 1755 and 1756 (32)
+=> WRAP  320      Y2 256  Timer 0's longest value 2151
+=> IRQ0  320      Y2 200  even: between 1759 and 1759 (32)  odd: between 1759 and 1760 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   320      Y2 200  even: between 1618 and 1619 (32)  odd: between 1616 and 1619 (32)
+=> BIT31 320      Y2 200  even: between 1756 and 1756 (32)  odd: between 1756 and 1756 (32)
+=> WRAP  320      Y2 200  Timer 0's longest value 2150
+=> IRQ0  640      Y2 256  even: between 1769 and 1770 (32)  odd: between 1769 and 1770 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   640      Y2 256  even: between 1617 and 1618 (32)  odd: between 1615 and 1618 (32)
+=> BIT31 640      Y2 256  even: between 1765 and 1766 (32)  odd: between 1766 and 1766 (32)
+=> WRAP  640      Y2 256  Timer 0's longest value 2151
+=> IRQ0  320 480i Y2 256  even: between 1757 and 1760 (32)  odd: between 1759 and 1759 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   320 480i Y2 256  even: between 1617 and 1620 (32)  odd: between 1617 and 1619 (32)
+=> WRAP  320 480i Y2 256  Timer 0's longest value 2151
+=> IRQ0  640 480i Y2 256  even: between 1769 and 1770 (32)  odd: between 1769 and 1770 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   640 480i Y2 256  even: between 1618 and 1618 (32)  odd: between 1618 and 1618 (32)
+=> WRAP  640 480i Y2 256  Timer 0's longest value 2151
+
+pass 1
+=> IRQ0  320      Y2 256  even: between 1759 and 1760 (32)  odd: between 1759 and 1760 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   320      Y2 256  even: between 1617 and 1618 (32)  odd: between 1618 and 1619 (32)
+=> BIT31 320      Y2 256  even: between 1756 and 1757 (32)  odd: between 1756 and 1757 (32)
+=> WRAP  320      Y2 256  Timer 0's longest value 2151
+=> IRQ0  320      Y2 200  even: between 1759 and 1760 (32)  odd: between 1759 and 1760 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   320      Y2 200  even: between 1617 and 1618 (32)  odd: between 1617 and 1619 (32)
+=> BIT31 320      Y2 200  even: between 1755 and 1757 (32)  odd: between 1756 and 1757 (32)
+=> WRAP  320      Y2 200  Timer 0's longest value 2151
+=> IRQ0  640      Y2 256  even: between 1769 and 1770 (32)  odd: between 1769 and 1770 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   640      Y2 256  even: between 1617 and 1618 (32)  odd: between 1617 and 1619 (32)
+=> BIT31 640      Y2 256  even: between 1765 and 1767 (32)  odd: between 1766 and 1767 (32)
+=> WRAP  640      Y2 256  Timer 0's longest value 2151
+=> IRQ0  320 480i Y2 256  even: between 1757 and 1762 (32)  odd: between 1758 and 1759 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   320 480i Y2 256  even: between 1618 and 1619 (32)  odd: between 1618 and 1622 (32)
+=> WRAP  320 480i Y2 256  Timer 0's longest value 2151
+=> IRQ0  640 480i Y2 256  even: between 1768 and 1770 (32)  odd: between 1769 and 1770 (32)
+     GPUSTAT bit 13 right behind it: even 0 of 33, odd 0 of 32
+=> HBL   640 480i Y2 256  even: between 1618 and 1618 (32)  odd: between 1617 and 1618 (32)
+=> WRAP  640 480i Y2 256  Timer 0's longest value 2151
+
+gpu/vbl-irq-edge: Done.

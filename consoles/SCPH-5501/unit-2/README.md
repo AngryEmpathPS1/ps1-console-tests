@@ -947,6 +947,17 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-24-seek-lean3-r3](2026-12-24-seek-lean3-r3/) | 8 | 2 |
 | [2026-12-24-seek-lean3-r4](2026-12-24-seek-lean3-r4/) | 8 | 2 |
 | [2026-12-25-card-getid-3395](2026-12-25-card-getid-3395/) | 8 | 2 |
+| [2026-12-25-dotlap-r1](2026-12-25-dotlap-r1/) | 7 | 1 |
+| [2026-12-25-irqctl-r1](2026-12-25-irqctl-r1/) | 9 | 3 |
+| [2026-12-25-irqctl-r2](2026-12-25-irqctl-r2/) | 9 | 3 |
+| [2026-12-25-irqctl-r3](2026-12-25-irqctl-r3/) | 9 | 3 |
+| [2026-12-25-irqctl2-r1](2026-12-25-irqctl2-r1/) | 7 | 1 |
+| [2026-12-25-irqctl2-r2](2026-12-25-irqctl2-r2/) | 7 | 1 |
+| [2026-12-25-irqctl2-r3](2026-12-25-irqctl2-r3/) | 7 | 1 |
+| [2026-12-25-irqctl3-r1](2026-12-25-irqctl3-r1/) | 7 | 1 |
+| [2026-12-25-irqctl3-r2](2026-12-25-irqctl3-r2/) | 7 | 1 |
+| [2026-12-25-irqctl3-r3](2026-12-25-irqctl3-r3/) | 7 | 1 |
+| [2026-12-25-spudmaread3-r2](2026-12-25-spudmaread3-r2/) | 7 | 1 |
 | [2026-12-25-locl-arm-r1](2026-12-25-locl-arm-r1/) | 8 | 2 |
 | [2026-12-25-locl-arm-r2](2026-12-25-locl-arm-r2/) | 8 | 2 |
 | [2026-12-25-locl-arm-r3](2026-12-25-locl-arm-r3/) | 8 | 2 |
@@ -957,6 +968,8 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-locl-arm3-r2](2026-12-25-locl-arm3-r2/) | 8 | 2 |
 | [2026-12-25-sled-arrive-arrive-r1](2026-12-25-sled-arrive-arrive-r1/) | 8 | 2 |
 | [2026-12-25-sled-arrive-arrive-r2](2026-12-25-sled-arrive-arrive-r2/) | 8 | 2 |
+| [2026-12-25-sled-far-far-r1](2026-12-25-sled-far-far-r1/) | 8 | 2 |
+| [2026-12-25-sled-far-far-r2](2026-12-25-sled-far-far-r2/) | 8 | 2 |
 | [2026-12-25-sled-park-r1](2026-12-25-sled-park-r1/) | 8 | 2 |
 | [2026-12-25-sled-park-r2](2026-12-25-sled-park-r2/) | 8 | 2 |
 | [2026-12-25-sled-park-r3](2026-12-25-sled-park-r3/) | 8 | 2 |

@@ -12,7 +12,7 @@ One unit was measured. One unit is not a model: what is said here may be true of
 | CD drive's chips | CXD2941R |
 | Graphics chip, asked for its version | 2 |
 | Processor's revision number | 2 |
-| Logs | 1,441 in 410 sessions, 2026-11-08 to 2026-12-25 |
+| Logs | 1,443 in 412 sessions, 2026-11-08 to 2026-12-26 |
 | Where | [consoles/SCPH-101](../../consoles/SCPH-101/README.md) |
 
 - SCPH-101: The small, redesigned console, the PSone.

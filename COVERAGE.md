@@ -2,7 +2,7 @@
 
 How many logs each test has on each console. Generated from the file names in `consoles/`.
 
-The column "source": empty, the test is in `hwtests/`; "generated", its program and its cases are in `generated/`; "ps1-tests" and "pcsx-redux", a test of [ps1-tests](https://github.com/JaCzekanski/ps1-tests) or [pcsx-redux](https://github.com/grumpycoders/pcsx-redux); "log without a source", neither its source nor its program was kept or can be published. Such a log still says what a console did, but the run cannot be repeated from here.
+The column "source": empty, the test is in `hwtests/`; "generated", its program and its cases are in `generated/`; "ps1-tests" and "pcsx-redux", a test of [ps1-tests](https://github.com/JaCzekanski/ps1-tests) or [pcsx-redux](https://github.com/grumpycoders/pcsx-redux); "the program is lost", neither its source nor its program was kept: there is nothing to look for, the log stands by itself; "several builds", more than one program of that name exists and nothing says which one ran; "not in the package", the program is not published. Such a log still says what a console did, but the run cannot be repeated from here.
 
 | test | source | SCPH-1000 | SCPH-1001 | SCPH-1001/unit-2 | SCPH-101 | SCPH-5000 | SCPH-5501 | SCPH-5501/unit-2 | SCPH-5501/unit-3 | SCPH-7001 | SCPH-7501 | SCPH-7501/unit-2 | SCPH-7502 | SCPH-9001 | SCPH-9001/borrowed-1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -27,11 +27,11 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | brcold2 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | brf | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | brl5 | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| brq | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| brs | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| brt | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| brv | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| brw | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| brq | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| brs | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| brt | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| brv | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| brw | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | burstq | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | bus-behind |  |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
 | bus-blocks |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
@@ -145,121 +145,121 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | bus-trueg |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | bus-trueh |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | busop |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| bv1 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv1-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv10 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| bv10-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| bv2 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv2-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv3 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv3-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv4 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv4-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv5 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv5-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv6 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv6-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
-| bv7 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
-| bv7-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
-| bv8 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| bv8-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| bv9 | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| bv9-again | **log without a source** |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| c001 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c002 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c003 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c004 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c005 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c006 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c007 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c008 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c009 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c011 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c012 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c013 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c014 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c015 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c016 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c017 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c018 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c019 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c020 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c021 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c022 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c024 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c027 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c028 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c029 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c031 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c032 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c033 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c034 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c035 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c036 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c037 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c038 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c039 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c040 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c041 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c044 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c045 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c048 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c049 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c050 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c053 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c054 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c055 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c056 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c057 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c058 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c059 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c060 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c061 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c062 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c063 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c065 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c066 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c067 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c068 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c069 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c070 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c071 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c072 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c073 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c074 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c075 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c076 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c077 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c080 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c081 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c082 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c083 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c084 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c085 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c087 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c088 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c089 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c090 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c091 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c092 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| c503b | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c503b2 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c503b3 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c503b4 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c503b5 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c503n | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| c503s | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| bv1 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv1-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv10 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| bv10-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| bv2 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv2-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv3 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv3-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv4 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv4-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv5 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv5-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv6 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv6-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 | 1 |  | 1 |  |  |
+| bv7 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
+| bv7-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
+| bv8 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| bv8-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| bv9 | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| bv9-again | generated |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| c001 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c002 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c003 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c004 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c005 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c006 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c007 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c008 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c009 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c011 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c012 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c013 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c014 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c015 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c016 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c017 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c018 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c019 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c020 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c021 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c022 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c024 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c027 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c028 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c029 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c031 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c032 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c033 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c034 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c035 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c036 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c037 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c038 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c039 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c040 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c041 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c044 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c045 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c048 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c049 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c050 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c053 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c054 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c055 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c056 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c057 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c058 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c059 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c060 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c061 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c062 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c063 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c065 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c066 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c067 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c068 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c069 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c070 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c071 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c072 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c073 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c074 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c075 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c076 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c077 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c080 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c081 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c082 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c083 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c084 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c085 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c087 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c088 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c089 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c090 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c091 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c092 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| c503b | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c503b2 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c503b3 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c503b4 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c503b5 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c503n | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| c503s | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | card-badsum1 |  |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | card-busy |  |  | 2 |  |  |  |  |  |  |  |  |  |  |  |  |
 | card-commit |  |  | 4 |  | 5 |  |  |  |  |  |  |  |  |  |  |
 | card-dir |  |  | 3 |  | 1 |  |  |  |  |  |  |  |  |  |  |
 | card-fetch |  | 1 | 1 |  | 1 |  |  | 3 |  | 1 |  |  | 3 |  |  |
 | card-fetch2 |  | 1 | 1 |  | 2 |  |  | 3 |  | 3 | 3 |  | 3 |  |  |
-| card-getid |  | 1 | 4 | 1 | 2 |  |  | 1 | 1 | 2 |  | 2 | 1 | 2 |  |
+| card-getid |  | 1 | 4 | 1 | 2 |  |  | 1 | 1 | 2 |  | 2 | 1 | 6 |  |
 | card-wrap |  |  |  |  | 2 |  |  |  |  |  |  |  |  |  |  |
 | card-wrap2 |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |  |
 | card-wtime |  |  | 3 |  | 1 |  |  |  |  |  |  |  |  |  |  |
-| cbgrid-a000 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| cbgrid-a000 | **several builds, not certain which ran** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
 | cd-2x-burned |  |  | 1 |  |  |  | 1 |  |  | 2 | 1 |  | 4 | 1 |  |
 | cd-ack-getloc |  |  | 7 |  | 2 | 7 | 10 | 3 |  | 7 | 13 | 7 | 2 | 10 | 3 |
 | cd-ack-times |  |  | 7 |  | 2 | 7 | 10 | 3 |  | 7 | 13 | 7 | 2 | 10 | 3 |
@@ -270,7 +270,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cd-boot-steps |  |  | 7 |  | 2 | 7 | 7 | 3 |  | 8 | 10 | 7 | 2 | 7 | 3 |
 | cd-cmds |  |  | 7 |  | 2 | 7 | 13 | 3 |  | 7 | 16 | 7 | 2 | 10 | 3 |
 | cd-da-capture |  |  | 1 |  |  |  | 1 |  |  | 2 | 1 |  | 2 | 1 |  |
-| cd-discid |  |  | 50 | 2 | 32 | 15 |  | 74 | 3 | 79 | 2 | 32 | 23 | 69 |  |
+| cd-discid |  |  | 50 | 2 | 32 | 15 |  | 76 | 3 | 81 | 2 | 32 | 23 | 71 |  |
 | cd-dma3dpcr10 |  |  |  |  |  |  |  |  |  | 3 |  |  | 3 |  |  |
 | cd-dma3dpcr9 |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |  |
 | cd-dma3grid-ea6b4692 | a build of cd-dma3grid |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |
@@ -399,6 +399,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cd-sled-approach |  |  |  |  |  |  |  |  |  | 3 |  |  |  |  |  |
 | cd-sled-arrive |  |  |  |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
 | cd-sled-edges |  |  |  |  | 2 |  |  | 2 |  |  |  | 2 | 2 | 6 |  |
+| cd-sled-far |  |  |  |  |  |  |  | 2 |  | 2 |  |  |  | 2 |  |
 | cd-sled-park |  |  |  |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | cd-sled-phase |  |  |  |  | 1 |  |  | 1 |  |  |  | 1 | 1 | 1 |  |
 | cd-sled-saw |  |  | 6 |  | 9 |  |  | 6 |  | 9 |  | 6 | 6 | 6 |  |
@@ -445,7 +446,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cold-jump |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
 | cold-lsl |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | cold-own |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| cold-real | **log without a source** |  |  |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
+| cold-real | program only |  |  |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
 | cold-save |  |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
 | cold-slot |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | cold-ties |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
@@ -453,8 +454,8 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cold-w23c |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
 | cold-w23m |  |  |  |  |  |  |  |  |  | 3 |  |  |  | 3 |  |
 | cold-window |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
-| compare-vs | **log without a source** |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |
-| con386-113db21d | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| compare-vs | **the program is lost; the log stands by itself** |  |  |  |  |  |  |  |  |  |  | 2 |  |  |  |
+| con386-113db21d | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
 | concurrent-dma |  | 1 | 6 |  | 1 | 7 | 8 | 3 |  | 6 | 10 |  | 1 | 8 | 2 |
 | cop0-vals1 |  |  | 1 |  | 1 |  |  | 1 |  | 1 |  | 1 | 1 | 1 |  |
 | counter-bracket |  | 1 | 1 |  | 1 | 7 | 5 | 6 |  | 6 | 10 |  | 1 | 6 | 2 |
@@ -494,31 +495,31 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | cpu_access-time | ps1-tests | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | cpu_code-in-io | ps1-tests | 1 | 1 |  |  | 1 | 2 |  |  | 1 | 2 |  | 1 | 2 |  |
 | cpu_cop | ps1-tests | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
-| csr1 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr10 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr11 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr12 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr13 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr2 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr3 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr4 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr5 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr6 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr7 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr8 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| csr9 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr1 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr10 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr11 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr12 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr13 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr2 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr3 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr4 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr5 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr6 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr7 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr8 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| csr9 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
 | ctlend | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| cut47 | **log without a source** |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| cut47 | program only |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | cut_1 | program only |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | cutg1 | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| cutp1 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp2 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp3 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp4 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp5 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp6 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp7 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
-| cutp8 | **log without a source** |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp1 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp2 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp3 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp4 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp5 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp6 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp7 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
+| cutp8 | generated |  |  |  |  |  |  |  | 2 |  |  |  |  |  |  |
 | cutrun | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | d0c | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | d0r | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
@@ -631,7 +632,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | dma_dpcr | ps1-tests | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | dma_otc-test | ps1-tests | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | dmaft | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| dmaftr3 | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| dmaftr3 | program only |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | dmafull | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | dmahold | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | dmard | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
@@ -640,12 +641,13 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | dmaup | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | dmaup2 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | dmaup3 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| doom-ceil15-98fd378f | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| doom-ceil15nr-5deec507 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| doom-ceil22-a3927727 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| doom-ceil22nr-2ad8a7e7 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| doom-ceil22tr-2a9b39de | **log without a source** |  | 1 |  |  |  |  |  |  |  | 1 |  |  |  |  |
-| doomprobe | **log without a source** |  |  |  | 1 |  |  | 6 |  |  |  |  |  |  |  |
+| doom-ceil15-98fd378f | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| doom-ceil15nr-5deec507 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| doom-ceil22-a3927727 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| doom-ceil22nr-2ad8a7e7 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| doom-ceil22tr-2a9b39de | **not in the package** |  | 1 |  |  |  |  |  |  |  | 1 |  |  |  |  |
+| doomprobe | **not in the package** |  |  |  | 1 |  |  | 6 |  |  |  |  |  |  |  |
+| dot-lap |  |  | 1 |  |  |  |  | 1 |  | 1 |  |  |  | 1 |  |
 | draw-area |  | 1 | 1 |  | 1 | 7 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | exp-bracket |  |  | 2 |  |  |  |  |  |  |  |  |  | 3 |  |  |
 | exp-store |  |  |  |  |  |  |  |  |  |  |  |  | 4 |  |  |
@@ -655,23 +657,24 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | exp1-read2 |  |  | 3 |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
 | exp1-trains |  | 2 | 2 |  |  |  |  |  |  |  |  | 3 |  |  |  |
 | feed | program only | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
-| feed20-table | **log without a source** | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
-| fg_1 | **log without a source** |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
-| fg_2 | **log without a source** |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
-| fg_3 | **log without a source** |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
-| fg_4 | **log without a source** |  |  |  |  |  |  |  |  | 3 |  |  | 3 |  |  |
-| fg_5 | **log without a source** |  |  |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
+| feed20-table | **several builds, not certain which ran** | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
+| fg_1 | program only, one a session |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
+| fg_2 | program only, one a session |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
+| fg_3 | program only, one a session |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
+| fg_4 | program only, one a session |  |  |  |  |  |  |  |  | 3 |  |  | 3 |  |  |
+| fg_5 | program only, one a session |  |  |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
 | fg_6 | program only |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | fifo-burst |  | 1 | 1 |  | 1 | 7 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | fill-gap |  | 1 | 1 |  | 1 | 1 | 2 | 1 |  | 2 | 4 |  | 1 | 2 | 2 |
-| first-try-app-running | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
-| first-try-asleep | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| first-try-app-running | **the program is lost; the log stands by itself** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| first-try-asleep | **the program is lost; the log stands by itself** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
 | fix-shadow |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | fix-shadow2 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | fix-shadow3 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
-| flagsweep-13400-4 | **log without a source** |  |  |  | 1 |  |  |  |  |  |  |  |  | 1 |  |
-| fourth-try-stop-polled | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| flagsweep-13400-4 | program only |  |  |  | 1 |  |  |  |  |  |  |  |  | 1 |  |
+| fourth-try-stop-polled | **the program is lost; the log stands by itself** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
 | front |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| full-queue |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | fullq | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | fullr | generated |  |  |  |  |  |  |  | 1 | 1 |  | 1 |  |  |  |
 | fullw | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
@@ -686,7 +689,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | fuzz-trail |  | 1 | 2 |  | 6 |  | 2 | 3 |  | 1 | 2 |  | 2 |  |  |
 | fz21602-c10 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | fz21602-c6c10 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
-| getloc | **log without a source** |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
+| getloc | **the program is lost; the log stands by itself** |  |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
 | gp0-bit25 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 1 |  |  |
 | gp0-bit25b |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 1 |  |  |
 | gp0-bit25c |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 2 |  | 1 |  |  |
@@ -781,6 +784,8 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | gpu-copy-modes |  |  | 1 |  |  |  |  | 2 |  | 1 |  |  | 2 |  |  |
 | gpu-copy-modes2 |  |  | 1 |  |  |  |  | 2 |  | 1 |  |  | 2 |  |  |
 | gpu-copy-modes3 |  |  | 1 |  |  |  |  | 2 |  | 1 | 1 |  | 2 |  |  |
+| gpu-copy-take |  |  | 1 |  | 1 |  |  |  |  | 1 |  |  |  | 1 |  |
+| gpu-copy-take2 |  |  | 1 |  | 1 |  |  |  |  | 1 |  |  |  | 1 |  |
 | gpu-copy2 |  | 1 | 2 |  | 1 | 7 | 7 | 3 |  | 6 | 4 |  | 1 | 2 |  |
 | gpu-copy3 |  | 1 | 2 |  | 1 | 7 | 7 | 3 |  | 6 | 4 |  | 1 | 6 |  |
 | gpu-copy4 |  | 1 | 2 |  | 1 | 7 | 7 | 3 |  | 6 | 4 |  | 1 | 2 |  |
@@ -1033,7 +1038,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | gpu-spr-lines |  |  | 2 |  | 2 |  |  | 2 |  |  | 2 |  |  |  |  |
 | gpu-spr-mix |  |  |  |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
 | gpu-spr-mix10 |  |  |  |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| gpu-spr-mix10-wrap2172 | **log without a source** |  |  |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
+| gpu-spr-mix10-wrap2172 | **the program is lost; the log stands by itself** |  |  |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
 | gpu-spr-mix11 |  |  |  |  | 1 |  |  | 1 |  | 1 |  |  |  | 1 |  |
 | gpu-spr-mix12 |  |  |  |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
 | gpu-spr-mix13 |  |  |  |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
@@ -1136,10 +1141,10 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | gql | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | gte-hold |  | 1 | 1 |  | 1 | 7 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | gte-irgb |  | 1 | 1 |  | 1 | 7 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
-| gte-latch-cached |  | 1 | 6 |  | 1 | 7 | 8 | 3 |  | 6 | 10 |  | 1 | 8 | 2 |
+| gte-latch-cached |  | 3 | 6 | 1 | 1 | 7 | 8 | 3 |  | 6 | 10 |  | 1 | 8 | 2 |
 | gte-lwc2-delay |  |  | 1 |  |  |  |  | 1 |  | 1 |  |  |  | 1 |  |
-| gte-sqr-align |  | 1 | 1 |  | 1 | 1 | 2 | 1 |  | 2 | 4 |  | 1 | 2 | 2 |
-| gte-undef |  | 1 | 3 |  | 1 |  | 2 | 3 |  | 1 | 4 |  | 2 |  |  |
+| gte-sqr-align |  | 3 | 1 |  | 1 | 1 | 2 | 1 |  | 2 | 4 |  | 1 | 2 | 2 |
+| gte-undef |  | 3 | 3 | 1 | 1 |  | 2 | 3 |  | 1 | 4 |  | 2 |  |  |
 | gte-undef10 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | gte-undef11 |  |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | gte-undef12 |  |  |  |  |  |  |  |  |  | 2 |  |  | 1 |  |  |
@@ -1163,15 +1168,15 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | gtecold2 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | gtecold3 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | gtecold4 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| gtw3-a000 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| gtw3-a064 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| gtw4-a000 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  | 1 | 1 |  |  |
-| gtw4-a064 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  | 1 | 1 |  |  |
-| gtw5 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| gtw6-a000 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| gtw6-a064 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| gtw7-a000 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
-| gtw7-a064 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| gtw3-a000 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| gtw3-a064 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| gtw4-a000 | program only |  |  |  |  |  |  | 1 |  | 1 |  | 1 | 1 |  |  |
+| gtw4-a064 | program only |  |  |  |  |  |  | 1 |  | 1 |  | 1 | 1 |  |  |
+| gtw5 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| gtw6-a000 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| gtw6-a064 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| gtw7-a000 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| gtw7-a064 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
 | gtwait1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | gtwait2 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | gtwait3 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
@@ -1310,21 +1315,24 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | io22-3-p191 | program only |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 |  |
 | io22-3-p255 | program only |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 |  |
 | io22-3-p63 | program only |  |  |  |  |  |  |  |  | 2 |  | 2 |  | 2 |  |
+| irq-race |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
+| irq-race2 |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
+| irq-race3 |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | irq-unmask |  | 1 | 1 |  | 1 |  |  | 3 |  | 1 | 2 |  | 2 |  |  |
 | irq-unmask2 |  | 1 | 1 |  | 1 |  |  | 2 |  | 1 | 2 |  | 2 |  |  |
 | irq-unmask3 |  | 1 | 1 |  | 1 |  |  | 2 |  | 1 | 2 |  | 2 |  |  |
 | j9coldp | program only |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
 | j9lad |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| jit386-a2ba1e8c | **log without a source** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
-| jit386-b63711e6 | **log without a source** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
-| jitbench-0410468c | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| l53 | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| jit386-a2ba1e8c | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
+| jit386-b63711e6 | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
+| jitbench-0410468c | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| l53 | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | lad-c037 | program only |  | 1 | 1 | 1 |  |  | 1 |  | 5 |  | 1 |  | 1 |  |
 | lad-c059 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| lad10502 | **log without a source** |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| lad14900 | **log without a source** |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| lad10502 | program only |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| lad14900 | program only |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | lad16100 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| ladd47 | **log without a source** |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| ladd47 | program only |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | ladfine1 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | ladfine2 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | ladfine3 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
@@ -1348,15 +1356,15 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | lc2mix | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | lc2seg | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | lc2store | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| lc506 | **log without a source** |  |  |  |  |  |  | 3 |  | 3 |  | 3 |  | 3 |  |
-| lc506b | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  | 1 |  | 1 |  |
-| lcnum | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| lc506 | program only |  |  |  |  |  |  | 3 |  | 3 |  | 3 |  | 3 |  |
+| lc506b | program only |  |  |  |  |  |  | 1 |  | 1 |  | 1 |  | 1 |  |
+| lcnum | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | lcown | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | ldst2 | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| ldval | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
+| ldval | program only |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | left-three |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| lg_1 | **log without a source** |  |  |  |  |  |  |  |  | 9 |  |  | 9 |  |  |
-| lg_2 | **log without a source** |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
+| lg_1 | **several builds, not certain which ran** |  |  |  |  |  |  |  |  | 9 |  |  | 9 |  |  |
+| lg_2 | **several builds, not certain which ran** |  |  |  |  |  |  |  |  | 4 |  |  | 4 |  |  |
 | lg_3 | program only |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | lg_4 | program only |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | lg_5 | program only |  |  |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
@@ -1373,7 +1381,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | load-pairs |  | 1 | 1 |  | 1 | 6 | 5 | 6 |  | 6 | 12 |  | 1 | 6 | 2 |
 | load-use |  | 1 | 1 |  | 1 | 7 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | load2-use |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| lone | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| lone | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | loop-cold |  | 1 | 1 |  | 1 |  | 2 |  |  | 1 | 2 |  | 2 |  |  |
 | loopout | generated |  |  |  |  |  |  |  | 1 | 1 |  | 1 |  |  |  |
 | lrq |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
@@ -1381,13 +1389,13 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | machine-id |  | 4 | 12 | 3 | 1 | 13 | 27 | 3 |  | 6 | 16 |  | 1 | 13 | 2 |
 | manset | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | mark-cost |  | 1 | 1 |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mdaf2 | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| mdaf3 | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| mdaf4 | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| mdaf5 | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| mdaft | **log without a source** |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| mdbus | **log without a source** |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
-| mdbus2 | **log without a source** |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
+| mdaf2 | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| mdaf3 | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| mdaf4 | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| mdaf5 | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| mdaft | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
+| mdbus | program only |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
+| mdbus2 | program only |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
 | mdec-bit15-1 |  |  | 1 |  | 1 |  |  | 1 |  | 1 |  | 1 | 1 | 1 |  |
 | mdec-busy24 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-cddma |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
@@ -1409,7 +1417,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | mdec-edge4 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
 | mdec-first |  |  |  |  | 1 |  |  |  |  | 1 |  |  | 1 |  |  |
 | mdec-first2 |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
-| mdec-first2-now | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| mdec-first2-now | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | mdec-glitch24 |  | 1 | 1 |  | 1 | 1 | 2 | 1 |  | 2 | 4 |  | 1 | 2 | 2 |
 | mdec-glitch24b |  | 1 | 1 |  |  |  |  | 1 |  |  |  |  |  | 1 |  |
 | mdec-glitch24c |  |  | 1 |  |  |  |  | 1 |  |  |  |  |  | 1 |  |
@@ -1433,6 +1441,8 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | mdec-leftover |  | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | mdec-mono-dma |  |  | 1 |  |  |  |  |  |  | 4 |  | 2 | 2 | 1 |  |
 | mdec-mono-out |  | 1 | 1 |  | 1 | 6 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
+| mdec-oddcol |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| mdec-oddmono |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | mdec-pad |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 5 |  |  |
 | mdec-pad2 |  | 1 | 2 |  | 1 |  |  | 1 |  |  | 2 |  | 2 |  |  |
 | mdec-padbs |  |  |  |  |  |  |  |  |  | 1 |  | 1 | 1 |  |  |
@@ -1562,48 +1572,49 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | mixl | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | mixq | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | mixr | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| mkoff | **log without a source** | 2 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
-| mkon | **log without a source** | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
-| movie-browser-depths | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-browser-fixed | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-browser-hang-probe | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-browser-hangs | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-browser-speed | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
-| movie-browser-timing | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-browser-xfiles | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
-| movie-disc-box1 | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |
-| movie-disc-box2 | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |
-| movie-disc-extras | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |
-| movie-disc-final | **log without a source** |  |  |  |  | 1 | 1 |  |  |  |  |  | 1 |  |  |
-| movie-disc-hunt1 | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-disc-hunt2 | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-disc-hunt3 | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| movie-disc-hunt4 | **log without a source** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
-| mrb | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrb2 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrb3 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrb4 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrb5 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrb6 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrf | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrl | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrs | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrt | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mru | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrv | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mrx | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mry | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| mthimul | **log without a source** |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
-| mthimul2 | **log without a source** |  | 1 |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
+| mkoff | **several builds, not certain which ran** | 2 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
+| mkon | **several builds, not certain which ran** | 1 |  |  |  |  |  |  |  |  |  | 1 |  |  |  |
+| movie-browser-depths | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-browser-fixed | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-browser-hang-probe | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-browser-hangs | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-browser-speed | **not in the package** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| movie-browser-timing | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-browser-xfiles | **not in the package** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| movie-disc-box1 | **not in the package** |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |
+| movie-disc-box2 | **not in the package** |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |
+| movie-disc-extras | **not in the package** |  |  |  |  |  | 1 |  |  |  |  |  | 1 |  |  |
+| movie-disc-final | **not in the package** |  |  |  |  | 1 | 1 |  |  |  |  |  | 1 |  |  |
+| movie-disc-hunt1 | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-disc-hunt2 | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-disc-hunt3 | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| movie-disc-hunt4 | **not in the package** |  |  |  |  |  |  |  |  |  |  |  | 1 |  |  |
+| mrb | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrb2 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrb3 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrb4 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrb5 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrb6 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrf | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrl | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrs | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrt | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mru | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrv | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mrx | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mry | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| mthimul | program only |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
+| mthimul2 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | mthimul2a | program only |  | 1 |  |  |  |  |  |  | 1 |  |  | 1 |  |  |
 | mthimul2b | program only |  | 2 |  |  |  |  |  |  | 2 |  |  | 2 |  |  |
 | mul-grid |  | 1 | 3 |  | 1 |  | 3 |  |  | 1 | 2 |  | 2 |  |  |
 | mul-shadow |  | 1 | 3 |  | 1 |  | 3 |  |  | 1 | 2 |  | 2 |  |  |
 | mulcold1 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | muldiv-overlap |  | 1 | 1 |  | 1 | 1 | 2 | 1 |  | 2 | 4 |  | 1 | 2 | 2 |
-| muldivev | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
-| mulre | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
+| muldivev | program only |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
+| mulre | program only |  |  |  |  |  |  | 1 |  | 1 |  |  |  |  |  |
 | multitap-modes |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |
+| next-rules |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | nugget-cdrom-reading | pcsx-redux |  |  |  |  |  |  |  |  | 12 |  |  |  | 24 |  |
 | nugget-gpu-dma-node-400f25b | program only |  | 1 |  | 1 |  |  | 1 |  |  | 1 |  | 1 |  |  |
 | ordio | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
@@ -1615,10 +1626,11 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | owl2 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | p104 | generated |  |  |  |  |  |  |  |  | 2 |  | 2 |  |  |  |
 | p4 | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| pad-ack-gap |  |  | 2 |  | 2 |  |  | 4 |  | 1 |  |  |  |  |  |
-| pad-ack-hist |  | 2 | 10 | 1 | 8 | 6 | 6 | 13 | 1 | 7 | 8 | 2 | 1 | 8 | 2 |
-| pad-ack-hist-analog |  |  |  |  |  |  |  | 3 |  |  |  |  |  |  |  |
-| pad-ack-joint |  |  | 1 |  |  |  |  | 1 |  |  |  |  |  |  |  |
+| pad-ack-gap |  |  | 2 |  | 2 |  |  | 4 |  | 1 |  |  |  | 2 |  |
+| pad-ack-hist |  | 2 | 10 | 1 | 8 | 6 | 6 | 13 | 1 | 7 | 8 | 2 | 1 | 12 | 2 |
+| pad-ack-hist-analog |  |  |  |  |  |  |  | 3 |  |  |  |  |  | 2 |  |
+| pad-ack-joint |  |  | 1 |  |  |  |  | 1 |  |  |  |  |  | 2 |  |
+| pad-ack-joint-ana |  |  |  |  |  |  |  |  |  |  |  |  |  | 2 |  |
 | pad-ack-slide |  |  | 1 |  | 6 |  |  | 6 |  | 1 |  |  |  |  |  |
 | pad-config |  |  |  |  |  |  |  |  |  |  |  |  |  | 3 |  |
 | pad-short-exit |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
@@ -1634,8 +1646,8 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | pair-warm |  | 1 | 1 |  | 1 |  | 2 |  |  | 1 | 2 |  | 2 |  |  |
 | pal-dots |  | 1 | 6 |  | 1 |  | 8 | 3 |  | 6 | 10 |  | 1 | 8 | 2 |
 | pal-line |  | 1 | 6 |  | 1 |  | 6 | 3 |  | 6 | 8 |  | 1 | 6 | 2 |
-| pal-probe |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |
-| pal-probe2 |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |  |
+| pal-probe |  |  |  | 2 |  | 1 |  |  |  |  |  |  |  |  |  |
+| pal-probe2 |  |  |  | 2 |  | 1 |  |  |  |  |  |  |  |  |  |
 | partA3-1-p127 | program only |  |  |  |  |  |  | 2 |  |  |  |  |  | 2 |  |
 | partA3-1-p191 | program only |  |  |  |  |  |  | 2 |  |  |  |  |  | 2 |  |
 | partA3-1-p255 | program only |  |  |  |  |  |  | 2 |  |  |  |  |  | 2 |  |
@@ -1670,41 +1682,41 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | partA5-3-p63 | program only |  |  |  |  |  |  | 2 |  |  |  |  |  | 2 |  |
 | passst | generated |  |  |  |  |  |  |  | 1 | 1 |  | 1 |  |  |  |
 | passtm | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
-| pm386-181f38e9 | **log without a source** |  |  |  | 2 |  |  | 2 |  |  |  |  | 1 |  |  |
-| pmsplit-aa7e7c12 | **log without a source** |  |  |  | 2 |  |  | 2 |  |  |  |  | 1 |  |  |
-| pmsplit-os-27aff7a9 | **log without a source** |  |  |  | 2 |  |  | 2 |  |  |  |  | 1 |  |  |
+| pm386-181f38e9 | **not in the package** |  |  |  | 2 |  |  | 2 |  |  |  |  | 1 |  |  |
+| pmsplit-aa7e7c12 | **not in the package** |  |  |  | 2 |  |  | 2 |  |  |  |  | 1 |  |  |
+| pmsplit-os-27aff7a9 | **not in the package** |  |  |  | 2 |  |  | 2 |  |  |  |  | 1 |  |  |
 | pmsplit-replay-9774b230 | a build of pmsplit-replay |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-replay2-6cb7326b | **log without a source** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-replay3-013ccbf5 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-replaystk-47344c51 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-replaystk3-5783c5b2 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-replaystk4-601b8b6b | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-replaytr-591ce2ab | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-rtn80014864-37cd6a00 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-rtn800149c0-d339febe | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-sp-1fee6907 | **log without a source** |  |  |  | 1 |  |  | 2 |  |  |  |  | 1 |  |  |
-| pmsplit-spj-25f460d0 | **log without a source** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
-| pmsplit-spj-b0c63866 | **log without a source** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-replay2-6cb7326b | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-replay3-013ccbf5 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-replaystk-47344c51 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-replaystk3-5783c5b2 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-replaystk4-601b8b6b | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-replaytr-591ce2ab | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-rtn80014864-37cd6a00 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-rtn800149c0-d339febe | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-sp-1fee6907 | **not in the package** |  |  |  | 1 |  |  | 2 |  |  |  |  | 1 |  |  |
+| pmsplit-spj-25f460d0 | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
+| pmsplit-spj-b0c63866 | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
 | pocket-cmds |  |  |  |  |  |  | 6 |  |  |  | 1 |  |  |  |  |
 | pocket-protect |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
 | pocket-start |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
 | pocket-write |  |  |  |  |  |  | 2 |  |  |  |  |  |  |  |  |
 | port-rungs | program only |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
 | print-cost |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| ps1dos-bench1-98fd527f | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-bench2-c4df6ea8 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test | **log without a source** |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-05231d60 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-0946e8f4 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-0c61e460 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-2021f7e3 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-5895f479 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-64f1a6a3 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-87b85983 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-ae314228 | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
-| ps1dos-test-b2649dad | **log without a source** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-bench1-98fd527f | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-bench2-c4df6ea8 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test | **not in the package** |  |  |  |  |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-05231d60 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-0946e8f4 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-0c61e460 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-2021f7e3 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-5895f479 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-64f1a6a3 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-87b85983 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-ae314228 | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
+| ps1dos-test-b2649dad | **not in the package** |  |  |  | 1 |  |  | 1 |  |  |  |  |  |  |  |
 | qcrev | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| qd | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| qd | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | qd2 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | qd3 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | quantcut | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
@@ -1797,7 +1809,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | rdpre | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | rdq | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 | rdqgrid-v1 | program only |  | 1 |  | 1 |  |  |  |  |  |  |  | 1 | 1 |  |
-| rdqgrid2 | **log without a source** |  | 1 |  | 1 |  |  |  |  |  |  |  | 1 | 1 |  |
+| rdqgrid2 | program only |  | 1 |  | 1 |  |  |  |  |  |  |  | 1 | 1 |  |
 | rdql | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | rdrun | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | rdst | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
@@ -1844,8 +1856,8 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | refstoresg |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | refstoresh |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | refup | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| rerun-1402-2 | **log without a source** |  | 1 | 1 | 1 |  |  | 1 | 1 | 1 |  | 1 | 1 | 1 |  |
-| res1 | **log without a source** |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
+| rerun-1402-2 | program only |  | 1 | 1 | 1 |  |  | 1 | 1 | 1 |  | 1 | 1 | 1 |  |
+| res1 | program only |  |  |  |  |  |  | 1 |  | 1 |  |  | 1 |  |  |
 | rfr-anchor |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | rfr-anchor2 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | rfr-anchor3 |  |  |  |  |  |  |  |  |  |  |  | 1 |  | 1 |  |
@@ -1865,7 +1877,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | screen-color |  |  |  |  |  |  |  | 1 |  |  |  |  | 1 |  |  |
 | sdwgrid-a000 | program only |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |  |
 | sdwgrid-a064 | program only |  |  |  |  |  |  | 1 |  |  |  | 1 |  | 1 |  |
-| second-try-after-stop | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| second-try-after-stop | **the program is lost; the log stands by itself** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
 | semi-cost |  | 1 | 6 |  | 1 | 7 | 8 | 3 |  | 6 | 10 |  | 1 | 8 | 2 |
 | seq-fixstart-ee7b6e61 | a build of seq-fixstart |  |  |  | 1 |  |  |  |  |  |  |  | 1 |  |  |
 | seq-fixstart2-6108aa5f | a build of seq-fixstart2 |  |  |  | 1 |  |  |  |  |  |  |  | 1 |  |  |
@@ -1896,18 +1908,18 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | slvshape |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | slvshape2 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | slvshape3 |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| spcold2 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| spcold4 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| spcold2 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| spcold4 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | spio | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| spl | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| spl2 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| spld | **log without a source** |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
-| spm1 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| spm2 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| spm3 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| spm4 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| spm5 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| spm6 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| spl | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| spl2 | generated |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| spld | generated |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
+| spm1 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| spm2 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| spm3 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| spm4 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| spm5 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
+| spm6 | program only |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | spu-adpcm |  |  | 6 |  |  |  |  |  |  | 8 |  | 8 |  | 6 |  |
 | spu-bootprobe |  | 6 | 18 | 2 | 18 |  |  | 17 | 2 | 22 |  | 6 | 18 | 19 |  |
 | spu-busy |  | 1 | 6 |  | 1 | 6 | 6 | 3 |  | 6 | 9 |  | 1 | 6 | 2 |
@@ -1925,7 +1937,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | spu-dma |  | 1 | 6 |  | 1 | 6 | 8 | 3 |  | 6 | 11 |  | 1 | 7 | 1 |
 | spu-dmaread |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | spu-dmaread2 |  | 1 | 2 |  | 1 |  |  | 2 |  | 1 | 4 |  | 2 |  |  |
-| spu-dmaread3 |  | 1 | 1 |  | 1 |  |  | 1 |  | 1 |  | 1 | 1 | 1 |  |
+| spu-dmaread3 |  | 2 | 2 |  | 1 |  |  | 2 |  | 3 |  | 1 | 1 | 1 |  |
 | spu-endcut |  | 1 | 1 |  | 1 |  | 4 | 3 |  | 1 | 4 |  | 2 |  |  |
 | spu-endcut-hi |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | spu-envphase-move |  | 2 | 2 |  | 1 |  |  | 4 |  | 1 | 4 |  | 3 |  |  |
@@ -1948,6 +1960,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | spu-fillhold4 |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | spu-fillhold5 |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | spu-fillhold6 |  | 1 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| spu-fresh |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | spu-health |  | 1 | 6 |  | 1 | 7 | 6 | 3 |  | 6 | 10 |  | 1 | 6 | 2 |
 | spu-irq |  | 1 | 6 |  | 1 | 7 | 10 | 3 |  | 6 | 15 |  | 1 | 10 | 2 |
 | spu-irqarm |  |  | 1 |  | 1 |  |  | 1 |  | 1 |  |  | 1 | 1 |  |
@@ -2070,37 +2083,39 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | store-shadow |  | 1 | 1 |  | 1 | 1 | 2 | 1 |  | 2 | 4 |  | 1 | 2 | 2 |
 | store-stall |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | store-stream |  | 1 | 2 |  | 1 |  |  | 1 |  | 1 | 2 |  | 1 |  |  |
-| sw-20 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw-30 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw-35 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw-40 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw-45 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw-50 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw-60 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-20 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-30 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-35 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-40 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-45 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-50 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw-60 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | sw-ioread |  | 1 | 3 |  | 1 | 7 | 3 | 6 |  | 6 | 5 |  | 1 | 3 | 2 |
 | sw-ioread2 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | sw-ioread3 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | sw-ioread4 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | sw-sample |  | 1 | 2 |  | 1 | 1 | 3 | 1 |  | 2 | 6 |  | 1 | 2 |  |
-| sw0 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw20 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw30 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw35 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw40 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw45 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw50 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
-| sw60 | **log without a source** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw0 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw20 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw30 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw35 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw40 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw45 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw50 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
+| sw60 | **the program is lost; the log stands by itself** |  | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | sxwait | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| t | **log without a source** |  |  |  | 2 |  |  |  |  | 10 |  |  | 1 | 4 |  |
+| t | **several builds, not certain which ran** |  |  |  | 2 |  |  |  |  | 10 |  |  | 1 | 4 |  |
 | t0-dot-modewrite |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t0-dot-write |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t0-dot-write2 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t0-edges |  |  | 1 |  | 6 |  |  | 6 |  | 1 |  |  | 6 |  |  |
 | t0-hreset |  |  | 1 |  | 6 |  |  | 6 |  | 1 |  |  | 3 |  |  |
-| t0cold | **log without a source** |  |  |  |  |  |  | 2 |  | 2 |  |  |  |  |  |
-| t0hold | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| t0land | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| t0stream | **log without a source** |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
+| t02-latch |  | 1 | 1 | 1 |  |  |  |  |  | 1 |  |  |  |  |  |
+| t0cold | program only |  |  |  |  |  |  | 2 |  | 2 |  |  |  |  |  |
+| t0hold | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| t0land | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| t0stream | program only |  |  |  |  |  |  |  |  | 2 |  |  |  | 2 |  |
+| t1-chip |  | 1 | 1 | 2 |  |  |  |  |  | 1 |  |  |  |  |  |
 | t1-count-edge |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t1-count-edge2 |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 4 |  | 2 |  |  |
 | t1-edges |  | 1 | 1 |  | 1 | 7 | 2 | 6 |  | 6 | 5 |  | 1 | 2 | 2 |
@@ -2109,10 +2124,13 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | t1-gate |  | 1 | 6 |  | 1 | 7 | 7 | 3 |  | 6 | 9 |  | 1 | 6 | 2 |
 | t1-hres |  | 1 | 1 |  | 1 | 7 | 2 | 6 |  | 6 | 5 |  | 1 | 2 | 2 |
 | t1-hsweep |  | 1 | 1 |  | 1 | 7 | 2 | 6 |  | 6 | 5 |  | 1 | 2 | 2 |
+| t1-latch |  | 1 | 1 | 1 |  |  |  |  |  | 1 |  |  |  |  |  |
 | t1-line |  | 1 | 6 |  | 1 | 7 | 7 | 3 |  | 6 | 9 |  | 1 | 6 | 2 |
-| t1-ticks |  | 1 | 1 |  | 1 | 7 | 2 | 6 |  | 6 | 5 |  | 1 | 2 | 2 |
-| t1-toggle |  | 1 | 6 |  | 1 | 7 | 6 | 3 |  | 6 | 8 |  | 1 | 6 | 2 |
+| t1-ticks |  | 1 | 1 | 2 | 1 | 7 | 2 | 6 |  | 6 | 5 |  | 1 | 2 | 2 |
+| t1-toggle |  | 1 | 6 | 2 | 1 | 7 | 6 | 3 |  | 6 | 8 |  | 1 | 6 | 2 |
 | t1-vedges |  |  | 1 |  | 6 |  |  | 6 |  | 1 |  |  | 6 |  |  |
+| t1-way |  | 1 | 1 | 1 |  |  |  |  |  | 1 |  |  |  |  |  |
+| t2-edge |  | 1 | 1 | 1 |  |  |  |  |  | 1 |  |  |  |  |  |
 | t2-path |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | t3s1 |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | t3s2 |  |  | 1 |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
@@ -2128,15 +2146,17 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | t89c | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
 | tailabl | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
 | tailfac | generated |  |  |  |  |  |  |  |  | 1 |  | 1 |  |  |  |
-| third-try-stop-500ms | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| third-try-stop-500ms | **the program is lost; the log stands by itself** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| three-rules |  |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
 | timer-edge |  |  | 1 |  | 1 |  |  | 1 |  | 1 |  | 1 | 1 | 1 |  |
 | timer-sync |  | 1 | 6 |  | 1 |  | 10 | 3 |  | 6 | 14 |  | 1 | 10 | 2 |
 | timer-tgt2 |  |  |  |  |  |  |  |  | 1 | 1 |  |  |  |  |  |
 | timer1-sync1 |  |  | 1 |  | 1 |  |  | 1 |  | 1 |  | 1 | 1 | 1 |  |
-| timer1-vsync |  |  | 1 |  |  |  |  | 3 |  | 1 |  |  | 3 |  |  |
+| timer1-vsync |  |  | 1 | 2 |  |  |  | 3 |  | 1 |  |  | 3 |  |  |
 | timer2-lap |  | 1 | 2 |  | 1 |  |  | 3 |  | 1 | 2 |  | 1 |  |  |
 | timers_timers | ps1-tests | 1 | 6 |  | 1 | 6 | 8 | 3 |  | 6 | 10 |  | 1 | 8 | 2 |
-| timing | **log without a source** |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |
+| timing | **the program is lost; the log stands by itself** |  |  |  |  |  |  |  |  |  |  | 7 |  |  |  |
+| tmr-irq |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | tri-cold |  | 1 | 1 |  | 1 |  | 2 |  |  | 1 | 2 |  | 2 |  |  |
 | unc-entry |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | unc-entry2 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
@@ -2144,15 +2164,16 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | unc-load |  | 1 | 2 |  | 1 | 1 | 2 | 1 |  | 2 | 6 |  | 1 | 2 |  |
 | unc-load-phase |  | 1 | 2 |  | 1 |  |  | 1 |  | 1 | 2 |  | 1 |  |  |
 | unc-store-phase |  | 1 | 2 |  | 1 |  |  | 1 |  | 1 | 2 |  | 1 | 2 |  |
-| v900035 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| v900039 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| var1 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
-| var2 | **log without a source** |  | 1 |  |  |  |  |  |  | 2 |  |  |  | 1 |  |
-| var3 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| var4 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| var5 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| var6 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
-| var7 | **log without a source** |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| v900035 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| v900039 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| var1 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  |  |  |
+| var2 | program only |  | 1 |  |  |  |  |  |  | 2 |  |  |  | 1 |  |
+| var3 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| var4 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| var5 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| var6 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| var7 | program only |  |  |  |  |  |  |  |  | 1 |  |  |  | 1 |  |
+| vbl-irq-edge |  |  | 3 |  |  |  |  | 3 |  | 3 |  |  |  | 3 |  |
 | vblank-edge |  | 1 | 1 |  | 1 | 7 | 3 | 6 |  | 6 | 6 |  | 1 | 4 | 2 |
 | w501 | program only |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
 | w501b | program only |  |  |  |  |  |  |  |  | 2 |  |  |  |  |  |
@@ -2165,7 +2186,7 @@ The column "source": empty, the test is in `hwtests/`; "generated", its program 
 | wb-page |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | wb-page2 |  | 1 | 3 |  | 1 | 1 | 3 | 1 |  | 2 | 5 |  | 1 | 3 | 2 |
 | wr-stream |  | 1 | 1 |  | 1 | 1 | 1 | 1 |  | 2 | 2 |  | 1 | 2 | 2 |
-| wrong-image-wait2 | **log without a source** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
+| wrong-image-wait2 | **the program is lost; the log stands by itself** |  |  |  |  |  | 1 |  |  |  |  |  |  |  |  |
 | x9318 | generated |  |  |  |  |  |  |  | 1 |  |  |  |  |  |  |
 
 Not counted above: 122 kinds of text file beside the logs (the runner's memory settings, notes and the like) and logs named without a console or a runner. All are in the session folders.

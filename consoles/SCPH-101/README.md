@@ -426,3 +426,5 @@ As it reported itself to `machine-id`, the last time that ran here:
 | [2026-12-25-locl-arm2-r3](2026-12-25-locl-arm2-r3/) | 8 | 2 |
 | [2026-12-25-unfitted-duke-testdrive-duke-r1](2026-12-25-unfitted-duke-testdrive-duke-r1/) | 8 | 2 |
 | [2026-12-25-unfitted-duke-testdrive-duke-r2](2026-12-25-unfitted-duke-testdrive-duke-r2/) | 8 | 2 |
+| [2026-12-26-copytake](2026-12-26-copytake/) | 7 | 1 |
+| [2026-12-26-copytake2](2026-12-26-copytake2/) | 7 | 1 |

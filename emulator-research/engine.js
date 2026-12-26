@@ -10,7 +10,8 @@ let IDX = null, DISC = null; const TXT = {};
 const raw = (p) => { const b = fs.readFileSync(path.join(ROOT, 'consoles', p)); return b[0] === 0xff && b[1] === 0xfe ? b.toString('utf16le').slice(1) : b.toString('latin1'); };
 const text = (p) => (TXT[p] ??= raw(p).replace(/\r/g, ''));
 // a third SCPH-5501 sits in unit-3, or in older checkouts in the first one's folder (sessions named u3); its drive finds no disc (its cd-scex log never leaves the lead-in), so its logs count only when asked for by name ('5501 #3')
-const unitOf = (p) => { const a = p.split('/'); if (a[0] === 'SCPH-5501' && (a[1] === 'unit-3' || /-u3-/.test(a[1]))) return '5501 #3'; return a[0].slice(5) + (a[1] === 'unit-2' ? ' #2' : a[1] === 'borrowed-1' ? ' #2' : ''); };
+// two-consoles/ (the ports chapter; '../two-consoles/<session>/...', seen from consoles/): the second SCPH-5501 and the first SCPH-7501, as that folder's README says
+const unitOf = (p) => { const a = p.split('/'); if (p.endsWith('/relay.bin')) return 'pairs'; if (a[0] === '..') { const m = /-SCPH-(\d+)\.txt$/.exec(p); return m ? (m[1] === '5501' ? '5501 #2' : m[1]) : '?'; } if (a[0] === 'SCPH-5501' && (a[1] === 'unit-3' || /-u3-/.test(a[1]))) return '5501 #3'; return a[0].slice(5) + (a[1] === 'unit-2' ? ' #2' : a[1] === 'borrowed-1' ? ' #2' : ''); };
 function index() {
   if (IDX) return IDX; IDX = {}; DISC = {};
   (function w(d, rel) {
@@ -19,14 +20,23 @@ function index() {
       if (f.isDirectory()) { w(path.join(d, f.name), r); continue; }
       if (f.name === 'disc.json') { const j = JSON.parse(fs.readFileSync(path.join(d, f.name), 'utf8')); (DISC[rel] ??= new Set()).add(j.disc); continue; }
       if (f.name === 'lock.json' && CHAPTER === 'spu') { (IDX['runner-lock'] ??= []).push(r); continue; }
+      { const m = CHAPTER === 'time' && /^SCPH-\d+\/2026-10-08-(toggle|x2sweep)\/.*\.json$/.exec(r); if (m) { (IDX['runner-' + m[1]] ??= []).push(r); continue; } }   // the starting program's own record of those sessions
       if (!f.name.endsWith('.txt')) continue;
       let b = f.name.replace(/\.txt$/, '').replace(/-(SCPH-\d+|runner|unirom).*$/, '');
       if (CHAPTER === 'gpu' || CHAPTER === 'cpu') b = b.replace(/-again$/, '');
       if (CHAPTER === 'spu') b = b.replace(/-again$/, '').replace(/^(spu-(?:path|curvol|unk-1dbc|unk-kill))-\d$/, '$1').replace(/^dma-rates-1-1$/, 'dma-rates').replace(/^spu-bootprobe-log.*$/, 'spu-bootprobe');
+      if (CHAPTER === 'dma') b = b.replace(/-again$/, '').replace(/^(dma-rates|mdec-time|mdec-qbias|mdec-round)-1-1$/, '$1').replace(/^(dma-otc-ioread2)-[0-9a-f]{8}$/, '$1');
+      if (CHAPTER === 'time') b = b.replace(/-again$/, '');
+      if (CHAPTER === 'io') b = b.replace(/^first-try-asleep$/, 'pocket-protect').replace(/^sw-?\d+$/, 'sio1-stim');   // runs of those tests, named by hand
       (IDX[b] ??= []).push(r);
       if (/^cd/.test(b)) { const m = leadOf(text(r)); if (m) (DISC[rel] ??= new Set()).add(m); }
     }
   })(path.join(ROOT, 'consoles'), '');
+  // tests between two consoles: one log a console
+  const pairs = path.join(ROOT, 'two-consoles');
+  if (CHAPTER === 'io' && fs.existsSync(pairs)) for (const d of fs.readdirSync(pairs, { withFileTypes: true })) if (d.isDirectory()) for (const f of fs.readdirSync(path.join(pairs, d.name))) { const m = /^(sio1-[\w-]+?)-SCPH-\d+\.txt$/.exec(f); if (m) (IDX[m[1]] ??= []).push('../two-consoles/' + d.name + '/' + f); }
+  // sio1-clocks: the relay's record of a session holds both consoles; the reader names the console of each number
+  if (CHAPTER === 'time' && fs.existsSync(pairs)) for (const d of fs.readdirSync(pairs)) if (/clocks/.test(d) && fs.existsSync(path.join(pairs, d, 'relay.bin'))) (IDX['sio1-clocks'] ??= []).push('../two-consoles/' + d + '/relay.bin');
   return IDX;
 }
 function leadOf(t) { const m = /(?:lead-out(?: at)?|sectors \(|lead-out\)\s+INT3 02) ?\(?(\d\d)[: ](\d\d)/.exec(t); return m ? LEAD[m[1] + ':' + m[2]] || 'lead-out ' + m[1] + ':' + m[2] : null; }
@@ -63,7 +73,7 @@ const S = {
   sd: (a) => { const m = S.mean(a); return Math.sqrt(S.mean(a.map((x) => (x - m) ** 2)) * a.length / (a.length - 1)); }, count: (a) => a.length,
 };
 // the samples of a recipe: [{ v, unit, p, line, src }]
-const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : CHAPTER === 'cpu' ? require('./cpu/calc.js') : require('./calc.js'))[n];
+const reader = (n) => (CHAPTER === 'spu' ? require('./spu/calc.js') : CHAPTER === 'gpu' ? require('./gpu/calc.js') : CHAPTER === 'cpu' ? require('./cpu/calc.js') : CHAPTER === 'io' ? require('./io/calc.js') : CHAPTER === 'dma' ? require('./dma/calc.js') : CHAPTER === 'time' ? require('./time/calc.js') : require('./calc.js'))[n];
 function samples(r) {
   const out = [];
   for (const p of logs(r.test, r)) {
@@ -106,5 +116,5 @@ function compute(r) {
   at = s.find((x) => x.v === v) || null;
   return { v: v / (r.div || 1) + (r.add || 0), n: s.length, logs: [...new Set(s.map((x) => x.p))], at };
 }
-function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu' || CHAPTER === 'cpu') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
+function show(v, r) { if (Number.isNaN(v)) return 'NaN'; let t = Number(v).toFixed(r.dig ?? 0); if (CHAPTER === 'gpu' || CHAPTER === 'cpu' || CHAPTER === 'dma' || CHAPTER === 'time') t = t.replace(/^-(?=[0.]+$)/, ''); if (r.plain) return t; const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); }
 module.exports = { as, only, ROOT, index, logs, discOf, unitOf, text, samples: get, compute, show, agg, S };

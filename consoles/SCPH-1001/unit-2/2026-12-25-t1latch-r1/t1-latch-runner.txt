@@ -1,0 +1,15 @@
+
+timer/t1-latch
+At which places of a line (Timer 0, reset by the hblank) a MODE write to Timer 1 takes its sync bits: T taken, K the old kept, m mixed. No assertions.
+  (tick) last place with the old count 1601, first with the new 1601
+  0005 over 0100: 25200 writes, 0 outside
+    T 0-1601 (18765) m 1602-1602 (11, 10 taken) K 1603-2137 (6262) m 2138-2138 (12, 7 taken) T 2139-2151 (150)
+  0000 over 0105: 25200 writes, 0 outside
+    T 0-1601 (18760) m 1602-1602 (11, 6 taken) K 1603-2137 (6266) m 2138-2138 (13, 5 taken) T 2139-2151 (150)
+  0105 over 0100: 20150 writes, 0 outside
+    K 0-1599 (15009) m 1600-1600 (6, 1 taken) T 1601-1601 (7) m 1602-1602 (12, 5 taken) K 1603-2151 (5116)
+  0100 over 0105: 20145 writes, 0 outside
+    K 0-1599 (15026) m 1600-1600 (8, 6 taken) T 1601-1601 (10) m 1602-1602 (11, 5 taken) K 1603-2151 (5090)
+  waits that ran out: 0
+
+timer/t1-latch: Done.

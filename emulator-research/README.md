@@ -11,7 +11,7 @@ There are two ways in, and both lead to the same findings:
 
 | Part | What is in it | Findings | State |
 |---|---|---:|---|
-| **[CD-ROM drive](cd.md)** | Seeking, reading, pausing, spinning up, the lid, music discs, no disc: what the drive does and how long it takes. With a file for programs: [cd.json](cd.json). | 71 | new (2026-12-25), still being checked |
+| **[CD-ROM drive](cd.md)** | Seeking, reading, pausing, spinning up, the lid, music discs, no disc: what the drive does and how long it takes. With a file for programs: [cd.json](cd.json). | 71 | new (2026-12-25), every finding worked out again by a fresh reader |
 | **[Graphics, video and movies](gpu.md)** | The two graphics chips, the timing of the picture, what drawing costs, and the movie decoder (MDEC). | 60 | first edition, being redone |
 | **[Sound](spu.md)** | Sound memory, voices, envelopes, reverb, the capture buffers and CD audio. | 43 | first edition, being redone |
 | **[Processor and memory](cpu.md)** | What loads, stores and cold code cost, the memory refresh, DMA, the timers and the 3D math unit (GTE). | 52 | first edition, being redone |
@@ -74,8 +74,9 @@ Which text says what, and what the logs show. Details are in the finding named.
 | CD 42 | all | RAM 060h increments at about 16 Hz | 839 to 1,008 a second |
 | Ports: /ACK | all | /ACK at least 2 us wide | a Sony card and a PocketStation are narrower |
 | Ports: COM0 | all | the COM_DELAY read formula | it mispredicts the first access (fit on three values) |
-| Ports: SIO_STAT | all | bits 11+ a timer decrementing at 33 MHz | it does not read as one |
-| Ports: BU codes | all | a write to protected sectors 16-55 returns FEh | FDh, on one PocketStation |
+| Ports: BU codes | nocash | a write to protected sectors 16-55 returns FEh | FDh, on one PocketStation; the dev text has FDh too |
+
+SIO_STAT's timer (bits 11 and up) was in this table until 2026-12-25 and was our mistake: it does count down at the CPU's clock, from half the BAUD value, and our reading had missed whole rounds of it.
 
 CD 18 (the half-set interrupt flag) was in this table until 2026-12-25. It happens, on three early consoles here, but in a few events only. They are too few to give a rate against psx-spx's 1%.
 

@@ -1,8 +1,8 @@
 // Checks every number of a findings chapter against the public console logs.
 //
-//   node check.js [cd] [gpu] [spu] [cpu] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
+//   node check.js [cd] [gpu] [spu] [cpu] [io] [dma] [time] [path of another checkout] [--all]     in this folder; the checkout is the folder above it. Without a chapter: every chapter that has a json file
 //
-// Needs beside it: cd.json, cd.md, gpu.json, gpu.md, spu.json, spu.md, cpu.json, cpu.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, gpu/ for the drawing chapter, spu/ for the sound chapter, cpu/ for the CPU chapter.
+// Needs beside it: cd.json, cd.md, gpu.json, gpu.md, spu.json, spu.md, cpu.json, cpu.md, io.json, io.md, dma.json, dma.md, time.json, time.md, engine.js (which log belongs to which console and disc), lint.js, and the readers for tests whose rows need more than a regular expression: calc.js for the CD chapter, gpu/ for the drawing chapter, spu/ for the sound chapter, cpu/ for the CPU chapter, io/ for the chapter on the ports, dma/ for the chapter on DMA and the MDEC, time/ for the one on timers and screen timing.
 // Prints WRONG / MISSING / NOTE lines and a table of counts (--all prints the OK ones too). Exit code 1 if anything is WRONG or MISSING.
 //
 // The kinds of number in a chapter's json, and what is checked:
@@ -25,11 +25,12 @@
 // After that every numeral of the page must be one of its finding's numbers (lint.js).
 //
 // A recipe (data, no code):
-//   test            the test; logs are consoles/**/<test>-*.txt
+//   test            the test; logs are consoles/**/<test>-*.txt, and for tests between two consoles two-consoles/<session>/<test>-*.txt
 //   units / not     only / without these consoles ('5501 #2' is the second unit); disc: only logs that ran on this disc; path / notpath: a regular expression on the log's path
 //   re, g, all      the regular expression on a line, which group(s) hold the value, whether it may match several times in one line
 //   hdr, sec, same  only lines in the section whose heading matches sec (headings match hdr, or start in column 1); same: the heading line counts too
-//   calc, a         instead of re: the named reader in calc.js (gpu/calc.js, spu/calc.js, cpu/calc.js) and its arguments
+//   calc, a         instead of re: the named reader in calc.js (gpu/calc.js, spu/calc.js, cpu/calc.js, io/calc.js, dma/calc.js, time/calc.js) and its arguments
+//   stored      A count of wrong bytes under a changed rule (dma.json only), too slow to make here: taken from dma/variants.json. That file's own hash, and the programs and logs it was counted from, must still be the same. `node dma/variants.js` makes it.
 //   keep            only values in [lo, hi]
 //   agg             min max mean median sd sum count, count>X count=X, pct>X (percent of the values), qNN (value at NN percent), runs, units, step (gpu only: the runs' lists side by side, largest less smallest at each place, then the mean),
 //                   fitA fitB fitrms fitmax fitn: least squares of turn^2 = A + B x LBA
@@ -40,16 +41,17 @@ const ALL = process.argv.includes('--all'), given = process.argv.slice(2).filter
 const chapters = given.filter(isChapter), args = [chapters[0], given.find((x) => !isChapter(x))];
 if (args[1] && !fs.existsSync(path.join(args[1], 'consoles'))) { console.log(args[1] + ': neither a chapter in this folder nor a checkout (a folder with consoles/ in it)'); process.exit(1); }
 if (!fs.existsSync(path.join(args[1] || process.env.PS1_CONSOLE_TESTS || path.join(__dirname, '..'), 'consoles'))) { console.log('The logs are not here: this script needs the whole repository around it, with the folder consoles/ beside the folder it lies in. Or give it the path of a checkout: node check.js <path>'); process.exit(1); }
-if (!chapters.length && !['cd', 'gpu', 'spu', 'cpu'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json, no cpu.json.'); process.exit(1); }
+if (!chapters.length && !['cd', 'gpu', 'spu', 'cpu', 'io', 'dma', 'time'].some(isChapter)) { console.log('No chapter in this folder: no cd.json, no gpu.json, no spu.json, no cpu.json, no io.json, no dma.json, no time.json.'); process.exit(1); }
 if (chapters.length !== 1) { // one process a chapter: they share no state
-  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu', 'cpu'].filter(isChapter); let code = 0;
+  const all = chapters.length ? chapters : ['cd', 'gpu', 'spu', 'cpu', 'io', 'dma', 'time'].filter(isChapter); let code = 0;
   for (const c of all) { const r = require('child_process').spawnSync(process.execPath, [__filename, c, ...(args[1] ? [args[1]] : []), ...(ALL ? ['--all'] : [])], { stdio: 'inherit' }); if (r.status !== 0) code = 1; }
   process.exit(code);
 }
 if (args[1]) process.env.PS1_CONSOLE_TESTS = args[1];
 const NAME = args[0], E = require('./engine.js').as(NAME), lint = require('./lint.js'), D = __dirname + '/';
 const J = JSON.parse(fs.readFileSync(D + NAME + '.json', 'utf8')), page = fs.readFileSync(D + NAME + '.md', 'utf8').replace(/\r/g, '');
-const tally = {}; let bad = 0; const say = (k, s, w) => { (tally[k] ??= {})[s] = (tally[k][s] || 0) + 1; if (s === 'WRONG' || s === 'MISSING') bad++; if (ALL || s === 'WRONG' || s === 'MISSING' || s === 'NOTE') console.log(s.padEnd(8) + w); };
+const lineOf = (l) => { try { return E.text(l.log).split('\n')[l.n - 1]; } catch (e) { if (e.code !== 'ENOENT') throw e; } };   // undefined where the log isn't in this checkout
+const V = NAME === 'dma' ? require('./dma/variants.js') : null; const tally = {}; let bad = 0; const say = (k, s, w) => { (tally[k] ??= {})[s] = (tally[k][s] || 0) + 1; if (s === 'WRONG' || s === 'MISSING') bad++; if (ALL || s === 'WRONG' || s === 'MISSING' || s === 'NOTE') console.log(s.padEnd(8) + w); };
 // statistics of its own, so that a fault in engine.js cannot confirm itself
 const med = (v) => { const a = v.slice().sort((x, y) => x - y), h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
 function stat(v, a) {
@@ -87,7 +89,7 @@ const inTest = (t, tests) => { const n = String(num(t)); if (n === 'NaN') return
 { const known = new Set(Object.values(J.logsets).flat()), fresh = new Set(); for (const f of J.findings) for (const t of f.tests) for (const p of [...E.logs(t), ...E.logs(t, { units: ['5501 #3'] })]) if (!known.has(p)) fresh.add(p); E.only(known); for (const p of fresh) say('log', 'NEW', p); }
 for (const id of Object.keys(J.logsets)) for (const p of J.logsets[id]) if (!fs.existsSync(path.join(E.ROOT, 'consoles', p))) say('log', 'MISSING', id + ' ' + p); else say('log', 'OK', p);
 for (const f of J.findings) {
-  for (const t of f.tests) say('test', fs.existsSync(path.join(E.ROOT, 'hwtests', t)) || (NAME === 'cd' ? !/^cd-/.test(t) : NAME === 'cpu' ? /^cpu_/.test(t) /* ps1-tests' own */ : t === 'runner-lock') || fs.existsSync(path.join(E.ROOT, 'hwtests', t.replace(/(-r\d)?-[0-9a-f]{8}$/, ''))) ? 'OK' : 'MISSING', f.id + ' the test ' + t);
+  for (const t of f.tests) say('test', fs.existsSync(path.join(E.ROOT, 'hwtests', t)) || (NAME === 'cd' ? !/^cd-/.test(t) : NAME === 'cpu' ? /^cpu_/.test(t) /* ps1-tests' own */ || fs.existsSync(path.join(E.ROOT, 'generated', t + '.exe')) : NAME === 'dma' ? /^dma_/.test(t) : NAME === 'time' ? /^timers_|^runner-(toggle|x2sweep)$/.test(t) : t === 'runner-lock') || fs.existsSync(path.join(E.ROOT, 'hwtests', t.replace(/(-r\d)?-[0-9a-f]{8}$/, ''))) ? 'OK' : 'MISSING', f.id + ' the test ' + t);
   const ev = new Set();
   { const used = new Set(), left = new Set(); for (const n of f.numbers) if (n.logs && n.kind !== 'runs') for (const p of J.logsets[n.logs]) used.add(p); for (const o of f.omitted || []) { const L = J.logsets[o.logs]; if (L.length !== o.count || !o.reason) say('omitted', 'WRONG', f.id + ' ' + JSON.stringify(o.of)); for (const p of L) { left.add(p); if (used.has(p)) say('omitted', 'WRONG', f.id + ': used and left out: ' + p); } }
     for (const t of f.tests) for (const p of [...E.logs(t), ...E.logs(t, { units: ['5501 #3'] })]) say('omitted', used.has(p) || left.has(p) ? 'OK' : 'WRONG', 'finding ' + f.id + ': ' + p + ' is neither used nor listed as left out'); }
@@ -99,27 +101,30 @@ for (const f of J.findings) {
       const shows = n.recipe.hex ? Math.round(v).toString(16).toUpperCase().padStart(2, '0') + 'h' : E.show(v, n.recipe), ok = k === 'measured' ? shows === n.shown : Math.abs(Math.abs(v) - num(n.shown)) <= num(n.shown) * parseFloat(n.tolerance) / 100;
       say(k, ok ? 'OK' : 'WRONG', w + n.shown + (ok ? '' : ' but the logs give ' + v) + ' - ' + desc);
       if (typeof n.value === 'number') { const same = Math.abs(v - n.value) <= 1e-6 * Math.max(1, Math.abs(v)); say('value', same ? 'OK' : 'WRONG', w + n.shown + ': its value is ' + n.value + ', the logs give ' + v); }
-      if (n.line) { const T = E.text(n.line.log).split('\n')[n.line.n - 1]; const same = T !== undefined && T.trim().slice(0, 160) === n.line.text; say('line', T === undefined ? 'MISSING' : same ? 'OK' : 'WRONG', w + n.shown + ' line ' + n.line.n + ' of ' + n.line.log);
+      if (n.line) { const T = lineOf(n.line); const same = T !== undefined && T.trim().slice(0, 160) === n.line.text; say('line', T === undefined ? 'MISSING' : same ? 'OK' : 'WRONG', w + n.shown + ' line ' + n.line.n + ' of ' + n.line.log);
         if (same && !n.recipe.calc) { const m = [...T.matchAll(new RegExp(n.recipe.re, 'g'))].some((q) => [].concat(n.recipe.g ?? 1).some((g) => q[g] !== undefined && Math.abs(num(q[g]) / (n.recipe.div || 1) + (n.recipe.add || 0) - n.value) < 1e-5 * Math.max(1, Math.abs(n.value)))); if (!/:\d\d:/.test(n.line.text.slice(0, 0)) && !m) say('line', 'WRONG', w + n.shown + ' is not in its quoted line'); } }
     } else if (k === 'runs') {
       const L = E.logs(n.of.test, n.of), by = {}; for (const p of L) { const u = E.unitOf(p); by[u] = (by[u] || 0) + 1; ev.add(p); }
       const ok = L.length === n.total && Object.keys(n.shown).length === Object.keys(by).length && Object.entries(n.shown).every(([u, c]) => by[u] === c); say(k, ok ? 'OK' : 'WRONG', w + 'runs of ' + n.of.test + ' ' + JSON.stringify(n.shown) + (ok ? '' : ' but there are ' + JSON.stringify(by)));
       const s = n.said || n.of.test + ' (' + Object.entries(n.shown).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0])).map(([u, c]) => u + ' ×' + c).join(', ') + ')'; if (!page.includes(s)) say(k, 'WRONG', w + 'the page does not say ' + s);
     } else if (k === 'quote') {
-      const L = E.logs(n.of.test, n.of), re = new RegExp(n.match), hit = L.filter((p) => E.text(p).split('\n').some((x) => re.test(x))); const ok = hit.length === n.in_logs && L.length === n.of_logs && re.test(E.text(n.line.log).split('\n')[n.line.n - 1] || ''); say(k, ok ? 'OK' : hit.length ? 'WRONG' : 'MISSING', w + n.of.test + ' /' + n.match + '/ in ' + n.in_logs + ' of ' + n.of_logs + (ok ? '' : ', now ' + hit.length + ' of ' + L.length));
+      const L = E.logs(n.of.test, n.of), re = new RegExp(n.match), hit = L.filter((p) => E.text(p).split('\n').some((x) => re.test(x))); const ok = hit.length === n.in_logs && L.length === n.of_logs && re.test(lineOf(n.line) || ''); say(k, ok ? 'OK' : hit.length ? 'WRONG' : 'MISSING', w + n.of.test + ' /' + n.match + '/ in ' + n.in_logs + ' of ' + n.of_logs + (ok ? '' : ', now ' + hit.length + ' of ' + L.length));
     } else if (k === 'calc') { if (!/^[\d.\s+*/(),-]*(?:(?:round|sqrt)[\d.\s+*/(),-]*)*$/.test(n.of)) { say(k, 'WRONG', w + 'not arithmetic: ' + n.of); continue; }
       const round = (x, d = 0) => { const q = 10 ** d; return Math.round(x * q) / q; }, v = Function('round', 'sqrt', 'return ' + n.of)(round, Math.sqrt), ok = Math.abs(v - num(n.shown)) < 1e-9; say(k, ok ? 'OK' : 'WRONG', w + n.shown + ' = ' + n.of + (ok ? '' : ' = ' + v));
     } else if (k === 'spx') { const h = n.of.replace(/h$/, ''), ok = parseInt(h, 16) === num(n.shown); say(k, ok ? 'OK' : 'WRONG', w + n.shown + ' = ' + n.of); if (spx) say(k, spx.includes(n.of.toLowerCase()) ? 'OK' : 'MISSING', w + n.of + ' in psx-spx');
     } else if (k === 'setting') { const t = f.tests.length ? f.tests : []; if (!t.length || inTest(n.shown, t)) say(k, 'OK', w + n.shown); else say(k, 'NOTE', w + n.shown + ' is typed by hand and not in the source or the first logs of ' + t.join(', '));
+    } else if (k === 'stored' && V) { const why = V.stale() || (V.sha() !== n.sha1 ? n.file + ' is not the file the page was made with' : null), v = why ? null : V.get(n.of);
+      say(k, !why && v === num(n.shown) ? 'OK' : 'WRONG', w + n.shown + ' ' + n.of + (why ? ': ' + why : v === num(n.shown) ? '' : ' but the file has ' + v));
     } else if (k !== 'sure') say(k, 'LISTED', w + n.shown);
   }
   for (const c of f.by_console || []) { const m = c.console.slice(5), L = [...ev].filter((p) => E.unitOf(p).split(' ')[0] === m), u = new Set(L.map(E.unitOf)).size, w = 'finding ' + f.id + ', ' + c.console + ': ';
     say('by console', c.units === u && c.logs === L.length && c.measured === L.length > 0 && (c.agrees === null) === !L.length ? 'OK' : 'WRONG', w + c.units + ' units, ' + c.logs + ' logs, counted ' + u + ' and ' + L.length);
     for (const o of c.own || []) for (const n of o.numbers) { const v = value(n.recipe), s = E.show(v, n.recipe); if (typeof n.value === 'number') { const same = Math.abs(v - n.value) <= 1e-6 * Math.max(1, Math.abs(v)); say('value', same ? 'OK' : 'WRONG', w + n.shown + ': its value is ' + n.value + ', the logs give ' + v); }
       say('by console', s === n.shown && o.says.includes(n.shown) && n.recipe.units.length === 1 && 'SCPH-' + n.recipe.units[0] === o.unit ? 'OK' : 'WRONG', w + n.shown + (s === n.shown ? '' : ' but the logs give ' + v) + ' - ' + o.says); } }
+  if (NAME === 'dma') for (const o of f.omitted || []) for (const p of J.logsets[o.logs]) if (ev.has(p)) say('omitted', 'WRONG', 'finding ' + f.id + ': counted in the evidence and left out: ' + p);
   for (const n of f.numbers) if (n.kind === 'sure') { const u = new Set([...ev].map(E.unitOf)).size, ok = u === n.shown.units && ev.size === n.shown.runs; say('sure', ok ? 'OK' : 'WRONG', 'finding ' + f.id + ': ' + n.shown.units + ' units, ' + n.shown.runs + ' logs' + (ok ? '' : ', counted ' + u + ' and ' + ev.size)); }
 }
-if (J.plain_fields) { const at = {}; for (const f of J.findings) at[f.id] = f; for (const f of J.findings) { if (!/^\d+$/.test(f.id)) continue; const may = new Set([f, ...(f.also || []).map((x) => at[x])].flatMap((x) => x.models)), seen = new Set(), bad = []; for (const g of f.differs || []) for (const u of g.units) { if (u !== 'rest' && !may.has(u)) bad.push(u + ' has no log in it'); if (seen.has(u)) bad.push(u + ' is in two groups'); seen.add(u); } say('plain line', !f.plain ? 'MISSING' : bad.length ? 'WRONG' : 'OK', 'finding ' + f.id + ' ' + bad.join(', ')); } }
+if (J.plain_fields) { const at = {}; for (const f of J.findings) at[f.id] = f; for (const f of J.findings) { if (!/^[DM]?\d+$/.test(f.id)) continue; const may = new Set([f, ...(f.also || []).map((x) => at[x])].flatMap((x) => x.models)), seen = new Set(), bad = []; for (const g of f.differs || []) for (const u of g.units) { if (u !== 'rest' && !may.has(u)) bad.push(u + ' has no log in it'); if (seen.has(u)) bad.push(u + ' is in two groups'); seen.add(u); } say('plain line', !f.plain ? 'MISSING' : bad.length ? 'WRONG' : 'OK', 'finding ' + f.id + ' ' + bad.join(', ')); } }
 const L = lint(page, J.findings, NAME); for (const x of L) say('page numeral', 'WRONG', x + ' is not in the finding\'s numbers'); if (!L.length) say('page numeral', 'OK', 'all');
 console.log('\n' + NAME + '.json against ' + (process.env.PS1_CONSOLE_TESTS ? 'the given checkout' : 'this checkout') + ':');
 for (const k of Object.keys(tally)) console.log('  ' + k.padEnd(16) + Object.entries(tally[k]).map(([s, n]) => s + ' ' + n).join('   '));

@@ -1,0 +1,178 @@
+
+cpu/irq-race
+an interrupt's edge against the store that acknowledges it, a cycle at a time. One event a cell, d = 0..63 nops. No assertions.
+the timed code: 2744 bytes in one piece (under 4096: no two parts share a cache line)
+
+pass 0
+=> READ  cached 0111111111111111111111111111111110111111111011111111111111111111  zeros 3
+     count 10:011111111111111111111111111111111111111111111111111111111111111
+=> COUNT cached 1101111110111111111111111111111101111101111111111111111111111111  zeros 4
+=> ACKP  cached 1111111111111111111111111111111111111111111110000000000000000000  zeros 19
+     count 8:011111111111111111111111111111111111111111111111111111111111111
+=> ACKN  cached 1111111111111111111111111111111111111111111110000000000000000000  zeros 19
+=> ONES  cached 1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> OTHER cached 1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> MASK  cached 1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> SPUR  cached aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaSSSaaaaaaaaaaaaaaaa  spurious 3, more than one 0
+     epc 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 1 0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 -13 -14 -15
+
+pass 0
+=> READ  cold   0000000000000000000000000000000000000000000000000001111111111111  zeros 51
+     count 28:11611165(-3)1616(-4)67(-5)1(10)(-3)14311521152111(10)1(-3)1615253(-1)1211161158(-1)1161122
+=> COUNT cold   0000000000000000000000000000000000000000000000010111111111111111  zeros 48
+=> ACKP  cold   1111111111111111111111111111111111111111111111100000000000000000  zeros 17
+     count 24:1161143111(10)(-3)11642(-3)611164144210621070013111611561(-3)1652(-4)651(-3)670(-4)7
+=> ACKN  cold   1111111111111111111111111111111111111111111111110000000000000000  zeros 16
+=> ONES  cold   1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> OTHER cold   1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> MASK  cold   1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> SPUR  cold   ....aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  spurious 0, more than one 0
+     epc . . . . 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
+
+pass 1
+=> READ  cached 1111111111111111111111111111111111111011111111111111111111111111  zeros 1
+     count 10:011111111111111111111111111111111111111111111111111111111111111
+=> COUNT cached 1101111110111111111111111111111101111101111111111111111111111111  zeros 4
+=> ACKP  cached 1111111111111111111111111111111111111111111110000000000000000000  zeros 19
+     count 8:011111111111111111111111111111111111111111111111111111111111111
+=> ACKN  cached 1111111111111111111111111111111111111111111110000000000000000000  zeros 19
+=> ONES  cached 1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> OTHER cached 1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> MASK  cached 1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> SPUR  cached aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaSSSaaaaaaaaaaaaaaaa  spurious 3, more than one 0
+     epc 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 2 1 0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 -11 -12 -13 -14 -15
+
+pass 1
+=> READ  cold   0000000000000000000000000000000000000000000000000001111111111111  zeros 51
+     count 28:11611165(-3)1616(-4)67(-5)1(10)(-3)14311521152111(10)1(-3)1615253(-1)1211161158(-1)1161122
+=> COUNT cold   0000000000000000000000000000000000000000000000010111111111111111  zeros 48
+=> ACKP  cold   1111111111111111111111111111111111111111111111100000000000000000  zeros 17
+     count 24:1161143111(10)(-3)11642(-3)611164144210621070013111611561(-3)1652(-4)651(-3)670(-4)7
+=> ACKN  cold   1111111111111111111111111111111111111111111111110000000000000000  zeros 16
+=> ONES  cold   1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> OTHER cold   1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> MASK  cold   1111111111111111111111111111111111111111111111111111111111111111  zeros 0
+=> SPUR  cold   ....aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  spurious 0, more than one 0
+     epc . . . . 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
+
+SAME (Timer 0's target 100, Timer 2's 96 + k, Timer 2 started one store later)
+=> SAME  k -12: 2  [40 at 104 cause 1 epc 91]  [10 at 166 cause 1 epc 91]  left 00
+=> SAME  k -11: 2  [40 at 105 cause 1 epc 92]  [10 at 167 cause 1 epc 92]  left 00
+=> SAME  k -10: 2  [40 at 106 cause 1 epc 93]  [10 at 172 cause 1 epc 93]  left 00
+=> SAME  k  -9: 2  [50 at 107 cause 1 epc 94]  [40 at 173 cause 1 epc 94]  left 00
+=> SAME  k  -8: 2  [50 at 108 cause 1 epc 95]  [40 at 174 cause 1 epc 95]  left 00
+=> SAME  k  -7: 2  [50 at 109 cause 1 epc 96]  [40 at 175 cause 1 epc 96]  left 00
+=> SAME  k  -6: 2  [50 at 110 cause 1 epc 97]  [40 at 176 cause 1 epc 97]  left 00
+=> SAME  k  -5: 2  [50 at 111 cause 1 epc 98]  [40 at 174 cause 1 epc 98]  left 00
+=> SAME  k  -4: 2  [50 at 112 cause 1 epc 99]  [40 at 174 cause 1 epc 99]  left 00
+=> SAME  k  -3: 2  [50 at 113 cause 1 epc 100]  [40 at 175 cause 1 epc 100]  left 00
+=> SAME  k  -2: 2  [50 at 114 cause 1 epc 101]  [40 at 176 cause 1 epc 101]  left 00
+=> SAME  k  -1: 2  [50 at 115 cause 1 epc 102]  [40 at 177 cause 1 epc 102]  left 00
+=> SAME  k   0: 2  [50 at 116 cause 1 epc 103]  [40 at 178 cause 1 epc 103]  left 00
+=> SAME  k   1: 2  [50 at 117 cause 1 epc 104]  [40 at 179 cause 1 epc 104]  left 00
+=> SAME  k   2: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   3: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   4: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   5: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   6: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   7: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   8: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k   9: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  10: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  11: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  12: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  13: 2  [50 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  14: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  15: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  16: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  17: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  18: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  19: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  20: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  21: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  22: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  23: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  24: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  25: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  26: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  27: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  28: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  29: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  30: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  31: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  32: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  33: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  34: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  35: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  36: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  37: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  38: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  39: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  40: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  41: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  42: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  43: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  44: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  45: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  46: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  47: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  48: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  49: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  50: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  51: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  52: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  53: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  54: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  55: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  56: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  57: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  58: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  59: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  60: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  61: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  62: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  63: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  64: 2  [10 at 118 cause 1 epc 105]  [40 at 180 cause 1 epc 105]  left 00
+=> SAME  k  65: 0  left 50
+=> SAME  k  66: 2  [10 at 118 cause 1 epc 105]  [40 at 182 cause 1 epc 107]  left 00
+=> SAME  k  67: 2  [10 at 118 cause 1 epc 105]  [40 at 183 cause 1 epc 108]  left 00
+=> SAME  k  68: 2  [10 at 118 cause 1 epc 105]  [40 at 184 cause 1 epc 109]  left 00
+=> SAME  k  69: 2  [10 at 118 cause 1 epc 105]  [40 at 185 cause 1 epc 110]  left 00
+=> SAME  k  70: 2  [10 at 118 cause 1 epc 105]  [40 at 186 cause 1 epc 111]  left 00
+=> SAME  k  71: 2  [10 at 118 cause 1 epc 105]  [40 at 187 cause 1 epc 112]  left 00
+=> SAME  k  72: 2  [10 at 118 cause 1 epc 105]  [40 at 188 cause 1 epc 113]  left 00
+=> SAME  k  73: 2  [10 at 118 cause 1 epc 105]  [40 at 189 cause 1 epc 114]  left 00
+=> SAME  k  74: 2  [10 at 118 cause 1 epc 105]  [40 at 190 cause 1 epc 115]  left 00
+=> SAME  k  75: 2  [10 at 118 cause 1 epc 105]  [40 at 191 cause 1 epc 116]  left 00
+=> SAME  k  76: 2  [10 at 118 cause 1 epc 105]  [40 at 192 cause 1 epc 117]  left 00
+=> SAME  k  77: 2  [10 at 118 cause 1 epc 105]  [40 at 193 cause 1 epc 118]  left 00
+=> SAME  k  78: 2  [10 at 118 cause 1 epc 105]  [40 at 194 cause 1 epc 119]  left 00
+=> SAME  k  79: 2  [10 at 118 cause 1 epc 105]  [40 at 195 cause 1 epc 120]  left 00
+=> SAME  k  80: 2  [10 at 118 cause 1 epc 105]  [40 at 196 cause 1 epc 121]  left 00
+=> SAME  k  81: 2  [10 at 118 cause 1 epc 105]  [40 at 197 cause 1 epc 122]  left 00
+=> SAME  k  82: 2  [10 at 118 cause 1 epc 105]  [40 at 198 cause 1 epc 123]  left 00
+=> SAME  k  83: 2  [10 at 118 cause 1 epc 105]  [40 at 199 cause 1 epc 124]  left 00
+=> SAME  k  84: 2  [10 at 118 cause 1 epc 105]  [40 at 200 cause 1 epc 125]  left 00
+=> SAME  k  85: 2  [10 at 118 cause 1 epc 105]  [40 at 201 cause 1 epc 126]  left 00
+=> SAME  k  86: 2  [10 at 118 cause 1 epc 105]  [40 at 202 cause 1 epc 127]  left 00
+=> SAME  k  87: 2  [10 at 118 cause 1 epc 105]  [40 at 203 cause 1 epc 128]  left 00
+=> SAME  k  88: 2  [10 at 118 cause 1 epc 105]  [40 at 204 cause 1 epc 129]  left 00
+=> SAME  k  89: 2  [10 at 118 cause 1 epc 105]  [40 at 205 cause 1 epc 130]  left 00
+=> SAME  k  90: 2  [10 at 118 cause 1 epc 105]  [40 at 206 cause 1 epc 131]  left 00
+=> SAME  k  91: 2  [10 at 118 cause 1 epc 105]  [40 at 207 cause 1 epc 132]  left 00
+=> SAME  k  92: 2  [10 at 118 cause 1 epc 105]  [40 at 208 cause 1 epc 133]  left 00
+=> SAME  k  93: 2  [10 at 118 cause 1 epc 105]  [40 at 209 cause 1 epc 134]  left 00
+=> SAME  k  94: 2  [10 at 118 cause 1 epc 105]  [40 at 210 cause 1 epc 135]  left 00
+=> SAME  k  95: 2  [10 at 118 cause 1 epc 105]  [40 at 211 cause 1 epc 136]  left 00
+=> SAME  k  96: 2  [10 at 118 cause 1 epc 105]  [40 at 212 cause 1 epc 137]  left 00
+=> SAME  k  97: 2  [10 at 118 cause 1 epc 105]  [40 at 213 cause 1 epc 138]  left 00
+=> SAME  k  98: 2  [10 at 118 cause 1 epc 105]  [40 at 214 cause 1 epc 139]  left 00
+=> SAME  k  99: 2  [10 at 118 cause 1 epc 105]  [40 at 215 cause 1 epc 140]  left 00
+=> SAME  k 100: 2  [10 at 118 cause 1 epc 105]  [40 at 216 cause 1 epc 141]  left 00
+
+=> STORM stores VBlank: 40 of 40 frames seen
+=> STORM stores Timer 2: 1000 of 1000 events seen
+=> STORM reads  VBlank: 40 of 40 frames seen
+=> STORM reads  Timer 2: 1000 of 1000 events seen
+
+cpu/irq-race: Done.

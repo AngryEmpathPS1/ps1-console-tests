@@ -1,0 +1,59 @@
+
+sio/pad-ack-hist-analog
+Port 1's DualShock put in analog mode by command, then 01 42 + 7 bytes: cycles from each byte's write to /ACK and to RX,
+256 polls each, 8-cycle bins. No assertions - say which pad was in port 1.
+
+set-up (replies):
+  43h enter config: 01 41 5a ff ff  (5 bytes acknowledged)
+  44h analog, locked: 01 f3 5a 00 00 00 00 00 00  (9 bytes acknowledged)
+  43h exit config: 01 f3 5a 00 00 00 00 00 00  (9 bytes acknowledged)
+  42h poll (ID 73h = analog): 01 73 5a fb ff 78 7a 8b 88  (9 bytes acknowledged)
+
+/ACK byte 1: 256 polls, mean 1663.67
+  1536:1 1552:27 1560:2 1568:35 1584:38 1592:19 1600:2 1608:19 1616:3 1624:5 1760:23 1768:3
+  1776:53 1784:6 1792:20
+/ACK byte 2: 256 polls, mean 1714.69
+  1640:1 1696:1 1704:148 1712:24 1720:81 1728:1
+/ACK byte 3: 256 polls, mean 1728.07
+  1472:5 1712:1 1720:83 1728:9 1736:158
+/ACK byte 4: 256 polls, mean 1706.18
+  1456:9 1472:16 1712:3 1720:87 1728:14 1736:127
+/ACK byte 5: 256 polls, mean 1640.61
+  1480:14 1488:3 1496:80 1504:2 1720:80 1728:11 1736:66
+/ACK byte 6: 256 polls, mean 1673.23
+  1480:4 1488:3 1496:58 1712:1 1720:67 1728:12 1736:111
+/ACK byte 7: 256 polls, mean 1674.28
+  1480:3 1488:5 1496:55 1504:1 1712:1 1720:67 1728:12 1736:111 1744:1
+/ACK byte 8: 256 polls, mean 1687.88
+  1480:4 1488:2 1496:42 1712:3 1720:84 1728:13 1736:108
+
+RX byte 1: 256 polls, mean 1398.87
+  1360:1 1384:43 1392:25 1400:187
+RX byte 2: 256 polls, mean 1409.71
+  1360:19 1368:52 1376:4 1384:34 1392:2 1400:11 1408:1 1416:23 1424:40 1432:4 1440:34 1448:4
+  1456:25 1464:2 1472:1
+RX byte 3: 256 polls, mean 1417.57
+  1344:34 1360:5 1376:1 1384:23 1392:4 1400:47 1408:2 1416:31 1424:10 1432:1 1440:22 1448:2
+  1456:37 1472:37
+RX byte 4: 256 polls, mean 1405.69
+  1336:2 1344:50 1352:2 1360:26 1400:41 1408:1 1416:51 1424:17 1440:19 1448:3 1456:13 1464:3
+  1472:28
+RX byte 5: 256 polls, mean 1402.22
+  1344:55 1360:41 1368:8 1400:5 1416:51 1424:40 1432:3 1440:14 1456:14 1464:2 1472:23
+RX byte 6: 256 polls, mean 1426.23
+  1336:2 1344:30 1360:5 1368:3 1376:1 1384:41 1392:3 1400:1 1424:20 1432:1 1440:43 1448:6
+  1456:59 1464:1 1472:40
+RX byte 7: 256 polls, mean 1418.99
+  1336:2 1344:42 1360:42 1368:11 1432:1 1440:51 1448:1 1456:57 1464:1 1472:48
+RX byte 8: 256 polls, mean 1430.95
+  1328:2 1344:61 1352:2 1360:3 1432:1 1440:20 1448:4 1456:93 1464:6 1472:64
+RX byte 9: 256 polls, mean 1428.71
+  1328:1 1336:5 1344:60 1360:7 1424:2 1440:29 1448:7 1456:65 1464:9 1472:71
+
+put back (replies):
+  43h enter config: 01 73 5a fb ff 76 7b 8b 88  (9 bytes acknowledged)
+  44h digital, unlocked: 01 f3 5a 00 00 00 00 00 00  (9 bytes acknowledged)
+  43h exit config: 01 f3 5a 00 00 00 00 00 00  (9 bytes acknowledged)
+  42h poll (ID 41h = digital): 01 41 5a ff ff  (5 bytes acknowledged)
+
+sio/pad-ack-hist-analog: Done.

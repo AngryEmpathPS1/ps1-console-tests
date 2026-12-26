@@ -1,0 +1,41 @@
+
+cpu/irq-race3
+the overflow, the slower clocks and the VBlank. No assertions.
+the timed code: 3036 bytes in one piece (under 4096: no two parts share a cache line)
+
+=> FLAG  target pulse  50h 1111111111111111111111111111111111113322333333333333333333333333  count at d = 0: 0fe2
+=> STAT  target pulse  50h 0000000000000000000000000000000000000000011111111111111111111111  count at d = 0: 0fe2
+=> FLAG  target toggle D0h 1111111111111111111111111111111111113322222222222222222222222222  count at d = 0: 0fe2
+=> FLAG  wrap   pulse  60h 1111111111111111111111111111111111111554455555555555555555555555  count at d = 0: ffe1
+=> STAT  wrap   pulse  60h 0000000000000000000000000000000000000000001111111111111111111111  count at d = 0: ffe1
+=> FLAG  wrap   toggle E0h 1111111111111111111111111111111111111554444444444444444444444444  count at d = 0: ffe1
+=> STAT  wrap   reset  68h 0000000000000000000000000000000000000000001111111111111111111111  count at d = 0: ffe1
+=> FLAG  target reset  58h 1111111111111111111111111111111111113322333333333333333333333333  count at d = 0: 0fe2
+=> FLAG  FFFFh as target 78h 1111111111111111111111111111111111113766777777777777777777777777  count at d = 0: ffe1
+
+=> REMODE 50h over 50h   cached 0000000000000000000000000000000000000000100111111111111111111111  ones 22
+     count 0:000000000000000000000000000000000000000000000000000000000000000
+=> REMODE 0 over 50h     cached 0000000000000000000000000000000000000000000111111111111111111111  ones 21
+     count 0:000000000000000000000000000000000000000000000000000000000000000
+=> REMODE D0h over D0h   cached 0000000000000000000000000000000000000000100111111111111111111111  ones 22
+     count 0:000000000000000000000000000000000000000000000000000000000000000
+=> RECOUNT toggle D0h    cached 0000000000000000000000000000000000000001100111111111111111111111  ones 23
+     count 32768:000000000000000000000000000000000000000000000000000000000000000
+
+=> LEAD  t2 system clock target      : reached bit first 128, interrupt first 0, both 0, none 0; count 1006 x 128
+=> LEAD  t2 system clock target reset: reached bit first 128, interrupt first 0, both 0, none 0; count 0004 x 128
+=> LEAD  t2 system clock wrap        : reached bit first 128, interrupt first 0, both 0, none 0; count 0005 x 128
+=> LEAD  t2 /8           target      : reached bit first 104, interrupt first 0, both 24, none 0; count 1001 x 100 1000 x 28
+=> LEAD  t2 /8           target reset: reached bit first 106, interrupt first 0, both 22, none 0; count 0001 x 97 0000 x 31
+=> LEAD  t2 /8           wrap        : reached bit first 30, interrupt first 0, both 98, none 0; count 0000 x 30 0002 x 98
+=> LEAD  t0 dotclock     target      : reached bit first 65, interrupt first 0, both 63, none 0; count 1002 x 71 1001 x 57
+=> LEAD  t0 dotclock     target reset: reached bit first 48, interrupt first 0, both 80, none 0; count 0001 x 37 0002 x 91
+=> LEAD  t0 dotclock     wrap        : reached bit first 128, interrupt first 0, both 0, none 0; count 0001 x 72 0000 x 56
+=> LEAD  t1 hblank       target      : reached bit first 74, interrupt first 0, both 54, none 0; count 1000 x 128
+=> LEAD  t1 hblank       target reset: reached bit first 59, interrupt first 0, both 69, none 0; count 0000 x 128
+=> LEAD  t1 hblank       wrap        : reached bit first 67, interrupt first 0, both 61, none 0; count 0000 x 128
+
+=> STORM Timer 2: the handler found the bit set 216, gone 40; no interrupt 0
+=> STORM VBlank : the handler found the bit set 108, gone 20; no interrupt 0
+
+cpu/irq-race3: Done.
